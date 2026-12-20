@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["DISPATCH_LEVELS","MAX_CONTRACT_RANK"],"enum":["DeadlineAction","DeadlinePolicy","Priority","SchedClass","TimeTriggeredScheduleError"],"fn":["atomic_sporadic_refill_thunk"],"struct":["AtomicSporadicState","OptUs","SchedContext","SchedContextId","SporadicState","TimeTriggeredSchedule","TimeTriggeredWindow"]};

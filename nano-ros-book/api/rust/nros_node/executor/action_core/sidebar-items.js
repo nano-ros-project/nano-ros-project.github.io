@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["action_channel_type"],"struct":["ActionClientCore","ActionServerCore","CompletedResultEntry","PendingCancelRequest","PendingGetResult","RawActiveGoal","RawGoalRequest"],"type":["ActionRequests"]};

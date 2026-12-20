@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["CallbackEffectKind","EntityKind","InvocationMode","SourceNameKind"],"struct":["CdrReader","CdrWriter","HandleId","HandleSet","MetadataRecorder","SourceLocationMetadata","SourceMetadataExport"]};
