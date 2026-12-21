@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d0e596cd.js";
+            window.path_to_searchindex_js = "searchindex-97b879db.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-562a5f9d.js"></script>
@@ -21240,13 +21240,16 @@ validates.</p>
 <p><code>features = ["safety"]</code> turns on the <code>safety-e2e</code> feature of the runtime, and
 <code>NROS_SAFETY_E2E</code> for a C or C++ build. Then:</p>
 <ul>
-<li><strong>The publisher</strong> computes a CRC-32 over the serialized CDR payload and
-appends it to the attachment, which grows to 37 bytes. The payload format
-does not change. The CRC travels in the attachment, out of band from the
-payload it covers, so it is checked over a different data path.</li>
-<li><strong>The subscriber</strong> recomputes the CRC over the payload it received and
-compares, and tracks the sequence number it expects next. Each message gets
-an <code>IntegrityStatus</code>:</li>
+<li><strong>The publisher</strong> computes a CRC-32 and appends it to the attachment,
+followed by one byte naming what the CRC covers (version 2), so the
+attachment grows to 38 bytes. The CRC covers the endpoint’s Data ID (never
+sent), the attachment’s header (sequence number, timestamp and publisher
+identifier), the version byte and the serialized CDR payload. The payload
+format does not change. The CRC travels in the attachment, out of band from
+the payload it covers, so it is checked over a different data path.</li>
+<li><strong>The subscriber</strong> recomputes the CRC over what it received and compares,
+and tracks the sequence number it expects next. Each message gets an
+<code>IntegrityStatus</code>:</li>
 </ul>
 <div class="table-wrapper">
 <table>
@@ -21261,7 +21264,14 @@ an <code>IntegrityStatus</code>:</li>
 </table>
 </div>
 <p><code>is_valid()</code> is true when there is no gap, no duplicate, and the CRC was
-checked and matched. A message with no CRC is not valid: nothing checked it. The first message a subscriber sees sets the expected
+checked and matched. A message with no CRC is not valid: nothing checked it.
+Neither is a message from an older sender whose attachment carries a CRC
+over the payload alone (37 bytes, no version byte): a receiver does not
+check a CRC of another version, and reports it <code>None</code>. A message whose CRC
+fails reports no gap and no duplicate, because its sequence number is
+covered by the CRC it failed, and the next good message is judged against
+the last good one: its gap counts the corrupted message as lost. The first
+message a subscriber sees sets the expected
 sequence, so joining late is not a gap.</p>
 <p>The CRC is CRC-32/ISO-HDLC, the Ethernet polynomial, through a lookup table
 generated at compile time. Its execution time does not depend on the data,
