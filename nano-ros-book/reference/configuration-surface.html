@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-ae688c2f.js";
+            window.path_to_searchindex_js = "../searchindex-9bc48104.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-562a5f9d.js"></script>
@@ -193,7 +193,7 @@ depends on, and <code>nros knob show &lt;knob&gt;</code> prints one entry.</p>
 <p>A knob has other spellings inside the build, such as an environment
 variable or a Kconfig symbol. Those carry the value between build
 layers. They are not places to set it, so this page does not list them.</p>
-<p>195 knobs in 30 groups.</p>
+<p>196 knobs in 30 groups.</p>
 <h2 id="action"><a class="header" href="#action"><code>action</code></a></h2>
 <p>Knobs for action servers and clients.</p>
 <div class="table-wrapper">
@@ -909,6 +909,7 @@ carrying either must state this knob.</p>
 <tr><td><a href="#executormax_sc"><code>executor.max_sc</code></a></td><td>image</td><td><code>-1</code></td><td>Maximum scheduling-context slots per executor (-1 = derive)</td></tr>
 <tr><td><a href="#executormax_shutdown_cbs"><code>executor.max_shutdown_cbs</code></a></td><td>image</td><td><code>2</code></td><td>Shutdown-hook slots per phase</td></tr>
 <tr><td><a href="#executormax_violations"><code>executor.max_violations</code></a></td><td>image</td><td><code>8</code></td><td>Contract-violation ring depth per executor</td></tr>
+<tr><td><a href="#executormeasure_whole_tail"><code>executor.measure_whole_tail</code></a></td><td>image</td><td><code>false</code></td><td>Hold the executor lock across a pass’s whole tail (measurement only)</td></tr>
 <tr><td><a href="#executorparam_service_buffer_bytes"><code>executor.param_service_buffer_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Parameter service request/reply buffer size (bytes) (-1 = derive)</td></tr>
 <tr><td><a href="#executorruntime_remaps"><code>executor.runtime_remaps</code></a></td><td>image</td><td><code>-1</code></td><td>Runtime remap-table slots per executor (-1 = derive)</td></tr>
 <tr><td><a href="#executorsubscription_buffer_bytes"><code>executor.subscription_buffer_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Per-subscription receive buffer size in bytes (-1 = derive)</td></tr>
@@ -1208,6 +1209,25 @@ used to keep the FIRST entries, so a board whose start-up filled it
 stored nothing after. A slot costs 24 bytes in the ring and 28 in the
 record on a 32-bit target; 8 is 192 B per executor plus 264 B for
 the record. Raise it only when a burst must be kept whole.</p>
+<h3 id="executormeasure_whole_tail"><a class="header" href="#executormeasure_whole_tail"><code>executor.measure_whole_tail</code></a></h3>
+<p>Hold the executor lock across a pass’s whole tail (measurement only)</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.executor] measure_whole_tail</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> true or false</li>
+<li><strong>Default:</strong> <code>false</code></li>
+</ul>
+<p>A MEASUREMENT switch, never for a shipped image. The executor gives its
+lock up for an instant between two pieces of a pass’s tail (a component
+tick, one parameter or lifecycle request), so a more urgent level waits
+for one piece, not the whole tail. With this set it holds the lock from
+the first piece to the last, so one image source can be measured both
+ways.</p>
+<p>Measurement only; refused by the real-time analysis. The executor’s
+statement of its tail reaches the analysis from the metadata probe, which
+is built without the image’s knobs, so the analysis cannot see what an
+image built with this does, and gives it no bound where its tail can
+block.</p>
 <h3 id="executorparam_service_buffer_bytes"><a class="header" href="#executorparam_service_buffer_bytes"><code>executor.param_service_buffer_bytes</code></a></h3>
 <p>Parameter service request/reply buffer size (bytes) (-1 = derive)</p>
 <ul>
