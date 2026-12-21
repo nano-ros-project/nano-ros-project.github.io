@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['zero_5fallocate_0',['zero_allocate',['../structrcl__allocator__t.html#a2eb95c308667d4adcee849acd543bb9e',1,'rcl_allocator_t']]]
+  ['write_0',['write',['../structnros__transport__ops__t.html#ae809a35d2f99f641e3af90ba848745f2',1,'nros_transport_ops_t']]]
 ];

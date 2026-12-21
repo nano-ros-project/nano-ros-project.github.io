@@ -211,6 +211,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a58393a04d098ffdca6c14b3e6a53655e" id="r_a58393a04d098ffdca6c14b3e6a53655e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a58393a04d098ffdca6c14b3e6a53655e template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58393a04d098ffdca6c14b3e6a53655e">report_param_value_type_mismatch</a> (const ::nros_cpp_node_t *h, const char *node, const char *param)</td></tr>
 <tr class="memitem:a5500268c63cb40aa008814f53a1e3f87" id="r_a5500268c63cb40aa008814f53a1e3f87"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5500268c63cb40aa008814f53a1e3f87">require_created</a> (<a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">::rclcpp::Result</a> r, const char *verb, const char *name)</td></tr>
+<tr class="memitem:a8ac966036fca78ff4057981774b4c3fa" id="r_a8ac966036fca78ff4057981774b4c3fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ac966036fca78ff4057981774b4c3fa">say_subscription_count_unknown_once</a> ()</td></tr>
 <tr class="memitem:ae0444046eeddd34a05e86c4871a32a50" id="r_ae0444046eeddd34a05e86c4871a32a50"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="classrclcpp_1_1Future.html">Future</a>&gt; </td></tr>
 <tr class="memitem:ae0444046eeddd34a05e86c4871a32a50 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#a7b4ff5f1e516740d7e11ea97fe6f5532">FutureReturnCode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0444046eeddd34a05e86c4871a32a50">spin_executor_until_future_complete</a> (void *executor, <a class="el" href="classrclcpp_1_1Future.html">Future</a> &amp;future, int32_t timeout_ms, bool process)</td></tr>
 <tr class="memitem:a699547fdf7bdf765e4f63c562a04c73a" id="r_a699547fdf7bdf765e4f63c562a04c73a"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -1764,6 +1765,32 @@ template&lt;typename T&gt; </div>
 </table>
 </div><div class="memdoc">
 <p>The one spelling every <span class="tt">create_*</span> verb uses. Takes the <span class="tt"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a></span> by value so the <span class="tt">[[nodiscard]]</span> is consumed HERE and cannot be silently dropped again. </p>
+
+</div>
+</div>
+<a id="a8ac966036fca78ff4057981774b4c3fa" name="a8ac966036fca78ff4057981774b4c3fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ac966036fca78ff4057981774b4c3fa">&#9670;&#160;</a></span>say_subscription_count_unknown_once()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rclcpp::detail::say_subscription_count_unknown_once </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Said once per process, however often it is called: a count read every publish must not flood the log. </p>
 
 </div>
 </div>

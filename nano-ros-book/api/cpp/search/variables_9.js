@@ -9,5 +9,6 @@ var searchData=
   ['liveliness_6',['liveliness',['../structrmw__qos__profile__s.html#ae6c0c4f3947ff38455d0060013ffdc7f',1,'rmw_qos_profile_s']]],
   ['liveliness_5fkind_7',['liveliness_kind',['../structnros__cpp__qos__t.html#a6a8fcd5426353cf7e455ba58ff2b2884',1,'nros_cpp_qos_t']]],
   ['liveliness_5flease_5fduration_8',['liveliness_lease_duration',['../structrmw__qos__profile__s.html#abfecd2a4772401e065ae9689601ab75d',1,'rmw_qos_profile_s']]],
-  ['liveliness_5flease_5fms_9',['liveliness_lease_ms',['../structnros__cpp__qos__t.html#a25e7b4cf526c3c400dc81f2693e5bce4',1,'nros_cpp_qos_t']]]
+  ['liveliness_5flease_5fms_9',['liveliness_lease_ms',['../structnros__cpp__qos__t.html#a25e7b4cf526c3c400dc81f2693e5bce4',1,'nros_cpp_qos_t']]],
+  ['local_5fgid_5fidentifier_10',['LOCAL_GID_IDENTIFIER',['../classrclcpp_1_1Publisher.html#a88df1601ed1202429e72380c113679f6',1,'rclcpp::Publisher']]]
 ];

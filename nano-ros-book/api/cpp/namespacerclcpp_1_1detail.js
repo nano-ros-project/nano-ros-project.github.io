@@ -88,6 +88,7 @@ var namespacerclcpp_1_1detail =
     [ "report_declared_policy_mismatch", "namespacerclcpp_1_1detail.html#a49a242d5ca340da146996e176eb230c0", null ],
     [ "report_param_value_type_mismatch", "namespacerclcpp_1_1detail.html#a58393a04d098ffdca6c14b3e6a53655e", null ],
     [ "require_created", "namespacerclcpp_1_1detail.html#a5500268c63cb40aa008814f53a1e3f87", null ],
+    [ "say_subscription_count_unknown_once", "namespacerclcpp_1_1detail.html#a8ac966036fca78ff4057981774b4c3fa", null ],
     [ "spin_executor_until_future_complete", "namespacerclcpp_1_1detail.html#ae0444046eeddd34a05e86c4871a32a50", null ],
     [ "sub_declval", "namespacerclcpp_1_1detail.html#a699547fdf7bdf765e4f63c562a04c73a", null ],
     [ "timer_clock", "namespacerclcpp_1_1detail.html#a904039b603e4e4832a41cde5e5048af3", null ],

@@ -109,7 +109,9 @@ Public Types</h2></td></tr>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:afb2ba8e825d918a884641d7ab54046cd" id="r_afb2ba8e825d918a884641d7ab54046cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb2ba8e825d918a884641d7ab54046cd">assert_liveliness</a> () const</td></tr>
 <tr class="memitem:a4f3e3f5b00e707196b2be11caf9cc4ab" id="r_a4f3e3f5b00e707196b2be11caf9cc4ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrclcpp_1_1QoS.html">::rclcpp::QoS</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f3e3f5b00e707196b2be11caf9cc4ab">get_actual_qos</a> () const</td></tr>
+<tr class="memitem:a7fb959710bfddb7f6835851d3b9a2e6f" id="r_a7fb959710bfddb7f6835851d3b9a2e6f"><td class="memItemLeft" align="right" valign="top">const ::rmw_gid_t &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7fb959710bfddb7f6835851d3b9a2e6f">get_gid</a> () const</td></tr>
 <tr class="memitem:a5c1c9d9c4620021f76898bc82b0a4555" id="r_a5c1c9d9c4620021f76898bc82b0a4555"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c1c9d9c4620021f76898bc82b0a4555">get_gid</a> (uint8_t(&amp;out_gid)[<a class="el" href="#acba6663e72e90fe08c86fc96cfce2750">GID_SIZE</a>]) const</td></tr>
+<tr class="memitem:a957ce0c5127064c9997b5059781a47db" id="r_a957ce0c5127064c9997b5059781a47db"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a957ce0c5127064c9997b5059781a47db">get_subscription_count</a> () const</td></tr>
 <tr class="memitem:a83613f75e3652f9e60d6240f65250f03" id="r_a83613f75e3652f9e60d6240f65250f03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83613f75e3652f9e60d6240f65250f03">get_subscription_count</a> (<a class="el" href="classrclcpp_1_1Executor.html">::rclcpp::Executor</a> &amp;executor, size_t *out_count) const</td></tr>
 <tr class="memitem:a5e956e5e27bc4863efc843f009eb5bce" id="r_a5e956e5e27bc4863efc843f009eb5bce"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e956e5e27bc4863efc843f009eb5bce">get_topic_name</a> () const</td></tr>
 <tr class="memdesc:a5e956e5e27bc4863efc843f009eb5bce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the topic name.  <br /></td></tr>
@@ -136,6 +138,7 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
 <tr class="memitem:acba6663e72e90fe08c86fc96cfce2750" id="r_acba6663e72e90fe08c86fc96cfce2750"><td class="memItemLeft" align="right" valign="top">static constexpr size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acba6663e72e90fe08c86fc96cfce2750">GID_SIZE</a> = 24</td></tr>
+<tr class="memitem:a88df1601ed1202429e72380c113679f6" id="r_a88df1601ed1202429e72380c113679f6"><td class="memItemLeft" align="right" valign="top">static constexpr const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88df1601ed1202429e72380c113679f6">LOCAL_GID_IDENTIFIER</a> = &quot;nros_local&quot;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
@@ -155,8 +158,8 @@ class rclcpp::Publisher&lt; M &gt;</div><p>Typed publisher for a ROS 2 topic.</p
 <p>Usage: </p><div class="fragment"><div class="line"><a class="code hl_class" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher&lt;std_msgs::msg::String&gt;</a> pub;</div>
 <div class="line"><a class="code hl_define" href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a>(node.create_publisher(pub, <span class="stringliteral">&quot;/chatter&quot;</span>));</div>
 <div class="line">pub.<a class="code hl_function" href="#a9cb0c6dd18936d8fad16c1b97150cd7a">publish_serialized</a>(cdr_data, cdr_len);</div>
-<div class="ttc" id="aclassrclcpp_1_1Publisher_html"><div class="ttname"><a href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a></div><div class="ttdef"><b>Definition</b> publisher.hpp:179</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Publisher_html_a9cb0c6dd18936d8fad16c1b97150cd7a"><div class="ttname"><a href="#a9cb0c6dd18936d8fad16c1b97150cd7a">rclcpp::Publisher::publish_serialized</a></div><div class="ttdeci">Result publish_serialized(const uint8_t *data, size_t len) const</div><div class="ttdef"><b>Definition</b> publisher.hpp:284</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Publisher_html"><div class="ttname"><a href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a></div><div class="ttdef"><b>Definition</b> publisher.hpp:201</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Publisher_html_a9cb0c6dd18936d8fad16c1b97150cd7a"><div class="ttname"><a href="#a9cb0c6dd18936d8fad16c1b97150cd7a">rclcpp::Publisher::publish_serialized</a></div><div class="ttdeci">Result publish_serialized(const uint8_t *data, size_t len) const</div><div class="ttdef"><b>Definition</b> publisher.hpp:310</div></div>
 <div class="ttc" id="aresult_8hpp_html_ab0dbb059478c65b3d336203d4a0af440"><div class="ttname"><a href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a></div><div class="ttdeci">#define RCLCPP_TRY(expr)</div><div class="ttdef"><b>Definition</b> result.hpp:259</div></div>
 </div><!-- fragment --> </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="aee4d3bfa9c4032a9c9bf182721b8b694" name="aee4d3bfa9c4032a9c9bf182721b8b694"></a>
@@ -362,8 +365,38 @@ nothing arriving": a RELIABLE reader does not match a BEST_EFFORT writer, and a 
 
 </div>
 </div>
+<a id="a7fb959710bfddb7f6835851d3b9a2e6f" name="a7fb959710bfddb7f6835851d3b9a2e6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fb959710bfddb7f6835851d3b9a2e6f">&#9670;&#160;</a></span>get_gid() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename M&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const ::rmw_gid_t &amp; <a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt; M &gt;::get_gid </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Upstream's form, <span class="tt">const rmw_gid_t&amp; <a class="el" href="#a7fb959710bfddb7f6835851d3b9a2e6f">get_gid() const</a></span>, which ported code keys maps on (Autoware's <span class="tt">PublishedTimePublisher</span>).</p>
+<p>Read once when the publisher is created and kept with it, so the reference stays valid as long as the publisher and every call returns the same bytes.</p>
+<p>Upstream's cannot fail. Where the backend has no identity for this publisher (the buffer form's <span class="tt">Unsupported</span>), this one returns a LOCAL gid instead: unique among this image's publishers, never all-zero, and marked by <span class="tt">implementation_identifier == <a class="el" href="#a88df1601ed1202429e72380c113679f6">LOCAL_GID_IDENTIFIER</a></span> (<span class="tt">"nros_local"</span>). It keeps two publishers apart in a map, which an all-zero answer would not. It is unique within ONE image only, so two images can mint the same one: never compare it with a gid that came from the wire (a received sample's, a graph query's). A backend gid has a null identifier, as on a received sample. A caller that needs to know the backend has none uses the buffer form, which still answers <span class="tt">Unsupported</span>. </p>
+
+</div>
+</div>
 <a id="a5c1c9d9c4620021f76898bc82b0a4555" name="a5c1c9d9c4620021f76898bc82b0a4555"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c1c9d9c4620021f76898bc82b0a4555">&#9670;&#160;</a></span>get_gid()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c1c9d9c4620021f76898bc82b0a4555">&#9670;&#160;</a></span>get_gid() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -398,8 +431,39 @@ template&lt;typename M&gt; </div>
 
 </div>
 </div>
+<a id="a957ce0c5127064c9997b5059781a47db" name="a957ce0c5127064c9997b5059781a47db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a957ce0c5127064c9997b5059781a47db">&#9670;&#160;</a></span>get_subscription_count() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename M&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t <a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt; M &gt;::get_subscription_count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Upstream's form, <span class="tt">size_t <a class="el" href="#a957ce0c5127064c9997b5059781a47db">get_subscription_count() const</a></span>, reading the graph of the executor this publisher's node was created on. The same weaker question as the explicit form above (discovered, not matched).</p>
+<p>Upstream's cannot fail and ours can: a backend that cannot read the graph, or a publisher that was never created. Then this answers <span class="tt">1</span>, never <span class="tt">0</span>, because the use it exists for is "skip the work when nobody
+is listening", and reporting fewer listeners than there may be would silently drop work someone receives. The error is said once through nros_log at error level. A caller that needs the error itself uses the explicit form.</p>
+<p>The same on every target: it needs only the executor handle the node already holds, no hosted facility. </p>
+
+</div>
+</div>
 <a id="a83613f75e3652f9e60d6240f65250f03" name="a83613f75e3652f9e60d6240f65250f03"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a83613f75e3652f9e60d6240f65250f03">&#9670;&#160;</a></span>get_subscription_count()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a83613f75e3652f9e60d6240f65250f03">&#9670;&#160;</a></span>get_subscription_count() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -429,7 +493,8 @@ template&lt;typename M&gt; </div>
 <p>How many subscriptions are on this publisher's topic, RIGHT NOW — rclcpp's <span class="tt"><a class="el" href="#a83613f75e3652f9e60d6240f65250f03">Publisher::get_subscription_count</a></span>.</p>
 <p><b>A WEAKER QUESTION THAN UPSTREAM'S, and it is stated here rather than discovered.</b> Upstream counts the subscriptions MATCHED to THIS publisher — peers whose <a class="el" href="classrclcpp_1_1QoS.html">QoS</a> is compatible with it. This counts every subscription DISCOVERED on the topic, matched or not, because that is what the graph can answer and a backend with no <a class="el" href="classrclcpp_1_1QoS.html">QoS</a> negotiation cannot tell the two apart at all.</p>
 <p>Non-inverting, and in the safe direction: a topic nobody subscribes to still reads <span class="tt">0</span>, so the use this exists for — skip the work when nobody is listening — is answered exactly. An INCOMPATIBLE peer makes it read <span class="tt">1</span> where upstream reads <span class="tt">0</span>, i.e. you do work nobody receives. Never the reverse.</p>
-<p><b>Takes the executor and an out-parameter</b>, neither of which upstream does. The executor because we open ONE transport session per image and it owns the session, so the graph is the executor's to read — the same receiver difference as every <span class="tt">Executor::get_*</span> graph verb. The out-parameter because the C++ API has no exceptions, so the error has to be the return value. Both weakenings are ones the compiler makes a porter notice, which is the adoption rule's mechanical-edit test.</p>
+<p><b>This form takes the executor and an out-parameter</b>, neither of which upstream does. The executor because we open ONE transport session per image and it owns the session, so the graph is the executor's to read — the same receiver difference as every <span class="tt">Executor::get_*</span> graph verb. The out-parameter because the C++ API has no exceptions, so the error has to be the return value. It is the form to call when the error matters.</p>
+<p>Upstream's zero-argument form is below too, because ported code calls it unchanged (Autoware's <span class="tt">PublishedTimePublisher</span>). An earlier version of this comment kept only this form, on the ground that a porter should notice the difference; ported call sites compiling unchanged decided otherwise.</p>
 <p>Reports what has been DISCOVERED and never blocks, so a small answer right after startup is "not seen yet", never "not there"; a backend that cannot read the graph returns an error, which is a DIFFERENT answer from <span class="tt">0</span> and leaves <span class="tt">*out_count</span> untouched. </p>
 
 </div>
@@ -891,7 +956,32 @@ template&lt;typename M&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Width of the buffer <span class="tt"><a class="el" href="#a5c1c9d9c4620021f76898bc82b0a4555">get_gid()</a></span> fills — upstream's <span class="tt">RMW_GID_STORAGE_SIZE</span>. Named here so a call site spells the size once and the compiler checks it, rather than copying a <span class="tt">24</span> that has already moved once. </p>
+<p>Width of the buffer <span class="tt"><a class="el" href="#a7fb959710bfddb7f6835851d3b9a2e6f">get_gid()</a></span> fills — upstream's <span class="tt">RMW_GID_STORAGE_SIZE</span>. Named here so a call site spells the size once and the compiler checks it, rather than copying a <span class="tt">24</span> that has already moved once. </p>
+
+</div>
+</div>
+<a id="a88df1601ed1202429e72380c113679f6" name="a88df1601ed1202429e72380c113679f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a88df1601ed1202429e72380c113679f6">&#9670;&#160;</a></span>LOCAL_GID_IDENTIFIER</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename M&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* <a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt; M &gt;::LOCAL_GID_IDENTIFIER = &quot;nros_local&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The <span class="tt">implementation_identifier</span> of a gid <span class="tt"><a class="el" href="#a7fb959710bfddb7f6835851d3b9a2e6f">get_gid()</a></span> minted locally because the backend reports none (see <span class="tt"><a class="el" href="#a7fb959710bfddb7f6835851d3b9a2e6f">get_gid()</a></span>). </p>
 
 </div>
 </div>

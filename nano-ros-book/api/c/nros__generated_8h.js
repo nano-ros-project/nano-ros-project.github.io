@@ -32,6 +32,8 @@ var nros__generated_8h =
     [ "rclc_action_server_t", "structrcl__action__server__t.html", "structrcl__action__server__t" ],
     [ "rclc_action_type_t", "structrclc__action__type__t.html", "structrclc__action__type__t" ],
     [ "rclc_count_status_t", "structrclc__count__status__t.html", "structrclc__count__status__t" ],
+    [ "rclc_e2e_companion_fault_t", "structrclc__e2e__companion__fault__t.html", "structrclc__e2e__companion__fault__t" ],
+    [ "rclc_e2e_companion_topic_t", "structrclc__e2e__companion__topic__t.html", "structrclc__e2e__companion__topic__t" ],
     [ "rclc_endpoint_info_t", "structrclc__endpoint__info__t.html", "structrclc__endpoint__info__t" ],
     [ "rclc_executor_t", "structrclc__executor__t.html", "structrclc__executor__t" ],
     [ "rclc_executor_trigger_handle_t", "structrclc__executor__trigger__handle__t.html", "structrclc__executor__trigger__handle__t" ],
@@ -146,6 +148,7 @@ var nros__generated_8h =
     [ "rclc_client_callback_with_request_id_t", "nros__generated_8h.html#a4845a3a8f46fde18af167e68e0a61193", null ],
     [ "rclc_deadline_policy_t", "nros__generated_8h.html#ae58bc7614e5f4aea3e9fff6e8ea6f454", null ],
     [ "rclc_default_serialize_fn_t", "nros__generated_8h.html#a7bcf241f9017f70f38bbbc2259fd4a9f", null ],
+    [ "rclc_e2e_companion_fault_callback_t", "nros__generated_8h.html#a5973370d9a4790d5e14107354109564e", null ],
     [ "rclc_endpoint_info_visit_fn", "nros__generated_8h.html#ac09764734941456a59b42e791d031ed4", null ],
     [ "rclc_event_liveliness_changed_cb_t", "nros__generated_8h.html#a9d4fb827c19fa91f8fe8ae4eb269545d", null ],
     [ "rclc_event_publisher_count_cb_t", "nros__generated_8h.html#a38ca27c833fe6f1c36801470c26a3981", null ],
@@ -226,6 +229,12 @@ var nros__generated_8h =
       [ "RCLC_DEADLINE_POLICY_RELEASED", "nros__generated_8h.html#a869b4650372b229d011e673112e0aa18a225005b28ff5f10a68a136d5098e8cdc", null ],
       [ "RCLC_DEADLINE_POLICY_ACTIVATED", "nros__generated_8h.html#a869b4650372b229d011e673112e0aa18ae879500cc685264d1960f92bf4a079be", null ],
       [ "RCLC_DEADLINE_POLICY_INHERITED", "nros__generated_8h.html#a869b4650372b229d011e673112e0aa18a63b327208e8cc6369dec42a992b4284a", null ]
+    ] ],
+    [ "rclc_e2e_companion_fault_kind_t", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35", [
+      [ "RCLC_E2E_COMPANION_SHORT_HEADER", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35a3b946f431b046114c39249a70d32ca23", null ],
+      [ "RCLC_E2E_COMPANION_LENGTH_MISMATCH", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35aee15c75d6c83e5ca28e6b7e339d413e6", null ],
+      [ "RCLC_E2E_COMPANION_CRC_MISMATCH", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35ad6cfb02cb9892e67626ca7bf492a2e95", null ],
+      [ "RCLC_E2E_COMPANION_WRONG_DATA_ID", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35a97cb338220de1eddcb7492c853fa40ac", null ]
     ] ],
     [ "rclc_executor_handle_invocation_t", "nros__generated_8h.html#a14b591698e24c4d1e0885ac31fcbc5f0", [
       [ "ON_NEW_DATA", "nros__generated_8h.html#a14b591698e24c4d1e0885ac31fcbc5f0ab993376dfaf29b41238e3dadb3c9c0d0", null ],
@@ -492,6 +501,8 @@ var nros__generated_8h =
     [ "rclc_clock_get_zero_initialized", "nros__generated_8h.html#a4ea6c2b13ef1e69f5ad1f9cc9addf4e0", null ],
     [ "rclc_clock_is_valid", "nros__generated_8h.html#a80083a096ce0e2d928262253f4757e92", null ],
     [ "rclc_duration_from_nanoseconds", "nros__generated_8h.html#abaf6a89d84f3070b171f2d1169aa1837", null ],
+    [ "rclc_e2e_companion_set_fault_callback", "nros__generated_8h.html#a77767e316d6023dd2dbf7e5678df914f", null ],
+    [ "rclc_e2e_companion_set_table", "nros__generated_8h.html#a10b9b43244f5c98aa23ff77bfba6039d", null ],
     [ "rclc_executor_add_action_server", "nros__generated_8h.html#ae40a54763bbdef707c8f38adc121122e", null ],
     [ "rclc_executor_add_client", "nros__generated_8h.html#a75f2367768b75bbd9f1ab47f357c7352", null ],
     [ "rclc_executor_add_client_with_request_id", "nros__generated_8h.html#a05be2a3003af28453df915531f0e4896", null ],

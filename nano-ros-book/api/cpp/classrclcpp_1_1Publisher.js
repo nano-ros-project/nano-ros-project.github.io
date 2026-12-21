@@ -9,7 +9,9 @@ var classrclcpp_1_1Publisher =
     [ "Publisher", "classrclcpp_1_1Publisher.html#aa46d79a2668fcf81ec00066b335214cd", null ],
     [ "assert_liveliness", "classrclcpp_1_1Publisher.html#afb2ba8e825d918a884641d7ab54046cd", null ],
     [ "get_actual_qos", "classrclcpp_1_1Publisher.html#a4f3e3f5b00e707196b2be11caf9cc4ab", null ],
+    [ "get_gid", "classrclcpp_1_1Publisher.html#a7fb959710bfddb7f6835851d3b9a2e6f", null ],
     [ "get_gid", "classrclcpp_1_1Publisher.html#a5c1c9d9c4620021f76898bc82b0a4555", null ],
+    [ "get_subscription_count", "classrclcpp_1_1Publisher.html#a957ce0c5127064c9997b5059781a47db", null ],
     [ "get_subscription_count", "classrclcpp_1_1Publisher.html#a83613f75e3652f9e60d6240f65250f03", null ],
     [ "get_topic_name", "classrclcpp_1_1Publisher.html#a5e956e5e27bc4863efc843f009eb5bce", null ],
     [ "is_durability_transient_local", "classrclcpp_1_1Publisher.html#adc8e6db7ea59b4919403c6bc6d762634", null ],
@@ -25,5 +27,6 @@ var classrclcpp_1_1Publisher =
     [ "publish_serialized", "classrclcpp_1_1Publisher.html#a9cb0c6dd18936d8fad16c1b97150cd7a", null ],
     [ "publish_streamed", "classrclcpp_1_1Publisher.html#a6f436fbfd11801e501d6b8db3ae84eac", null ],
     [ "::rclcpp::Node", "classrclcpp_1_1Publisher.html#a2b456a3a8eae90527ad1502b03487e2b", null ],
-    [ "GID_SIZE", "classrclcpp_1_1Publisher.html#acba6663e72e90fe08c86fc96cfce2750", null ]
+    [ "GID_SIZE", "classrclcpp_1_1Publisher.html#acba6663e72e90fe08c86fc96cfce2750", null ],
+    [ "LOCAL_GID_IDENTIFIER", "classrclcpp_1_1Publisher.html#a88df1601ed1202429e72380c113679f6", null ]
 ];

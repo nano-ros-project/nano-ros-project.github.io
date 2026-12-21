@@ -22,5 +22,6 @@ var searchData=
   ['livelinesspolicy_19',['LivelinessPolicy',['../namespacerclcpp.html#a9de3336c22cf3e1469030d55e9b5108f',1,'rclcpp']]],
   ['loan_20',['Loan',['../classrclcpp_1_1Publisher_1_1Loan.html',1,'rclcpp::Publisher&lt; M &gt;::Loan'],['../classrclcpp_1_1Publisher_1_1Loan.html#af628cbf1c6d5c70d611497faf103b1d0',1,'rclcpp::Publisher::Loan::Loan()'],['../classrclcpp_1_1Publisher_1_1Loan.html#aad61baab1a113bfc4cbe940105fba40f',1,'rclcpp::Publisher::Loan::Loan(Loan &amp;&amp;o)'],['../classrclcpp_1_1Publisher_1_1Loan.html#a6d52c293d7338c09be282cc47b735d3a',1,'rclcpp::Publisher::Loan::Loan(const Loan &amp;)=delete'],['../classrclcpp_1_1Publisher_1_1Loan.html#a6bc614437c40603e5d78f335d462aa74',1,'rclcpp::Publisher::Loan::Loan(void *pub, uint8_t *buf, size_t cap, void *token)']]],
   ['loan_21',['loan',['../classrclcpp_1_1Publisher.html#a7419f6dd9589191b1f495da25b898848',1,'rclcpp::Publisher']]],
-  ['locator_22',['locator',['../classrclcpp_1_1NodeBuilder.html#a30c6f7c2a28c3c2da6f5cef2d7deb4e9',1,'rclcpp::NodeBuilder']]]
+  ['local_5fgid_5fidentifier_22',['LOCAL_GID_IDENTIFIER',['../classrclcpp_1_1Publisher.html#a88df1601ed1202429e72380c113679f6',1,'rclcpp::Publisher']]],
+  ['locator_23',['locator',['../classrclcpp_1_1NodeBuilder.html#a30c6f7c2a28c3c2da6f5cef2d7deb4e9',1,'rclcpp::NodeBuilder']]]
 ];

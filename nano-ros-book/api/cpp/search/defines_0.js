@@ -4,5 +4,6 @@ var searchData=
   ['nros_5fcpp_5fassert_5fmessage_5fformat_1',['NROS_CPP_ASSERT_MESSAGE_FORMAT',['../serialization__format_8hpp.html#abc35312bce9f9a3a6875242dba5aa429',1,'serialization_format.hpp']]],
   ['nros_5fcpp_5fdeprecated_5fmsg_2',['NROS_CPP_DEPRECATED_MSG',['../result_8hpp.html#a0dda4481f673deaeff438a4d28aeb591',1,'result.hpp']]],
   ['nros_5fcpp_5fpublisher_5fstorage_5fsize_3',['NROS_CPP_PUBLISHER_STORAGE_SIZE',['../config_8hpp.html#ac6c7cc837bf0d73e99b71e48861797c9',1,'config.hpp']]],
-  ['nros_5fnodiscard_4',['NROS_NODISCARD',['../result_8hpp.html#a62112967a4dd6f971c07acf9ded20a9a',1,'result.hpp']]]
+  ['nros_5fnodiscard_4',['NROS_NODISCARD',['../result_8hpp.html#a62112967a4dd6f971c07acf9ded20a9a',1,'result.hpp']]],
+  ['nros_5frclcpp_5fsubscription_5fcount_5funknown_5fruntime_5',['NROS_RCLCPP_SUBSCRIPTION_COUNT_UNKNOWN_RUNTIME',['../publisher_8hpp.html#a90a5db5ed63c39e9150633b01a043c5f',1,'publisher.hpp']]]
 ];

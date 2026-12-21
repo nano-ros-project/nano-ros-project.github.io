@@ -1,9 +1,11 @@
 var searchData=
 [
-  ['max_5fhandles_0',['max_handles',['../structrclc__executor__t.html#a213319e1a4728a4f00a0e78dbaefebcd',1,'rclc_executor_t']]],
-  ['max_5flatency_5fms_1',['max_latency_ms',['../structrcl__subscription__options__t.html#a48f3e89205fd24845a3b015837979c6d',1,'rcl_subscription_options_t']]],
-  ['max_5fparams_2',['max_params',['../structrclc__parameter__options__t.html#a20e94641330e8a039ceaa0402cd8a1e0',1,'rclc_parameter_options_t']]],
-  ['message_3',['message',['../structrcl__error__state__t.html#a09d6ec4a7372f9445e2422805cec744a',1,'rcl_error_state_t']]],
-  ['message_5finfo_4',['message_info',['../structrcl__subscription__options__t.html#a037971c64d2c5581b84ad92ce3aa5551',1,'rcl_subscription_options_t']]],
-  ['message_5fsize_5',['message_size',['../structrclc__message__type__t.html#a6c9f0f5e85144357a1b65458e7b35eed',1,'rclc_message_type_t']]]
+  ['late_0',['late',['../structrclc__integrity__status__t.html#a9ba87a2f3a8c36b924d8d5a54cb0d244',1,'rclc_integrity_status_t']]],
+  ['lifespan_5fms_1',['lifespan_ms',['../structrclc__qos__t.html#aad6874705592f1aeea33e4256a20405c',1,'rclc_qos_t']]],
+  ['line_5fnumber_2',['line_number',['../structrcl__error__state__t.html#ad61c2593cb0dbdb6665a930a0442dadc',1,'rcl_error_state_t']]],
+  ['liveliness_5fkind_3',['liveliness_kind',['../structrclc__qos__t.html#ac7c543454e8a27d5f728c0d5d873dd75',1,'rclc_qos_t']]],
+  ['liveliness_5flease_5fms_4',['liveliness_lease_ms',['../structrclc__qos__t.html#ab30fc7c4549a82a300420c72ffb0e5bb',1,'rclc_qos_t']]],
+  ['locator_5',['locator',['../structrclc__support__t.html#ac3cd6a9c3c9cc49417d4a738ec952118',1,'rclc_support_t::locator'],['../structrcl__node__options__t.html#a56a9e60ab219a61c7923b2da02ca20d5',1,'rcl_node_options_t::locator']]],
+  ['locator_5flen_6',['locator_len',['../structrclc__support__t.html#a8817488931ae39c2154af9dd9319a928',1,'rclc_support_t::locator_len'],['../structrcl__node__options__t.html#a81209efc86236928855d04fbe80a0e3a',1,'rcl_node_options_t::locator_len']]],
+  ['low_5fmem_5fmode_7',['low_mem_mode',['../structrclc__parameter__options__t.html#a49493ed1126e76d2397c02f93174a37e',1,'rclc_parameter_options_t']]]
 ];

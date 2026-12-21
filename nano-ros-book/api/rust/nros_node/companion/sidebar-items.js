@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["COMPANION_TYPE_HASH","COMPANION_TYPE_NAME","ENABLED"],"fn":["companion_data_id","set_companion_lookup","set_companion_table"],"struct":["CompanionTable","CompanionTopic"],"type":["CompanionLookup"]};
