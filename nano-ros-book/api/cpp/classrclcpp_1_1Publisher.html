@@ -101,9 +101,9 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
-<tr class="memitem:aee4d3bfa9c4032a9c9bf182721b8b694" id="r_aee4d3bfa9c4032a9c9bf182721b8b694"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee4d3bfa9c4032a9c9bf182721b8b694">ConstSharedPtr</a> = ::rclcpp::Owned&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td></tr>
-<tr class="memitem:ad7cd6b41843af2c99b2e2bde08a88db9" id="r_ad7cd6b41843af2c99b2e2bde08a88db9"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7cd6b41843af2c99b2e2bde08a88db9">SharedPtr</a> = ::rclcpp::Owned&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td></tr>
-<tr class="memitem:a0d2e6882706f6aa91bd7832491afb304" id="r_a0d2e6882706f6aa91bd7832491afb304"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d2e6882706f6aa91bd7832491afb304">UniquePtr</a> = ::rclcpp::Owned&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td></tr>
+<tr class="memitem:a8fb811a896a842be6e58973e9ccc3fbf" id="r_a8fb811a896a842be6e58973e9ccc3fbf"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8fb811a896a842be6e58973e9ccc3fbf">ConstSharedPtr</a> = ::rclcpp::SharedPublisher&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td></tr>
+<tr class="memitem:a66ef837716e50312b2b33f099d5ea87c" id="r_a66ef837716e50312b2b33f099d5ea87c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66ef837716e50312b2b33f099d5ea87c">SharedPtr</a> = ::rclcpp::SharedPublisher&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td></tr>
+<tr class="memitem:a6d797cc720c514c779e15c1805b56dd2" id="r_a6d797cc720c514c779e15c1805b56dd2"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d797cc720c514c779e15c1805b56dd2">UniquePtr</a> = ::rclcpp::SharedPublisher&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -152,18 +152,18 @@ class rclcpp::Publisher&lt; M &gt;</div><p>Typed publisher for a ROS 2 topic.</p
 <p>Inline storage holds the runtime publisher handle directly (<span class="tt">NROS_PUBLISHER_SIZE</span> bytes; size auto-derived from the runtime) plus the node's lifecycle gate and one pointer: the contracted endpoint's monitor cell, which the runtime resolves at create time against the table the entry installed with <span class="tt">nros_cpp_install_monitors</span> and bumps on every publish, exactly as the Rust <span class="tt">EmbeddedPublisher</span> does. Null on an uncontracted publisher. Topic name metadata lives C++-side in <span class="tt">topic_name_</span>, avoiding a runtime hop for <span class="tt"><a class="el" href="#a5e956e5e27bc4863efc843f009eb5bce" title="Get the topic name.">get_topic_name()</a></span>.</p>
 <p>WHY THIS ONE IS NOT AN ARENA HANDLE</p>
 <p>Every other entity in this API is moving to a two-word handle over the Rust executor arena, because the arena already owns the entity and the C++ object was a second copy of state. A publisher is the exception, decided rather than left over.</p>
-<p>The arena holds only things the executor DISPATCHES to — its <span class="tt">EntryKind</span> is subscription, service, client, timer, action server, action client, guard condition — and a publisher is none of them. The Rust API says the same by construction: <span class="tt">Node::create_publisher_with_qos</span> hands back an <span class="tt">EmbeddedPublisher&lt;M&gt;</span> BY VALUE, a caller-owned value with a <span class="tt">Drop</span>. So the phase's principle, that entity lifetime is a Rust data structure's, is already satisfied here, and <span class="tt">rclcpp::Owned&lt;<a class="el" href="classrclcpp_1_1Publisher.html">Publisher</a>&lt;M&gt;&gt;</span> mirrors that structure exactly.</p>
+<p>The arena holds only things the executor DISPATCHES to — its <span class="tt">EntryKind</span> is subscription, service, client, timer, action server, action client, guard condition — and a publisher is none of them. The Rust API says the same by construction: <span class="tt">Node::create_publisher_with_qos</span> hands back an <span class="tt">EmbeddedPublisher&lt;M&gt;</span> BY VALUE, a caller-owned value with a <span class="tt">Drop</span>. So the phase's principle, that entity lifetime is a Rust data structure's, is already satisfied here. <span class="tt"><a class="el" href="classrclcpp_1_1Publisher.html">Publisher</a>&lt;M&gt;::<a class="el" href="#a66ef837716e50312b2b33f099d5ea87c">SharedPtr</a></span> shares that value: it is a reference-counted handle to a publisher kept in a block, and the last handle destroys it, as the value's <span class="tt">Drop</span> would.</p>
 <p>It was also argued that it could not be moved without losing something — the arena then had no removal path, so an arena publisher could never have been destroyed before its executor. <span class="tt">9768795b1d</span> retired that argument; the one above, that an arena slot would make C++ diverge from the Rust lifetime, is what carries the decision.</p>
 <p>Measured, so the question does not get re-opened on a size argument: <span class="tt">sizeof(<a class="el" href="classrclcpp_1_1Publisher.html">Publisher</a>&lt;M&gt;)</span> is 872 bytes and INDEPENDENT of <span class="tt">M</span> — identical for a 512-byte-bound string, an 8-byte <span class="tt">Int32</span> and a 65 552-byte image. It is <span class="tt">storage_</span> 608 + <span class="tt">topic_name_</span> 256 + <span class="tt">initialized_</span> + padding. <b>Nothing here is a transmit buffer sized from the type's bound</b>: serialisation goes into the backend's outbound buffer, and <span class="tt"><a class="el" href="#a6f436fbfd11801e501d6b8db3ae84eac">publish_streamed</a></span> stages on the stack. That is what separates this type from the 888-byte <span class="tt"><a class="el" href="classrclcpp_1_1Subscription.html">Subscription</a>&lt;M&gt;</span> whose <span class="tt">storage_</span> went unused on the dispatch path, and from the 4 672-byte <span class="tt"><a class="el" href="classrclcpp_1_1Client.html">Client</a>&lt;int&gt;</span> that carried a reply buffer.</p>
 <p>Usage: </p><div class="fragment"><div class="line"><a class="code hl_class" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher&lt;std_msgs::msg::String&gt;</a> pub;</div>
 <div class="line"><a class="code hl_define" href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a>(node.create_publisher(pub, <span class="stringliteral">&quot;/chatter&quot;</span>));</div>
 <div class="line">pub.<a class="code hl_function" href="#a9cb0c6dd18936d8fad16c1b97150cd7a">publish_serialized</a>(cdr_data, cdr_len);</div>
-<div class="ttc" id="aclassrclcpp_1_1Publisher_html"><div class="ttname"><a href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a></div><div class="ttdef"><b>Definition</b> publisher.hpp:202</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Publisher_html_a9cb0c6dd18936d8fad16c1b97150cd7a"><div class="ttname"><a href="#a9cb0c6dd18936d8fad16c1b97150cd7a">rclcpp::Publisher::publish_serialized</a></div><div class="ttdeci">Result publish_serialized(const uint8_t *data, size_t len) const</div><div class="ttdef"><b>Definition</b> publisher.hpp:311</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Publisher_html"><div class="ttname"><a href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a></div><div class="ttdef"><b>Definition</b> publisher.hpp:203</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Publisher_html_a9cb0c6dd18936d8fad16c1b97150cd7a"><div class="ttname"><a href="#a9cb0c6dd18936d8fad16c1b97150cd7a">rclcpp::Publisher::publish_serialized</a></div><div class="ttdeci">Result publish_serialized(const uint8_t *data, size_t len) const</div><div class="ttdef"><b>Definition</b> publisher.hpp:296</div></div>
 <div class="ttc" id="aresult_8hpp_html_ab0dbb059478c65b3d336203d4a0af440"><div class="ttname"><a href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a></div><div class="ttdeci">#define RCLCPP_TRY(expr)</div><div class="ttdef"><b>Definition</b> result.hpp:263</div></div>
 </div><!-- fragment --> </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
-<a id="aee4d3bfa9c4032a9c9bf182721b8b694" name="aee4d3bfa9c4032a9c9bf182721b8b694"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aee4d3bfa9c4032a9c9bf182721b8b694">&#9670;&#160;</a></span>ConstSharedPtr</h2>
+<a id="a8fb811a896a842be6e58973e9ccc3fbf" name="a8fb811a896a842be6e58973e9ccc3fbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fb811a896a842be6e58973e9ccc3fbf">&#9670;&#160;</a></span>ConstSharedPtr</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -171,17 +171,16 @@ class rclcpp::Publisher&lt; M &gt;</div><p>Typed publisher for a ROS 2 topic.</p
 template&lt;typename M&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt; M &gt;::ConstSharedPtr = ::rclcpp::Owned&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td>
+          <td class="memname">using <a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt; M &gt;::ConstSharedPtr = ::rclcpp::SharedPublisher&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p><span class="tt"><a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt;M&gt;::<a class="el" href="#aee4d3bfa9c4032a9c9bf182721b8b694">ConstSharedPtr</a></span> — the SAME type as <span class="tt"><a class="el" href="#ad7cd6b41843af2c99b2e2bde08a88db9">SharedPtr</a></span>.</p>
-<p><span class="tt">Owned&lt;const T&gt;</span> is refused by a <span class="tt">static_assert</span> in <span class="tt">owned.hpp</span>: it declares cleanly and is ill-formed on the first move or <span class="tt"><a class="el" href="timer_8hpp.html#a62e90840b54ba8796db05accbb1eba3c">reset()</a></span>, which is worse than a refusal. A const/mutable distinction drawn over a handle presupposes shared ownership, which a sole owner does not have; <span class="tt">const <a class="el" href="#ad7cd6b41843af2c99b2e2bde08a88db9">SharedPtr</a>&amp;</span> already yields the <span class="tt">const <a class="el" href="classrclcpp_1_1Publisher.html">Publisher</a>&lt;M&gt;*</span> view. </p>
+<p><span class="tt"><a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt;M&gt;::<a class="el" href="#a8fb811a896a842be6e58973e9ccc3fbf">ConstSharedPtr</a></span>: the SAME type as <span class="tt"><a class="el" href="#a66ef837716e50312b2b33f099d5ea87c">SharedPtr</a></span>; <span class="tt">const <a class="el" href="#a66ef837716e50312b2b33f099d5ea87c">SharedPtr</a>&amp;</span> gives the <span class="tt">const <a class="el" href="classrclcpp_1_1Publisher.html">Publisher</a>&lt;M&gt;*</span> view. </p>
 
 </div>
 </div>
-<a id="ad7cd6b41843af2c99b2e2bde08a88db9" name="ad7cd6b41843af2c99b2e2bde08a88db9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad7cd6b41843af2c99b2e2bde08a88db9">&#9670;&#160;</a></span>SharedPtr</h2>
+<a id="a66ef837716e50312b2b33f099d5ea87c" name="a66ef837716e50312b2b33f099d5ea87c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66ef837716e50312b2b33f099d5ea87c">&#9670;&#160;</a></span>SharedPtr</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -189,19 +188,18 @@ template&lt;typename M&gt; </div>
 template&lt;typename M&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt; M &gt;<a class="el" href="rclcpp__action_2client_8hpp.html#ab275be725aed5a37636eefbc2b9880bf">::SharedPtr</a> = ::rclcpp::Owned&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td>
+          <td class="memname">using <a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt; M &gt;<a class="el" href="rclcpp__action_2client_8hpp.html#ab275be725aed5a37636eefbc2b9880bf">::SharedPtr</a> = ::rclcpp::SharedPublisher&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p><span class="tt"><a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt;M&gt;::<a class="el" href="#ad7cd6b41843af2c99b2e2bde08a88db9">SharedPtr</a></span>.</p>
-<p><span class="tt"><a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt;M&gt;::<a class="el" href="#ad7cd6b41843af2c99b2e2bde08a88db9">SharedPtr</a> member_;</span> is close to universal in ported source, so this alias must exist on EVERY target — which <span class="tt">std::shared_ptr</span> does not. It names <span class="tt">rclcpp::Owned&lt;<a class="el" href="classrclcpp_1_1Publisher.html">Publisher</a>&lt;M&gt;&gt;</span>: the publisher BY VALUE, with <span class="tt">operator-&gt;</span> so every ported <span class="tt">pub_-&gt;publish(m)</span> keeps working, and no allocator, control block or <span class="tt">&lt;memory&gt;</span> anywhere.</p>
-<p>IT IS NOT AN ARENA HANDLE, and that is a decision rather than an omission — W4 measured the case and refused it. It was first argued from the arena having no removal path (<span class="tt">EntryKind</span> has no publisher at all), so that <span class="tt"><a class="el" href="#a06487ed0bbf96dfd3b0a3ccfcd76f65b" title="Destructor — releases publisher resources.">~Publisher()</a></span> and <span class="tt">Owned&lt;T&gt;::<a class="el" href="timer_8hpp.html#a62e90840b54ba8796db05accbb1eba3c">reset()</a></span> would become no-ops; that argument expired with <span class="tt">9768795b1d</span>. The Rust side is what settles it: <span class="tt">create_publisher_with_qos</span> returns an <span class="tt">EmbeddedPublisher&lt;M&gt;</span> BY VALUE, with a <span class="tt">Drop</span>, and this phase's principle is that the C++ lifetime mirrors the Rust one. <span class="tt">owned.hpp</span> carries the long form.</p>
-<p>WHAT CHANGED FOR A PORTED FILE: one reference, not a shared count. The entity is destroyed when the holder is, which is what upstream does when the holder was the last owner — and the W0 census found no entity handle copied anywhere in this tree or the porting corpus. </p>
+<p><span class="tt"><a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt;M&gt;::<a class="el" href="#a66ef837716e50312b2b33f099d5ea87c">SharedPtr</a></span>.</p>
+<p><span class="tt"><a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt;M&gt;::<a class="el" href="#a66ef837716e50312b2b33f099d5ea87c">SharedPtr</a> member_;</span> is close to universal in ported source, so this alias exists on EVERY target, which <span class="tt">std::shared_ptr</span> does not. It names <span class="tt">rclcpp::SharedPublisher</span>: a copyable, reference-counted handle with an atomic count, as upstream's is, so ported code that hands a copy to a helper (Autoware's <span class="tt">TimeKeeper</span>) compiles and shares one publisher. The publisher lives in a block from a static pool sized from the image's declared publisher count, or on the heap on the native host. <span class="tt">shared_publisher.hpp</span> has the long form.</p>
+<p>IT IS NOT AN ARENA HANDLE. A publisher has no dispatch, so the executor holds nothing for it, and Rust's <span class="tt">EmbeddedPublisher&lt;M&gt;</span> is a value with a <span class="tt">Drop</span>; the block is where that value lives when C++ shares it. </p>
 
 </div>
 </div>
-<a id="a0d2e6882706f6aa91bd7832491afb304" name="a0d2e6882706f6aa91bd7832491afb304"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d2e6882706f6aa91bd7832491afb304">&#9670;&#160;</a></span>UniquePtr</h2>
+<a id="a6d797cc720c514c779e15c1805b56dd2" name="a6d797cc720c514c779e15c1805b56dd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d797cc720c514c779e15c1805b56dd2">&#9670;&#160;</a></span>UniquePtr</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -209,12 +207,11 @@ template&lt;typename M&gt; </div>
 template&lt;typename M&gt; </div>
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt; M &gt;::UniquePtr = ::rclcpp::Owned&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td>
+          <td class="memname">using <a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt; M &gt;::UniquePtr = ::rclcpp::SharedPublisher&lt;<a class="el" href="#aa588a3fd73c3b8638192dda88fc89dc3">Publisher</a>&lt;M&gt;&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p><span class="tt"><a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt;M&gt;::<a class="el" href="#a0d2e6882706f6aa91bd7832491afb304">UniquePtr</a></span> — also the SAME type as <span class="tt"><a class="el" href="#ad7cd6b41843af2c99b2e2bde08a88db9">SharedPtr</a></span>.</p>
-<p><span class="tt">Owned&lt;T&gt;</span> IS unique ownership — move-only, one owner, destroys on scope exit — so a separate alias would be a second spelling of one type. Measured before the collapse: zero uses in the tree outside this definition and the one probe asserting its old shape. </p>
+<p><span class="tt"><a class="el" href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a>&lt;M&gt;::<a class="el" href="#a6d797cc720c514c779e15c1805b56dd2">UniquePtr</a></span>: also the same type. Measured before the collapse: zero uses in the tree outside its definition. </p>
 
 </div>
 </div>

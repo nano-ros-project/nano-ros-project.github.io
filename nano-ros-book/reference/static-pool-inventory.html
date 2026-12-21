@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-97b879db.js";
+            window.path_to_searchindex_js = "../searchindex-b5102a09.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-562a5f9d.js"></script>
@@ -224,6 +224,7 @@ in the image you built, beside the knobs listed here.</p>
 <tr><th>symbol</th><th>kind</th><th>sized by</th></tr>
 </thead>
 <tbody>
+<tr><td><code>PUBLISHER_BLOCKS</code></td><td>pool</td><td><code>NROS_PUBSUB_MAX_PUBLISHER_BLOCKS</code></td></tr>
 <tr><td><code>byte_pool_storage</code></td><td>heap</td><td><code>NROS_THREADX_BYTE_POOL_BYTES</code></td></tr>
 <tr><td><code>g_sessions</code></td><td>pool</td><td><code>NROS_ZENOH_GRAPH_CACHE_BYTES</code>, <code>NROS_ZENOH_MAX_LIVELINESS</code>, <code>NROS_ZENOH_MAX_PENDING_GETS</code>, <code>NROS_ZENOH_MAX_PUBLISHERS</code>, <code>NROS_ZENOH_MAX_QUERYABLES</code>, <code>NROS_ZENOH_MAX_SESSIONS</code>, <code>NROS_ZENOH_MAX_SUBSCRIBERS</code></td></tr>
 <tr><td><code>nros_log::early::SLOTS</code></td><td>pool</td><td><code>NROS_LOG_EARLY_RECORDS</code></td></tr>
@@ -317,6 +318,7 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_PARAMS_SERVICE_INBOX_BYTES</code></td><td style="text-align: right">0</td><td><code>packages/rmw/xrce</code></td><td><strong>pool</strong> <code>nros_node::parameter_services::PARAM_INBOX</code>: slot bytes of the parameter-service inbox ring (<code>CallerInboxStorage</code> element)</td></tr>
 <tr><td><code>NROS_PARAMS_SERVICE_INBOX_DEPTH</code></td><td style="text-align: right">1</td><td><code>packages/core/nros-node</code></td><td><strong>pool</strong> <code>nros_node::parameter_services::PARAM_INBOX</code>: ring depth of the parameter-service inbox (<code>CallerInboxStorage</code> element)</td></tr>
 <tr><td><code>NROS_PARAMS_STORE</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:332</code></td><td><code>packages/core/nros-params</code></td><td><strong>executor</strong>: a switch: the image builds a parameter store, so the executor’s storage carves <code>NROS_PARAMS_MAX_PARAMETERS</code> slots of it; off, the store costs the backing nothing</td></tr>
+<tr><td><code>NROS_PUBSUB_MAX_PUBLISHER_BLOCKS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-build-helpers/src/cpp.rs:37</code></td><td><code>packages/tooling/nros-build-helpers</code></td><td><strong>pool</strong> <code>PUBLISHER_BLOCKS</code>: the C++ API’s shared publisher blocks (one C++ <code>Publisher&lt;M&gt;</code> each, independent of <code>M</code>); derived from entity.max_publishers and floored at 1; empty on the native host, where blocks come from the heap</td></tr>
 <tr><td><code>NROS_PUBSUB_QOS_DEPTH</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:1021</code></td><td><code>packages/core/nros-node</code></td><td><strong>executor</strong>: the per-subscription receive queue depth the arena budgets for; derived from the declared QoS where an image states one</td></tr>
 <tr><td><code>NROS_RMW_MATCHED_ONLY_WIRE</code></td><td style="text-align: right">computed — see <code>packages/rmw/xrce/nros-rmw-xrce-cffi/build.rs:80</code></td><td><code>packages/rmw/xrce/nros-rmw-xrce-cffi</code></td><td><strong>not-a-size</strong>: a switch: publish on the wire only while a remote subscriber is matched</td></tr>
 <tr><td><code>NROS_RMW_MAX_BACKENDS</code></td><td style="text-align: right">8</td><td><code>packages/rmw/cffi</code></td><td><strong>pool</strong> <code>nros_rmw_cffi::REGISTRY</code>: backend slots in the RMW registry; the element is a <code>BackendSlot</code> struct</td></tr>

@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-97b879db.js";
+            window.path_to_searchindex_js = "../searchindex-b5102a09.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-562a5f9d.js"></script>
@@ -203,6 +203,7 @@
 <tr><td><code>entity.declared_depths</code></td><td>carries the subscription QoS depths the image’s contract declares</td><td>The declared QoS depth of each subscription (<code>type|topic=depth</code> entries), as the entity inventory hands them to nros-node’s build script.</td></tr>
 <tr><td><code>freertos.trace</code></td><td>set by nano-ros itself</td><td>1 builds the FreeRTOS board’s Tonbandgeraet trace hooks and library</td></tr>
 <tr><td><code>link.ip</code></td><td>carries the image’s locator (a serial or CAN link has no IP link)</td><td>0 drops the IP (TCP/UDP) link C of the zenoh and XRCE backends, which –gc-sections then removes.</td></tr>
+<tr><td><code>pubsub.max_publisher_blocks</code></td><td>carries <code>entity.max_publishers</code></td><td>How many shared publisher blocks the C++ API’s static pool holds</td></tr>
 <tr><td><code>runtime.let_buffer_size</code></td><td>retired</td><td>it sized nothing (no code read the value) – remove it</td></tr>
 <tr><td><code>threadx.byte_pool_bytes</code></td><td>carries memory.heap_bytes</td><td>(no description yet)</td></tr>
 <tr><td><code>zenoh.debug</code></td><td>set by nano-ros itself</td><td>1 (or true) compiles the vendored zenoh-pico C with DWARF (-g), whatever the cargo profile says</td></tr>
