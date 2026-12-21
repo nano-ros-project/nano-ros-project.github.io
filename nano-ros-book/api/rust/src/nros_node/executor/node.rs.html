@@ -688,9 +688,9 @@
 <a href=#688 id=688 data-nosnippet>688</a>        // 16 KiB, and an unbounded `UInt8MultiArray` was routed to a large
 <a href=#689 id=689 data-nosnippet>689</a>        // block smaller than the image's small one and lost every sample
 <a href=#690 id=690 data-nosnippet>690</a>        // (GitHub #6984; #6639 is the same class on the raw path).
-<a href=#691 id=691 data-nosnippet>691</a>        </span><span class="kw">let </span>topic = <span class="kw">match </span><span class="kw">crate</span>::rmw_type_registry::subscription_rx_hint::&lt;M&gt;(<span class="number">0</span>) {
-<a href=#692 id=692 data-nosnippet>692</a>            <span class="number">0 </span>=&gt; topic,
-<a href=#693 id=693 data-nosnippet>693</a>            bound =&gt; topic.with_rx_buffer_hint(bound),
+<a href=#691 id=691 data-nosnippet>691</a>        </span><span class="kw">let </span>topic = <span class="kw">match </span><span class="kw">crate</span>::rmw_type_registry::subscription_rx_hint::&lt;M&gt;(<span class="prelude-val">None</span>) {
+<a href=#692 id=692 data-nosnippet>692</a>            <span class="prelude-val">None </span>=&gt; topic,
+<a href=#693 id=693 data-nosnippet>693</a>            <span class="prelude-val">Some</span>(bound) =&gt; topic.with_rx_buffer_hint(bound),
 <a href=#694 id=694 data-nosnippet>694</a>        };
 <a href=#695 id=695 data-nosnippet>695</a>        <span class="comment">// The declared endpoint inventory, before anything exists.
 <a href=#696 id=696 data-nosnippet>696</a>        </span><span class="kw">let </span>claim = <span class="kw">crate</span>::declared_inventory::admit(
@@ -4686,202 +4686,235 @@
 <a href=#4686 id=4686 data-nosnippet>4686</a>        <span class="macro">assert_eq!</span>(hints, [(std::string::String::from(<span class="string">"unbounded"</span>), <span class="number">0</span>)]);
 <a href=#4687 id=4687 data-nosnippet>4687</a>    }
 <a href=#4688 id=4688 data-nosnippet>4688</a>
-<a href=#4689 id=4689 data-nosnippet>4689</a>    <span class="attr">#[test]
-<a href=#4690 id=4690 data-nosnippet>4690</a>    </span><span class="kw">fn </span>create_node_handle_applies_an_argv_remap() {
-<a href=#4691 id=4691 data-nosnippet>4691</a>        <span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
-<a href=#4692 id=4692 data-nosnippet>4692</a>        <span class="kw">crate</span>::ros_args::install_argv_remaps(<span class="kw-2">&amp;mut </span>exec, [argv_rule(<span class="string">"chatter"</span>, <span class="string">"/from_argv"</span>)])
-<a href=#4693 id=4693 data-nosnippet>4693</a>            .unwrap();
-<a href=#4694 id=4694 data-nosnippet>4694</a>        <span class="kw">let </span><span class="kw-2">mut </span>node = exec.create_node(<span class="string">"talker"</span>).expect(<span class="string">"node"</span>);
-<a href=#4695 id=4695 data-nosnippet>4695</a>        <span class="kw">let </span>p = node
-<a href=#4696 id=4696 data-nosnippet>4696</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"chatter"</span>)
-<a href=#4697 id=4697 data-nosnippet>4697</a>            .expect(<span class="string">"publisher"</span>);
-<a href=#4698 id=4698 data-nosnippet>4698</a>        <span class="macro">assert_eq!</span>(p.handle.topic_name(), <span class="string">"/from_argv"</span>);
-<a href=#4699 id=4699 data-nosnippet>4699</a>    }
-<a href=#4700 id=4700 data-nosnippet>4700</a>
-<a href=#4701 id=4701 data-nosnippet>4701</a>    <span class="attr">#[test]
-<a href=#4702 id=4702 data-nosnippet>4702</a>    </span><span class="kw">fn </span>create_node_handle_prefers_a_launch_rule_over_argv() {
-<a href=#4703 id=4703 data-nosnippet>4703</a>        <span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
-<a href=#4704 id=4704 data-nosnippet>4704</a>        <span class="kw">crate</span>::ros_args::install_argv_remaps(<span class="kw-2">&amp;mut </span>exec, [argv_rule(<span class="string">"chatter"</span>, <span class="string">"/from_argv"</span>)])
-<a href=#4705 id=4705 data-nosnippet>4705</a>            .unwrap();
-<a href=#4706 id=4706 data-nosnippet>4706</a>        exec.declare_remap(<span class="string">"talker"</span>, <span class="string">"/"</span>, <span class="string">"chatter"</span>, <span class="string">"/from_launch"</span>)
-<a href=#4707 id=4707 data-nosnippet>4707</a>            .unwrap();
-<a href=#4708 id=4708 data-nosnippet>4708</a>        <span class="kw">let </span><span class="kw-2">mut </span>node = exec.create_node(<span class="string">"talker"</span>).expect(<span class="string">"node"</span>);
-<a href=#4709 id=4709 data-nosnippet>4709</a>        <span class="kw">let </span>p = node
-<a href=#4710 id=4710 data-nosnippet>4710</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"chatter"</span>)
-<a href=#4711 id=4711 data-nosnippet>4711</a>            .expect(<span class="string">"publisher"</span>);
-<a href=#4712 id=4712 data-nosnippet>4712</a>        <span class="macro">assert_eq!</span>(p.handle.topic_name(), <span class="string">"/from_launch"</span>);
-<a href=#4713 id=4713 data-nosnippet>4713</a>    }
-<a href=#4714 id=4714 data-nosnippet>4714</a>
-<a href=#4715 id=4715 data-nosnippet>4715</a>    <span class="doccomment">/// Issue 1971 -- the handle reads the flash launch table too, above argv.
-<a href=#4716 id=4716 data-nosnippet>4716</a>    </span><span class="attr">#[test]
-<a href=#4717 id=4717 data-nosnippet>4717</a>    </span><span class="kw">fn </span>create_node_handle_prefers_a_flash_launch_rule_over_argv() {
-<a href=#4718 id=4718 data-nosnippet>4718</a>        <span class="kw">static </span>LAUNCH: [<span class="kw">crate</span>::executor::LaunchRemap; <span class="number">1</span>] = [<span class="kw">crate</span>::executor::LaunchRemap::new(
-<a href=#4719 id=4719 data-nosnippet>4719</a>            <span class="string">c"talker"</span>,
-<a href=#4720 id=4720 data-nosnippet>4720</a>            <span class="string">c"/"</span>,
-<a href=#4721 id=4721 data-nosnippet>4721</a>            <span class="string">c"chatter"</span>,
-<a href=#4722 id=4722 data-nosnippet>4722</a>            <span class="string">c"/from_flash"</span>,
-<a href=#4723 id=4723 data-nosnippet>4723</a>        )];
+<a href=#4689 id=4689 data-nosnippet>4689</a>    <span class="doccomment">/// GitHub #6991 -- the executor's callback registration follows the same
+<a href=#4690 id=4690 data-nosnippet>4690</a>    /// rule as polling: a type with no bound hints nothing unless the caller
+<a href=#4691 id=4691 data-nosnippet>4691</a>    /// states a size (`.rx_buffer::&lt;N&gt;()`), and a bounded type hints its bound,
+<a href=#4692 id=4692 data-nosnippet>4692</a>    /// not the buffer it is read into. Before, the callback road handed the
+<a href=#4693 id=4693 data-nosnippet>4693</a>    /// buffer, which zenoh refuses past its largest class.
+<a href=#4694 id=4694 data-nosnippet>4694</a>    </span><span class="attr">#[test]
+<a href=#4695 id=4695 data-nosnippet>4695</a>    </span><span class="kw">fn </span>a_callback_subscription_hints_the_bound_or_what_the_caller_stated() {
+<a href=#4696 id=4696 data-nosnippet>4696</a>        <span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4697 id=4697 data-nosnippet>4697</a>        <span class="kw">let </span><span class="kw-2">mut </span>node = exec.create_node(<span class="string">"listener"</span>).expect(<span class="string">"node"</span>);
+<a href=#4698 id=4698 data-nosnippet>4698</a>        node.subscription(<span class="string">"unbounded_default"</span>)
+<a href=#4699 id=4699 data-nosnippet>4699</a>            .typed::&lt;TestMsg&gt;()
+<a href=#4700 id=4700 data-nosnippet>4700</a>            .build(|<span class="kw">_</span>: <span class="kw-2">&amp;</span>TestMsg| {})
+<a href=#4701 id=4701 data-nosnippet>4701</a>            .expect(<span class="string">"unbounded, default buffer"</span>);
+<a href=#4702 id=4702 data-nosnippet>4702</a>        node.subscription(<span class="string">"unbounded_stated"</span>)
+<a href=#4703 id=4703 data-nosnippet>4703</a>            .typed::&lt;TestMsg&gt;()
+<a href=#4704 id=4704 data-nosnippet>4704</a>            .rx_buffer::&lt;<span class="number">4096</span>&gt;()
+<a href=#4705 id=4705 data-nosnippet>4705</a>            .build(|<span class="kw">_</span>: <span class="kw-2">&amp;</span>TestMsg| {})
+<a href=#4706 id=4706 data-nosnippet>4706</a>            .expect(<span class="string">"unbounded, stated buffer"</span>);
+<a href=#4707 id=4707 data-nosnippet>4707</a>        node.subscription(<span class="string">"bounded_default"</span>)
+<a href=#4708 id=4708 data-nosnippet>4708</a>            .typed::&lt;BoundedMsg&gt;()
+<a href=#4709 id=4709 data-nosnippet>4709</a>            .build(|<span class="kw">_</span>: <span class="kw-2">&amp;</span>BoundedMsg| {})
+<a href=#4710 id=4710 data-nosnippet>4710</a>            .expect(<span class="string">"bounded, default buffer"</span>);
+<a href=#4711 id=4711 data-nosnippet>4711</a>        <span class="kw">let </span>hints = exec.session().rx_hints.borrow().clone();
+<a href=#4712 id=4712 data-nosnippet>4712</a>        <span class="macro">assert_eq!</span>(
+<a href=#4713 id=4713 data-nosnippet>4713</a>            hints,
+<a href=#4714 id=4714 data-nosnippet>4714</a>            [
+<a href=#4715 id=4715 data-nosnippet>4715</a>                (std::string::String::from(<span class="string">"unbounded_default"</span>), <span class="number">0</span>),
+<a href=#4716 id=4716 data-nosnippet>4716</a>                (std::string::String::from(<span class="string">"unbounded_stated"</span>), <span class="number">4096</span>),
+<a href=#4717 id=4717 data-nosnippet>4717</a>                (std::string::String::from(<span class="string">"bounded_default"</span>), <span class="number">12</span>),
+<a href=#4718 id=4718 data-nosnippet>4718</a>            ]
+<a href=#4719 id=4719 data-nosnippet>4719</a>        );
+<a href=#4720 id=4720 data-nosnippet>4720</a>    }
+<a href=#4721 id=4721 data-nosnippet>4721</a>
+<a href=#4722 id=4722 data-nosnippet>4722</a>    <span class="attr">#[test]
+<a href=#4723 id=4723 data-nosnippet>4723</a>    </span><span class="kw">fn </span>create_node_handle_applies_an_argv_remap() {
 <a href=#4724 id=4724 data-nosnippet>4724</a>        <span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
 <a href=#4725 id=4725 data-nosnippet>4725</a>        <span class="kw">crate</span>::ros_args::install_argv_remaps(<span class="kw-2">&amp;mut </span>exec, [argv_rule(<span class="string">"chatter"</span>, <span class="string">"/from_argv"</span>)])
 <a href=#4726 id=4726 data-nosnippet>4726</a>            .unwrap();
-<a href=#4727 id=4727 data-nosnippet>4727</a>        exec.set_launch_remaps(<span class="kw-2">&amp;</span>LAUNCH);
-<a href=#4728 id=4728 data-nosnippet>4728</a>        <span class="kw">let </span><span class="kw-2">mut </span>node = exec.create_node(<span class="string">"talker"</span>).expect(<span class="string">"node"</span>);
-<a href=#4729 id=4729 data-nosnippet>4729</a>        <span class="kw">let </span>p = node
-<a href=#4730 id=4730 data-nosnippet>4730</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"chatter"</span>)
-<a href=#4731 id=4731 data-nosnippet>4731</a>            .expect(<span class="string">"publisher"</span>);
-<a href=#4732 id=4732 data-nosnippet>4732</a>        <span class="macro">assert_eq!</span>(p.handle.topic_name(), <span class="string">"/from_flash"</span>);
-<a href=#4733 id=4733 data-nosnippet>4733</a>    }
-<a href=#4734 id=4734 data-nosnippet>4734</a>
-<a href=#4735 id=4735 data-nosnippet>4735</a>    <span class="attr">#[test]
-<a href=#4736 id=4736 data-nosnippet>4736</a>    </span><span class="kw">fn </span>create_node_handle_passes_an_unmatched_name_through_unchanged() {
-<a href=#4737 id=4737 data-nosnippet>4737</a>        <span class="comment">// No rule matches, so the handle hands the backend exactly what it was
-<a href=#4738 id=4738 data-nosnippet>4738</a>        // given — NOT the expanded `/talker_ns/chatter`. This handle has never
-<a href=#4739 id=4739 data-nosnippet>4739</a>        // expanded names, and a remap that does not fire must not start.
-<a href=#4740 id=4740 data-nosnippet>4740</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
-<a href=#4741 id=4741 data-nosnippet>4741</a>        <span class="kw">crate</span>::ros_args::install_argv_remaps(<span class="kw-2">&amp;mut </span>exec, [argv_rule(<span class="string">"other"</span>, <span class="string">"/x"</span>)]).unwrap();
-<a href=#4742 id=4742 data-nosnippet>4742</a>        <span class="kw">let </span><span class="kw-2">mut </span>node = exec.create_node(<span class="string">"talker"</span>).expect(<span class="string">"node"</span>);
-<a href=#4743 id=4743 data-nosnippet>4743</a>        <span class="kw">let </span>p = node
-<a href=#4744 id=4744 data-nosnippet>4744</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"chatter"</span>)
-<a href=#4745 id=4745 data-nosnippet>4745</a>            .expect(<span class="string">"publisher"</span>);
-<a href=#4746 id=4746 data-nosnippet>4746</a>        <span class="macro">assert_eq!</span>(p.handle.topic_name(), <span class="string">"chatter"</span>);
-<a href=#4747 id=4747 data-nosnippet>4747</a>    }
-<a href=#4748 id=4748 data-nosnippet>4748</a>
-<a href=#4749 id=4749 data-nosnippet>4749</a>    <span class="attr">#[test]
-<a href=#4750 id=4750 data-nosnippet>4750</a>    </span><span class="kw">fn </span>subscription_builder_and_convenient() {
-<a href=#4751 id=4751 data-nosnippet>4751</a>        <span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
-<a href=#4752 id=4752 data-nosnippet>4752</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
-<a href=#4753 id=4753 data-nosnippet>4753</a>
-<a href=#4754 id=4754 data-nosnippet>4754</a>        <span class="comment">// builder: typed
-<a href=#4755 id=4755 data-nosnippet>4755</a>        </span><span class="kw">let </span>_h = exec
-<a href=#4756 id=4756 data-nosnippet>4756</a>            .node_mut(id)
-<a href=#4757 id=4757 data-nosnippet>4757</a>            .subscription(<span class="string">"/chatter"</span>)
-<a href=#4758 id=4758 data-nosnippet>4758</a>            .typed::&lt;TestMsg&gt;()
-<a href=#4759 id=4759 data-nosnippet>4759</a>            .qos(QoSProfile::default().keep_last(<span class="number">5</span>))
-<a href=#4760 id=4760 data-nosnippet>4760</a>            .build(|_m: <span class="kw-2">&amp;</span>TestMsg| {})
-<a href=#4761 id=4761 data-nosnippet>4761</a>            .expect(<span class="string">"typed subscription builds"</span>);
-<a href=#4762 id=4762 data-nosnippet>4762</a>
-<a href=#4763 id=4763 data-nosnippet>4763</a>        <span class="comment">// builder: generic (raw bytes)
-<a href=#4764 id=4764 data-nosnippet>4764</a>        </span><span class="kw">let </span>_g = exec
-<a href=#4765 id=4765 data-nosnippet>4765</a>            .node_mut(id)
-<a href=#4766 id=4766 data-nosnippet>4766</a>            .subscription(<span class="string">"/raw"</span>)
-<a href=#4767 id=4767 data-nosnippet>4767</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
-<a href=#4768 id=4768 data-nosnippet>4768</a>            .build(|_b: <span class="kw-2">&amp;</span>[u8]| {})
-<a href=#4769 id=4769 data-nosnippet>4769</a>            .expect(<span class="string">"generic subscription builds"</span>);
-<a href=#4770 id=4770 data-nosnippet>4770</a>
-<a href=#4771 id=4771 data-nosnippet>4771</a>        <span class="comment">// builder: sized + sched-context (slice 3 knobs)
-<a href=#4772 id=4772 data-nosnippet>4772</a>        </span><span class="kw">let </span>sc = exec.default_sched_context_id();
-<a href=#4773 id=4773 data-nosnippet>4773</a>        <span class="kw">let </span>_s = exec
-<a href=#4774 id=4774 data-nosnippet>4774</a>            .node_mut(id)
-<a href=#4775 id=4775 data-nosnippet>4775</a>            .subscription(<span class="string">"/sized"</span>)
-<a href=#4776 id=4776 data-nosnippet>4776</a>            .typed::&lt;TestMsg&gt;()
-<a href=#4777 id=4777 data-nosnippet>4777</a>            .rx_buffer::&lt;<span class="number">64</span>&gt;()
-<a href=#4778 id=4778 data-nosnippet>4778</a>            .sched_context(sc)
-<a href=#4779 id=4779 data-nosnippet>4779</a>            .build(|_m: <span class="kw-2">&amp;</span>TestMsg| {})
-<a href=#4780 id=4780 data-nosnippet>4780</a>            .expect(<span class="string">"sized + sched subscription builds"</span>);
+<a href=#4727 id=4727 data-nosnippet>4727</a>        <span class="kw">let </span><span class="kw-2">mut </span>node = exec.create_node(<span class="string">"talker"</span>).expect(<span class="string">"node"</span>);
+<a href=#4728 id=4728 data-nosnippet>4728</a>        <span class="kw">let </span>p = node
+<a href=#4729 id=4729 data-nosnippet>4729</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"chatter"</span>)
+<a href=#4730 id=4730 data-nosnippet>4730</a>            .expect(<span class="string">"publisher"</span>);
+<a href=#4731 id=4731 data-nosnippet>4731</a>        <span class="macro">assert_eq!</span>(p.handle.topic_name(), <span class="string">"/from_argv"</span>);
+<a href=#4732 id=4732 data-nosnippet>4732</a>    }
+<a href=#4733 id=4733 data-nosnippet>4733</a>
+<a href=#4734 id=4734 data-nosnippet>4734</a>    <span class="attr">#[test]
+<a href=#4735 id=4735 data-nosnippet>4735</a>    </span><span class="kw">fn </span>create_node_handle_prefers_a_launch_rule_over_argv() {
+<a href=#4736 id=4736 data-nosnippet>4736</a>        <span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4737 id=4737 data-nosnippet>4737</a>        <span class="kw">crate</span>::ros_args::install_argv_remaps(<span class="kw-2">&amp;mut </span>exec, [argv_rule(<span class="string">"chatter"</span>, <span class="string">"/from_argv"</span>)])
+<a href=#4738 id=4738 data-nosnippet>4738</a>            .unwrap();
+<a href=#4739 id=4739 data-nosnippet>4739</a>        exec.declare_remap(<span class="string">"talker"</span>, <span class="string">"/"</span>, <span class="string">"chatter"</span>, <span class="string">"/from_launch"</span>)
+<a href=#4740 id=4740 data-nosnippet>4740</a>            .unwrap();
+<a href=#4741 id=4741 data-nosnippet>4741</a>        <span class="kw">let </span><span class="kw-2">mut </span>node = exec.create_node(<span class="string">"talker"</span>).expect(<span class="string">"node"</span>);
+<a href=#4742 id=4742 data-nosnippet>4742</a>        <span class="kw">let </span>p = node
+<a href=#4743 id=4743 data-nosnippet>4743</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"chatter"</span>)
+<a href=#4744 id=4744 data-nosnippet>4744</a>            .expect(<span class="string">"publisher"</span>);
+<a href=#4745 id=4745 data-nosnippet>4745</a>        <span class="macro">assert_eq!</span>(p.handle.topic_name(), <span class="string">"/from_launch"</span>);
+<a href=#4746 id=4746 data-nosnippet>4746</a>    }
+<a href=#4747 id=4747 data-nosnippet>4747</a>
+<a href=#4748 id=4748 data-nosnippet>4748</a>    <span class="doccomment">/// Issue 1971 -- the handle reads the flash launch table too, above argv.
+<a href=#4749 id=4749 data-nosnippet>4749</a>    </span><span class="attr">#[test]
+<a href=#4750 id=4750 data-nosnippet>4750</a>    </span><span class="kw">fn </span>create_node_handle_prefers_a_flash_launch_rule_over_argv() {
+<a href=#4751 id=4751 data-nosnippet>4751</a>        <span class="kw">static </span>LAUNCH: [<span class="kw">crate</span>::executor::LaunchRemap; <span class="number">1</span>] = [<span class="kw">crate</span>::executor::LaunchRemap::new(
+<a href=#4752 id=4752 data-nosnippet>4752</a>            <span class="string">c"talker"</span>,
+<a href=#4753 id=4753 data-nosnippet>4753</a>            <span class="string">c"/"</span>,
+<a href=#4754 id=4754 data-nosnippet>4754</a>            <span class="string">c"chatter"</span>,
+<a href=#4755 id=4755 data-nosnippet>4755</a>            <span class="string">c"/from_flash"</span>,
+<a href=#4756 id=4756 data-nosnippet>4756</a>        )];
+<a href=#4757 id=4757 data-nosnippet>4757</a>        <span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4758 id=4758 data-nosnippet>4758</a>        <span class="kw">crate</span>::ros_args::install_argv_remaps(<span class="kw-2">&amp;mut </span>exec, [argv_rule(<span class="string">"chatter"</span>, <span class="string">"/from_argv"</span>)])
+<a href=#4759 id=4759 data-nosnippet>4759</a>            .unwrap();
+<a href=#4760 id=4760 data-nosnippet>4760</a>        exec.set_launch_remaps(<span class="kw-2">&amp;</span>LAUNCH);
+<a href=#4761 id=4761 data-nosnippet>4761</a>        <span class="kw">let </span><span class="kw-2">mut </span>node = exec.create_node(<span class="string">"talker"</span>).expect(<span class="string">"node"</span>);
+<a href=#4762 id=4762 data-nosnippet>4762</a>        <span class="kw">let </span>p = node
+<a href=#4763 id=4763 data-nosnippet>4763</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"chatter"</span>)
+<a href=#4764 id=4764 data-nosnippet>4764</a>            .expect(<span class="string">"publisher"</span>);
+<a href=#4765 id=4765 data-nosnippet>4765</a>        <span class="macro">assert_eq!</span>(p.handle.topic_name(), <span class="string">"/from_flash"</span>);
+<a href=#4766 id=4766 data-nosnippet>4766</a>    }
+<a href=#4767 id=4767 data-nosnippet>4767</a>
+<a href=#4768 id=4768 data-nosnippet>4768</a>    <span class="attr">#[test]
+<a href=#4769 id=4769 data-nosnippet>4769</a>    </span><span class="kw">fn </span>create_node_handle_passes_an_unmatched_name_through_unchanged() {
+<a href=#4770 id=4770 data-nosnippet>4770</a>        <span class="comment">// No rule matches, so the handle hands the backend exactly what it was
+<a href=#4771 id=4771 data-nosnippet>4771</a>        // given — NOT the expanded `/talker_ns/chatter`. This handle has never
+<a href=#4772 id=4772 data-nosnippet>4772</a>        // expanded names, and a remap that does not fire must not start.
+<a href=#4773 id=4773 data-nosnippet>4773</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4774 id=4774 data-nosnippet>4774</a>        <span class="kw">crate</span>::ros_args::install_argv_remaps(<span class="kw-2">&amp;mut </span>exec, [argv_rule(<span class="string">"other"</span>, <span class="string">"/x"</span>)]).unwrap();
+<a href=#4775 id=4775 data-nosnippet>4775</a>        <span class="kw">let </span><span class="kw-2">mut </span>node = exec.create_node(<span class="string">"talker"</span>).expect(<span class="string">"node"</span>);
+<a href=#4776 id=4776 data-nosnippet>4776</a>        <span class="kw">let </span>p = node
+<a href=#4777 id=4777 data-nosnippet>4777</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"chatter"</span>)
+<a href=#4778 id=4778 data-nosnippet>4778</a>            .expect(<span class="string">"publisher"</span>);
+<a href=#4779 id=4779 data-nosnippet>4779</a>        <span class="macro">assert_eq!</span>(p.handle.topic_name(), <span class="string">"chatter"</span>);
+<a href=#4780 id=4780 data-nosnippet>4780</a>    }
 <a href=#4781 id=4781 data-nosnippet>4781</a>
-<a href=#4782 id=4782 data-nosnippet>4782</a>        <span class="comment">// convenient (fork tier) — one node-ctx at a time, re-acquired
-<a href=#4783 id=4783 data-nosnippet>4783</a>        </span><span class="kw">let </span>_c = exec
-<a href=#4784 id=4784 data-nosnippet>4784</a>            .node_mut(id)
-<a href=#4785 id=4785 data-nosnippet>4785</a>            .create_subscription::&lt;TestMsg, <span class="kw">_</span>&gt;(<span class="string">"/conv"</span>, |_m: <span class="kw-2">&amp;</span>TestMsg| {})
-<a href=#4786 id=4786 data-nosnippet>4786</a>            .expect(<span class="string">"convenient typed subscription builds"</span>);
-<a href=#4787 id=4787 data-nosnippet>4787</a>    }
-<a href=#4788 id=4788 data-nosnippet>4788</a>
-<a href=#4789 id=4789 data-nosnippet>4789</a>    <span class="attr">#[test]
-<a href=#4790 id=4790 data-nosnippet>4790</a>    </span><span class="kw">fn </span>generic_message_info_builder() {
-<a href=#4791 id=4791 data-nosnippet>4791</a>        <span class="comment">// slice 3b — the bridge echo path: generic sub whose callback
-<a href=#4792 id=4792 data-nosnippet>4792</a>        // receives the wire attachment via RawMessageInfo.
-<a href=#4793 id=4793 data-nosnippet>4793</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
-<a href=#4794 id=4794 data-nosnippet>4794</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
+<a href=#4782 id=4782 data-nosnippet>4782</a>    <span class="attr">#[test]
+<a href=#4783 id=4783 data-nosnippet>4783</a>    </span><span class="kw">fn </span>subscription_builder_and_convenient() {
+<a href=#4784 id=4784 data-nosnippet>4784</a>        <span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4785 id=4785 data-nosnippet>4785</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
+<a href=#4786 id=4786 data-nosnippet>4786</a>
+<a href=#4787 id=4787 data-nosnippet>4787</a>        <span class="comment">// builder: typed
+<a href=#4788 id=4788 data-nosnippet>4788</a>        </span><span class="kw">let </span>_h = exec
+<a href=#4789 id=4789 data-nosnippet>4789</a>            .node_mut(id)
+<a href=#4790 id=4790 data-nosnippet>4790</a>            .subscription(<span class="string">"/chatter"</span>)
+<a href=#4791 id=4791 data-nosnippet>4791</a>            .typed::&lt;TestMsg&gt;()
+<a href=#4792 id=4792 data-nosnippet>4792</a>            .qos(QoSProfile::default().keep_last(<span class="number">5</span>))
+<a href=#4793 id=4793 data-nosnippet>4793</a>            .build(|_m: <span class="kw-2">&amp;</span>TestMsg| {})
+<a href=#4794 id=4794 data-nosnippet>4794</a>            .expect(<span class="string">"typed subscription builds"</span>);
 <a href=#4795 id=4795 data-nosnippet>4795</a>
-<a href=#4796 id=4796 data-nosnippet>4796</a>        <span class="kw">let </span>_i = exec
-<a href=#4797 id=4797 data-nosnippet>4797</a>            .node_mut(id)
-<a href=#4798 id=4798 data-nosnippet>4798</a>            .subscription(<span class="string">"/info"</span>)
-<a href=#4799 id=4799 data-nosnippet>4799</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
-<a href=#4800 id=4800 data-nosnippet>4800</a>            .message_info()
-<a href=#4801 id=4801 data-nosnippet>4801</a>            .rx_buffer::&lt;<span class="number">256</span>&gt;()
-<a href=#4802 id=4802 data-nosnippet>4802</a>            .build(|_payload: <span class="kw-2">&amp;</span>[u8], info: <span class="kw-2">&amp;</span>nros_core::RawMessageInfo| {
-<a href=#4803 id=4803 data-nosnippet>4803</a>                <span class="kw">let _ </span>= info.attachment();
-<a href=#4804 id=4804 data-nosnippet>4804</a>            })
-<a href=#4805 id=4805 data-nosnippet>4805</a>            .expect(<span class="string">"generic + message_info subscription builds"</span>);
-<a href=#4806 id=4806 data-nosnippet>4806</a>    }
-<a href=#4807 id=4807 data-nosnippet>4807</a>
-<a href=#4808 id=4808 data-nosnippet>4808</a>    <span class="attr">#[test]
-<a href=#4809 id=4809 data-nosnippet>4809</a>    </span><span class="kw">fn </span>typed_message_info_builder() {
-<a href=#4810 id=4810 data-nosnippet>4810</a>        <span class="comment">// M2.a — typed .message_info() (rclrs shape FnMut(&amp;M, Option&lt;&amp;MessageInfo&gt;)),
-<a href=#4811 id=4811 data-nosnippet>4811</a>        // replacing register_subscription_with_info.
-<a href=#4812 id=4812 data-nosnippet>4812</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
-<a href=#4813 id=4813 data-nosnippet>4813</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
-<a href=#4814 id=4814 data-nosnippet>4814</a>        <span class="kw">let </span>_h = exec
-<a href=#4815 id=4815 data-nosnippet>4815</a>            .node_mut(id)
-<a href=#4816 id=4816 data-nosnippet>4816</a>            .subscription(<span class="string">"/chatter"</span>)
-<a href=#4817 id=4817 data-nosnippet>4817</a>            .typed::&lt;TestMsg&gt;()
-<a href=#4818 id=4818 data-nosnippet>4818</a>            .qos(QoSProfile::default().keep_last(<span class="number">5</span>))
-<a href=#4819 id=4819 data-nosnippet>4819</a>            .message_info()
-<a href=#4820 id=4820 data-nosnippet>4820</a>            .build(|_m: <span class="kw-2">&amp;</span>TestMsg, _info: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>nros_core::MessageInfo&gt;| {})
-<a href=#4821 id=4821 data-nosnippet>4821</a>            .expect(<span class="string">"typed + message_info subscription builds"</span>);
-<a href=#4822 id=4822 data-nosnippet>4822</a>    }
-<a href=#4823 id=4823 data-nosnippet>4823</a>
-<a href=#4824 id=4824 data-nosnippet>4824</a>    <span class="attr">#[cfg(feature = <span class="string">"safety-e2e"</span>)]
-<a href=#4825 id=4825 data-nosnippet>4825</a>    #[test]
-<a href=#4826 id=4826 data-nosnippet>4826</a>    </span><span class="kw">fn </span>typed_safety_builder() {
-<a href=#4827 id=4827 data-nosnippet>4827</a>        <span class="comment">// M2.a — typed .safety(), replacing register_subscription_with_safety.
-<a href=#4828 id=4828 data-nosnippet>4828</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
-<a href=#4829 id=4829 data-nosnippet>4829</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
-<a href=#4830 id=4830 data-nosnippet>4830</a>        <span class="kw">let </span>_h = exec
-<a href=#4831 id=4831 data-nosnippet>4831</a>            .node_mut(id)
-<a href=#4832 id=4832 data-nosnippet>4832</a>            .subscription(<span class="string">"/chatter"</span>)
-<a href=#4833 id=4833 data-nosnippet>4833</a>            .typed::&lt;TestMsg&gt;()
-<a href=#4834 id=4834 data-nosnippet>4834</a>            .safety()
-<a href=#4835 id=4835 data-nosnippet>4835</a>            .build(|_m: <span class="kw-2">&amp;</span>TestMsg, _status: <span class="kw-2">&amp;</span>nros_rmw::IntegrityStatus| {})
-<a href=#4836 id=4836 data-nosnippet>4836</a>            .expect(<span class="string">"typed + safety subscription builds"</span>);
-<a href=#4837 id=4837 data-nosnippet>4837</a>    }
-<a href=#4838 id=4838 data-nosnippet>4838</a>
-<a href=#4839 id=4839 data-nosnippet>4839</a>    <span class="attr">#[test]
-<a href=#4840 id=4840 data-nosnippet>4840</a>    </span><span class="kw">fn </span>generator_emitted_chain_compiles() {
-<a href=#4841 id=4841 data-nosnippet>4841</a>        <span class="comment">// Locks the exact builder chain the orchestration generator emits
-<a href=#4842 id=4842 data-nosnippet>4842</a>        // for a subscriber (replaces register_subscription_raw_with_qos_sized_on).
-<a href=#4843 id=4843 data-nosnippet>4843</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
-<a href=#4844 id=4844 data-nosnippet>4844</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
-<a href=#4845 id=4845 data-nosnippet>4845</a>        <span class="kw">let </span>_h = exec
-<a href=#4846 id=4846 data-nosnippet>4846</a>            .node_mut(id)
-<a href=#4847 id=4847 data-nosnippet>4847</a>            .subscription(<span class="string">"/topic"</span>)
-<a href=#4848 id=4848 data-nosnippet>4848</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
-<a href=#4849 id=4849 data-nosnippet>4849</a>            .qos(QoSProfile::default().keep_last(<span class="number">1</span>))
-<a href=#4850 id=4850 data-nosnippet>4850</a>            .rx_buffer::&lt;<span class="number">1024</span>&gt;()
-<a href=#4851 id=4851 data-nosnippet>4851</a>            .build(|_data: <span class="kw-2">&amp;</span>[u8]| {})
-<a href=#4852 id=4852 data-nosnippet>4852</a>            .expect(<span class="string">"generator-shape subscription builds"</span>);
-<a href=#4853 id=4853 data-nosnippet>4853</a>    }
-<a href=#4854 id=4854 data-nosnippet>4854</a>
-<a href=#4855 id=4855 data-nosnippet>4855</a>    <span class="attr">#[test]
-<a href=#4856 id=4856 data-nosnippet>4856</a>    </span><span class="kw">fn </span>nodectx_publisher_and_bridge_shape() {
-<a href=#4857 id=4857 data-nosnippet>4857</a>        <span class="comment">// Node publisher symmetry + the bridge two-ctx borrow pattern:
-<a href=#4858 id=4858 data-nosnippet>4858</a>        // build the dest publisher on one Node (dropped), then register
-<a href=#4859 id=4859 data-nosnippet>4859</a>        // the source subscription on another — the owned publisher outlives.
-<a href=#4860 id=4860 data-nosnippet>4860</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
-<a href=#4861 id=4861 data-nosnippet>4861</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
-<a href=#4862 id=4862 data-nosnippet>4862</a>
-<a href=#4863 id=4863 data-nosnippet>4863</a>        <span class="comment">// convenient + builder publisher on Node
-<a href=#4864 id=4864 data-nosnippet>4864</a>        </span><span class="kw">let </span>_p = exec
-<a href=#4865 id=4865 data-nosnippet>4865</a>            .node_mut(id)
-<a href=#4866 id=4866 data-nosnippet>4866</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"/p"</span>)
-<a href=#4867 id=4867 data-nosnippet>4867</a>            .expect(<span class="string">"ctx convenient publisher"</span>);
-<a href=#4868 id=4868 data-nosnippet>4868</a>        <span class="kw">let </span>dest_pub = exec
-<a href=#4869 id=4869 data-nosnippet>4869</a>            .node_mut(id)
-<a href=#4870 id=4870 data-nosnippet>4870</a>            .publisher(<span class="string">"/fwd"</span>)
-<a href=#4871 id=4871 data-nosnippet>4871</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
-<a href=#4872 id=4872 data-nosnippet>4872</a>            .build()
-<a href=#4873 id=4873 data-nosnippet>4873</a>            .expect(<span class="string">"ctx generic publisher builds"</span>); <span class="comment">// Node dropped here
-<a href=#4874 id=4874 data-nosnippet>4874</a>
-<a href=#4875 id=4875 data-nosnippet>4875</a>        // re-borrow exec for the source sub; closure owns dest_pub
-<a href=#4876 id=4876 data-nosnippet>4876</a>        </span><span class="kw">let </span>_s = exec
-<a href=#4877 id=4877 data-nosnippet>4877</a>            .node_mut(id)
-<a href=#4878 id=4878 data-nosnippet>4878</a>            .subscription(<span class="string">"/src"</span>)
-<a href=#4879 id=4879 data-nosnippet>4879</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
-<a href=#4880 id=4880 data-nosnippet>4880</a>            .message_info()
-<a href=#4881 id=4881 data-nosnippet>4881</a>            .build(<span class="kw">move </span>|payload: <span class="kw-2">&amp;</span>[u8], _info: <span class="kw-2">&amp;</span>nros_core::RawMessageInfo| {
-<a href=#4882 id=4882 data-nosnippet>4882</a>                <span class="kw">let _ </span>= dest_pub.publish_serialized(payload);
-<a href=#4883 id=4883 data-nosnippet>4883</a>            })
-<a href=#4884 id=4884 data-nosnippet>4884</a>            .expect(<span class="string">"bridge-shape source subscription builds"</span>);
-<a href=#4885 id=4885 data-nosnippet>4885</a>    }
-<a href=#4886 id=4886 data-nosnippet>4886</a>}
+<a href=#4796 id=4796 data-nosnippet>4796</a>        <span class="comment">// builder: generic (raw bytes)
+<a href=#4797 id=4797 data-nosnippet>4797</a>        </span><span class="kw">let </span>_g = exec
+<a href=#4798 id=4798 data-nosnippet>4798</a>            .node_mut(id)
+<a href=#4799 id=4799 data-nosnippet>4799</a>            .subscription(<span class="string">"/raw"</span>)
+<a href=#4800 id=4800 data-nosnippet>4800</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
+<a href=#4801 id=4801 data-nosnippet>4801</a>            .build(|_b: <span class="kw-2">&amp;</span>[u8]| {})
+<a href=#4802 id=4802 data-nosnippet>4802</a>            .expect(<span class="string">"generic subscription builds"</span>);
+<a href=#4803 id=4803 data-nosnippet>4803</a>
+<a href=#4804 id=4804 data-nosnippet>4804</a>        <span class="comment">// builder: sized + sched-context (slice 3 knobs)
+<a href=#4805 id=4805 data-nosnippet>4805</a>        </span><span class="kw">let </span>sc = exec.default_sched_context_id();
+<a href=#4806 id=4806 data-nosnippet>4806</a>        <span class="kw">let </span>_s = exec
+<a href=#4807 id=4807 data-nosnippet>4807</a>            .node_mut(id)
+<a href=#4808 id=4808 data-nosnippet>4808</a>            .subscription(<span class="string">"/sized"</span>)
+<a href=#4809 id=4809 data-nosnippet>4809</a>            .typed::&lt;TestMsg&gt;()
+<a href=#4810 id=4810 data-nosnippet>4810</a>            .rx_buffer::&lt;<span class="number">64</span>&gt;()
+<a href=#4811 id=4811 data-nosnippet>4811</a>            .sched_context(sc)
+<a href=#4812 id=4812 data-nosnippet>4812</a>            .build(|_m: <span class="kw-2">&amp;</span>TestMsg| {})
+<a href=#4813 id=4813 data-nosnippet>4813</a>            .expect(<span class="string">"sized + sched subscription builds"</span>);
+<a href=#4814 id=4814 data-nosnippet>4814</a>
+<a href=#4815 id=4815 data-nosnippet>4815</a>        <span class="comment">// convenient (fork tier) — one node-ctx at a time, re-acquired
+<a href=#4816 id=4816 data-nosnippet>4816</a>        </span><span class="kw">let </span>_c = exec
+<a href=#4817 id=4817 data-nosnippet>4817</a>            .node_mut(id)
+<a href=#4818 id=4818 data-nosnippet>4818</a>            .create_subscription::&lt;TestMsg, <span class="kw">_</span>&gt;(<span class="string">"/conv"</span>, |_m: <span class="kw-2">&amp;</span>TestMsg| {})
+<a href=#4819 id=4819 data-nosnippet>4819</a>            .expect(<span class="string">"convenient typed subscription builds"</span>);
+<a href=#4820 id=4820 data-nosnippet>4820</a>    }
+<a href=#4821 id=4821 data-nosnippet>4821</a>
+<a href=#4822 id=4822 data-nosnippet>4822</a>    <span class="attr">#[test]
+<a href=#4823 id=4823 data-nosnippet>4823</a>    </span><span class="kw">fn </span>generic_message_info_builder() {
+<a href=#4824 id=4824 data-nosnippet>4824</a>        <span class="comment">// slice 3b — the bridge echo path: generic sub whose callback
+<a href=#4825 id=4825 data-nosnippet>4825</a>        // receives the wire attachment via RawMessageInfo.
+<a href=#4826 id=4826 data-nosnippet>4826</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4827 id=4827 data-nosnippet>4827</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
+<a href=#4828 id=4828 data-nosnippet>4828</a>
+<a href=#4829 id=4829 data-nosnippet>4829</a>        <span class="kw">let </span>_i = exec
+<a href=#4830 id=4830 data-nosnippet>4830</a>            .node_mut(id)
+<a href=#4831 id=4831 data-nosnippet>4831</a>            .subscription(<span class="string">"/info"</span>)
+<a href=#4832 id=4832 data-nosnippet>4832</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
+<a href=#4833 id=4833 data-nosnippet>4833</a>            .message_info()
+<a href=#4834 id=4834 data-nosnippet>4834</a>            .rx_buffer::&lt;<span class="number">256</span>&gt;()
+<a href=#4835 id=4835 data-nosnippet>4835</a>            .build(|_payload: <span class="kw-2">&amp;</span>[u8], info: <span class="kw-2">&amp;</span>nros_core::RawMessageInfo| {
+<a href=#4836 id=4836 data-nosnippet>4836</a>                <span class="kw">let _ </span>= info.attachment();
+<a href=#4837 id=4837 data-nosnippet>4837</a>            })
+<a href=#4838 id=4838 data-nosnippet>4838</a>            .expect(<span class="string">"generic + message_info subscription builds"</span>);
+<a href=#4839 id=4839 data-nosnippet>4839</a>    }
+<a href=#4840 id=4840 data-nosnippet>4840</a>
+<a href=#4841 id=4841 data-nosnippet>4841</a>    <span class="attr">#[test]
+<a href=#4842 id=4842 data-nosnippet>4842</a>    </span><span class="kw">fn </span>typed_message_info_builder() {
+<a href=#4843 id=4843 data-nosnippet>4843</a>        <span class="comment">// M2.a — typed .message_info() (rclrs shape FnMut(&amp;M, Option&lt;&amp;MessageInfo&gt;)),
+<a href=#4844 id=4844 data-nosnippet>4844</a>        // replacing register_subscription_with_info.
+<a href=#4845 id=4845 data-nosnippet>4845</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4846 id=4846 data-nosnippet>4846</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
+<a href=#4847 id=4847 data-nosnippet>4847</a>        <span class="kw">let </span>_h = exec
+<a href=#4848 id=4848 data-nosnippet>4848</a>            .node_mut(id)
+<a href=#4849 id=4849 data-nosnippet>4849</a>            .subscription(<span class="string">"/chatter"</span>)
+<a href=#4850 id=4850 data-nosnippet>4850</a>            .typed::&lt;TestMsg&gt;()
+<a href=#4851 id=4851 data-nosnippet>4851</a>            .qos(QoSProfile::default().keep_last(<span class="number">5</span>))
+<a href=#4852 id=4852 data-nosnippet>4852</a>            .message_info()
+<a href=#4853 id=4853 data-nosnippet>4853</a>            .build(|_m: <span class="kw-2">&amp;</span>TestMsg, _info: <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span>nros_core::MessageInfo&gt;| {})
+<a href=#4854 id=4854 data-nosnippet>4854</a>            .expect(<span class="string">"typed + message_info subscription builds"</span>);
+<a href=#4855 id=4855 data-nosnippet>4855</a>    }
+<a href=#4856 id=4856 data-nosnippet>4856</a>
+<a href=#4857 id=4857 data-nosnippet>4857</a>    <span class="attr">#[cfg(feature = <span class="string">"safety-e2e"</span>)]
+<a href=#4858 id=4858 data-nosnippet>4858</a>    #[test]
+<a href=#4859 id=4859 data-nosnippet>4859</a>    </span><span class="kw">fn </span>typed_safety_builder() {
+<a href=#4860 id=4860 data-nosnippet>4860</a>        <span class="comment">// M2.a — typed .safety(), replacing register_subscription_with_safety.
+<a href=#4861 id=4861 data-nosnippet>4861</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4862 id=4862 data-nosnippet>4862</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
+<a href=#4863 id=4863 data-nosnippet>4863</a>        <span class="kw">let </span>_h = exec
+<a href=#4864 id=4864 data-nosnippet>4864</a>            .node_mut(id)
+<a href=#4865 id=4865 data-nosnippet>4865</a>            .subscription(<span class="string">"/chatter"</span>)
+<a href=#4866 id=4866 data-nosnippet>4866</a>            .typed::&lt;TestMsg&gt;()
+<a href=#4867 id=4867 data-nosnippet>4867</a>            .safety()
+<a href=#4868 id=4868 data-nosnippet>4868</a>            .build(|_m: <span class="kw-2">&amp;</span>TestMsg, _status: <span class="kw-2">&amp;</span>nros_rmw::IntegrityStatus| {})
+<a href=#4869 id=4869 data-nosnippet>4869</a>            .expect(<span class="string">"typed + safety subscription builds"</span>);
+<a href=#4870 id=4870 data-nosnippet>4870</a>    }
+<a href=#4871 id=4871 data-nosnippet>4871</a>
+<a href=#4872 id=4872 data-nosnippet>4872</a>    <span class="attr">#[test]
+<a href=#4873 id=4873 data-nosnippet>4873</a>    </span><span class="kw">fn </span>generator_emitted_chain_compiles() {
+<a href=#4874 id=4874 data-nosnippet>4874</a>        <span class="comment">// Locks the exact builder chain the orchestration generator emits
+<a href=#4875 id=4875 data-nosnippet>4875</a>        // for a subscriber (replaces register_subscription_raw_with_qos_sized_on).
+<a href=#4876 id=4876 data-nosnippet>4876</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4877 id=4877 data-nosnippet>4877</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
+<a href=#4878 id=4878 data-nosnippet>4878</a>        <span class="kw">let </span>_h = exec
+<a href=#4879 id=4879 data-nosnippet>4879</a>            .node_mut(id)
+<a href=#4880 id=4880 data-nosnippet>4880</a>            .subscription(<span class="string">"/topic"</span>)
+<a href=#4881 id=4881 data-nosnippet>4881</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
+<a href=#4882 id=4882 data-nosnippet>4882</a>            .qos(QoSProfile::default().keep_last(<span class="number">1</span>))
+<a href=#4883 id=4883 data-nosnippet>4883</a>            .rx_buffer::&lt;<span class="number">1024</span>&gt;()
+<a href=#4884 id=4884 data-nosnippet>4884</a>            .build(|_data: <span class="kw-2">&amp;</span>[u8]| {})
+<a href=#4885 id=4885 data-nosnippet>4885</a>            .expect(<span class="string">"generator-shape subscription builds"</span>);
+<a href=#4886 id=4886 data-nosnippet>4886</a>    }
+<a href=#4887 id=4887 data-nosnippet>4887</a>
+<a href=#4888 id=4888 data-nosnippet>4888</a>    <span class="attr">#[test]
+<a href=#4889 id=4889 data-nosnippet>4889</a>    </span><span class="kw">fn </span>nodectx_publisher_and_bridge_shape() {
+<a href=#4890 id=4890 data-nosnippet>4890</a>        <span class="comment">// Node publisher symmetry + the bridge two-ctx borrow pattern:
+<a href=#4891 id=4891 data-nosnippet>4891</a>        // build the dest publisher on one Node (dropped), then register
+<a href=#4892 id=4892 data-nosnippet>4892</a>        // the source subscription on another — the owned publisher outlives.
+<a href=#4893 id=4893 data-nosnippet>4893</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>exec: Executor = Executor::from_session(MockSession::new());
+<a href=#4894 id=4894 data-nosnippet>4894</a>        <span class="kw">let </span>id = exec.node_builder(<span class="string">"n"</span>).build().expect(<span class="string">"node"</span>);
+<a href=#4895 id=4895 data-nosnippet>4895</a>
+<a href=#4896 id=4896 data-nosnippet>4896</a>        <span class="comment">// convenient + builder publisher on Node
+<a href=#4897 id=4897 data-nosnippet>4897</a>        </span><span class="kw">let </span>_p = exec
+<a href=#4898 id=4898 data-nosnippet>4898</a>            .node_mut(id)
+<a href=#4899 id=4899 data-nosnippet>4899</a>            .create_publisher::&lt;TestMsg&gt;(<span class="string">"/p"</span>)
+<a href=#4900 id=4900 data-nosnippet>4900</a>            .expect(<span class="string">"ctx convenient publisher"</span>);
+<a href=#4901 id=4901 data-nosnippet>4901</a>        <span class="kw">let </span>dest_pub = exec
+<a href=#4902 id=4902 data-nosnippet>4902</a>            .node_mut(id)
+<a href=#4903 id=4903 data-nosnippet>4903</a>            .publisher(<span class="string">"/fwd"</span>)
+<a href=#4904 id=4904 data-nosnippet>4904</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
+<a href=#4905 id=4905 data-nosnippet>4905</a>            .build()
+<a href=#4906 id=4906 data-nosnippet>4906</a>            .expect(<span class="string">"ctx generic publisher builds"</span>); <span class="comment">// Node dropped here
+<a href=#4907 id=4907 data-nosnippet>4907</a>
+<a href=#4908 id=4908 data-nosnippet>4908</a>        // re-borrow exec for the source sub; closure owns dest_pub
+<a href=#4909 id=4909 data-nosnippet>4909</a>        </span><span class="kw">let </span>_s = exec
+<a href=#4910 id=4910 data-nosnippet>4910</a>            .node_mut(id)
+<a href=#4911 id=4911 data-nosnippet>4911</a>            .subscription(<span class="string">"/src"</span>)
+<a href=#4912 id=4912 data-nosnippet>4912</a>            .generic(<span class="string">"std_msgs/msg/Int32"</span>, <span class="string">"hash"</span>)
+<a href=#4913 id=4913 data-nosnippet>4913</a>            .message_info()
+<a href=#4914 id=4914 data-nosnippet>4914</a>            .build(<span class="kw">move </span>|payload: <span class="kw-2">&amp;</span>[u8], _info: <span class="kw-2">&amp;</span>nros_core::RawMessageInfo| {
+<a href=#4915 id=4915 data-nosnippet>4915</a>                <span class="kw">let _ </span>= dest_pub.publish_serialized(payload);
+<a href=#4916 id=4916 data-nosnippet>4916</a>            })
+<a href=#4917 id=4917 data-nosnippet>4917</a>            .expect(<span class="string">"bridge-shape source subscription builds"</span>);
+<a href=#4918 id=4918 data-nosnippet>4918</a>    }
+<a href=#4919 id=4919 data-nosnippet>4919</a>}
 </code></pre></div></section></main></body></html>
