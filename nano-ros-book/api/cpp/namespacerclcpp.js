@@ -83,6 +83,7 @@ var namespacerclcpp =
       [ "TryAgain", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885aebd61744195aaefd6ea1e66a92e25589", null ],
       [ "Reentrant", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885a49816c033d9f3ad7e81fdb953fe3251f", null ],
       [ "Unsupported", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885ab4080bdf74febf04d578ff105cce9d3f", null ],
+      [ "ExceedsBound", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885ab802cebe00d5c42996dc40b68d60bf05", null ],
       [ "TransportError", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885aa6bc95be5848e897dbc439dd4dc5f465", null ]
     ] ],
     [ "FutureReturnCode", "namespacerclcpp.html#a7b4ff5f1e516740d7e11ea97fe6f5532", [

@@ -110,6 +110,7 @@ var nros__generated_8h =
     [ "RCLC_RET_ACTION_WAIT_RESULT_REQUEST", "nros__generated_8h.html#a105202f29c73beb79d95dcca84afe03c", null ],
     [ "RCLC_RET_ALREADY_EXISTS", "nros__generated_8h.html#aaeb2327267122839a28f806a60d766e1", null ],
     [ "RCLC_RET_BAD_SEQUENCE", "nros__generated_8h.html#a08d38effe716d05cf261cb8894c798bf", null ],
+    [ "RCLC_RET_EXCEEDS_BOUND", "nros__generated_8h.html#a056d3151c8d3b74dfbf67c118c542dd1", null ],
     [ "RCLC_RET_FULL", "nros__generated_8h.html#abe1513a1bc68c595e1ebf3fae5eb8a35", null ],
     [ "RCLC_RET_NOT_ALLOWED", "nros__generated_8h.html#a2feac51ac8580bfe96a9ca8e48798d96", null ],
     [ "RCLC_RET_NOT_FOUND", "nros__generated_8h.html#aa551142a1fd9574b8f28536df178ae1b", null ],

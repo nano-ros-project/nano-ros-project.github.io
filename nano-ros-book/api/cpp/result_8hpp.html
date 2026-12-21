@@ -217,6 +217,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="namespacerclcpp.html#acc8ee03165615e163238adbc7616b885a49816c033d9f3ad7e81fdb953fe3251f">rclcpp::Reentrant</a> = -15
 , <br />
 &#160;&#160;<a class="el" href="namespacerclcpp.html#acc8ee03165615e163238adbc7616b885ab4080bdf74febf04d578ff105cce9d3f">rclcpp::Unsupported</a> = -16
+, <a class="el" href="namespacerclcpp.html#acc8ee03165615e163238adbc7616b885ab802cebe00d5c42996dc40b68d60bf05">rclcpp::ExceedsBound</a> = -23
 , <a class="el" href="namespacerclcpp.html#acc8ee03165615e163238adbc7616b885aa6bc95be5848e897dbc439dd4dc5f465">rclcpp::TransportError</a> = -100
 <br />
  }</td></tr>
@@ -291,9 +292,9 @@ Enumerations</h2></td></tr>
 <div class="line">            <span class="keywordflow">return</span>;                                                                                \</div>
 <div class="line">        }                                                                                          \</div>
 <div class="line">    } <span class="keywordflow">while</span> (0)</div>
-<div class="ttc" id="aclassrclcpp_1_1ResultOf_3_01void_01_4_html_a17437580b4c4c99ad8cd144fad21ff5b"><div class="ttname"><a href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a17437580b4c4c99ad8cd144fad21ff5b">rclcpp::ResultOf&lt; void &gt;::raw</a></div><div class="ttdeci">int32_t raw() const</div><div class="ttdoc">Get the raw integer code (for FFI interop).</div><div class="ttdef"><b>Definition</b> result.hpp:236</div></div>
-<div class="ttc" id="aclassrclcpp_1_1ResultOf_3_01void_01_4_html_a422a5e6492996e4b51b5c2936cf7e68e"><div class="ttname"><a href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a422a5e6492996e4b51b5c2936cf7e68e">rclcpp::ResultOf&lt; void &gt;::ok</a></div><div class="ttdeci">bool ok() const</div><div class="ttdoc">Returns true if the operation succeeded.</div><div class="ttdef"><b>Definition</b> result.hpp:227</div></div>
-<div class="ttc" id="anamespacerclcpp_html_aef2a2a291a5f86b76210832a8a9dc16a"><div class="ttname"><a href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">rclcpp::Result</a></div><div class="ttdeci">ResultOf&lt; void &gt; Result</div><div class="ttdef"><b>Definition</b> result.hpp:247</div></div>
+<div class="ttc" id="aclassrclcpp_1_1ResultOf_3_01void_01_4_html_a17437580b4c4c99ad8cd144fad21ff5b"><div class="ttname"><a href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a17437580b4c4c99ad8cd144fad21ff5b">rclcpp::ResultOf&lt; void &gt;::raw</a></div><div class="ttdeci">int32_t raw() const</div><div class="ttdoc">Get the raw integer code (for FFI interop).</div><div class="ttdef"><b>Definition</b> result.hpp:240</div></div>
+<div class="ttc" id="aclassrclcpp_1_1ResultOf_3_01void_01_4_html_a422a5e6492996e4b51b5c2936cf7e68e"><div class="ttname"><a href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a422a5e6492996e4b51b5c2936cf7e68e">rclcpp::ResultOf&lt; void &gt;::ok</a></div><div class="ttdeci">bool ok() const</div><div class="ttdoc">Returns true if the operation succeeded.</div><div class="ttdef"><b>Definition</b> result.hpp:231</div></div>
+<div class="ttc" id="anamespacerclcpp_html_aef2a2a291a5f86b76210832a8a9dc16a"><div class="ttname"><a href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">rclcpp::Result</a></div><div class="ttdeci">ResultOf&lt; void &gt; Result</div><div class="ttdef"><b>Definition</b> result.hpp:251</div></div>
 </div><!-- fragment --><p>Like RCLCPP_TRY but for void-returning callers (RTOS <span class="tt">app_main(void)</span>, task entry points, …). Logs the failure via the same <span class="tt"><a class="el" href="#aa59ba22978600a4cebd888c675faa17c">RCLCPP_TRY_LOG</a></span> hook as <span class="tt"><a class="el" href="#a45b2c8424f7881b61d450cbb86999004">RCLCPP_TRY_RET</a></span> and bails with a bare <span class="tt">return;</span>. </p>
 
 </div>
@@ -322,9 +323,9 @@ Enumerations</h2></td></tr>
 <div class="line">    <a class="code hl_define" href="#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a>(node.create_publisher(pub, <span class="stringliteral">&quot;/topic&quot;</span>));</div>
 <div class="line">    <span class="keywordflow">return</span> <a class="code hl_function" href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a89b382566ead863bc392200908548a73">rclcpp::Result::success</a>();</div>
 <div class="line">}</div>
-<div class="ttc" id="aclassrclcpp_1_1ResultOf_3_01void_01_4_html_a89b382566ead863bc392200908548a73"><div class="ttname"><a href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a89b382566ead863bc392200908548a73">rclcpp::ResultOf&lt; void &gt;::success</a></div><div class="ttdeci">static constexpr ResultOf success()</div><div class="ttdoc">Named constructors.</div><div class="ttdef"><b>Definition</b> result.hpp:239</div></div>
+<div class="ttc" id="aclassrclcpp_1_1ResultOf_3_01void_01_4_html_a89b382566ead863bc392200908548a73"><div class="ttname"><a href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a89b382566ead863bc392200908548a73">rclcpp::ResultOf&lt; void &gt;::success</a></div><div class="ttdeci">static constexpr ResultOf success()</div><div class="ttdoc">Named constructors.</div><div class="ttdef"><b>Definition</b> result.hpp:243</div></div>
 <div class="ttc" id="anamespacerclcpp_html_adfd8a25a6c17705e200d6d4373ce0dfc"><div class="ttname"><a href="namespacerclcpp.html#adfd8a25a6c17705e200d6d4373ce0dfc">rclcpp::init</a></div><div class="ttdeci">void init(int argc, char const *const *argv)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:558</div></div>
-<div class="ttc" id="aresult_8hpp_html_ab0dbb059478c65b3d336203d4a0af440"><div class="ttname"><a href="#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a></div><div class="ttdeci">#define RCLCPP_TRY(expr)</div><div class="ttdef"><b>Definition</b> result.hpp:259</div></div>
+<div class="ttc" id="aresult_8hpp_html_ab0dbb059478c65b3d336203d4a0af440"><div class="ttname"><a href="#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a></div><div class="ttdeci">#define RCLCPP_TRY(expr)</div><div class="ttdef"><b>Definition</b> result.hpp:263</div></div>
 </div><!-- fragment --> 
 </div>
 </div>

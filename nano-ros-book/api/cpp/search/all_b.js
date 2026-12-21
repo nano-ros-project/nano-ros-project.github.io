@@ -19,12 +19,13 @@ var searchData=
   ['errors_16',['zenoh-pico Underlying Errors',['../error_codes.html#autotoc_md35',1,'']]],
   ['errors_17',['errors',['../group__grp__errors.html',1,'']]],
   ['example_18',['Example',['../configuration.html#autotoc_md20',1,'']]],
-  ['execute_19',['execute',['../classrclcpp__action_1_1Server.html#afde6a9b5c19e89a89721de5f6290e97d',1,'rclcpp_action::Server::execute(const uint8_t goal_id[16])'],['../classrclcpp__action_1_1Server.html#a90a6b3657cf6d9bda6717eb7d8eda989',1,'rclcpp_action::Server::execute(const ::rclcpp_action::GoalUUID &amp;goal_id)'],['../classrclcpp__action_1_1ServerGoalHandle.html#a93a5d10f95d8dd1f23e581547cd442bf',1,'rclcpp_action::ServerGoalHandle::execute()']]],
-  ['executing_20',['Executing',['../namespacerclcpp__action.html#a3878b7d63c0d80e31572d5227d9ba344a63c4cc5944eb60b1969f2333ead70fc9',1,'rclcpp_action']]],
-  ['executor_21',['Executor',['../classrclcpp_1_1Executor.html',1,'rclcpp::Executor'],['../classrclcpp_1_1Executor.html#a658d4d2345ef02d3daf998cdd1f53c44',1,'rclcpp::Executor::Executor()'],['../classrclcpp_1_1Executor.html#abac6fbc39efd7d0c2900f214f3743c77',1,'rclcpp::Executor::Executor(Executor &amp;&amp;)=delete']]],
-  ['executor_22',['executor',['../structrclcpp_1_1NodeHandle.html#a7ae3b6041d78fd5d94b854095105c775',1,'rclcpp::NodeHandle::executor'],['../group__grp__executor.html',1,'executor']]],
-  ['executor_2ehpp_23',['executor.hpp',['../executor_8hpp.html',1,'']]],
-  ['executor_5f_24',['executor_',['../classrclcpp_1_1TimerOps.html#abb37b8765351fe31f8a49cd41f014592',1,'rclcpp::TimerOps']]],
-  ['executor_5fhandle_25',['executor_handle',['../classrclcpp_1_1Context.html#ac506765919428307fd60c72b43063bcb',1,'rclcpp::Context::executor_handle()'],['../classrclcpp_1_1Node.html#a64d56273a2c7db9154ecf42d832aadef',1,'rclcpp::Node::executor_handle()']]],
-  ['expected_5fcall_5ftime_26',['expected_call_time',['../structrclcpp_1_1TimerInfo.html#a27d50965506d99ee461a536814da89f6',1,'rclcpp::TimerInfo']]]
+  ['exceedsbound_19',['ExceedsBound',['../namespacerclcpp.html#acc8ee03165615e163238adbc7616b885ab802cebe00d5c42996dc40b68d60bf05',1,'rclcpp']]],
+  ['execute_20',['execute',['../classrclcpp__action_1_1Server.html#afde6a9b5c19e89a89721de5f6290e97d',1,'rclcpp_action::Server::execute(const uint8_t goal_id[16])'],['../classrclcpp__action_1_1Server.html#a90a6b3657cf6d9bda6717eb7d8eda989',1,'rclcpp_action::Server::execute(const ::rclcpp_action::GoalUUID &amp;goal_id)'],['../classrclcpp__action_1_1ServerGoalHandle.html#a93a5d10f95d8dd1f23e581547cd442bf',1,'rclcpp_action::ServerGoalHandle::execute()']]],
+  ['executing_21',['Executing',['../namespacerclcpp__action.html#a3878b7d63c0d80e31572d5227d9ba344a63c4cc5944eb60b1969f2333ead70fc9',1,'rclcpp_action']]],
+  ['executor_22',['Executor',['../classrclcpp_1_1Executor.html',1,'rclcpp::Executor'],['../classrclcpp_1_1Executor.html#a658d4d2345ef02d3daf998cdd1f53c44',1,'rclcpp::Executor::Executor()'],['../classrclcpp_1_1Executor.html#abac6fbc39efd7d0c2900f214f3743c77',1,'rclcpp::Executor::Executor(Executor &amp;&amp;)=delete']]],
+  ['executor_23',['executor',['../structrclcpp_1_1NodeHandle.html#a7ae3b6041d78fd5d94b854095105c775',1,'rclcpp::NodeHandle::executor'],['../group__grp__executor.html',1,'executor']]],
+  ['executor_2ehpp_24',['executor.hpp',['../executor_8hpp.html',1,'']]],
+  ['executor_5f_25',['executor_',['../classrclcpp_1_1TimerOps.html#abb37b8765351fe31f8a49cd41f014592',1,'rclcpp::TimerOps']]],
+  ['executor_5fhandle_26',['executor_handle',['../classrclcpp_1_1Context.html#ac506765919428307fd60c72b43063bcb',1,'rclcpp::Context::executor_handle()'],['../classrclcpp_1_1Node.html#a64d56273a2c7db9154ecf42d832aadef',1,'rclcpp::Node::executor_handle()']]],
+  ['expected_5fcall_5ftime_27',['expected_call_time',['../structrclcpp_1_1TimerInfo.html#a27d50965506d99ee461a536814da89f6',1,'rclcpp::TimerInfo']]]
 ];

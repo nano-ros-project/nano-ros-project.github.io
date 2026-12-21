@@ -194,6 +194,7 @@ Enumerations</h2></td></tr>
 , <a class="el" href="#acc8ee03165615e163238adbc7616b885a49816c033d9f3ad7e81fdb953fe3251f">Reentrant</a> = -15
 , <br />
 &#160;&#160;<a class="el" href="#acc8ee03165615e163238adbc7616b885ab4080bdf74febf04d578ff105cce9d3f">Unsupported</a> = -16
+, <a class="el" href="#acc8ee03165615e163238adbc7616b885ab802cebe00d5c42996dc40b68d60bf05">ExceedsBound</a> = -23
 , <a class="el" href="#acc8ee03165615e163238adbc7616b885aa6bc95be5848e897dbc439dd4dc5f465">TransportError</a> = -100
 <br />
  }</td></tr>
@@ -498,6 +499,8 @@ have". The <span class="tt">colcon-parity</span> gate then failed, and it named 
 <tr><td class="fieldname"><a id="acc8ee03165615e163238adbc7616b885a49816c033d9f3ad7e81fdb953fe3251f" name="acc8ee03165615e163238adbc7616b885a49816c033d9f3ad7e81fdb953fe3251f"></a>Reentrant&#160;</td><td class="fielddoc"><p>A blocking call was made from inside a callback. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="acc8ee03165615e163238adbc7616b885ab4080bdf74febf04d578ff105cce9d3f" name="acc8ee03165615e163238adbc7616b885ab4080bdf74febf04d578ff105cce9d3f"></a>Unsupported&#160;</td><td class="fielddoc"><p>Operation not implemented by the active backend. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="acc8ee03165615e163238adbc7616b885ab802cebe00d5c42996dc40b68d60bf05" name="acc8ee03165615e163238adbc7616b885ab802cebe00d5c42996dc40b68d60bf05"></a>ExceedsBound&#160;</td><td class="fielddoc"><p>A publish refused: the serialized sample is larger than its message type's stated bound, which every receiver of the type is sized from. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="acc8ee03165615e163238adbc7616b885aa6bc95be5848e897dbc439dd4dc5f465" name="acc8ee03165615e163238adbc7616b885aa6bc95be5848e897dbc439dd4dc5f465"></a>TransportError&#160;</td><td class="fielddoc"><p>Underlying zenoh-pico / DDS transport rejected the operation. </p>
 </td></tr>

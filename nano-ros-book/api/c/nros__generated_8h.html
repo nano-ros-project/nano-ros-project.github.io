@@ -310,6 +310,7 @@ Macros</h2></td></tr>
 <tr class="memitem:a105202f29c73beb79d95dcca84afe03c" id="r_a105202f29c73beb79d95dcca84afe03c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a105202f29c73beb79d95dcca84afe03c">RCLC_RET_ACTION_WAIT_RESULT_REQUEST</a>&#160;&#160;&#160;-20</td></tr>
 <tr class="memitem:aaeb2327267122839a28f806a60d766e1" id="r_aaeb2327267122839a28f806a60d766e1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaeb2327267122839a28f806a60d766e1">RCLC_RET_ALREADY_EXISTS</a>&#160;&#160;&#160;-5</td></tr>
 <tr class="memitem:a08d38effe716d05cf261cb8894c798bf" id="r_a08d38effe716d05cf261cb8894c798bf"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08d38effe716d05cf261cb8894c798bf">RCLC_RET_BAD_SEQUENCE</a>&#160;&#160;&#160;-8</td></tr>
+<tr class="memitem:a056d3151c8d3b74dfbf67c118c542dd1" id="r_a056d3151c8d3b74dfbf67c118c542dd1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a056d3151c8d3b74dfbf67c118c542dd1">RCLC_RET_EXCEEDS_BOUND</a>&#160;&#160;&#160;-23</td></tr>
 <tr class="memitem:abe1513a1bc68c595e1ebf3fae5eb8a35" id="r_abe1513a1bc68c595e1ebf3fae5eb8a35"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe1513a1bc68c595e1ebf3fae5eb8a35">RCLC_RET_FULL</a>&#160;&#160;&#160;-6</td></tr>
 <tr class="memitem:a2feac51ac8580bfe96a9ca8e48798d96" id="r_a2feac51ac8580bfe96a9ca8e48798d96"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2feac51ac8580bfe96a9ca8e48798d96">RCLC_RET_NOT_ALLOWED</a>&#160;&#160;&#160;-12</td></tr>
 <tr class="memitem:aa551142a1fd9574b8f28536df178ae1b" id="r_aa551142a1fd9574b8f28536df178ae1b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa551142a1fd9574b8f28536df178ae1b">RCLC_RET_NOT_FOUND</a>&#160;&#160;&#160;-4</td></tr>
@@ -1736,6 +1737,21 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Bad sequence (e.g., wrong order of operations) </p>
+
+</div>
+</div>
+<a id="a056d3151c8d3b74dfbf67c118c542dd1" name="a056d3151c8d3b74dfbf67c118c542dd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a056d3151c8d3b74dfbf67c118c542dd1">&#9670;&#160;</a></span>RCLC_RET_EXCEEDS_BOUND</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RCLC_RET_EXCEEDS_BOUND&#160;&#160;&#160;-23</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A publish refused because the serialized sample is larger than its message type's stated bound: the size every receiver of the type is built to hold, so the sample is refused here instead of being lost silently at a receiver. A type that states no bound is never refused. </p>
 
 </div>
 </div>
@@ -4915,6 +4931,7 @@ Returns</h1>
 <li><span class="tt"><a class="el" href="#a61039a0ea73e2c8685572446b237a827">RCL_RET_NOT_INIT</a></span> — the publisher is not initialised</li>
 <li><span class="tt"><a class="el" href="#a0d5a6007aa73d16ff8374f76fa78a1f7">RCL_RET_UNSUPPORTED</a></span> — the publisher's descriptor carries no serialiser (one built from type names alone); use <span class="tt"><a class="el" href="#a60be4eb989ff1d5979c61e54fad889e8">rclc_publish_serialized</a></span></li>
 <li><span class="tt"><a class="el" href="#aab30713a1740183d71d6da0bb0418a74">RCL_RET_ERROR</a></span> — the message did not serialise (a field past its <span class="tt">.msg</span> bound, a NULL <span class="tt">data</span> with nonzero <span class="tt">size</span>, or larger than the image's message buffer)</li>
+<li><span class="tt"><a class="el" href="#a056d3151c8d3b74dfbf67c118c542dd1">RCLC_RET_EXCEEDS_BOUND</a></span> — the serialized sample is past the bound the type states (the size its receivers are built to hold); nothing is sent</li>
 <li><span class="tt"><a class="el" href="#a5e6ef511dad5d0305163a1bfd57efc84">RCLC_RET_PUBLISH_FAILED</a></span> — the backend refused the sample</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md237"></a>
@@ -15354,6 +15371,7 @@ Returns</h1>
 <li><span class="tt"><a class="el" href="#a94bb3f9182050c163281f5c1ebe647f4">RCL_RET_OK</a></span> on success</li>
 <li><span class="tt"><a class="el" href="#a9c0e79b35ead61d10637731040c22c8f">RCL_RET_INVALID_ARGUMENT</a></span> if any pointer is NULL or len is 0</li>
 <li><span class="tt"><a class="el" href="#a61039a0ea73e2c8685572446b237a827">RCL_RET_NOT_INIT</a></span> if publisher is not initialized</li>
+<li><span class="tt"><a class="el" href="#a056d3151c8d3b74dfbf67c118c542dd1">RCLC_RET_EXCEEDS_BOUND</a></span> if <span class="tt">len</span> is past the bound the publisher's type states (the size its receivers are built to hold); nothing is sent</li>
 <li><span class="tt"><a class="el" href="#a5e6ef511dad5d0305163a1bfd57efc84">RCLC_RET_PUBLISH_FAILED</a></span> on publish failure</li>
 </ul>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md234"></a>

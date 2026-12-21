@@ -28,6 +28,7 @@ var result_8hpp =
       [ "rclcpp::ErrorCode::TryAgain", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885aebd61744195aaefd6ea1e66a92e25589", null ],
       [ "rclcpp::ErrorCode::Reentrant", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885a49816c033d9f3ad7e81fdb953fe3251f", null ],
       [ "rclcpp::ErrorCode::Unsupported", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885ab4080bdf74febf04d578ff105cce9d3f", null ],
+      [ "rclcpp::ErrorCode::ExceedsBound", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885ab802cebe00d5c42996dc40b68d60bf05", null ],
       [ "rclcpp::ErrorCode::TransportError", "namespacerclcpp.html#acc8ee03165615e163238adbc7616b885aa6bc95be5848e897dbc439dd4dc5f465", null ]
     ] ]
 ];
