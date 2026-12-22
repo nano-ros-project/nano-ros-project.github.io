@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2695386c.js";
+            window.path_to_searchindex_js = "searchindex-a6b20578.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-562a5f9d.js"></script>
@@ -35002,6 +35002,10 @@ changes its meaning, and a retired code names the one that replaced it.</p>
 <tr><td><a href="#NROS-0058">NROS-0058</a></td><td>a blocking call waits for a server that cannot run before it</td></tr>
 <tr><td><a href="#NROS-0059">NROS-0059</a></td><td>an async service client states no timeout</td></tr>
 <tr><td><a href="#NROS-0060">NROS-0060</a></td><td>a call the blocking-call rule cannot judge</td></tr>
+<tr><td><a href="#NROS-0061">NROS-0061</a></td><td>an interrupt source is not stated, so interference is incomplete</td></tr>
+<tr><td><a href="#NROS-0062">NROS-0062</a></td><td>a callback may wait mid-run and no suspension is declared</td></tr>
+<tr><td><a href="#NROS-0063">NROS-0063</a></td><td>a shared lock states no protocol, so its blocking has no bound</td></tr>
+<tr><td><a href="#NROS-0064">NROS-0064</a></td><td>the executor’s lock may be held for a whole pass</td></tr>
 </tbody>
 </table>
 </div>
@@ -36169,6 +36173,93 @@ rt-call-unjudged = "allow"
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>state <code>call: async</code> or <code>call: blocking</code> on the client in the contract, and place both nodes’ callback groups on the image’s sched tasks</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0061"></a></p>
+<h2 id="nros-0061-an-interrupt-source-is-not-stated-so-interference-is-incomplete"><a class="header" href="#nros-0061-an-interrupt-source-is-not-stated-so-interference-is-incomplete">NROS-0061: an interrupt source is not stated, so interference is incomplete</a></h2>
+<p>The board’s timing profile states no interrupt sources. An interrupt preempts
+every callback, so without its handler time and its rate nothing bounds the
+interference it adds, and no response-time bound that the build reports
+includes it.</p>
+<p>This restriction belongs to the analysable profile, the lint group <code>nros::analysable</code>: the conditions under which the response-time analysis applies. A safety image (one with a <code>supervise:</code> path) denies every member of the group, so the build stops; on any other image it is a warning. One <code>[lints]</code> row sets the whole group, and a row naming this lint outranks it:</p>
+<pre><code class="language-toml">[lints]
+"nros::analysable" = "deny"
+rt-profile-interrupts = "warn"
+</code></pre>
+<h3 id="what-to-do-13"><a class="header" href="#what-to-do-13">What to do</a></h3>
+<p>State the board’s interrupt sources in the timing profile the image selects,
+one row each, or say there are none:</p>
+<pre><code class="language-toml">[[timing.profiles.board.interrupts]]
+name = "eth"
+handler_us = 4
+min_interarrival_us = 100
+</code></pre>
+<p>or <code>interrupts = []</code> under <code>[timing.profiles.board]</code>.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>state the board’s interrupt sources in the timing profile the image selects, one <code>[[timing.profiles.&lt;name&gt;.interrupts]]</code> row each, or <code>interrupts = []</code> for a board with none</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0062"></a></p>
+<h2 id="nros-0062-a-callback-may-wait-mid-run-and-no-suspension-is-declared"><a class="header" href="#nros-0062-a-callback-may-wait-mid-run-and-no-suspension-is-declared">NROS-0062: a callback may wait mid-run and no suspension is declared</a></h2>
+<p>A callback may wait in the middle of its run, a synchronous call or a blocking
+read, and nothing says whether it does. A path states no <code>suspension</code> beside
+its execution-time bound, or the work at the end of an executor pass waits in a
+way the analysis refuses to bound. A wait the bound does not include makes the
+bound wrong: while the callback waits, less urgent work runs, and the callback
+finishes later than its bound says.</p>
+<p>This restriction belongs to the analysable profile, the lint group <code>nros::analysable</code>: the conditions under which the response-time analysis applies. A safety image (one with a <code>supervise:</code> path) denies every member of the group, so the build stops; on any other image it is a warning. One <code>[lints]</code> row sets the whole group, and a row naming this lint outranks it:</p>
+<pre><code class="language-toml">[lints]
+rt-profile-suspension = "warn"
+</code></pre>
+<h3 id="what-to-do-14"><a class="header" href="#what-to-do-14">What to do</a></h3>
+<p>State <code>suspension</code> beside each path’s execution-time bound: <code>none</code> for a
+callback that never waits, or the wait it makes. Make a call that waits an
+asynchronous one: send the request now and take the reply on a later release.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>state <code>suspension</code> beside each path’s execution-time bound (<code>none</code>, or the wait it makes), and make a call that waits an asynchronous one</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0063"></a></p>
+<h2 id="nros-0063-a-shared-lock-states-no-protocol-so-its-blocking-has-no-bound"><a class="header" href="#nros-0063-a-shared-lock-states-no-protocol-so-its-blocking-has-no-bound">NROS-0063: a shared lock states no protocol, so its blocking has no bound</a></h2>
+<p>A lock that callbacks at different levels share states no protocol. Without
+priority inheritance or a ceiling, a less urgent holder can be preempted by
+middle-priority work while a more urgent callback waits for the lock, so the
+blocking that callback sees has no bound.</p>
+<p>This restriction belongs to the analysable profile, the lint group <code>nros::analysable</code>: the conditions under which the response-time analysis applies. A safety image (one with a <code>supervise:</code> path) denies every member of the group, so the build stops; on any other image it is a warning. One <code>[lints]</code> row sets the whole group, and a row naming this lint outranks it:</p>
+<pre><code class="language-toml">[lints]
+rt-profile-lock-protocol = "warn"
+</code></pre>
+<h3 id="what-to-do-15"><a class="header" href="#what-to-do-15">What to do</a></h3>
+<p>State the lock’s protocol (<code>inheritance</code> or <code>ceiling</code>) and its longest
+hold, measured through the platform’s mutex functions, in the RMW’s
+descriptor. Or run the RMW executor-polled, so the lock is not shared across
+priorities.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>state the lock’s protocol (<code>inheritance</code> or <code>ceiling</code>) and its longest hold in the RMW’s descriptor, or run the RMW executor-polled so the lock is not shared across priorities</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0064"></a></p>
+<h2 id="nros-0064-the-executors-lock-may-be-held-for-a-whole-pass"><a class="header" href="#nros-0064-the-executors-lock-may-be-held-for-a-whole-pass">NROS-0064: the executor’s lock may be held for a whole pass</a></h2>
+<p>The executor may hold its lock for the whole of the work at the end of a pass,
+not one callback at a time. Either the executor does not state how it holds
+the lock across that work, or the image is built for measurement
+(<code>executor.measure_whole_tail</code>) and holds it whole on purpose. While the lock
+is held, a more urgent callback cannot run, so the pass tail adds blocking
+that no bound includes.</p>
+<p>This restriction belongs to the analysable profile, the lint group <code>nros::analysable</code>: the conditions under which the response-time analysis applies. A safety image (one with a <code>supervise:</code> path) denies every member of the group, so the build stops; on any other image it is a warning. One <code>[lints]</code> row sets the whole group, and a row naming this lint outranks it:</p>
+<pre><code class="language-toml">[lints]
+rt-profile-pass-lock = "warn"
+</code></pre>
+<h3 id="what-to-do-16"><a class="header" href="#what-to-do-16">What to do</a></h3>
+<p>Build the image without <code>executor.measure_whole_tail</code> for anything but
+measurement, and run its work on one level per core. Until the executor states
+how it holds its lock across a pass tail, accept this lint for the image.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>run the image’s work on one level per core, or build it without <code>executor.measure_whole_tail</code>; until the executor states how it holds its lock across a pass tail, accept it for the image</p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <style>
