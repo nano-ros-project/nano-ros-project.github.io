@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-43959879.js";
+            window.path_to_searchindex_js = "searchindex-0c80ce53.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-562a5f9d.js"></script>
@@ -34950,6 +34950,9 @@ changes its meaning, and a retired code names the one that replaced it.</p>
 <tr><td><a href="#NROS-0046">NROS-0046</a></td><td>a bound rests on a stated assumption about how soon the link drains</td></tr>
 <tr><td><a href="#NROS-0047">NROS-0047</a></td><td>an image that supervises a deadline has a callback whose arrivals nothing bounds</td></tr>
 <tr><td><a href="#NROS-0048">NROS-0048</a></td><td>a level a protected callback depends on is not realized as the analysis asked</td></tr>
+<tr><td><a href="#NROS-0049">NROS-0049</a></td><td>the contract and a <code>qos_overrides</code> parameter disagree about an endpoint’s QoS</td></tr>
+<tr><td><a href="#NROS-0050">NROS-0050</a></td><td>a hazard’s FTTI is overrun by the declared latencies, or cannot be checked</td></tr>
+<tr><td><a href="#NROS-0051">NROS-0051</a></td><td>a contract’s fault reaction cannot be baked as stated</td></tr>
 </tbody>
 </table>
 </div>
@@ -35914,6 +35917,64 @@ place the protected callbacks on a core whose levels are realized.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>the reason names the level, the dimension and what the port did instead; choose a board or kernel configuration that realizes it, or move the protected callbacks to a core that does</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0049"></a></p>
+<h2 id="nros-0049-the-contract-and-a-qos_overrides-parameter-disagree-about-an-endpoints-qos"><a class="header" href="#nros-0049-the-contract-and-a-qos_overrides-parameter-disagree-about-an-endpoints-qos">NROS-0049: the contract and a <code>qos_overrides</code> parameter disagree about an endpoint’s QoS</a></h2>
+<p>An endpoint’s QoS can be stated in two places: the contract
+(<code>contracts.*</code> in the launch file’s contract YAML) and a <code>qos_overrides.*</code>
+parameter on the node. Both reach the build, which sizes buffers and bakes
+the endpoint from them.</p>
+<p>This error means the two disagree (a different depth, history, reliability,
+durability or deadline), or the build could not read the parameter. They are
+two statements about one fact, so the build refuses to pick one: picking
+either would make the other silently wrong.</p>
+<h3 id="what-to-do-5"><a class="header" href="#what-to-do-5">What to do</a></h3>
+<p>The message names the endpoint, both values and where each is stated. Make
+them agree, or delete the <code>qos_overrides.*</code> parameter so the contract alone
+states the QoS.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>make the two agree: change the contract’s QoS or the <code>qos_overrides.*</code> parameter the message names, or delete the parameter so the contract alone states it</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0050"></a></p>
+<h2 id="nros-0050-a-hazards-ftti-is-overrun-by-the-declared-latencies-or-cannot-be-checked"><a class="header" href="#nros-0050-a-hazards-ftti-is-overrun-by-the-declared-latencies-or-cannot-be-checked">NROS-0050: a hazard’s FTTI is overrun by the declared latencies, or cannot be checked</a></h2>
+<p>A hazard in the contract has a fault-tolerant time interval (FTTI): the
+time within which the fault must be detected and the reaction must have run.
+The build adds up what the image declares for it: how long its monitors take
+to detect the fault, and the latency and release of the reaction path. It
+checks the sum against the interval, and against each degradation level’s
+deadline, before anything is baked.</p>
+<p>This error means the declared latencies provably exceed the interval, or the
+hazard names a reaction, a mode or a degradation level the model does not
+have, so the sum cannot be formed.</p>
+<h3 id="what-to-do-6"><a class="header" href="#what-to-do-6">What to do</a></h3>
+<p>The message names the hazard and each term of the sum. Shorten the monitor
+window or the reaction path’s latency, lengthen the interval if the hazard
+analysis allows it, or correct the name of the reaction, mode or level.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>the message names the hazard and each term: shorten the monitor window or the reaction path’s latency, lengthen the interval if the hazard allows it, or fix the reaction, mode or level the hazard names</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0051"></a></p>
+<h2 id="nros-0051-a-contracts-fault-reaction-cannot-be-baked-as-stated"><a class="header" href="#nros-0051-a-contracts-fault-reaction-cannot-be-baked-as-stated">NROS-0051: a contract’s fault reaction cannot be baked as stated</a></h2>
+<p>A contract can state what happens when a deadline is missed
+(<code>on_violation</code>), and the sched task table can state it too
+(<code>deadline_policy</code>). The build bakes one reaction per sched task.</p>
+<p>This error means the two disagree, two nodes on one sched task ask for
+different reactions, or the reaction names a node path the model does not
+have. A sched task has one reaction, so the build cannot honour both
+statements.</p>
+<h3 id="what-to-do-7"><a class="header" href="#what-to-do-7">What to do</a></h3>
+<p>The message names the nodes, the sched task and both statements. Make the
+contract’s <code>on_violation</code> and the sched task’s <code>deadline_policy</code> agree, put
+nodes that need different reactions on their own sched tasks, or correct the
+node path.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>make the contract’s <code>on_violation</code> and the sched task’s <code>deadline_policy</code> agree, give nodes that need different reactions their own sched tasks, or name a node path that exists</p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <style>
