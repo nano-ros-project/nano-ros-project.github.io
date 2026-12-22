@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b19e2ec3.js";
+            window.path_to_searchindex_js = "searchindex-17a2e5cb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-562a5f9d.js"></script>
@@ -20114,7 +20114,11 @@ use: <code>osqp_setup</code> allocates the solver’s workspace on the heap and
 <code>osqp_update_*</code> calls allocate nothing. With polishing on
 (<code>settings-&gt;polish = 1</code>, which autoware_osqp_interface defaults to), every
 solve allocates and frees again. On an RTOS or bare-metal image
-<code>find_package(osqp)</code> is refused for now.</p>
+<code>find_package(osqp)</code> is refused for now. If your workspace has its own
+<code>osqp_vendor</code> package, <code>find_package(osqp)</code> hands out that package’s
+<code>osqp::osqp</code> instead and builds no OSQP of its own; a package that calls
+<code>find_package(osqp)</code> then needs <code>&lt;depend&gt;osqp_vendor&lt;/depend&gt;</code>, so the
+vendor package configures first, or the configure stops saying so.</p>
 </li>
 <li>
 <p><strong>message_filters</strong> (<code>&lt;depend&gt;message_filters&lt;/depend&gt;</code>,
