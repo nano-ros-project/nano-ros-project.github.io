@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-0005fd60.js";
+            window.path_to_searchindex_js = "searchindex-cbd86f46.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-562a5f9d.js"></script>
@@ -6014,12 +6014,25 @@ ctx.send_request_for_name::&lt;AddTwoIntsRequest, 64&gt;("/add_two_ints", &amp;r
 // in `on_callback`, when `callback.as_str() == "on_sum"`
 if ctx.reply_timed_out() {
     // no reply in time; send again if it matters
+} else if ctx.send_failed() {
+    // a request sent from a callback could not be sent
 } else {
     let reply = ctx.message::&lt;AddTwoIntsResponse&gt;()?;
 }</code></pre>
 <p>The server may run on the client’s own priority level, where a waiting call
 is refused. A client has one request in flight: sending again before its
 callback has run returns <code>NodeDeclError::Busy</code>.</p>
+<p>A component with no <code>tick</code> can send from any of its callbacks, with the same
+<code>ctx.send_request_for_name</code>. The request is copied and sent once the callback
+returns. Every request ends in the client’s reply callback, exactly once, in
+one of three ways: the reply, <code>reply_timed_out()</code>, or <code>send_failed()</code>. The
+executor wakes for the client’s <code>timeout</code> on its own, so a component with no
+tick and nothing else to do still hears the timeout on time.</p>
+<p>A client declared with a reply callback costs one receive buffer more of
+executor arena RAM, to hold a request sent from a callback. That buffer is
+the image’s largest declared message (<code>DEFAULT_RX_BUF_SIZE</code>, 1024 bytes when
+no message bound is declared). A request type that can be larger is refused
+when the client is declared (<code>NodeDeclError::RequestTooLarge</code>).</p>
 <p>How long either kind of call waits is the client’s <code>timeout</code> in the
 <a href="#contract-format-reference">contract</a>:</p>
 <pre><code class="language-yaml">nodes:
@@ -33404,7 +33417,7 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_CLOCK_SOURCE</code></td><td style="text-align: right">computed — see <code>packages/platform/nros-platform/build.rs:128</code></td><td><code>packages/platform/nros-platform</code></td><td><strong>not-a-size</strong>: a choice: which wall-clock source(s) the image resolves at boot; nros-platform’s build script reads it only to refuse a source the port cannot resolve</td></tr>
 <tr><td><code>NROS_CLOCK_UPGRADE</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/src/clock_selection.rs:130</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: a choice: whether an earlier listed wall-clock source may take over after boot; the posix and freertos ports’ builds read it for their resolution policy</td></tr>
 <tr><td><code>NROS_EXECUTOR_ACTION_CLIENTS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:886</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>executor</strong>: action-client entries the executor arena is sized for</td></tr>
-<tr><td><code>NROS_EXECUTOR_ARENA_BYTES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:1263</code></td><td><code>packages/core/nros-node</code></td><td><strong>executor</strong>: the executor arena itself; the backing is <code>EXECUTOR_BACKING</code> (Rust) or the entry’s <code>__nros_executor_storage</code> / sched_task table (C/C++)</td></tr>
+<tr><td><code>NROS_EXECUTOR_ARENA_BYTES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:1271</code></td><td><code>packages/core/nros-node</code></td><td><strong>executor</strong>: the executor arena itself; the backing is <code>EXECUTOR_BACKING</code> (Rust) or the entry’s <code>__nros_executor_storage</code> / sched_task table (C/C++)</td></tr>
 <tr><td><code>NROS_EXECUTOR_BACKING_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:964</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>executor</strong>: STATES the boot executor’s backing size in words; <code>EXECUTOR_BACKING</code> is exactly 8x this</td></tr>
 <tr><td><code>NROS_EXECUTOR_BACKING_SECTION</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1031</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: placement only: the linker section the executor backing reservation goes in, which moves no byte</td></tr>
 <tr><td><code>NROS_EXECUTOR_EXTRA_SESSIONS</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:705</code></td><td><code>packages/core/nros-node</code></td><td><strong>executor</strong>: extra-session slots (a session plus its id, 696 B each on thumbv7em with zenoh) carved from the executor backing, at most one per node: backend_count - 1 from the sizing descriptor, else one per node</td></tr>
@@ -33911,7 +33924,7 @@ a machine (<code>nros setup</code>, prebuilt-vs-source rules)</li>
 <tr><td>Test-matrix platform</td><td>—</td></tr>
 <tr><td>Runs on</td><td><code>qemu:mps3-an536</code> (twin)</td></tr>
 <tr><td>Cadence</td><td>—</td></tr>
-<tr><td>Breadth</td><td>inherited from FreertosMps2 — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff in C++, C, Rust, Mixed over cyclonedds, zenoh</td></tr>
+<tr><td>Breadth</td><td>inherited from FreertosMps2 — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff, AsyncServiceClient in C++, C, Rust, Mixed over cyclonedds, zenoh</td></tr>
 <tr><td>Book</td><td>—</td></tr>
 <tr><td>Book probe tracks</td><td>—</td></tr>
 </tbody>
@@ -33931,7 +33944,7 @@ a machine (<code>nros setup</code>, prebuilt-vs-source rules)</li>
 <tr><td>Test-matrix platform</td><td>FreertosMps2</td></tr>
 <tr><td>Runs on</td><td><code>qemu:mps2-an385</code></td></tr>
 <tr><td>Cadence</td><td>daily</td></tr>
-<tr><td>Breadth</td><td>witness — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff in C++, C, Rust, Mixed over cyclonedds, zenoh</td></tr>
+<tr><td>Breadth</td><td>witness — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff, AsyncServiceClient in C++, C, Rust, Mixed over cyclonedds, zenoh</td></tr>
 <tr><td>Book</td><td>Run: <a href="#run-it-in-qemu-1">mps2 an385 freertos</a></td></tr>
 <tr><td>Book probe tracks</td><td><code>first-project</code>, <code>tutorial-2</code>, <code>tutorial-3</code>, <code>tutorial-4</code>, <code>tutorial-5</code>, <code>tutorial-6</code>, <code>tutorial-7</code>, <code>tutorial-8</code>, <code>tutorial-9</code>, <code>tutorial-10</code>, <code>tutorial-c</code> (weekly), <code>tutorial-cpp</code> (weekly), <code>lab-qos</code> (weekly), <code>lab-qos-c</code> (weekly), <code>lab-qos-cpp</code> (weekly), <code>lab-tiers</code> (weekly), <code>lab-tiers-c</code> (weekly), <code>lab-tiers-cpp</code> (weekly), <code>freertos</code> (weekly), <code>freertos-c</code> (weekly), <code>freertos-cpp</code> (weekly), <code>platform-freertos</code>, <code>own-library</code>, <code>lab-lifecycle</code> (weekly), <code>lab-lifecycle-c</code> (weekly), <code>lab-lifecycle-cpp</code> (weekly)</td></tr>
 </tbody>
@@ -33951,7 +33964,7 @@ a machine (<code>nros setup</code>, prebuilt-vs-source rules)</li>
 <tr><td>Test-matrix platform</td><td>—</td></tr>
 <tr><td>Runs on</td><td><code>s32z270</code> (target)</td></tr>
 <tr><td>Cadence</td><td>—</td></tr>
-<tr><td>Breadth</td><td>inherited from FreertosMps2 — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff in C++, C, Rust, Mixed over cyclonedds, zenoh</td></tr>
+<tr><td>Breadth</td><td>inherited from FreertosMps2 — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff, AsyncServiceClient in C++, C, Rust, Mixed over cyclonedds, zenoh</td></tr>
 <tr><td>Book</td><td>—</td></tr>
 <tr><td>Book probe tracks</td><td>—</td></tr>
 </tbody>
@@ -33972,7 +33985,7 @@ a machine (<code>nros setup</code>, prebuilt-vs-source rules)</li>
 <tr><td>Test-matrix platform</td><td>—</td></tr>
 <tr><td>Runs on</td><td><code>s32z270</code> (target)</td></tr>
 <tr><td>Cadence</td><td>—</td></tr>
-<tr><td>Breadth</td><td>inherited from FreertosMps2 — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff in C++, C, Rust, Mixed over cyclonedds, zenoh</td></tr>
+<tr><td>Breadth</td><td>inherited from FreertosMps2 — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff, AsyncServiceClient in C++, C, Rust, Mixed over cyclonedds, zenoh</td></tr>
 <tr><td>Book</td><td>—</td></tr>
 <tr><td>Book probe tracks</td><td>—</td></tr>
 </tbody>
@@ -34034,7 +34047,7 @@ a machine (<code>nros setup</code>, prebuilt-vs-source rules)</li>
 <tr><td>Test-matrix platform</td><td>FreertosPosix</td></tr>
 <tr><td>Runs on</td><td>host executable</td></tr>
 <tr><td>Cadence</td><td>daily</td></tr>
-<tr><td>Breadth</td><td>inherited from FreertosMps2 — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff in C++, C, Rust, Mixed over cyclonedds, zenoh. Board-specific: Runtime: EntryPubsub, RealtimeSchedTasks in C, C++, Rust over cyclonedds, zenoh; build-only: Port</td></tr>
+<tr><td>Breadth</td><td>inherited from FreertosMps2 — Runtime: Pubsub, Lifecycle, Port, PortSmoke, PortMonitor, PortWorkspace, Service, Action, Logging, EntryPubsub, RealtimeSchedTasks, PassTailHandoff, AsyncServiceClient in C++, C, Rust, Mixed over cyclonedds, zenoh. Board-specific: Runtime: EntryPubsub, RealtimeSchedTasks in C, C++, Rust over cyclonedds, zenoh; build-only: Port</td></tr>
 <tr><td>Book</td><td>Run: <a href="#run-it-on-this-machine-3">freertos posix</a></td></tr>
 <tr><td>Book probe tracks</td><td><code>freertos-posix</code> (weekly), <code>freertos-posix-rust</code> (weekly), <code>freertos-posix-cpp</code> (weekly), <code>freertos-posix-zenoh-rust</code> (weekly), <code>freertos-posix-zenoh</code> (weekly), <code>freertos-posix-zenoh-cpp</code> (weekly), <code>platform-freertos-posix</code></td></tr>
 </tbody>
