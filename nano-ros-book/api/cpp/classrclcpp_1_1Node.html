@@ -1884,7 +1884,7 @@ template&lt;typename M&gt; </div>
       </table>
 </div><div class="memdoc">
 <p>Create a publisher with rclcpp-style named options.</p>
-<p><span class="tt">options</span> sits alongside <span class="tt">qos</span> (rclcpp convention). <span class="tt">PublisherOptions</span> is currently a reserved/empty struct, so this overload is observably identical to the <span class="tt">qos</span>-only form — it exists for API symmetry and as the seam for future intra-process / loaned-message knobs.</p>
+<p><span class="tt">options</span> sits alongside <span class="tt">qos</span> (rclcpp convention). <span class="tt">PublisherOptions</span> carries the publisher's E2E Data ID; with the defaults this overload is identical to the <span class="tt">qos</span>-only form.</p>
 <dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
     <tr><td class="paramname">M</td><td>Message type (must define TYPE_NAME and TYPE_HASH). </td></tr>

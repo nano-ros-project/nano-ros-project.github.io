@@ -97,7 +97,7 @@ $(function(){initNavTree('structrcl__subscription__options__t.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
-<tr class="memitem:af05b5453cf7e294e4147da94bdd21b65" id="r_af05b5453cf7e294e4147da94bdd21b65"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af05b5453cf7e294e4147da94bdd21b65">_reserved</a> [2]</td></tr>
+<tr class="memitem:aba41d377069b8d9b87a35ce6daca39ce" id="r_aba41d377069b8d9b87a35ce6daca39ce"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba41d377069b8d9b87a35ce6daca39ce">data_id</a></td></tr>
 <tr class="memitem:a48f3e89205fd24845a3b015837979c6d" id="r_a48f3e89205fd24845a3b015837979c6d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48f3e89205fd24845a3b015837979c6d">max_latency_ms</a></td></tr>
 <tr class="memitem:a037971c64d2c5581b84ad92ce3aa5551" id="r_a037971c64d2c5581b84ad92ce3aa5551"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a037971c64d2c5581b84ad92ce3aa5551">message_info</a></td></tr>
 <tr class="memitem:a755fe794e8ec31396c733c656a60101a" id="r_a755fe794e8ec31396c733c656a60101a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="nros__generated_8h.html#ab5c3b6b1c0f18902115bbf3239699e0b">rclc_sched_context_id_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a755fe794e8ec31396c733c656a60101a">sched_context</a></td></tr>
@@ -106,18 +106,18 @@ Data Fields</h2></td></tr>
 <div class="textblock"><p>rclc-style named subscription options.</p>
 <p>Sits ALONGSIDE the QoS profile (rclc convention): QoS is passed separately, this struct carries the non-QoS subscription-creation axes. The struct holds only plain scalar fields — no pointers — so it is safe to stack-allocate, memcpy, and pass across the FFI. Zero-init (all fields 0) selects the default behaviour, identical to <span class="tt"><a class="el" href="nros__generated_8h.html#a56dd75d2376f31f478326f876014a760">rclc_subscription_init_with_qos</a></span>. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
-<a id="af05b5453cf7e294e4147da94bdd21b65" name="af05b5453cf7e294e4147da94bdd21b65"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af05b5453cf7e294e4147da94bdd21b65">&#9670;&#160;</a></span>_reserved</h2>
+<a id="aba41d377069b8d9b87a35ce6daca39ce" name="aba41d377069b8d9b87a35ce6daca39ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba41d377069b8d9b87a35ce6daca39ce">&#9670;&#160;</a></span>data_id</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint8_t rcl_subscription_options_t::_reserved[2]</td>
+          <td class="memname">uint16_t rcl_subscription_options_t::data_id</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Reserved for future use; must be zero. </p>
+<p>The E2E Data ID a validated subscription (<span class="tt"><a class="el" href="nros__generated_8h.html#aec2734672f1c0f404442de847a9c7a3b">rclc_executor_add_subscription_raw_validated</a></span>) expects its publishers to state: each frame's CRC is checked against it, so a frame from a publisher stating another Data ID reports <span class="tt">crc_valid</span> <span class="tt">0</span> (invalid). <span class="tt">0</span> is also the Data ID of a publisher that states none, so two such ends match and the check gives no protection against a frame from the wrong source. A plain subscription ignores it. In the bytes that were reserved, so no field moves. </p>
 
 </div>
 </div>

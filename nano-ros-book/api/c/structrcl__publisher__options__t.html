@@ -97,25 +97,41 @@ $(function(){initNavTree('structrcl__publisher__options__t.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
-<tr class="memitem:ad81ee00c9f4e069c530c3fcfd9948417" id="r_ad81ee00c9f4e069c530c3fcfd9948417"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad81ee00c9f4e069c530c3fcfd9948417">_reserved</a> [4]</td></tr>
+<tr class="memitem:a10c36ce68612a39eec8cc1b064eda40a" id="r_a10c36ce68612a39eec8cc1b064eda40a"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10c36ce68612a39eec8cc1b064eda40a">_reserved</a> [2]</td></tr>
+<tr class="memitem:a63267cea8e63250a080e3dd60d3b24ec" id="r_a63267cea8e63250a080e3dd60d3b24ec"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63267cea8e63250a080e3dd60d3b24ec">data_id</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>rclc-style named publisher options.</p>
 <p>Sits ALONGSIDE the QoS profile (rclc convention): QoS is passed separately, this struct carries the non-QoS publisher-creation axes. Publishers are not executor handles and therefore have no scheduling-context binding — this struct is intentionally thin and exists for rclc symmetry with <span class="tt"><a class="el" href="structrcl__subscription__options__t.html">rcl_subscription_options_t</a></span> plus forward ABI headroom.</p>
 <p>The struct contains only plain scalar fields — no pointers — so it is safe to stack-allocate, memcpy, and pass across the FFI. Zero-init (all fields 0) selects the default behaviour, identical to <span class="tt"><a class="el" href="nros__generated_8h.html#a31137fe5de76a3afc3d98d22904c7c05">rclc_publisher_init_with_qos</a></span>. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
-<a id="ad81ee00c9f4e069c530c3fcfd9948417" name="ad81ee00c9f4e069c530c3fcfd9948417"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad81ee00c9f4e069c530c3fcfd9948417">&#9670;&#160;</a></span>_reserved</h2>
+<a id="a10c36ce68612a39eec8cc1b064eda40a" name="a10c36ce68612a39eec8cc1b064eda40a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10c36ce68612a39eec8cc1b064eda40a">&#9670;&#160;</a></span>_reserved</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint8_t rcl_publisher_options_t::_reserved[4]</td>
+          <td class="memname">uint8_t rcl_publisher_options_t::_reserved[2]</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Reserved for future use; must be zero. Pads the struct to a non-empty layout and reserves room for later publisher-only axes (e.g. a future loan-pool hint) without an ABI break. </p>
+<p>Reserved for future use; must be zero. Reserves room for later publisher-only axes (e.g. a future loan-pool hint) without an ABI break. </p>
+
+</div>
+</div>
+<a id="a63267cea8e63250a080e3dd60d3b24ec" name="a63267cea8e63250a080e3dd60d3b24ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63267cea8e63250a080e3dd60d3b24ec">&#9670;&#160;</a></span>data_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t rcl_publisher_options_t::data_id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The E2E Data ID this publisher states (with the <span class="tt">safety-e2e</span> capability): each frame's CRC is seeded with it, so a validated subscription stating another Data ID reports the frame invalid. <span class="tt">0</span> is also the Data ID of a subscription that states none, so two such ends match and the check gives no protection against a frame from the wrong source. In the bytes that were reserved, so the size is unchanged. </p>
 
 </div>
 </div>

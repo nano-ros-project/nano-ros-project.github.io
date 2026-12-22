@@ -38,7 +38,8 @@ var NAVTREEINDEX4 =
 "structrcl__node__t.html#aade70c81a63ac8eff440db674e1a6481":[11,0,19,1],
 "structrcl__node__t.html#add296d236592e08190f4ce2caf66831f":[11,0,19,7],
 "structrcl__publisher__options__t.html":[11,0,20],
-"structrcl__publisher__options__t.html#ad81ee00c9f4e069c530c3fcfd9948417":[11,0,20,0],
+"structrcl__publisher__options__t.html#a10c36ce68612a39eec8cc1b064eda40a":[11,0,20,0],
+"structrcl__publisher__options__t.html#a63267cea8e63250a080e3dd60d3b24ec":[11,0,20,1],
 "structrcl__publisher__t.html":[11,0,21],
 "structrcl__publisher__t.html#a0e7df65812b607c7ed38f075a96290e1":[11,0,21,8],
 "structrcl__publisher__t.html#a2e632fabd2a6dbc30a746f25bf8c0208":[11,0,21,7],
@@ -72,7 +73,7 @@ var NAVTREEINDEX4 =
 "structrcl__subscription__options__t.html#a037971c64d2c5581b84ad92ce3aa5551":[11,0,24,2],
 "structrcl__subscription__options__t.html#a48f3e89205fd24845a3b015837979c6d":[11,0,24,1],
 "structrcl__subscription__options__t.html#a755fe794e8ec31396c733c656a60101a":[11,0,24,3],
-"structrcl__subscription__options__t.html#af05b5453cf7e294e4147da94bdd21b65":[11,0,24,0],
+"structrcl__subscription__options__t.html#aba41d377069b8d9b87a35ce6daca39ce":[11,0,24,0],
 "structrcl__subscription__t.html":[11,0,25],
 "structrcl__subscription__t.html#a073dc8b735da11aea2074b4b7819d18c":[11,0,25,7],
 "structrcl__subscription__t.html#a0a2fa2383ea82a02ed1aa2b1590d6d81":[11,0,25,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "structrclc__polling__action__server__t.html#af199ee94ab7d78356feaa6ff1f411351":[11,0,50,0],
 "structrclc__polling__action__server__t.html#afc833ff2f92017f3236a3e72e700aae2":[11,0,50,1],
 "structrclc__polling__client__t.html":[11,0,51],
-"structrclc__polling__client__t.html#a29a44b34914856122649432dd5688343":[11,0,51,1],
-"structrclc__polling__client__t.html#a92fd3e5225af58a1cd7afbff9c042dbe":[11,0,51,0]
+"structrclc__polling__client__t.html#a29a44b34914856122649432dd5688343":[11,0,51,1]
 };
