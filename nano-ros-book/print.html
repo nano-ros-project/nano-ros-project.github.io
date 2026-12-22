@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c17f000b.js";
+            window.path_to_searchindex_js = "searchindex-ea2067fa.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-562a5f9d.js"></script>
+        <script src="toc-b439c3d5.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -20133,8 +20133,8 @@ the log names the sizes.</p>
 Humble’s version, from the store (<code>nros setup --source message-filters</code>).
 A <code>Subscriber</code> delivers heap copies, queued until paired or dropped; a burst
 larger than a topic’s receive ring loses its tail whatever the <code>queue_size</code>,
-so raise that ring. On an RTOS or bare-metal image
-<code>find_package(message_filters)</code> is refused for now.</p>
+so raise that ring. On an RTOS or bare-metal image, see
+<a href="#synchronize-topics-on-a-board">Synchronize topics on a board</a>.</p>
 </li>
 <li>
 <p><strong>Out of scope:</strong> <code>tf2</code>, <code>image_transport</code>, <code>pluginlib</code>, <code>class_loader</code> and
@@ -20172,6 +20172,89 @@ the CMake spellings for message bindings.</li>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0018-cpp-api-design.md">RFC-0018: C++ API design</a></li>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0033-message-field-capacity-config.md">RFC-0033: message field capacity</a></li>
 </ul>
+<style>
+.nros-level-badge { display: inline-block; margin: 0 0 1em; padding: 0.15em 0.7em;
+  border: 1px solid var(--table-border-color); border-radius: 999px;
+  background: var(--table-alternate-bg); color: var(--fg); font-size: 0.85em; }
+.nros-level-badge .nros-level-type { color: var(--links); font-weight: 600; }
+</style>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="synchronize-topics-on-a-board"><a class="header" href="#synchronize-topics-on-a-board">Synchronize topics on a board</a></h1>
+<div class="nros-level-badge" data-type="how-to" data-level="3"><span class="nros-level-type">How-to</span> · <span class="nros-level-name">Level 3: Production and tuning</span></div>
+
+<p><strong>Needs first:</strong> <a href="#port-a-c-node">Port a C++ node</a></p>
+<p>Use this page when a node you are porting pairs messages from several topics
+with <code>message_filters</code> (a <code>Subscriber</code> per topic and a <code>Synchronizer</code>), and the
+image runs on an RTOS or bare-metal board.</p>
+<p>On a Linux image <code>message_filters</code> is ROS 2 Humble’s own, unchanged. On a board
+it is nano-ros’s version of the same API: <code>Subscriber</code>, <code>PassThrough</code>,
+<code>Synchronizer</code> with <code>sync_policies::ApproximateTime</code> or <code>ExactTime</code>,
+<code>TimeSynchronizer</code>, <code>registerCallback</code> and <code>Connection</code>, at upstream’s include
+paths. It pairs exactly the messages upstream pairs. What differs is where the
+queued messages live: each synchronizer copies every message it receives into
+a fixed block inside the synchronizer object, sized when the image is built.</p>
+<h2 id="state-the-queue-size"><a class="header" href="#state-the-queue-size">State the queue size</a></h2>
+<p>The block is sized from the largest <code>queue_size</code> the image gives a
+synchronizer, which you state before <code>find_package</code>:</p>
+<pre><code class="language-cmake">set(NROS_MESSAGE_FILTERS_QUEUE_SIZE 10)   # the largest queue_size you pass
+find_package(message_filters REQUIRED)
+</code></pre>
+<p>An image that states none stops at configure time, saying so. A synchronizer
+constructed with a larger <code>queue_size</code> (or with <code>ExactTime</code>’s <code>0</code>, which
+upstream reads as unbounded) logs one error naming its input types and both
+numbers, and pairs nothing.</p>
+<h2 id="change-the-callbacks-to-take-references"><a class="header" href="#change-the-callbacks-to-take-references">Change the callbacks to take references</a></h2>
+<p>A board callback takes each message as <code>const M&amp;</code>, as a board subscription
+callback does:</p>
+<pre><code class="language-cpp">// On Linux, as written for ROS 2:
+void on_pair(const Image::ConstSharedPtr&amp; image, const PointCloud2::ConstSharedPtr&amp; cloud);
+// On a board:
+void on_pair(const Image&amp; image, const PointCloud2&amp; cloud);
+</code></pre>
+<p>Inside, <code>image-&gt;header</code> becomes <code>image.header</code>. A callback that asks for
+<code>ConstSharedPtr</code>s does not compile on a board, and the error says why: no
+message is on the heap to share. The reference is valid during the callback
+only; copy what you need to keep.</p>
+<p>A filter or synchronizer holds up to four callbacks.</p>
+<h2 id="hold-the-synchronizer-where-its-block-fits"><a class="header" href="#hold-the-synchronizer-where-its-block-fits">Hold the synchronizer where its block fits</a></h2>
+<p>The block is <code>(NROS_MESSAGE_FILTERS_QUEUE_SIZE + 1) × (sizeof(M0) + sizeof(M1) + …)</code>
+bytes: the queue for each input, plus the message being delivered. It is part
+of the synchronizer object, so the object is as large as its block. Hold it as
+a member of the node, or create it once at setup with <code>make_shared</code>, as
+Autoware’s nodes do. Never make a synchronizer a local variable: that puts the
+whole block on a task stack.</p>
+<p>A nano-ros message keeps its strings and sequences inline, up to the bounds its
+package states, so <code>sizeof</code> is the most a message can take. Read the block’s
+size from the compiler:</p>
+<pre><code class="language-cpp">using Sync = message_filters::Synchronizer&lt;
+    message_filters::sync_policies::ApproximateTime&lt;Image, PointCloud2&gt;&gt;;
+static_assert(Sync::kBlockBytes &lt; 16 * 1024 * 1024, "camera + lidar block");
+</code></pre>
+<p>A memory report built from the image’s symbols does not see the block when
+the synchronizer is a member of a heap-allocated node, so count it yourself. At
+<code>queue_size</code> 10, a synchronizer over a 640×480 mono camera and a 16-beam
+lidar is about 8.5 MB; one over two <code>nav_msgs/Odometry</code> inputs is about 18 KB.
+The sensor types decide whether a synchronizer fits a board.</p>
+<p>To make an oversized block a build error rather than a link-time or boot-time
+surprise, cap it:</p>
+<pre><code class="language-cmake">set(NROS_MESSAGE_FILTERS_MAX_BLOCK_BYTES 1048576)
+</code></pre>
+<p>A synchronizer whose block is larger fails to compile; the error names
+<code>BlockCap&lt;needed, cap&gt;</code> with both numbers.</p>
+<h2 id="what-a-board-refuses"><a class="header" href="#what-a-board-refuses">What a board refuses</a></h2>
+<ul>
+<li>An input type with an unbounded string or sequence: it has no size to hold,
+so the synchronizer does not compile. State the type’s bounds.</li>
+<li>A <code>queue_size</code> above <code>NROS_MESSAGE_FILTERS_QUEUE_SIZE</code>, or <code>0</code>: logged at
+setup, and the synchronizer pairs nothing.</li>
+<li><code>Cache</code>, <code>Chain</code>, <code>TimeSequencer</code>, the <code>LatestTime</code> policy and
+<code>MessageEvent</code> callbacks: not provided.</li>
+</ul>
+<h2 id="what-still-limits-pairing"><a class="header" href="#what-still-limits-pairing">What still limits pairing</a></h2>
+<p>A synchronizer can only pair what a topic’s receive ring delivered between two
+spins. A burst larger than the ring loses its tail whatever the <code>queue_size</code>;
+raise the ring for such a topic. Deliver all of a synchronizer’s inputs from
+one executor: unlike upstream’s, a board synchronizer takes no lock.</p>
 <style>
 .nros-level-badge { display: inline-block; margin: 0 0 1em; padding: 0.15em 0.7em;
   border: 1px solid var(--table-border-color); border-radius: 999px;
