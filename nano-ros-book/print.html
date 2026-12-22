@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-cbd86f46.js";
+            window.path_to_searchindex_js = "searchindex-7db48d32.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-562a5f9d.js"></script>
@@ -20115,6 +20115,18 @@ use: <code>osqp_setup</code> allocates the solver’s workspace on the heap and
 (<code>settings-&gt;polish = 1</code>, which autoware_osqp_interface defaults to), every
 solve allocates and frees again. On an RTOS or bare-metal image
 <code>find_package(osqp)</code> is refused for now.</p>
+</li>
+<li>
+<p><strong>message_filters</strong> (<code>&lt;depend&gt;message_filters&lt;/depend&gt;</code>,
+<code>message_filters::Subscriber</code>, <code>Synchronizer</code> with <code>ApproximateTime</code> or
+<code>ExactTime</code>, <code>TimeSynchronizer</code>) works unchanged on Linux images: ROS 2
+Humble’s version, from the store (<code>nros setup --source message-filters</code>).
+Each message a <code>Subscriber</code> delivers is a heap copy, which a synchronizer
+queues until it pairs or drops it. A synchronizer can only pair what a topic’s
+receive ring delivered between two spins, so a burst larger than the ring
+loses its tail whatever the <code>queue_size</code>; raise the ring for such a topic. On
+an RTOS or bare-metal image <code>find_package(message_filters)</code> is refused for
+now.</p>
 </li>
 <li>
 <p><strong>Out of scope:</strong> <code>tf2</code>, <code>image_transport</code>, <code>pluginlib</code>, <code>class_loader</code> and

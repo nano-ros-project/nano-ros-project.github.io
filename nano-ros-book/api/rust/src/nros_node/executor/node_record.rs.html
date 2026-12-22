@@ -242,442 +242,505 @@
 <a href=#242 id=242 data-nosnippet>242</a>        <span class="self">self
 <a href=#243 id=243 data-nosnippet>243</a>    </span>}
 <a href=#244 id=244 data-nosnippet>244</a>
-<a href=#245 id=245 data-nosnippet>245</a>    <span class="doccomment">/// Override the domain id for this Node's session.
-<a href=#246 id=246 data-nosnippet>246</a>    </span><span class="kw">pub fn </span>domain_id(<span class="kw-2">mut </span><span class="self">self</span>, domain_id: u32) -&gt; <span class="self">Self </span>{
-<a href=#247 id=247 data-nosnippet>247</a>        <span class="self">self</span>.domain_id = <span class="prelude-val">Some</span>(domain_id);
-<a href=#248 id=248 data-nosnippet>248</a>        <span class="self">self
-<a href=#249 id=249 data-nosnippet>249</a>    </span>}
-<a href=#250 id=250 data-nosnippet>250</a>
-<a href=#251 id=251 data-nosnippet>251</a>    <span class="doccomment">/// Bind this Node to an explicit session slot (index into
-<a href=#252 id=252 data-nosnippet>252</a>    /// the sessions opened by [`Executor::open_multi`](crate::executor::Executor::open_multi): `0` = primary,
-<a href=#253 id=253 data-nosnippet>253</a>    /// `N` = `extra_sessions[N-1]`). Bypasses the rmw-based session resolution
-<a href=#254 id=254 data-nosnippet>254</a>    /// — the caller (generated multi-domain wiring) already knows the slot.
-<a href=#255 id=255 data-nosnippet>255</a>    </span><span class="kw">pub fn </span>session_idx(<span class="kw-2">mut </span><span class="self">self</span>, idx: u8) -&gt; <span class="self">Self </span>{
-<a href=#256 id=256 data-nosnippet>256</a>        <span class="self">self</span>.session_idx = <span class="prelude-val">Some</span>(idx);
-<a href=#257 id=257 data-nosnippet>257</a>        <span class="self">self
-<a href=#258 id=258 data-nosnippet>258</a>    </span>}
-<a href=#259 id=259 data-nosnippet>259</a>
-<a href=#260 id=260 data-nosnippet>260</a>    <span class="doccomment">/// Namespace for handles created via this Node. Empty = "/".
-<a href=#261 id=261 data-nosnippet>261</a>    </span><span class="kw">pub fn </span>namespace(<span class="kw-2">mut </span><span class="self">self</span>, namespace: <span class="kw-2">&amp;</span><span class="lifetime">'cfg </span>str) -&gt; <span class="self">Self </span>{
-<a href=#262 id=262 data-nosnippet>262</a>        <span class="self">self</span>.namespace = <span class="prelude-val">Some</span>(namespace);
-<a href=#263 id=263 data-nosnippet>263</a>        <span class="self">self
-<a href=#264 id=264 data-nosnippet>264</a>    </span>}
-<a href=#265 id=265 data-nosnippet>265</a>
-<a href=#266 id=266 data-nosnippet>266</a>    <span class="doccomment">/// Default [`SchedContext`](super::sched_context::SchedContext) for
-<a href=#267 id=267 data-nosnippet>267</a>    /// handles registered via this Node.
-<a href=#268 id=268 data-nosnippet>268</a>    /// handles inherit this unless they pass their own SchedContext
-<a href=#269 id=269 data-nosnippet>269</a>    /// at registration time.
-<a href=#270 id=270 data-nosnippet>270</a>    </span><span class="kw">pub fn </span>sched(<span class="kw-2">mut </span><span class="self">self</span>, sched: SchedContextId) -&gt; <span class="self">Self </span>{
-<a href=#271 id=271 data-nosnippet>271</a>        <span class="self">self</span>.sched = <span class="prelude-val">Some</span>(sched);
-<a href=#272 id=272 data-nosnippet>272</a>        <span class="self">self
-<a href=#273 id=273 data-nosnippet>273</a>    </span>}
-<a href=#274 id=274 data-nosnippet>274</a>
-<a href=#275 id=275 data-nosnippet>275</a>    <span class="doccomment">/// Phase 104.C.3 — pick a session slot for the Node being
-<a href=#276 id=276 data-nosnippet>276</a>    /// built. Returns `0` for the primary session (no rmw override
-<a href=#277 id=277 data-nosnippet>277</a>    /// or rmw matches existing) and `N &gt;= 1` for an extra session
-<a href=#278 id=278 data-nosnippet>278</a>    /// just opened via `CffiRmw::open_with_rmw`.
-<a href=#279 id=279 data-nosnippet>279</a>    </span><span class="attr">#[cfg(feature = <span class="string">"rmw-cffi"</span>)]
-<a href=#280 id=280 data-nosnippet>280</a>    </span><span class="kw">fn </span>resolve_session_slot(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;u8, NodeError&gt; {
-<a href=#281 id=281 data-nosnippet>281</a>        <span class="kw">let </span><span class="prelude-val">Some</span>(rmw) = <span class="self">self</span>.rmw_name <span class="kw">else </span>{
-<a href=#282 id=282 data-nosnippet>282</a>            <span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="number">0</span>);
-<a href=#283 id=283 data-nosnippet>283</a>        };
-<a href=#284 id=284 data-nosnippet>284</a>
-<a href=#285 id=285 data-nosnippet>285</a>        <span class="comment">// Phase 156 — check primary FIRST. Executor::open* records
-<a href=#286 id=286 data-nosnippet>286</a>        // the primary's rmw name + locator (`primary_identity`) so we can detect
-<a href=#287 id=287 data-nosnippet>287</a>        // when a `.rmw(name)` matches the primary session and
-<a href=#288 id=288 data-nosnippet>288</a>        // return slot 0 instead of opening a SECOND backend
-<a href=#289 id=289 data-nosnippet>289</a>        // session against the same singleton (which zenoh-pico's
-<a href=#290 id=290 data-nosnippet>290</a>        // global g_session forbids). Locator-None means "inherit
-<a href=#291 id=291 data-nosnippet>291</a>        // primary"; locator-Some must match primary's exactly.
-<a href=#292 id=292 data-nosnippet>292</a>        // An empty rmw name → constructed via
-<a href=#293 id=293 data-nosnippet>293</a>        // `from_session(_ptr)` without `open*` recording — fall
-<a href=#294 id=294 data-nosnippet>294</a>        // through to extras cache + new-session path.
-<a href=#295 id=295 data-nosnippet>295</a>        </span><span class="kw">let </span>(primary_rmw, primary_locator) = <span class="kw-2">&amp;*</span><span class="self">self</span>.executor.primary_identity;
-<a href=#296 id=296 data-nosnippet>296</a>        <span class="kw">if </span>!primary_rmw.is_empty() &amp;&amp; primary_rmw.as_str() == rmw {
-<a href=#297 id=297 data-nosnippet>297</a>            <span class="kw">let </span>locator_matches = <span class="kw">match </span><span class="self">self</span>.locator {
-<a href=#298 id=298 data-nosnippet>298</a>                <span class="prelude-val">None </span>=&gt; <span class="bool-val">true</span>,
-<a href=#299 id=299 data-nosnippet>299</a>                <span class="prelude-val">Some</span>(loc) =&gt; primary_locator.as_str() == loc,
-<a href=#300 id=300 data-nosnippet>300</a>            };
-<a href=#301 id=301 data-nosnippet>301</a>            <span class="kw">if </span>locator_matches {
-<a href=#302 id=302 data-nosnippet>302</a>                <span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="number">0</span>);
-<a href=#303 id=303 data-nosnippet>303</a>            }
-<a href=#304 id=304 data-nosnippet>304</a>        }
-<a href=#305 id=305 data-nosnippet>305</a>
-<a href=#306 id=306 data-nosnippet>306</a>        <span class="comment">// Reuse an extra session if one already opened against the
-<a href=#307 id=307 data-nosnippet>307</a>        // same rmw + locator. Slot 0 (primary) handled by the
-<a href=#308 id=308 data-nosnippet>308</a>        // primary-identity check above.
-<a href=#309 id=309 data-nosnippet>309</a>        // Issue 0436 — match the extras' RECORDED identity (rmw + locator). This
-<a href=#310 id=310 data-nosnippet>310</a>        // is what lets a Node bind to a session `open_multi` opened: previously the
-<a href=#311 id=311 data-nosnippet>311</a>        // only signal was a prior NodeRecord bound to that slot, so the FIRST node
-<a href=#312 id=312 data-nosnippet>312</a>        // naming a backend always missed and fell through to opening a SECOND
-<a href=#313 id=313 data-nosnippet>313</a>        // session against it (which fails — the backend's global state is a
-<a href=#314 id=314 data-nosnippet>314</a>        // process singleton).
-<a href=#315 id=315 data-nosnippet>315</a>        </span><span class="kw">for </span>(i, id) <span class="kw">in </span><span class="self">self</span>.executor.extra_session_ids.iter().enumerate() {
-<a href=#316 id=316 data-nosnippet>316</a>            <span class="kw">let </span>(sess_rmw, sess_loc) = id;
-<a href=#317 id=317 data-nosnippet>317</a>            <span class="kw">if </span>sess_rmw.as_str() == rmw {
-<a href=#318 id=318 data-nosnippet>318</a>                <span class="kw">let </span>locator_matches = <span class="kw">match </span><span class="self">self</span>.locator {
-<a href=#319 id=319 data-nosnippet>319</a>                    <span class="comment">// No locator requested → inherit whatever this session opened with.
-<a href=#320 id=320 data-nosnippet>320</a>                    </span><span class="prelude-val">None </span>=&gt; <span class="bool-val">true</span>,
-<a href=#321 id=321 data-nosnippet>321</a>                    <span class="prelude-val">Some</span>(loc) =&gt; sess_loc.as_str() == loc,
-<a href=#322 id=322 data-nosnippet>322</a>                };
-<a href=#323 id=323 data-nosnippet>323</a>                <span class="kw">if </span>locator_matches {
-<a href=#324 id=324 data-nosnippet>324</a>                    <span class="kw">return </span><span class="prelude-val">Ok</span>((i + <span class="number">1</span>) <span class="kw">as </span>u8);
-<a href=#325 id=325 data-nosnippet>325</a>                }
-<a href=#326 id=326 data-nosnippet>326</a>            }
-<a href=#327 id=327 data-nosnippet>327</a>        }
-<a href=#328 id=328 data-nosnippet>328</a>
-<a href=#329 id=329 data-nosnippet>329</a>        <span class="kw">for </span>(i, sess) <span class="kw">in </span><span class="self">self</span>.executor.extra_sessions.iter().enumerate() {
-<a href=#330 id=330 data-nosnippet>330</a>            <span class="kw">let _ </span>= sess;
-<a href=#331 id=331 data-nosnippet>331</a>            <span class="comment">// Phase 104.C.3 doesn't yet store rmw-name per session;
-<a href=#332 id=332 data-nosnippet>332</a>            // dedupe by NodeRecord's stored rmw_name + locator.
-<a href=#333 id=333 data-nosnippet>333</a>            </span><span class="kw">if let </span><span class="prelude-val">Some</span>(prev) = <span class="self">self</span>.executor.nodes.iter().find(|n| {
-<a href=#334 id=334 data-nosnippet>334</a>                n.session_idx <span class="kw">as </span>usize == i + <span class="number">1
-<a href=#335 id=335 data-nosnippet>335</a>                    </span>&amp;&amp; n.rmw_name.as_deref() == <span class="prelude-val">Some</span>(rmw)
-<a href=#336 id=336 data-nosnippet>336</a>                    &amp;&amp; n.locator.as_deref() == <span class="self">self</span>.locator
-<a href=#337 id=337 data-nosnippet>337</a>            }) {
-<a href=#338 id=338 data-nosnippet>338</a>                <span class="kw">let _ </span>= prev;
-<a href=#339 id=339 data-nosnippet>339</a>                <span class="kw">return </span><span class="prelude-val">Ok</span>((i + <span class="number">1</span>) <span class="kw">as </span>u8);
-<a href=#340 id=340 data-nosnippet>340</a>            }
-<a href=#341 id=341 data-nosnippet>341</a>        }
-<a href=#342 id=342 data-nosnippet>342</a>
-<a href=#343 id=343 data-nosnippet>343</a>        <span class="comment">// First Node naming this rmw → open a new session.
-<a href=#344 id=344 data-nosnippet>344</a>        </span><span class="kw">let </span>mode = nros_rmw::SessionMode::Client;
-<a href=#345 id=345 data-nosnippet>345</a>        <span class="kw">let </span>locator = <span class="self">self</span>.locator.unwrap_or(<span class="string">""</span>);
-<a href=#346 id=346 data-nosnippet>346</a>        <span class="kw">let </span>domain_id = <span class="self">self</span>.domain_id.unwrap_or(<span class="number">0</span>);
-<a href=#347 id=347 data-nosnippet>347</a>        <span class="kw">let </span>cfg = nros_rmw::RmwConfig {
-<a href=#348 id=348 data-nosnippet>348</a>            locator,
-<a href=#349 id=349 data-nosnippet>349</a>            mode,
-<a href=#350 id=350 data-nosnippet>350</a>            domain_id,
-<a href=#351 id=351 data-nosnippet>351</a>            node_name: <span class="self">self</span>.name,
-<a href=#352 id=352 data-nosnippet>352</a>            namespace: <span class="self">self</span>.namespace.unwrap_or(<span class="string">""</span>),
-<a href=#353 id=353 data-nosnippet>353</a>            properties: <span class="kw-2">&amp;</span>[],
-<a href=#354 id=354 data-nosnippet>354</a>        };
-<a href=#355 id=355 data-nosnippet>355</a>        <span class="kw">let </span>session = nros_rmw_cffi::CffiRmw::open_with_rmw(rmw, <span class="kw-2">&amp;</span>cfg)
-<a href=#356 id=356 data-nosnippet>356</a>            .map_err(<span class="kw">crate</span>::executor::types::NodeError::Transport)<span class="question-mark">?</span>;
-<a href=#357 id=357 data-nosnippet>357</a>        <span class="self">self</span>.executor
-<a href=#358 id=358 data-nosnippet>358</a>            .extra_sessions
-<a href=#359 id=359 data-nosnippet>359</a>            .push(session)
-<a href=#360 id=360 data-nosnippet>360</a>            .map_err(|<span class="kw">_</span>| NodeError::NodeTableFull)<span class="question-mark">?</span>;
-<a href=#361 id=361 data-nosnippet>361</a>        <span class="comment">// Issue 0436 — record identity here too, so the NEXT node naming this
-<a href=#362 id=362 data-nosnippet>362</a>        // backend reuses the session instead of opening another.
-<a href=#363 id=363 data-nosnippet>363</a>        </span>{
-<a href=#364 id=364 data-nosnippet>364</a>            <span class="kw">let </span><span class="kw-2">mut </span>rmw_s = heapless::String::&lt;<span class="number">32</span>&gt;::new();
-<a href=#365 id=365 data-nosnippet>365</a>            <span class="kw">let _ </span>= rmw_s.push_str(rmw);
-<a href=#366 id=366 data-nosnippet>366</a>            <span class="kw">let </span><span class="kw-2">mut </span>loc_s = heapless::String::&lt;<span class="number">128</span>&gt;::new();
-<a href=#367 id=367 data-nosnippet>367</a>            <span class="kw">let _ </span>= loc_s.push_str(locator);
-<a href=#368 id=368 data-nosnippet>368</a>            <span class="kw">let _ </span>= <span class="self">self</span>.executor.extra_session_ids.push((rmw_s, loc_s));
-<a href=#369 id=369 data-nosnippet>369</a>        }
-<a href=#370 id=370 data-nosnippet>370</a>        <span class="kw">let </span>idx = <span class="self">self</span>.executor.extra_sessions.len();
-<a href=#371 id=371 data-nosnippet>371</a>        <span class="kw">if </span>idx &gt; u8::MAX <span class="kw">as </span>usize {
-<a href=#372 id=372 data-nosnippet>372</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NodeTableFull);
-<a href=#373 id=373 data-nosnippet>373</a>        }
-<a href=#374 id=374 data-nosnippet>374</a>        <span class="comment">// Phase 104.C.6.b — install the shared wake flag on the
-<a href=#375 id=375 data-nosnippet>375</a>        // freshly opened extra session so its backend notifications
-<a href=#376 id=376 data-nosnippet>376</a>        // can short-circuit `spin_once`.
-<a href=#377 id=377 data-nosnippet>377</a>        //
-<a href=#378 id=378 data-nosnippet>378</a>        // BOTH flavours, mirroring the construction path in
-<a href=#379 id=379 data-nosnippet>379</a>        // `Executor::open_in`. Until now only the `std` arm was here, so a
-<a href=#380 id=380 data-nosnippet>380</a>        // no_std build opening an extra session through THIS path (the
-<a href=#381 id=381 data-nosnippet>381</a>        // dynamic one — a node naming a second RMW) never installed the
-<a href=#382 id=382 data-nosnippet>382</a>        // wake callback: arrivals on that session could not short-circuit
-<a href=#383 id=383 data-nosnippet>383</a>        // `spin_once`, and its traffic waited up to the full spin timeout
-<a href=#384 id=384 data-nosnippet>384</a>        // instead of waking on arrival. Silent, latency-only, and no_std-only.
-<a href=#385 id=385 data-nosnippet>385</a>        // The installer already existed; it simply was not called here.
-<a href=#386 id=386 data-nosnippet>386</a>        //
-<a href=#387 id=387 data-nosnippet>387</a>        // phase-359 W10 — one call. These were two arms naming two functions,
-<a href=#388 id=388 data-nosnippet>388</a>        // `install_wake_signal_on_extra` and its `_alloc` mirror; the mirror is
-<a href=#389 id=389 data-nosnippet>389</a>        // gone, so what was left was the same call written twice under
-<a href=#390 id=390 data-nosnippet>390</a>        // complementary gates.
-<a href=#391 id=391 data-nosnippet>391</a>        </span><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, feature = <span class="string">"rmw-cffi"</span>))]
-<a href=#392 id=392 data-nosnippet>392</a>        </span><span class="self">self</span>.executor.install_wake_signal_on_extra(idx - <span class="number">1</span>);
-<a href=#393 id=393 data-nosnippet>393</a>        <span class="prelude-val">Ok</span>(idx <span class="kw">as </span>u8)
-<a href=#394 id=394 data-nosnippet>394</a>    }
-<a href=#395 id=395 data-nosnippet>395</a>
-<a href=#396 id=396 data-nosnippet>396</a>    <span class="attr">#[cfg(not(feature = <span class="string">"rmw-cffi"</span>))]
-<a href=#397 id=397 data-nosnippet>397</a>    </span><span class="kw">fn </span>resolve_session_slot(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;u8, NodeError&gt; {
-<a href=#398 id=398 data-nosnippet>398</a>        <span class="comment">// Without `rmw-cffi`, only the primary session exists. An
-<a href=#399 id=399 data-nosnippet>399</a>        // rmw-name override is meaningless; treat as the primary.
-<a href=#400 id=400 data-nosnippet>400</a>        </span><span class="prelude-val">Ok</span>(<span class="number">0</span>)
-<a href=#401 id=401 data-nosnippet>401</a>    }
-<a href=#402 id=402 data-nosnippet>402</a>
-<a href=#403 id=403 data-nosnippet>403</a>    <span class="doccomment">/// Register the Node with the Executor and return its
-<a href=#404 id=404 data-nosnippet>404</a>    /// [`NodeId`]. Bumps `Executor.nodes.len()`; fails if the table
-<a href=#405 id=405 data-nosnippet>405</a>    /// is full (`NROS_EXECUTOR_MAX_NODES` reached) or the name is
-<a href=#406 id=406 data-nosnippet>406</a>    /// too long.
-<a href=#407 id=407 data-nosnippet>407</a>    </span><span class="kw">pub fn </span>build(<span class="kw-2">mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;NodeId, NodeError&gt; {
-<a href=#408 id=408 data-nosnippet>408</a>        <span class="kw">if </span><span class="self">self</span>.name.len() &gt; <span class="number">64 </span>{
-<a href=#409 id=409 data-nosnippet>409</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NameTooLong);
-<a href=#410 id=410 data-nosnippet>410</a>        }
-<a href=#411 id=411 data-nosnippet>411</a>
-<a href=#412 id=412 data-nosnippet>412</a>        <span class="comment">// Phase 104.C.2 — single-session check. rmw mismatch is an
-<a href=#413 id=413 data-nosnippet>413</a>        // error today; 104.C.3 will accept and open a new session
-<a href=#414 id=414 data-nosnippet>414</a>        // via the session cache.
-<a href=#415 id=415 data-nosnippet>415</a>        </span><span class="kw">if let </span><span class="prelude-val">Some</span>(_requested) = <span class="self">self</span>.rmw_name {
-<a href=#416 id=416 data-nosnippet>416</a>            <span class="comment">// No accessor for the current session's rmw name yet —
-<a href=#417 id=417 data-nosnippet>417</a>            // the registry first-registered slot drives the
-<a href=#418 id=418 data-nosnippet>418</a>            // singleton. We accept any rmw name in C.2 (no
-<a href=#419 id=419 data-nosnippet>419</a>            // validation) so consumer code is forward-compatible.
-<a href=#420 id=420 data-nosnippet>420</a>            // C.3 adds the mismatch check + session-cache lookup.
-<a href=#421 id=421 data-nosnippet>421</a>        </span>}
-<a href=#422 id=422 data-nosnippet>422</a>
-<a href=#423 id=423 data-nosnippet>423</a>        <span class="comment">// The identity the code, the launch file or the baked rung STATED.
-<a href=#424 id=424 data-nosnippet>424</a>        // Codegen seeds the sched-context and rank tables under it, so the
-<a href=#425 id=425 data-nosnippet>425</a>        // lookups below key on it even when the environment renames the node.
-<a href=#426 id=426 data-nosnippet>426</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>name_buf = heapless::String::&lt;<span class="number">64</span>&gt;::new();
-<a href=#427 id=427 data-nosnippet>427</a>        name_buf
-<a href=#428 id=428 data-nosnippet>428</a>            .push_str(<span class="self">self</span>.name)
-<a href=#429 id=429 data-nosnippet>429</a>            .map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
-<a href=#430 id=430 data-nosnippet>430</a>
-<a href=#431 id=431 data-nosnippet>431</a>        <span class="kw">let </span><span class="kw-2">mut </span>ns_buf = heapless::String::&lt;<span class="number">64</span>&gt;::new();
-<a href=#432 id=432 data-nosnippet>432</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(ns) = <span class="self">self</span>.namespace {
-<a href=#433 id=433 data-nosnippet>433</a>            ns_buf.push_str(ns).map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
-<a href=#434 id=434 data-nosnippet>434</a>        } <span class="kw">else </span>{
-<a href=#435 id=435 data-nosnippet>435</a>            ns_buf
-<a href=#436 id=436 data-nosnippet>436</a>                .push_str(<span class="self">self</span>.executor.namespace.as_str())
-<a href=#437 id=437 data-nosnippet>437</a>                .map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
-<a href=#438 id=438 data-nosnippet>438</a>        }
-<a href=#439 id=439 data-nosnippet>439</a>
-<a href=#440 id=440 data-nosnippet>440</a>        <span class="kw">let </span><span class="kw-2">mut </span>rmw_buf = <span class="prelude-val">None</span>;
-<a href=#441 id=441 data-nosnippet>441</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(rmw) = <span class="self">self</span>.rmw_name {
-<a href=#442 id=442 data-nosnippet>442</a>            <span class="kw">let </span><span class="kw-2">mut </span>s = heapless::String::&lt;<span class="number">32</span>&gt;::new();
-<a href=#443 id=443 data-nosnippet>443</a>            s.push_str(rmw).map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
-<a href=#444 id=444 data-nosnippet>444</a>            rmw_buf = <span class="prelude-val">Some</span>(s);
-<a href=#445 id=445 data-nosnippet>445</a>        }
-<a href=#446 id=446 data-nosnippet>446</a>
-<a href=#447 id=447 data-nosnippet>447</a>        <span class="kw">let </span><span class="kw-2">mut </span>loc_buf = <span class="prelude-val">None</span>;
-<a href=#448 id=448 data-nosnippet>448</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(loc) = <span class="self">self</span>.locator {
-<a href=#449 id=449 data-nosnippet>449</a>            <span class="kw">let </span><span class="kw-2">mut </span>s = heapless::String::&lt;<span class="number">128</span>&gt;::new();
-<a href=#450 id=450 data-nosnippet>450</a>            s.push_str(loc).map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
-<a href=#451 id=451 data-nosnippet>451</a>            loc_buf = <span class="prelude-val">Some</span>(s);
-<a href=#452 id=452 data-nosnippet>452</a>        }
-<a href=#453 id=453 data-nosnippet>453</a>
-<a href=#454 id=454 data-nosnippet>454</a>        <span class="comment">// Phase 172.K.5 — an explicit `.session_idx(n)` binds the Node to a
-<a href=#455 id=455 data-nosnippet>455</a>        // pre-opened `open_multi` session directly (validated against the
-<a href=#456 id=456 data-nosnippet>456</a>        // opened set), bypassing rmw resolution. Otherwise (Phase 104.C.3)
-<a href=#457 id=457 data-nosnippet>457</a>        // resolve by rmw: slot 0 for no/primary-matching rmw, else open/reuse
-<a href=#458 id=458 data-nosnippet>458</a>        // an extra session.
-<a href=#459 id=459 data-nosnippet>459</a>        </span><span class="kw">let </span>session_idx = <span class="kw">match </span><span class="self">self</span>.session_idx {
-<a href=#460 id=460 data-nosnippet>460</a>            <span class="prelude-val">Some</span>(idx) =&gt; {
-<a href=#461 id=461 data-nosnippet>461</a>                <span class="kw">if </span>idx <span class="kw">as </span>usize &gt; <span class="self">self</span>.executor.extra_sessions.len() {
-<a href=#462 id=462 data-nosnippet>462</a>                    <span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NodeTableFull);
-<a href=#463 id=463 data-nosnippet>463</a>                }
-<a href=#464 id=464 data-nosnippet>464</a>                idx
-<a href=#465 id=465 data-nosnippet>465</a>            }
-<a href=#466 id=466 data-nosnippet>466</a>            <span class="prelude-val">None </span>=&gt; <span class="self">self</span>.resolve_session_slot()<span class="question-mark">?</span>,
-<a href=#467 id=467 data-nosnippet>467</a>        };
-<a href=#468 id=468 data-nosnippet>468</a>
-<a href=#469 id=469 data-nosnippet>469</a>        <span class="comment">// Phase 272 (RFC-0047) — resolve default_sched with precedence:
-<a href=#470 id=470 data-nosnippet>470</a>        //   explicit .sched()  &gt;  table lookup  &gt;  SchedContextId(0)
-<a href=#471 id=471 data-nosnippet>471</a>        //
-<a href=#472 id=472 data-nosnippet>472</a>        // The lookup borrows `self.executor` immutably and returns a Copy
-<a href=#473 id=473 data-nosnippet>473</a>        // value, so the borrow ends before the mutable `nodes.push` below.
-<a href=#474 id=474 data-nosnippet>474</a>        </span><span class="kw">let </span>default_sched = <span class="kw">match </span><span class="self">self</span>.sched {
-<a href=#475 id=475 data-nosnippet>475</a>            <span class="prelude-val">Some</span>(id) =&gt; id,
-<a href=#476 id=476 data-nosnippet>476</a>            <span class="prelude-val">None </span>=&gt; <span class="self">self
-<a href=#477 id=477 data-nosnippet>477</a>                </span>.executor
-<a href=#478 id=478 data-nosnippet>478</a>                .lookup_node_sched(name_buf.as_str(), ns_buf.as_str())
-<a href=#479 id=479 data-nosnippet>479</a>                .unwrap_or(SchedContextId(<span class="number">0</span>)),
-<a href=#480 id=480 data-nosnippet>480</a>        };
-<a href=#481 id=481 data-nosnippet>481</a>
-<a href=#482 id=482 data-nosnippet>482</a>        <span class="comment">// phase-509 P2 -- the rank codegen seeded for this node, 0 if none.
-<a href=#483 id=483 data-nosnippet>483</a>        </span><span class="kw">let </span>rank = <span class="self">self
-<a href=#484 id=484 data-nosnippet>484</a>            </span>.executor
-<a href=#485 id=485 data-nosnippet>485</a>            .lookup_node_rank(name_buf.as_str(), ns_buf.as_str());
-<a href=#486 id=486 data-nosnippet>486</a>
-<a href=#487 id=487 data-nosnippet>487</a>        <span class="comment">// Issue 2739 -- the environment rung, applied to EVERY node here rather
-<a href=#488 id=488 data-nosnippet>488</a>        // than to the executor's default name alone, where it was read and
-<a href=#489 id=489 data-nosnippet>489</a>        // then dropped for any node named in code or by the launch file.
-<a href=#490 id=490 data-nosnippet>490</a>        </span><span class="kw">let </span>(name_buf, ns_buf) = {
-<a href=#491 id=491 data-nosnippet>491</a>            <span class="kw">let </span>r = <span class="kw">crate</span>::executor::env_identity::apply(name_buf.as_str(), ns_buf.as_str());
-<a href=#492 id=492 data-nosnippet>492</a>            <span class="kw">let </span><span class="kw-2">mut </span>name = heapless::String::&lt;<span class="number">64</span>&gt;::new();
-<a href=#493 id=493 data-nosnippet>493</a>            name.push_str(r.name).map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
-<a href=#494 id=494 data-nosnippet>494</a>            <span class="kw">let </span><span class="kw-2">mut </span>ns = heapless::String::&lt;<span class="number">64</span>&gt;::new();
-<a href=#495 id=495 data-nosnippet>495</a>            ns.push_str(r.namespace)
-<a href=#496 id=496 data-nosnippet>496</a>                .map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
-<a href=#497 id=497 data-nosnippet>497</a>            (name, ns)
-<a href=#498 id=498 data-nosnippet>498</a>        };
-<a href=#499 id=499 data-nosnippet>499</a>
-<a href=#500 id=500 data-nosnippet>500</a>        <span class="kw">let </span>record = NodeRecord {
-<a href=#501 id=501 data-nosnippet>501</a>            name: name_buf,
-<a href=#502 id=502 data-nosnippet>502</a>            namespace: ns_buf,
-<a href=#503 id=503 data-nosnippet>503</a>            rmw_name: rmw_buf,
-<a href=#504 id=504 data-nosnippet>504</a>            locator: loc_buf,
-<a href=#505 id=505 data-nosnippet>505</a>            default_sched,
-<a href=#506 id=506 data-nosnippet>506</a>            session_idx,
-<a href=#507 id=507 data-nosnippet>507</a>            rank,
-<a href=#508 id=508 data-nosnippet>508</a>            <span class="comment">// Installed after creation by `Executor::set_node_qos_overrides`
-<a href=#509 id=509 data-nosnippet>509</a>            // (the entry codegen's bake) — a builder never carries them.
-<a href=#510 id=510 data-nosnippet>510</a>            </span>qos_overrides: <span class="kw-2">&amp;</span>[],
-<a href=#511 id=511 data-nosnippet>511</a>            <span class="attr">#[cfg(feature = <span class="string">"rosout"</span>)]
-<a href=#512 id=512 data-nosnippet>512</a>            </span>rosout: RosoutWriter::Pending,
-<a href=#513 id=513 data-nosnippet>513</a>            publish_gate: PublishGate::unmanaged(),
-<a href=#514 id=514 data-nosnippet>514</a>        };
-<a href=#515 id=515 data-nosnippet>515</a>
-<a href=#516 id=516 data-nosnippet>516</a>        <span class="comment">// Issue 2681 -- the census hears every node this builder creates, the
-<a href=#517 id=517 data-nosnippet>517</a>        // imperative Rust routes included, BEFORE the table answers. Behind the
-<a href=#518 id=518 data-nosnippet>518</a>        // feature only a metadata probe turns on, like every observer.
-<a href=#519 id=519 data-nosnippet>519</a>        </span><span class="attr">#[cfg(feature = <span class="string">"registration-observer"</span>)]
-<a href=#520 id=520 data-nosnippet>520</a>        </span><span class="kw">crate</span>::executor::registration_observer::observe_node_create(
-<a href=#521 id=521 data-nosnippet>521</a>            <span class="kw">crate</span>::executor::registration_observer::ObservedNodeCreate {
-<a href=#522 id=522 data-nosnippet>522</a>                name: record.name.as_str(),
-<a href=#523 id=523 data-nosnippet>523</a>                namespace: record.namespace.as_str(),
-<a href=#524 id=524 data-nosnippet>524</a>            },
-<a href=#525 id=525 data-nosnippet>525</a>        );
-<a href=#526 id=526 data-nosnippet>526</a>        <span class="comment">// GitHub #6877 -- the callback-group tables key a node by its
-<a href=#527 id=527 data-nosnippet>527</a>        // identity hash. Two different nodes with one hash would share their
-<a href=#528 id=528 data-nosnippet>528</a>        // groups' bindings silently, so the second is refused here, where both
-<a href=#529 id=529 data-nosnippet>529</a>        // names are still known.
-<a href=#530 id=530 data-nosnippet>530</a>        </span><span class="kw">if let </span><span class="prelude-val">Some</span>(other) = identity_collision(
-<a href=#531 id=531 data-nosnippet>531</a>            <span class="kw-2">&amp;</span><span class="self">self</span>.executor.nodes,
-<a href=#532 id=532 data-nosnippet>532</a>            record.name.as_str(),
-<a href=#533 id=533 data-nosnippet>533</a>            record.namespace.as_str(),
-<a href=#534 id=534 data-nosnippet>534</a>            <span class="kw">crate</span>::executor::storage::node_identity_hash,
-<a href=#535 id=535 data-nosnippet>535</a>        ) {
-<a href=#536 id=536 data-nosnippet>536</a>            <span class="macro">nros_log::log_error!</span>(
-<a href=#537 id=537 data-nosnippet>537</a>                nros_log::get_logger(<span class="string">"nros"</span>),
-<a href=#538 id=538 data-nosnippet>538</a>                <span class="string">"node `{}` in namespace `{}` has the same identity hash as node `{}` in \
-<a href=#539 id=539 data-nosnippet>539</a>                 namespace `{}`; rename either node"</span>,
-<a href=#540 id=540 data-nosnippet>540</a>                record.name.as_str(),
-<a href=#541 id=541 data-nosnippet>541</a>                record.namespace.as_str(),
-<a href=#542 id=542 data-nosnippet>542</a>                other.name.as_str(),
-<a href=#543 id=543 data-nosnippet>543</a>                other.namespace.as_str()
-<a href=#544 id=544 data-nosnippet>544</a>            );
-<a href=#545 id=545 data-nosnippet>545</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NodeIdentityCollision);
-<a href=#546 id=546 data-nosnippet>546</a>        }
-<a href=#547 id=547 data-nosnippet>547</a>        <span class="self">self</span>.executor
-<a href=#548 id=548 data-nosnippet>548</a>            .nodes
-<a href=#549 id=549 data-nosnippet>549</a>            .push(record)
-<a href=#550 id=550 data-nosnippet>550</a>            .map_err(|<span class="kw">_</span>| NodeError::NodeTableFull)<span class="question-mark">?</span>;
-<a href=#551 id=551 data-nosnippet>551</a>        <span class="kw">let </span>idx = <span class="self">self</span>.executor.nodes.len() - <span class="number">1</span>;
-<a href=#552 id=552 data-nosnippet>552</a>        <span class="kw">if </span>idx &gt; u8::MAX <span class="kw">as </span>usize {
-<a href=#553 id=553 data-nosnippet>553</a>            <span class="comment">// The carved table's capacity (`ExecutorSizing::nodes`) is far
-<a href=#554 id=554 data-nosnippet>554</a>            // below u8::MAX; defensive only.
-<a href=#555 id=555 data-nosnippet>555</a>            </span><span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NodeTableFull);
-<a href=#556 id=556 data-nosnippet>556</a>        }
-<a href=#557 id=557 data-nosnippet>557</a>        <span class="comment">// phase-556 W13 -- start queueing for `/rosout` as soon as a node
-<a href=#558 id=558 data-nosnippet>558</a>        // exists, so records logged before the first spin (the boot story)
-<a href=#559 id=559 data-nosnippet>559</a>        // are published when that spin creates the node's writer. Idempotent.
-<a href=#560 id=560 data-nosnippet>560</a>        // A sink table that is full is reported by the reconcile, which
-<a href=#561 id=561 data-nosnippet>561</a>        // asks again.
-<a href=#562 id=562 data-nosnippet>562</a>        </span><span class="attr">#[cfg(feature = <span class="string">"rosout"</span>)]
-<a href=#563 id=563 data-nosnippet>563</a>        </span><span class="kw">let _ </span>= <span class="kw">crate</span>::rosout::enable();
-<a href=#564 id=564 data-nosnippet>564</a>        <span class="comment">// RFC-0128 D8 (phase-554 W3 slice B) -- the primary node now exists,
-<a href=#565 id=565 data-nosnippet>565</a>        // so an executor-level entity waiting for it (the `/diagnostics`
-<a href=#566 id=566 data-nosnippet>566</a>        // reporter) opens on it here, before any spin. Its failure is this
-<a href=#567 id=567 data-nosnippet>567</a>        // registration's: the node is taken back out so no half-registered
-<a href=#568 id=568 data-nosnippet>568</a>        // primary is left behind.
-<a href=#569 id=569 data-nosnippet>569</a>        </span><span class="kw">if </span>idx == NodeId::PRIMARY.index() {
-<a href=#570 id=570 data-nosnippet>570</a>            <span class="kw">if let </span><span class="prelude-val">Err</span>(e) = <span class="self">self</span>.executor.run_primary_node_hook() {
-<a href=#571 id=571 data-nosnippet>571</a>                <span class="comment">// The primary is the only record (`idx == 0`), so this is
-<a href=#572 id=572 data-nosnippet>572</a>                // exactly that one.
-<a href=#573 id=573 data-nosnippet>573</a>                </span><span class="self">self</span>.executor.nodes.clear();
-<a href=#574 id=574 data-nosnippet>574</a>                <span class="kw">return </span><span class="prelude-val">Err</span>(e);
-<a href=#575 id=575 data-nosnippet>575</a>            }
-<a href=#576 id=576 data-nosnippet>576</a>        }
-<a href=#577 id=577 data-nosnippet>577</a>        <span class="prelude-val">Ok</span>(NodeId(idx <span class="kw">as </span>u8))
-<a href=#578 id=578 data-nosnippet>578</a>    }
-<a href=#579 id=579 data-nosnippet>579</a>}
-<a href=#580 id=580 data-nosnippet>580</a>
-<a href=#581 id=581 data-nosnippet>581</a><span class="comment">// GitHub #6877.
-<a href=#582 id=582 data-nosnippet>582</a></span><span class="doccomment">/// The node in `nodes` that is a different node from `(name, namespace)` but
-<a href=#583 id=583 data-nosnippet>583</a>/// has the same identity under `hash`. `hash` is a parameter so a test can
-<a href=#584 id=584 data-nosnippet>584</a>/// force a collision; the executor passes `node_identity_hash`.
-<a href=#585 id=585 data-nosnippet>585</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>identity_collision&lt;<span class="lifetime">'n</span>&gt;(
-<a href=#586 id=586 data-nosnippet>586</a>    nodes: <span class="kw-2">&amp;</span><span class="lifetime">'n </span>[NodeRecord],
-<a href=#587 id=587 data-nosnippet>587</a>    name: <span class="kw-2">&amp;</span>str,
-<a href=#588 id=588 data-nosnippet>588</a>    namespace: <span class="kw-2">&amp;</span>str,
-<a href=#589 id=589 data-nosnippet>589</a>    hash: <span class="kw">fn</span>(<span class="kw-2">&amp;</span>str, <span class="kw-2">&amp;</span>str) -&gt; u64,
-<a href=#590 id=590 data-nosnippet>590</a>) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'n </span>NodeRecord&gt; {
-<a href=#591 id=591 data-nosnippet>591</a>    <span class="kw">let </span>key = hash(name, namespace);
-<a href=#592 id=592 data-nosnippet>592</a>    nodes.iter().find(|n| {
-<a href=#593 id=593 data-nosnippet>593</a>        hash(n.name.as_str(), n.namespace.as_str()) == key
-<a href=#594 id=594 data-nosnippet>594</a>            &amp;&amp; !(n.name.as_str() == name
-<a href=#595 id=595 data-nosnippet>595</a>                &amp;&amp; nros_rmw::same_namespace(n.namespace.as_str(), namespace))
-<a href=#596 id=596 data-nosnippet>596</a>    })
-<a href=#597 id=597 data-nosnippet>597</a>}
-<a href=#598 id=598 data-nosnippet>598</a>
-<a href=#599 id=599 data-nosnippet>599</a><span class="attr">#[cfg(test)]
-<a href=#600 id=600 data-nosnippet>600</a></span><span class="kw">mod </span>tests {
-<a href=#601 id=601 data-nosnippet>601</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
-<a href=#602 id=602 data-nosnippet>602</a>    <span class="kw">use </span>nros_rmw::{
-<a href=#603 id=603 data-nosnippet>603</a>        QoSDurabilityPolicy, QoSHistoryPolicy, QoSOverrideRole, QoSProfile, QoSReliabilityPolicy,
-<a href=#604 id=604 data-nosnippet>604</a>    };
-<a href=#605 id=605 data-nosnippet>605</a>
-<a href=#606 id=606 data-nosnippet>606</a>    <span class="doccomment">/// Issue 0052 — the primitive codes decode to the same overrides the C and
-<a href=#607 id=607 data-nosnippet>607</a>    /// C++ ABIs spell, and fold only into the matching `(topic, role)`.
-<a href=#608 id=608 data-nosnippet>608</a>    </span><span class="attr">#[test]
-<a href=#609 id=609 data-nosnippet>609</a>    </span><span class="kw">fn </span>codes_fold_into_the_matching_topic_and_role() {
-<a href=#610 id=610 data-nosnippet>610</a>        <span class="kw">const </span>CODES: <span class="kw-2">&amp;</span>[QoSOverrideCode] = <span class="kw-2">&amp;</span>[
-<a href=#611 id=611 data-nosnippet>611</a>            <span class="comment">// /chatter publisher reliability = best_effort
-<a href=#612 id=612 data-nosnippet>612</a>            </span>(<span class="string">"/chatter"</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>),
-<a href=#613 id=613 data-nosnippet>613</a>            <span class="comment">// /chatter subscription depth = 7
-<a href=#614 id=614 data-nosnippet>614</a>            </span>(<span class="string">"/chatter"</span>, <span class="number">1</span>, <span class="number">3</span>, <span class="number">7</span>),
-<a href=#615 id=615 data-nosnippet>615</a>            <span class="comment">// /other publisher durability = transient_local
-<a href=#616 id=616 data-nosnippet>616</a>            </span>(<span class="string">"/other"</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>),
-<a href=#617 id=617 data-nosnippet>617</a>        ];
-<a href=#618 id=618 data-nosnippet>618</a>
-<a href=#619 id=619 data-nosnippet>619</a>        <span class="kw">let </span>pub_qos = apply_qos_override_codes(
-<a href=#620 id=620 data-nosnippet>620</a>            QoSProfile::default(),
-<a href=#621 id=621 data-nosnippet>621</a>            <span class="string">"/chatter"</span>,
-<a href=#622 id=622 data-nosnippet>622</a>            QoSOverrideRole::Publisher,
-<a href=#623 id=623 data-nosnippet>623</a>            CODES,
-<a href=#624 id=624 data-nosnippet>624</a>        );
-<a href=#625 id=625 data-nosnippet>625</a>        <span class="macro">assert_eq!</span>(pub_qos.reliability, QoSReliabilityPolicy::BestEffort);
-<a href=#626 id=626 data-nosnippet>626</a>        <span class="comment">// The subscription-side depth entry must NOT leak onto the publisher.
-<a href=#627 id=627 data-nosnippet>627</a>        </span><span class="macro">assert_eq!</span>(pub_qos.depth, QoSProfile::default().depth);
-<a href=#628 id=628 data-nosnippet>628</a>        <span class="comment">// Nor the other topic's durability.
-<a href=#629 id=629 data-nosnippet>629</a>        </span><span class="macro">assert_eq!</span>(pub_qos.durability, QoSProfile::default().durability);
-<a href=#630 id=630 data-nosnippet>630</a>
-<a href=#631 id=631 data-nosnippet>631</a>        <span class="kw">let </span>sub_qos = apply_qos_override_codes(
-<a href=#632 id=632 data-nosnippet>632</a>            QoSProfile::default(),
-<a href=#633 id=633 data-nosnippet>633</a>            <span class="string">"/chatter"</span>,
-<a href=#634 id=634 data-nosnippet>634</a>            QoSOverrideRole::Subscription,
-<a href=#635 id=635 data-nosnippet>635</a>            CODES,
-<a href=#636 id=636 data-nosnippet>636</a>        );
-<a href=#637 id=637 data-nosnippet>637</a>        <span class="macro">assert_eq!</span>(sub_qos.depth, <span class="number">7</span>);
-<a href=#638 id=638 data-nosnippet>638</a>        <span class="macro">assert_eq!</span>(sub_qos.reliability, QoSProfile::default().reliability);
+<a href=#245 id=245 data-nosnippet>245</a>    <span class="doccomment">/// The domain id for this Node's session.
+<a href=#246 id=246 data-nosnippet>246</a>    ///
+<a href=#247 id=247 data-nosnippet>247</a>    /// Applied only when the Node opens a session of its own. A Node that
+<a href=#248 id=248 data-nosnippet>248</a>    /// joins the executor's primary session is declared on that session's
+<a href=#249 id=249 data-nosnippet>249</a>    /// domain; a different value here is logged as a warning, not applied.
+<a href=#250 id=250 data-nosnippet>250</a>    /// A Node joining an extra session is not compared.
+<a href=#251 id=251 data-nosnippet>251</a>    </span><span class="kw">pub fn </span>domain_id(<span class="kw-2">mut </span><span class="self">self</span>, domain_id: u32) -&gt; <span class="self">Self </span>{
+<a href=#252 id=252 data-nosnippet>252</a>        <span class="self">self</span>.domain_id = <span class="prelude-val">Some</span>(domain_id);
+<a href=#253 id=253 data-nosnippet>253</a>        <span class="self">self
+<a href=#254 id=254 data-nosnippet>254</a>    </span>}
+<a href=#255 id=255 data-nosnippet>255</a>
+<a href=#256 id=256 data-nosnippet>256</a>    <span class="doccomment">/// Bind this Node to an explicit session slot (index into
+<a href=#257 id=257 data-nosnippet>257</a>    /// the sessions opened by [`Executor::open_multi`](crate::executor::Executor::open_multi): `0` = primary,
+<a href=#258 id=258 data-nosnippet>258</a>    /// `N` = `extra_sessions[N-1]`). Bypasses the rmw-based session resolution
+<a href=#259 id=259 data-nosnippet>259</a>    /// — the caller (generated multi-domain wiring) already knows the slot.
+<a href=#260 id=260 data-nosnippet>260</a>    </span><span class="kw">pub fn </span>session_idx(<span class="kw-2">mut </span><span class="self">self</span>, idx: u8) -&gt; <span class="self">Self </span>{
+<a href=#261 id=261 data-nosnippet>261</a>        <span class="self">self</span>.session_idx = <span class="prelude-val">Some</span>(idx);
+<a href=#262 id=262 data-nosnippet>262</a>        <span class="self">self
+<a href=#263 id=263 data-nosnippet>263</a>    </span>}
+<a href=#264 id=264 data-nosnippet>264</a>
+<a href=#265 id=265 data-nosnippet>265</a>    <span class="doccomment">/// Namespace for handles created via this Node. Empty = "/".
+<a href=#266 id=266 data-nosnippet>266</a>    </span><span class="kw">pub fn </span>namespace(<span class="kw-2">mut </span><span class="self">self</span>, namespace: <span class="kw-2">&amp;</span><span class="lifetime">'cfg </span>str) -&gt; <span class="self">Self </span>{
+<a href=#267 id=267 data-nosnippet>267</a>        <span class="self">self</span>.namespace = <span class="prelude-val">Some</span>(namespace);
+<a href=#268 id=268 data-nosnippet>268</a>        <span class="self">self
+<a href=#269 id=269 data-nosnippet>269</a>    </span>}
+<a href=#270 id=270 data-nosnippet>270</a>
+<a href=#271 id=271 data-nosnippet>271</a>    <span class="doccomment">/// Default [`SchedContext`](super::sched_context::SchedContext) for
+<a href=#272 id=272 data-nosnippet>272</a>    /// handles registered via this Node.
+<a href=#273 id=273 data-nosnippet>273</a>    /// handles inherit this unless they pass their own SchedContext
+<a href=#274 id=274 data-nosnippet>274</a>    /// at registration time.
+<a href=#275 id=275 data-nosnippet>275</a>    </span><span class="kw">pub fn </span>sched(<span class="kw-2">mut </span><span class="self">self</span>, sched: SchedContextId) -&gt; <span class="self">Self </span>{
+<a href=#276 id=276 data-nosnippet>276</a>        <span class="self">self</span>.sched = <span class="prelude-val">Some</span>(sched);
+<a href=#277 id=277 data-nosnippet>277</a>        <span class="self">self
+<a href=#278 id=278 data-nosnippet>278</a>    </span>}
+<a href=#279 id=279 data-nosnippet>279</a>
+<a href=#280 id=280 data-nosnippet>280</a>    <span class="doccomment">/// Phase 104.C.3 — pick a session slot for the Node being
+<a href=#281 id=281 data-nosnippet>281</a>    /// built. Returns `0` for the primary session (no rmw override
+<a href=#282 id=282 data-nosnippet>282</a>    /// or rmw matches existing) and `N &gt;= 1` for an extra session
+<a href=#283 id=283 data-nosnippet>283</a>    /// just opened via `CffiRmw::open_with_rmw`.
+<a href=#284 id=284 data-nosnippet>284</a>    </span><span class="attr">#[cfg(feature = <span class="string">"rmw-cffi"</span>)]
+<a href=#285 id=285 data-nosnippet>285</a>    </span><span class="kw">fn </span>resolve_session_slot(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;u8, NodeError&gt; {
+<a href=#286 id=286 data-nosnippet>286</a>        <span class="kw">let </span><span class="prelude-val">Some</span>(rmw) = <span class="self">self</span>.rmw_name <span class="kw">else </span>{
+<a href=#287 id=287 data-nosnippet>287</a>            <span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="number">0</span>);
+<a href=#288 id=288 data-nosnippet>288</a>        };
+<a href=#289 id=289 data-nosnippet>289</a>
+<a href=#290 id=290 data-nosnippet>290</a>        <span class="comment">// Phase 156 — check primary FIRST. Executor::open* records
+<a href=#291 id=291 data-nosnippet>291</a>        // the primary's rmw name + locator (`primary_identity`) so we can detect
+<a href=#292 id=292 data-nosnippet>292</a>        // when a `.rmw(name)` matches the primary session and
+<a href=#293 id=293 data-nosnippet>293</a>        // return slot 0 instead of opening a SECOND backend
+<a href=#294 id=294 data-nosnippet>294</a>        // session against the same singleton (which zenoh-pico's
+<a href=#295 id=295 data-nosnippet>295</a>        // global g_session forbids). Locator-None means "inherit
+<a href=#296 id=296 data-nosnippet>296</a>        // primary"; locator-Some must match primary's exactly.
+<a href=#297 id=297 data-nosnippet>297</a>        // An empty rmw name → constructed via
+<a href=#298 id=298 data-nosnippet>298</a>        // `from_session(_ptr)` without `open*` recording — fall
+<a href=#299 id=299 data-nosnippet>299</a>        // through to extras cache + new-session path.
+<a href=#300 id=300 data-nosnippet>300</a>        </span><span class="kw">let </span>(primary_rmw, primary_locator) = <span class="kw-2">&amp;*</span><span class="self">self</span>.executor.primary_identity;
+<a href=#301 id=301 data-nosnippet>301</a>        <span class="kw">if </span>!primary_rmw.is_empty() &amp;&amp; primary_rmw.as_str() == rmw {
+<a href=#302 id=302 data-nosnippet>302</a>            <span class="kw">let </span>locator_matches = <span class="kw">match </span><span class="self">self</span>.locator {
+<a href=#303 id=303 data-nosnippet>303</a>                <span class="prelude-val">None </span>=&gt; <span class="bool-val">true</span>,
+<a href=#304 id=304 data-nosnippet>304</a>                <span class="prelude-val">Some</span>(loc) =&gt; primary_locator.as_str() == loc,
+<a href=#305 id=305 data-nosnippet>305</a>            };
+<a href=#306 id=306 data-nosnippet>306</a>            <span class="kw">if </span>locator_matches {
+<a href=#307 id=307 data-nosnippet>307</a>                <span class="kw">return </span><span class="prelude-val">Ok</span>(<span class="number">0</span>);
+<a href=#308 id=308 data-nosnippet>308</a>            }
+<a href=#309 id=309 data-nosnippet>309</a>        }
+<a href=#310 id=310 data-nosnippet>310</a>
+<a href=#311 id=311 data-nosnippet>311</a>        <span class="comment">// Reuse an extra session if one already opened against the
+<a href=#312 id=312 data-nosnippet>312</a>        // same rmw + locator. Slot 0 (primary) handled by the
+<a href=#313 id=313 data-nosnippet>313</a>        // primary-identity check above.
+<a href=#314 id=314 data-nosnippet>314</a>        // Issue 0436 — match the extras' RECORDED identity (rmw + locator). This
+<a href=#315 id=315 data-nosnippet>315</a>        // is what lets a Node bind to a session `open_multi` opened: previously the
+<a href=#316 id=316 data-nosnippet>316</a>        // only signal was a prior NodeRecord bound to that slot, so the FIRST node
+<a href=#317 id=317 data-nosnippet>317</a>        // naming a backend always missed and fell through to opening a SECOND
+<a href=#318 id=318 data-nosnippet>318</a>        // session against it (which fails — the backend's global state is a
+<a href=#319 id=319 data-nosnippet>319</a>        // process singleton).
+<a href=#320 id=320 data-nosnippet>320</a>        </span><span class="kw">for </span>(i, id) <span class="kw">in </span><span class="self">self</span>.executor.extra_session_ids.iter().enumerate() {
+<a href=#321 id=321 data-nosnippet>321</a>            <span class="kw">let </span>(sess_rmw, sess_loc) = id;
+<a href=#322 id=322 data-nosnippet>322</a>            <span class="kw">if </span>sess_rmw.as_str() == rmw {
+<a href=#323 id=323 data-nosnippet>323</a>                <span class="kw">let </span>locator_matches = <span class="kw">match </span><span class="self">self</span>.locator {
+<a href=#324 id=324 data-nosnippet>324</a>                    <span class="comment">// No locator requested → inherit whatever this session opened with.
+<a href=#325 id=325 data-nosnippet>325</a>                    </span><span class="prelude-val">None </span>=&gt; <span class="bool-val">true</span>,
+<a href=#326 id=326 data-nosnippet>326</a>                    <span class="prelude-val">Some</span>(loc) =&gt; sess_loc.as_str() == loc,
+<a href=#327 id=327 data-nosnippet>327</a>                };
+<a href=#328 id=328 data-nosnippet>328</a>                <span class="kw">if </span>locator_matches {
+<a href=#329 id=329 data-nosnippet>329</a>                    <span class="kw">return </span><span class="prelude-val">Ok</span>((i + <span class="number">1</span>) <span class="kw">as </span>u8);
+<a href=#330 id=330 data-nosnippet>330</a>                }
+<a href=#331 id=331 data-nosnippet>331</a>            }
+<a href=#332 id=332 data-nosnippet>332</a>        }
+<a href=#333 id=333 data-nosnippet>333</a>
+<a href=#334 id=334 data-nosnippet>334</a>        <span class="kw">for </span>(i, sess) <span class="kw">in </span><span class="self">self</span>.executor.extra_sessions.iter().enumerate() {
+<a href=#335 id=335 data-nosnippet>335</a>            <span class="kw">let _ </span>= sess;
+<a href=#336 id=336 data-nosnippet>336</a>            <span class="comment">// Phase 104.C.3 doesn't yet store rmw-name per session;
+<a href=#337 id=337 data-nosnippet>337</a>            // dedupe by NodeRecord's stored rmw_name + locator.
+<a href=#338 id=338 data-nosnippet>338</a>            </span><span class="kw">if let </span><span class="prelude-val">Some</span>(prev) = <span class="self">self</span>.executor.nodes.iter().find(|n| {
+<a href=#339 id=339 data-nosnippet>339</a>                n.session_idx <span class="kw">as </span>usize == i + <span class="number">1
+<a href=#340 id=340 data-nosnippet>340</a>                    </span>&amp;&amp; n.rmw_name.as_deref() == <span class="prelude-val">Some</span>(rmw)
+<a href=#341 id=341 data-nosnippet>341</a>                    &amp;&amp; n.locator.as_deref() == <span class="self">self</span>.locator
+<a href=#342 id=342 data-nosnippet>342</a>            }) {
+<a href=#343 id=343 data-nosnippet>343</a>                <span class="kw">let _ </span>= prev;
+<a href=#344 id=344 data-nosnippet>344</a>                <span class="kw">return </span><span class="prelude-val">Ok</span>((i + <span class="number">1</span>) <span class="kw">as </span>u8);
+<a href=#345 id=345 data-nosnippet>345</a>            }
+<a href=#346 id=346 data-nosnippet>346</a>        }
+<a href=#347 id=347 data-nosnippet>347</a>
+<a href=#348 id=348 data-nosnippet>348</a>        <span class="comment">// First Node naming this rmw → open a new session.
+<a href=#349 id=349 data-nosnippet>349</a>        </span><span class="kw">let </span>mode = nros_rmw::SessionMode::Client;
+<a href=#350 id=350 data-nosnippet>350</a>        <span class="kw">let </span>locator = <span class="self">self</span>.locator.unwrap_or(<span class="string">""</span>);
+<a href=#351 id=351 data-nosnippet>351</a>        <span class="kw">let </span>domain_id = <span class="self">self</span>.domain_id.unwrap_or(<span class="number">0</span>);
+<a href=#352 id=352 data-nosnippet>352</a>        <span class="kw">let </span>cfg = nros_rmw::RmwConfig {
+<a href=#353 id=353 data-nosnippet>353</a>            locator,
+<a href=#354 id=354 data-nosnippet>354</a>            mode,
+<a href=#355 id=355 data-nosnippet>355</a>            domain_id,
+<a href=#356 id=356 data-nosnippet>356</a>            node_name: <span class="self">self</span>.name,
+<a href=#357 id=357 data-nosnippet>357</a>            namespace: <span class="self">self</span>.namespace.unwrap_or(<span class="string">""</span>),
+<a href=#358 id=358 data-nosnippet>358</a>            properties: <span class="kw-2">&amp;</span>[],
+<a href=#359 id=359 data-nosnippet>359</a>        };
+<a href=#360 id=360 data-nosnippet>360</a>        <span class="kw">let </span>session = nros_rmw_cffi::CffiRmw::open_with_rmw(rmw, <span class="kw-2">&amp;</span>cfg)
+<a href=#361 id=361 data-nosnippet>361</a>            .map_err(<span class="kw">crate</span>::executor::types::NodeError::Transport)<span class="question-mark">?</span>;
+<a href=#362 id=362 data-nosnippet>362</a>        <span class="self">self</span>.executor
+<a href=#363 id=363 data-nosnippet>363</a>            .extra_sessions
+<a href=#364 id=364 data-nosnippet>364</a>            .push(session)
+<a href=#365 id=365 data-nosnippet>365</a>            .map_err(|<span class="kw">_</span>| NodeError::NodeTableFull)<span class="question-mark">?</span>;
+<a href=#366 id=366 data-nosnippet>366</a>        <span class="comment">// Issue 0436 — record identity here too, so the NEXT node naming this
+<a href=#367 id=367 data-nosnippet>367</a>        // backend reuses the session instead of opening another.
+<a href=#368 id=368 data-nosnippet>368</a>        </span>{
+<a href=#369 id=369 data-nosnippet>369</a>            <span class="kw">let </span><span class="kw-2">mut </span>rmw_s = heapless::String::&lt;<span class="number">32</span>&gt;::new();
+<a href=#370 id=370 data-nosnippet>370</a>            <span class="kw">let _ </span>= rmw_s.push_str(rmw);
+<a href=#371 id=371 data-nosnippet>371</a>            <span class="kw">let </span><span class="kw-2">mut </span>loc_s = heapless::String::&lt;<span class="number">128</span>&gt;::new();
+<a href=#372 id=372 data-nosnippet>372</a>            <span class="kw">let _ </span>= loc_s.push_str(locator);
+<a href=#373 id=373 data-nosnippet>373</a>            <span class="kw">let _ </span>= <span class="self">self</span>.executor.extra_session_ids.push((rmw_s, loc_s));
+<a href=#374 id=374 data-nosnippet>374</a>        }
+<a href=#375 id=375 data-nosnippet>375</a>        <span class="kw">let </span>idx = <span class="self">self</span>.executor.extra_sessions.len();
+<a href=#376 id=376 data-nosnippet>376</a>        <span class="kw">if </span>idx &gt; u8::MAX <span class="kw">as </span>usize {
+<a href=#377 id=377 data-nosnippet>377</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NodeTableFull);
+<a href=#378 id=378 data-nosnippet>378</a>        }
+<a href=#379 id=379 data-nosnippet>379</a>        <span class="comment">// Phase 104.C.6.b — install the shared wake flag on the
+<a href=#380 id=380 data-nosnippet>380</a>        // freshly opened extra session so its backend notifications
+<a href=#381 id=381 data-nosnippet>381</a>        // can short-circuit `spin_once`.
+<a href=#382 id=382 data-nosnippet>382</a>        //
+<a href=#383 id=383 data-nosnippet>383</a>        // BOTH flavours, mirroring the construction path in
+<a href=#384 id=384 data-nosnippet>384</a>        // `Executor::open_in`. Until now only the `std` arm was here, so a
+<a href=#385 id=385 data-nosnippet>385</a>        // no_std build opening an extra session through THIS path (the
+<a href=#386 id=386 data-nosnippet>386</a>        // dynamic one — a node naming a second RMW) never installed the
+<a href=#387 id=387 data-nosnippet>387</a>        // wake callback: arrivals on that session could not short-circuit
+<a href=#388 id=388 data-nosnippet>388</a>        // `spin_once`, and its traffic waited up to the full spin timeout
+<a href=#389 id=389 data-nosnippet>389</a>        // instead of waking on arrival. Silent, latency-only, and no_std-only.
+<a href=#390 id=390 data-nosnippet>390</a>        // The installer already existed; it simply was not called here.
+<a href=#391 id=391 data-nosnippet>391</a>        //
+<a href=#392 id=392 data-nosnippet>392</a>        // phase-359 W10 — one call. These were two arms naming two functions,
+<a href=#393 id=393 data-nosnippet>393</a>        // `install_wake_signal_on_extra` and its `_alloc` mirror; the mirror is
+<a href=#394 id=394 data-nosnippet>394</a>        // gone, so what was left was the same call written twice under
+<a href=#395 id=395 data-nosnippet>395</a>        // complementary gates.
+<a href=#396 id=396 data-nosnippet>396</a>        </span><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, feature = <span class="string">"rmw-cffi"</span>))]
+<a href=#397 id=397 data-nosnippet>397</a>        </span><span class="self">self</span>.executor.install_wake_signal_on_extra(idx - <span class="number">1</span>);
+<a href=#398 id=398 data-nosnippet>398</a>        <span class="prelude-val">Ok</span>(idx <span class="kw">as </span>u8)
+<a href=#399 id=399 data-nosnippet>399</a>    }
+<a href=#400 id=400 data-nosnippet>400</a>
+<a href=#401 id=401 data-nosnippet>401</a>    <span class="attr">#[cfg(not(feature = <span class="string">"rmw-cffi"</span>))]
+<a href=#402 id=402 data-nosnippet>402</a>    </span><span class="kw">fn </span>resolve_session_slot(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;u8, NodeError&gt; {
+<a href=#403 id=403 data-nosnippet>403</a>        <span class="comment">// Without `rmw-cffi`, only the primary session exists. An
+<a href=#404 id=404 data-nosnippet>404</a>        // rmw-name override is meaningless; treat as the primary.
+<a href=#405 id=405 data-nosnippet>405</a>        </span><span class="prelude-val">Ok</span>(<span class="number">0</span>)
+<a href=#406 id=406 data-nosnippet>406</a>    }
+<a href=#407 id=407 data-nosnippet>407</a>
+<a href=#408 id=408 data-nosnippet>408</a>    <span class="doccomment">/// Register the Node with the Executor and return its
+<a href=#409 id=409 data-nosnippet>409</a>    /// [`NodeId`]. Bumps `Executor.nodes.len()`; fails if the table
+<a href=#410 id=410 data-nosnippet>410</a>    /// is full (`NROS_EXECUTOR_MAX_NODES` reached) or the name is
+<a href=#411 id=411 data-nosnippet>411</a>    /// too long.
+<a href=#412 id=412 data-nosnippet>412</a>    </span><span class="kw">pub fn </span>build(<span class="kw-2">mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;NodeId, NodeError&gt; {
+<a href=#413 id=413 data-nosnippet>413</a>        <span class="kw">if </span><span class="self">self</span>.name.len() &gt; <span class="number">64 </span>{
+<a href=#414 id=414 data-nosnippet>414</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NameTooLong);
+<a href=#415 id=415 data-nosnippet>415</a>        }
+<a href=#416 id=416 data-nosnippet>416</a>
+<a href=#417 id=417 data-nosnippet>417</a>        <span class="comment">// Phase 104.C.2 — single-session check. rmw mismatch is an
+<a href=#418 id=418 data-nosnippet>418</a>        // error today; 104.C.3 will accept and open a new session
+<a href=#419 id=419 data-nosnippet>419</a>        // via the session cache.
+<a href=#420 id=420 data-nosnippet>420</a>        </span><span class="kw">if let </span><span class="prelude-val">Some</span>(_requested) = <span class="self">self</span>.rmw_name {
+<a href=#421 id=421 data-nosnippet>421</a>            <span class="comment">// No accessor for the current session's rmw name yet —
+<a href=#422 id=422 data-nosnippet>422</a>            // the registry first-registered slot drives the
+<a href=#423 id=423 data-nosnippet>423</a>            // singleton. We accept any rmw name in C.2 (no
+<a href=#424 id=424 data-nosnippet>424</a>            // validation) so consumer code is forward-compatible.
+<a href=#425 id=425 data-nosnippet>425</a>            // C.3 adds the mismatch check + session-cache lookup.
+<a href=#426 id=426 data-nosnippet>426</a>        </span>}
+<a href=#427 id=427 data-nosnippet>427</a>
+<a href=#428 id=428 data-nosnippet>428</a>        <span class="comment">// The identity the code, the launch file or the baked rung STATED.
+<a href=#429 id=429 data-nosnippet>429</a>        // Codegen seeds the sched-context and rank tables under it, so the
+<a href=#430 id=430 data-nosnippet>430</a>        // lookups below key on it even when the environment renames the node.
+<a href=#431 id=431 data-nosnippet>431</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>name_buf = heapless::String::&lt;<span class="number">64</span>&gt;::new();
+<a href=#432 id=432 data-nosnippet>432</a>        name_buf
+<a href=#433 id=433 data-nosnippet>433</a>            .push_str(<span class="self">self</span>.name)
+<a href=#434 id=434 data-nosnippet>434</a>            .map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
+<a href=#435 id=435 data-nosnippet>435</a>
+<a href=#436 id=436 data-nosnippet>436</a>        <span class="kw">let </span><span class="kw-2">mut </span>ns_buf = heapless::String::&lt;<span class="number">64</span>&gt;::new();
+<a href=#437 id=437 data-nosnippet>437</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(ns) = <span class="self">self</span>.namespace {
+<a href=#438 id=438 data-nosnippet>438</a>            ns_buf.push_str(ns).map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
+<a href=#439 id=439 data-nosnippet>439</a>        } <span class="kw">else </span>{
+<a href=#440 id=440 data-nosnippet>440</a>            ns_buf
+<a href=#441 id=441 data-nosnippet>441</a>                .push_str(<span class="self">self</span>.executor.namespace.as_str())
+<a href=#442 id=442 data-nosnippet>442</a>                .map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
+<a href=#443 id=443 data-nosnippet>443</a>        }
+<a href=#444 id=444 data-nosnippet>444</a>
+<a href=#445 id=445 data-nosnippet>445</a>        <span class="kw">let </span><span class="kw-2">mut </span>rmw_buf = <span class="prelude-val">None</span>;
+<a href=#446 id=446 data-nosnippet>446</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(rmw) = <span class="self">self</span>.rmw_name {
+<a href=#447 id=447 data-nosnippet>447</a>            <span class="kw">let </span><span class="kw-2">mut </span>s = heapless::String::&lt;<span class="number">32</span>&gt;::new();
+<a href=#448 id=448 data-nosnippet>448</a>            s.push_str(rmw).map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
+<a href=#449 id=449 data-nosnippet>449</a>            rmw_buf = <span class="prelude-val">Some</span>(s);
+<a href=#450 id=450 data-nosnippet>450</a>        }
+<a href=#451 id=451 data-nosnippet>451</a>
+<a href=#452 id=452 data-nosnippet>452</a>        <span class="kw">let </span><span class="kw-2">mut </span>loc_buf = <span class="prelude-val">None</span>;
+<a href=#453 id=453 data-nosnippet>453</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(loc) = <span class="self">self</span>.locator {
+<a href=#454 id=454 data-nosnippet>454</a>            <span class="kw">let </span><span class="kw-2">mut </span>s = heapless::String::&lt;<span class="number">128</span>&gt;::new();
+<a href=#455 id=455 data-nosnippet>455</a>            s.push_str(loc).map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
+<a href=#456 id=456 data-nosnippet>456</a>            loc_buf = <span class="prelude-val">Some</span>(s);
+<a href=#457 id=457 data-nosnippet>457</a>        }
+<a href=#458 id=458 data-nosnippet>458</a>
+<a href=#459 id=459 data-nosnippet>459</a>        <span class="comment">// Phase 172.K.5 — an explicit `.session_idx(n)` binds the Node to a
+<a href=#460 id=460 data-nosnippet>460</a>        // pre-opened `open_multi` session directly (validated against the
+<a href=#461 id=461 data-nosnippet>461</a>        // opened set), bypassing rmw resolution. Otherwise (Phase 104.C.3)
+<a href=#462 id=462 data-nosnippet>462</a>        // resolve by rmw: slot 0 for no/primary-matching rmw, else open/reuse
+<a href=#463 id=463 data-nosnippet>463</a>        // an extra session.
+<a href=#464 id=464 data-nosnippet>464</a>        </span><span class="kw">let </span>session_idx = <span class="kw">match </span><span class="self">self</span>.session_idx {
+<a href=#465 id=465 data-nosnippet>465</a>            <span class="prelude-val">Some</span>(idx) =&gt; {
+<a href=#466 id=466 data-nosnippet>466</a>                <span class="kw">if </span>idx <span class="kw">as </span>usize &gt; <span class="self">self</span>.executor.extra_sessions.len() {
+<a href=#467 id=467 data-nosnippet>467</a>                    <span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NodeTableFull);
+<a href=#468 id=468 data-nosnippet>468</a>                }
+<a href=#469 id=469 data-nosnippet>469</a>                idx
+<a href=#470 id=470 data-nosnippet>470</a>            }
+<a href=#471 id=471 data-nosnippet>471</a>            <span class="prelude-val">None </span>=&gt; <span class="self">self</span>.resolve_session_slot()<span class="question-mark">?</span>,
+<a href=#472 id=472 data-nosnippet>472</a>        };
+<a href=#473 id=473 data-nosnippet>473</a>
+<a href=#474 id=474 data-nosnippet>474</a>        <span class="comment">// GitHub #7508 -- on the primary session the node's entities are
+<a href=#475 id=475 data-nosnippet>475</a>        // declared on the executor's domain, so a different domain the node
+<a href=#476 id=476 data-nosnippet>476</a>        // asked for is not applied. Say so; the node is still created.
+<a href=#477 id=477 data-nosnippet>477</a>        </span><span class="kw">if let </span><span class="prelude-val">Some</span>((requested, session)) =
+<a href=#478 id=478 data-nosnippet>478</a>            ignored_domain_request(session_idx, <span class="self">self</span>.domain_id, <span class="self">self</span>.executor.domain_id)
+<a href=#479 id=479 data-nosnippet>479</a>        {
+<a href=#480 id=480 data-nosnippet>480</a>            <span class="macro">nros_log::log_warn!</span>(
+<a href=#481 id=481 data-nosnippet>481</a>                nros_log::get_logger(<span class="string">"nros"</span>),
+<a href=#482 id=482 data-nosnippet>482</a>                <span class="string">"node `{}` asked for ROS domain {} but joins a session on domain {}: its entities are declared on domain {}"</span>,
+<a href=#483 id=483 data-nosnippet>483</a>                <span class="self">self</span>.name,
+<a href=#484 id=484 data-nosnippet>484</a>                requested,
+<a href=#485 id=485 data-nosnippet>485</a>                session,
+<a href=#486 id=486 data-nosnippet>486</a>                session
+<a href=#487 id=487 data-nosnippet>487</a>            );
+<a href=#488 id=488 data-nosnippet>488</a>        }
+<a href=#489 id=489 data-nosnippet>489</a>
+<a href=#490 id=490 data-nosnippet>490</a>        <span class="comment">// Phase 272 (RFC-0047) — resolve default_sched with precedence:
+<a href=#491 id=491 data-nosnippet>491</a>        //   explicit .sched()  &gt;  table lookup  &gt;  SchedContextId(0)
+<a href=#492 id=492 data-nosnippet>492</a>        //
+<a href=#493 id=493 data-nosnippet>493</a>        // The lookup borrows `self.executor` immutably and returns a Copy
+<a href=#494 id=494 data-nosnippet>494</a>        // value, so the borrow ends before the mutable `nodes.push` below.
+<a href=#495 id=495 data-nosnippet>495</a>        </span><span class="kw">let </span>default_sched = <span class="kw">match </span><span class="self">self</span>.sched {
+<a href=#496 id=496 data-nosnippet>496</a>            <span class="prelude-val">Some</span>(id) =&gt; id,
+<a href=#497 id=497 data-nosnippet>497</a>            <span class="prelude-val">None </span>=&gt; <span class="self">self
+<a href=#498 id=498 data-nosnippet>498</a>                </span>.executor
+<a href=#499 id=499 data-nosnippet>499</a>                .lookup_node_sched(name_buf.as_str(), ns_buf.as_str())
+<a href=#500 id=500 data-nosnippet>500</a>                .unwrap_or(SchedContextId(<span class="number">0</span>)),
+<a href=#501 id=501 data-nosnippet>501</a>        };
+<a href=#502 id=502 data-nosnippet>502</a>
+<a href=#503 id=503 data-nosnippet>503</a>        <span class="comment">// phase-509 P2 -- the rank codegen seeded for this node, 0 if none.
+<a href=#504 id=504 data-nosnippet>504</a>        </span><span class="kw">let </span>rank = <span class="self">self
+<a href=#505 id=505 data-nosnippet>505</a>            </span>.executor
+<a href=#506 id=506 data-nosnippet>506</a>            .lookup_node_rank(name_buf.as_str(), ns_buf.as_str());
+<a href=#507 id=507 data-nosnippet>507</a>
+<a href=#508 id=508 data-nosnippet>508</a>        <span class="comment">// Issue 2739 -- the environment rung, applied to EVERY node here rather
+<a href=#509 id=509 data-nosnippet>509</a>        // than to the executor's default name alone, where it was read and
+<a href=#510 id=510 data-nosnippet>510</a>        // then dropped for any node named in code or by the launch file.
+<a href=#511 id=511 data-nosnippet>511</a>        </span><span class="kw">let </span>(name_buf, ns_buf) = {
+<a href=#512 id=512 data-nosnippet>512</a>            <span class="kw">let </span>r = <span class="kw">crate</span>::executor::env_identity::apply(name_buf.as_str(), ns_buf.as_str());
+<a href=#513 id=513 data-nosnippet>513</a>            <span class="kw">let </span><span class="kw-2">mut </span>name = heapless::String::&lt;<span class="number">64</span>&gt;::new();
+<a href=#514 id=514 data-nosnippet>514</a>            name.push_str(r.name).map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
+<a href=#515 id=515 data-nosnippet>515</a>            <span class="kw">let </span><span class="kw-2">mut </span>ns = heapless::String::&lt;<span class="number">64</span>&gt;::new();
+<a href=#516 id=516 data-nosnippet>516</a>            ns.push_str(r.namespace)
+<a href=#517 id=517 data-nosnippet>517</a>                .map_err(|<span class="kw">_</span>| NodeError::NameTooLong)<span class="question-mark">?</span>;
+<a href=#518 id=518 data-nosnippet>518</a>            (name, ns)
+<a href=#519 id=519 data-nosnippet>519</a>        };
+<a href=#520 id=520 data-nosnippet>520</a>
+<a href=#521 id=521 data-nosnippet>521</a>        <span class="kw">let </span>record = NodeRecord {
+<a href=#522 id=522 data-nosnippet>522</a>            name: name_buf,
+<a href=#523 id=523 data-nosnippet>523</a>            namespace: ns_buf,
+<a href=#524 id=524 data-nosnippet>524</a>            rmw_name: rmw_buf,
+<a href=#525 id=525 data-nosnippet>525</a>            locator: loc_buf,
+<a href=#526 id=526 data-nosnippet>526</a>            default_sched,
+<a href=#527 id=527 data-nosnippet>527</a>            session_idx,
+<a href=#528 id=528 data-nosnippet>528</a>            rank,
+<a href=#529 id=529 data-nosnippet>529</a>            <span class="comment">// Installed after creation by `Executor::set_node_qos_overrides`
+<a href=#530 id=530 data-nosnippet>530</a>            // (the entry codegen's bake) — a builder never carries them.
+<a href=#531 id=531 data-nosnippet>531</a>            </span>qos_overrides: <span class="kw-2">&amp;</span>[],
+<a href=#532 id=532 data-nosnippet>532</a>            <span class="attr">#[cfg(feature = <span class="string">"rosout"</span>)]
+<a href=#533 id=533 data-nosnippet>533</a>            </span>rosout: RosoutWriter::Pending,
+<a href=#534 id=534 data-nosnippet>534</a>            publish_gate: PublishGate::unmanaged(),
+<a href=#535 id=535 data-nosnippet>535</a>        };
+<a href=#536 id=536 data-nosnippet>536</a>
+<a href=#537 id=537 data-nosnippet>537</a>        <span class="comment">// Issue 2681 -- the census hears every node this builder creates, the
+<a href=#538 id=538 data-nosnippet>538</a>        // imperative Rust routes included, BEFORE the table answers. Behind the
+<a href=#539 id=539 data-nosnippet>539</a>        // feature only a metadata probe turns on, like every observer.
+<a href=#540 id=540 data-nosnippet>540</a>        </span><span class="attr">#[cfg(feature = <span class="string">"registration-observer"</span>)]
+<a href=#541 id=541 data-nosnippet>541</a>        </span><span class="kw">crate</span>::executor::registration_observer::observe_node_create(
+<a href=#542 id=542 data-nosnippet>542</a>            <span class="kw">crate</span>::executor::registration_observer::ObservedNodeCreate {
+<a href=#543 id=543 data-nosnippet>543</a>                name: record.name.as_str(),
+<a href=#544 id=544 data-nosnippet>544</a>                namespace: record.namespace.as_str(),
+<a href=#545 id=545 data-nosnippet>545</a>            },
+<a href=#546 id=546 data-nosnippet>546</a>        );
+<a href=#547 id=547 data-nosnippet>547</a>        <span class="comment">// GitHub #6877 -- the callback-group tables key a node by its
+<a href=#548 id=548 data-nosnippet>548</a>        // identity hash. Two different nodes with one hash would share their
+<a href=#549 id=549 data-nosnippet>549</a>        // groups' bindings silently, so the second is refused here, where both
+<a href=#550 id=550 data-nosnippet>550</a>        // names are still known.
+<a href=#551 id=551 data-nosnippet>551</a>        </span><span class="kw">if let </span><span class="prelude-val">Some</span>(other) = identity_collision(
+<a href=#552 id=552 data-nosnippet>552</a>            <span class="kw-2">&amp;</span><span class="self">self</span>.executor.nodes,
+<a href=#553 id=553 data-nosnippet>553</a>            record.name.as_str(),
+<a href=#554 id=554 data-nosnippet>554</a>            record.namespace.as_str(),
+<a href=#555 id=555 data-nosnippet>555</a>            <span class="kw">crate</span>::executor::storage::node_identity_hash,
+<a href=#556 id=556 data-nosnippet>556</a>        ) {
+<a href=#557 id=557 data-nosnippet>557</a>            <span class="macro">nros_log::log_error!</span>(
+<a href=#558 id=558 data-nosnippet>558</a>                nros_log::get_logger(<span class="string">"nros"</span>),
+<a href=#559 id=559 data-nosnippet>559</a>                <span class="string">"node `{}` in namespace `{}` has the same identity hash as node `{}` in \
+<a href=#560 id=560 data-nosnippet>560</a>                 namespace `{}`; rename either node"</span>,
+<a href=#561 id=561 data-nosnippet>561</a>                record.name.as_str(),
+<a href=#562 id=562 data-nosnippet>562</a>                record.namespace.as_str(),
+<a href=#563 id=563 data-nosnippet>563</a>                other.name.as_str(),
+<a href=#564 id=564 data-nosnippet>564</a>                other.namespace.as_str()
+<a href=#565 id=565 data-nosnippet>565</a>            );
+<a href=#566 id=566 data-nosnippet>566</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NodeIdentityCollision);
+<a href=#567 id=567 data-nosnippet>567</a>        }
+<a href=#568 id=568 data-nosnippet>568</a>        <span class="self">self</span>.executor
+<a href=#569 id=569 data-nosnippet>569</a>            .nodes
+<a href=#570 id=570 data-nosnippet>570</a>            .push(record)
+<a href=#571 id=571 data-nosnippet>571</a>            .map_err(|<span class="kw">_</span>| NodeError::NodeTableFull)<span class="question-mark">?</span>;
+<a href=#572 id=572 data-nosnippet>572</a>        <span class="kw">let </span>idx = <span class="self">self</span>.executor.nodes.len() - <span class="number">1</span>;
+<a href=#573 id=573 data-nosnippet>573</a>        <span class="kw">if </span>idx &gt; u8::MAX <span class="kw">as </span>usize {
+<a href=#574 id=574 data-nosnippet>574</a>            <span class="comment">// The carved table's capacity (`ExecutorSizing::nodes`) is far
+<a href=#575 id=575 data-nosnippet>575</a>            // below u8::MAX; defensive only.
+<a href=#576 id=576 data-nosnippet>576</a>            </span><span class="kw">return </span><span class="prelude-val">Err</span>(NodeError::NodeTableFull);
+<a href=#577 id=577 data-nosnippet>577</a>        }
+<a href=#578 id=578 data-nosnippet>578</a>        <span class="comment">// phase-556 W13 -- start queueing for `/rosout` as soon as a node
+<a href=#579 id=579 data-nosnippet>579</a>        // exists, so records logged before the first spin (the boot story)
+<a href=#580 id=580 data-nosnippet>580</a>        // are published when that spin creates the node's writer. Idempotent.
+<a href=#581 id=581 data-nosnippet>581</a>        // A sink table that is full is reported by the reconcile, which
+<a href=#582 id=582 data-nosnippet>582</a>        // asks again.
+<a href=#583 id=583 data-nosnippet>583</a>        </span><span class="attr">#[cfg(feature = <span class="string">"rosout"</span>)]
+<a href=#584 id=584 data-nosnippet>584</a>        </span><span class="kw">let _ </span>= <span class="kw">crate</span>::rosout::enable();
+<a href=#585 id=585 data-nosnippet>585</a>        <span class="comment">// RFC-0128 D8 (phase-554 W3 slice B) -- the primary node now exists,
+<a href=#586 id=586 data-nosnippet>586</a>        // so an executor-level entity waiting for it (the `/diagnostics`
+<a href=#587 id=587 data-nosnippet>587</a>        // reporter) opens on it here, before any spin. Its failure is this
+<a href=#588 id=588 data-nosnippet>588</a>        // registration's: the node is taken back out so no half-registered
+<a href=#589 id=589 data-nosnippet>589</a>        // primary is left behind.
+<a href=#590 id=590 data-nosnippet>590</a>        </span><span class="kw">if </span>idx == NodeId::PRIMARY.index() {
+<a href=#591 id=591 data-nosnippet>591</a>            <span class="kw">if let </span><span class="prelude-val">Err</span>(e) = <span class="self">self</span>.executor.run_primary_node_hook() {
+<a href=#592 id=592 data-nosnippet>592</a>                <span class="comment">// The primary is the only record (`idx == 0`), so this is
+<a href=#593 id=593 data-nosnippet>593</a>                // exactly that one.
+<a href=#594 id=594 data-nosnippet>594</a>                </span><span class="self">self</span>.executor.nodes.clear();
+<a href=#595 id=595 data-nosnippet>595</a>                <span class="kw">return </span><span class="prelude-val">Err</span>(e);
+<a href=#596 id=596 data-nosnippet>596</a>            }
+<a href=#597 id=597 data-nosnippet>597</a>        }
+<a href=#598 id=598 data-nosnippet>598</a>        <span class="prelude-val">Ok</span>(NodeId(idx <span class="kw">as </span>u8))
+<a href=#599 id=599 data-nosnippet>599</a>    }
+<a href=#600 id=600 data-nosnippet>600</a>}
+<a href=#601 id=601 data-nosnippet>601</a>
+<a href=#602 id=602 data-nosnippet>602</a><span class="comment">// GitHub #6877.
+<a href=#603 id=603 data-nosnippet>603</a></span><span class="doccomment">/// The node in `nodes` that is a different node from `(name, namespace)` but
+<a href=#604 id=604 data-nosnippet>604</a>/// has the same identity under `hash`. `hash` is a parameter so a test can
+<a href=#605 id=605 data-nosnippet>605</a>/// force a collision; the executor passes `node_identity_hash`.
+<a href=#606 id=606 data-nosnippet>606</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>identity_collision&lt;<span class="lifetime">'n</span>&gt;(
+<a href=#607 id=607 data-nosnippet>607</a>    nodes: <span class="kw-2">&amp;</span><span class="lifetime">'n </span>[NodeRecord],
+<a href=#608 id=608 data-nosnippet>608</a>    name: <span class="kw-2">&amp;</span>str,
+<a href=#609 id=609 data-nosnippet>609</a>    namespace: <span class="kw-2">&amp;</span>str,
+<a href=#610 id=610 data-nosnippet>610</a>    hash: <span class="kw">fn</span>(<span class="kw-2">&amp;</span>str, <span class="kw-2">&amp;</span>str) -&gt; u64,
+<a href=#611 id=611 data-nosnippet>611</a>) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'n </span>NodeRecord&gt; {
+<a href=#612 id=612 data-nosnippet>612</a>    <span class="kw">let </span>key = hash(name, namespace);
+<a href=#613 id=613 data-nosnippet>613</a>    nodes.iter().find(|n| {
+<a href=#614 id=614 data-nosnippet>614</a>        hash(n.name.as_str(), n.namespace.as_str()) == key
+<a href=#615 id=615 data-nosnippet>615</a>            &amp;&amp; !(n.name.as_str() == name
+<a href=#616 id=616 data-nosnippet>616</a>                &amp;&amp; nros_rmw::same_namespace(n.namespace.as_str(), namespace))
+<a href=#617 id=617 data-nosnippet>617</a>    })
+<a href=#618 id=618 data-nosnippet>618</a>}
+<a href=#619 id=619 data-nosnippet>619</a>
+<a href=#620 id=620 data-nosnippet>620</a><span class="attr">#[cfg(test)]
+<a href=#621 id=621 data-nosnippet>621</a></span><span class="kw">mod </span>tests {
+<a href=#622 id=622 data-nosnippet>622</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#623 id=623 data-nosnippet>623</a>    <span class="kw">use </span>nros_rmw::{
+<a href=#624 id=624 data-nosnippet>624</a>        QoSDurabilityPolicy, QoSHistoryPolicy, QoSOverrideRole, QoSProfile, QoSReliabilityPolicy,
+<a href=#625 id=625 data-nosnippet>625</a>    };
+<a href=#626 id=626 data-nosnippet>626</a>
+<a href=#627 id=627 data-nosnippet>627</a>    <span class="doccomment">/// Issue 0052 — the primitive codes decode to the same overrides the C and
+<a href=#628 id=628 data-nosnippet>628</a>    /// C++ ABIs spell, and fold only into the matching `(topic, role)`.
+<a href=#629 id=629 data-nosnippet>629</a>    </span><span class="attr">#[test]
+<a href=#630 id=630 data-nosnippet>630</a>    </span><span class="kw">fn </span>codes_fold_into_the_matching_topic_and_role() {
+<a href=#631 id=631 data-nosnippet>631</a>        <span class="kw">const </span>CODES: <span class="kw-2">&amp;</span>[QoSOverrideCode] = <span class="kw-2">&amp;</span>[
+<a href=#632 id=632 data-nosnippet>632</a>            <span class="comment">// /chatter publisher reliability = best_effort
+<a href=#633 id=633 data-nosnippet>633</a>            </span>(<span class="string">"/chatter"</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>),
+<a href=#634 id=634 data-nosnippet>634</a>            <span class="comment">// /chatter subscription depth = 7
+<a href=#635 id=635 data-nosnippet>635</a>            </span>(<span class="string">"/chatter"</span>, <span class="number">1</span>, <span class="number">3</span>, <span class="number">7</span>),
+<a href=#636 id=636 data-nosnippet>636</a>            <span class="comment">// /other publisher durability = transient_local
+<a href=#637 id=637 data-nosnippet>637</a>            </span>(<span class="string">"/other"</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>),
+<a href=#638 id=638 data-nosnippet>638</a>        ];
 <a href=#639 id=639 data-nosnippet>639</a>
-<a href=#640 id=640 data-nosnippet>640</a>        <span class="kw">let </span>other = apply_qos_override_codes(
+<a href=#640 id=640 data-nosnippet>640</a>        <span class="kw">let </span>pub_qos = apply_qos_override_codes(
 <a href=#641 id=641 data-nosnippet>641</a>            QoSProfile::default(),
-<a href=#642 id=642 data-nosnippet>642</a>            <span class="string">"/other"</span>,
+<a href=#642 id=642 data-nosnippet>642</a>            <span class="string">"/chatter"</span>,
 <a href=#643 id=643 data-nosnippet>643</a>            QoSOverrideRole::Publisher,
 <a href=#644 id=644 data-nosnippet>644</a>            CODES,
 <a href=#645 id=645 data-nosnippet>645</a>        );
-<a href=#646 id=646 data-nosnippet>646</a>        <span class="macro">assert_eq!</span>(other.durability, QoSDurabilityPolicy::TransientLocal);
-<a href=#647 id=647 data-nosnippet>647</a>    }
-<a href=#648 id=648 data-nosnippet>648</a>
-<a href=#649 id=649 data-nosnippet>649</a>    <span class="doccomment">/// An unrecognised role or policy code is SKIPPED, never applied as a
-<a href=#650 id=650 data-nosnippet>650</a>    /// silently wrong override.
-<a href=#651 id=651 data-nosnippet>651</a>    </span><span class="attr">#[test]
-<a href=#652 id=652 data-nosnippet>652</a>    </span><span class="kw">fn </span>unknown_codes_are_skipped_not_guessed() {
-<a href=#653 id=653 data-nosnippet>653</a>        <span class="kw">const </span>BAD: <span class="kw-2">&amp;</span>[QoSOverrideCode] = <span class="kw-2">&amp;</span>[(<span class="string">"/t"</span>, <span class="number">9</span>, <span class="number">0</span>, <span class="number">1</span>), (<span class="string">"/t"</span>, <span class="number">0</span>, <span class="number">9</span>, <span class="number">1</span>)];
-<a href=#654 id=654 data-nosnippet>654</a>        <span class="macro">assert!</span>(nros_rmw::decode_qos_override(<span class="kw-2">&amp;</span>BAD[<span class="number">0</span>]).is_none());
-<a href=#655 id=655 data-nosnippet>655</a>        <span class="macro">assert!</span>(nros_rmw::decode_qos_override(<span class="kw-2">&amp;</span>BAD[<span class="number">1</span>]).is_none());
-<a href=#656 id=656 data-nosnippet>656</a>        <span class="kw">let </span>qos =
-<a href=#657 id=657 data-nosnippet>657</a>            apply_qos_override_codes(QoSProfile::default(), <span class="string">"/t"</span>, QoSOverrideRole::Publisher, BAD);
-<a href=#658 id=658 data-nosnippet>658</a>        <span class="macro">assert_eq!</span>(qos, QoSProfile::default());
-<a href=#659 id=659 data-nosnippet>659</a>    }
+<a href=#646 id=646 data-nosnippet>646</a>        <span class="macro">assert_eq!</span>(pub_qos.reliability, QoSReliabilityPolicy::BestEffort);
+<a href=#647 id=647 data-nosnippet>647</a>        <span class="comment">// The subscription-side depth entry must NOT leak onto the publisher.
+<a href=#648 id=648 data-nosnippet>648</a>        </span><span class="macro">assert_eq!</span>(pub_qos.depth, QoSProfile::default().depth);
+<a href=#649 id=649 data-nosnippet>649</a>        <span class="comment">// Nor the other topic's durability.
+<a href=#650 id=650 data-nosnippet>650</a>        </span><span class="macro">assert_eq!</span>(pub_qos.durability, QoSProfile::default().durability);
+<a href=#651 id=651 data-nosnippet>651</a>
+<a href=#652 id=652 data-nosnippet>652</a>        <span class="kw">let </span>sub_qos = apply_qos_override_codes(
+<a href=#653 id=653 data-nosnippet>653</a>            QoSProfile::default(),
+<a href=#654 id=654 data-nosnippet>654</a>            <span class="string">"/chatter"</span>,
+<a href=#655 id=655 data-nosnippet>655</a>            QoSOverrideRole::Subscription,
+<a href=#656 id=656 data-nosnippet>656</a>            CODES,
+<a href=#657 id=657 data-nosnippet>657</a>        );
+<a href=#658 id=658 data-nosnippet>658</a>        <span class="macro">assert_eq!</span>(sub_qos.depth, <span class="number">7</span>);
+<a href=#659 id=659 data-nosnippet>659</a>        <span class="macro">assert_eq!</span>(sub_qos.reliability, QoSProfile::default().reliability);
 <a href=#660 id=660 data-nosnippet>660</a>
-<a href=#661 id=661 data-nosnippet>661</a>    <span class="doccomment">/// History `keep_all` and reliability `reliable` are the non-default arms —
-<a href=#662 id=662 data-nosnippet>662</a>    /// pin them so a code-table renumbering cannot pass silently.
-<a href=#663 id=663 data-nosnippet>663</a>    </span><span class="attr">#[test]
-<a href=#664 id=664 data-nosnippet>664</a>    </span><span class="kw">fn </span>history_and_reliability_arms_decode() {
-<a href=#665 id=665 data-nosnippet>665</a>        <span class="kw">let </span>qos = apply_qos_override_codes(
-<a href=#666 id=666 data-nosnippet>666</a>            QoSProfile::default(),
-<a href=#667 id=667 data-nosnippet>667</a>            <span class="string">"/t"</span>,
-<a href=#668 id=668 data-nosnippet>668</a>            QoSOverrideRole::Subscription,
-<a href=#669 id=669 data-nosnippet>669</a>            <span class="kw-2">&amp;</span>[(<span class="string">"/t"</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">1</span>), (<span class="string">"/t"</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>)],
-<a href=#670 id=670 data-nosnippet>670</a>        );
-<a href=#671 id=671 data-nosnippet>671</a>        <span class="macro">assert_eq!</span>(qos.history, QoSHistoryPolicy::KeepAll);
-<a href=#672 id=672 data-nosnippet>672</a>        <span class="macro">assert_eq!</span>(qos.reliability, QoSReliabilityPolicy::Reliable);
-<a href=#673 id=673 data-nosnippet>673</a>    }
-<a href=#674 id=674 data-nosnippet>674</a>
-<a href=#675 id=675 data-nosnippet>675</a>    <span class="doccomment">/// An empty table leaves QoS untouched — the common case pays nothing.
-<a href=#676 id=676 data-nosnippet>676</a>    </span><span class="attr">#[test]
-<a href=#677 id=677 data-nosnippet>677</a>    </span><span class="kw">fn </span>empty_table_is_a_no_op() {
-<a href=#678 id=678 data-nosnippet>678</a>        <span class="kw">let </span>qos =
-<a href=#679 id=679 data-nosnippet>679</a>            apply_qos_override_codes(QoSProfile::default(), <span class="string">"/t"</span>, QoSOverrideRole::Publisher, <span class="kw-2">&amp;</span>[]);
-<a href=#680 id=680 data-nosnippet>680</a>        <span class="macro">assert_eq!</span>(qos, QoSProfile::default());
-<a href=#681 id=681 data-nosnippet>681</a>    }
-<a href=#682 id=682 data-nosnippet>682</a>}
+<a href=#661 id=661 data-nosnippet>661</a>        <span class="kw">let </span>other = apply_qos_override_codes(
+<a href=#662 id=662 data-nosnippet>662</a>            QoSProfile::default(),
+<a href=#663 id=663 data-nosnippet>663</a>            <span class="string">"/other"</span>,
+<a href=#664 id=664 data-nosnippet>664</a>            QoSOverrideRole::Publisher,
+<a href=#665 id=665 data-nosnippet>665</a>            CODES,
+<a href=#666 id=666 data-nosnippet>666</a>        );
+<a href=#667 id=667 data-nosnippet>667</a>        <span class="macro">assert_eq!</span>(other.durability, QoSDurabilityPolicy::TransientLocal);
+<a href=#668 id=668 data-nosnippet>668</a>    }
+<a href=#669 id=669 data-nosnippet>669</a>
+<a href=#670 id=670 data-nosnippet>670</a>    <span class="doccomment">/// An unrecognised role or policy code is SKIPPED, never applied as a
+<a href=#671 id=671 data-nosnippet>671</a>    /// silently wrong override.
+<a href=#672 id=672 data-nosnippet>672</a>    </span><span class="attr">#[test]
+<a href=#673 id=673 data-nosnippet>673</a>    </span><span class="kw">fn </span>unknown_codes_are_skipped_not_guessed() {
+<a href=#674 id=674 data-nosnippet>674</a>        <span class="kw">const </span>BAD: <span class="kw-2">&amp;</span>[QoSOverrideCode] = <span class="kw-2">&amp;</span>[(<span class="string">"/t"</span>, <span class="number">9</span>, <span class="number">0</span>, <span class="number">1</span>), (<span class="string">"/t"</span>, <span class="number">0</span>, <span class="number">9</span>, <span class="number">1</span>)];
+<a href=#675 id=675 data-nosnippet>675</a>        <span class="macro">assert!</span>(nros_rmw::decode_qos_override(<span class="kw-2">&amp;</span>BAD[<span class="number">0</span>]).is_none());
+<a href=#676 id=676 data-nosnippet>676</a>        <span class="macro">assert!</span>(nros_rmw::decode_qos_override(<span class="kw-2">&amp;</span>BAD[<span class="number">1</span>]).is_none());
+<a href=#677 id=677 data-nosnippet>677</a>        <span class="kw">let </span>qos =
+<a href=#678 id=678 data-nosnippet>678</a>            apply_qos_override_codes(QoSProfile::default(), <span class="string">"/t"</span>, QoSOverrideRole::Publisher, BAD);
+<a href=#679 id=679 data-nosnippet>679</a>        <span class="macro">assert_eq!</span>(qos, QoSProfile::default());
+<a href=#680 id=680 data-nosnippet>680</a>    }
+<a href=#681 id=681 data-nosnippet>681</a>
+<a href=#682 id=682 data-nosnippet>682</a>    <span class="doccomment">/// History `keep_all` and reliability `reliable` are the non-default arms —
+<a href=#683 id=683 data-nosnippet>683</a>    /// pin them so a code-table renumbering cannot pass silently.
+<a href=#684 id=684 data-nosnippet>684</a>    </span><span class="attr">#[test]
+<a href=#685 id=685 data-nosnippet>685</a>    </span><span class="kw">fn </span>history_and_reliability_arms_decode() {
+<a href=#686 id=686 data-nosnippet>686</a>        <span class="kw">let </span>qos = apply_qos_override_codes(
+<a href=#687 id=687 data-nosnippet>687</a>            QoSProfile::default(),
+<a href=#688 id=688 data-nosnippet>688</a>            <span class="string">"/t"</span>,
+<a href=#689 id=689 data-nosnippet>689</a>            QoSOverrideRole::Subscription,
+<a href=#690 id=690 data-nosnippet>690</a>            <span class="kw-2">&amp;</span>[(<span class="string">"/t"</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">1</span>), (<span class="string">"/t"</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>)],
+<a href=#691 id=691 data-nosnippet>691</a>        );
+<a href=#692 id=692 data-nosnippet>692</a>        <span class="macro">assert_eq!</span>(qos.history, QoSHistoryPolicy::KeepAll);
+<a href=#693 id=693 data-nosnippet>693</a>        <span class="macro">assert_eq!</span>(qos.reliability, QoSReliabilityPolicy::Reliable);
+<a href=#694 id=694 data-nosnippet>694</a>    }
+<a href=#695 id=695 data-nosnippet>695</a>
+<a href=#696 id=696 data-nosnippet>696</a>    <span class="doccomment">/// An empty table leaves QoS untouched — the common case pays nothing.
+<a href=#697 id=697 data-nosnippet>697</a>    </span><span class="attr">#[test]
+<a href=#698 id=698 data-nosnippet>698</a>    </span><span class="kw">fn </span>empty_table_is_a_no_op() {
+<a href=#699 id=699 data-nosnippet>699</a>        <span class="kw">let </span>qos =
+<a href=#700 id=700 data-nosnippet>700</a>            apply_qos_override_codes(QoSProfile::default(), <span class="string">"/t"</span>, QoSOverrideRole::Publisher, <span class="kw-2">&amp;</span>[]);
+<a href=#701 id=701 data-nosnippet>701</a>        <span class="macro">assert_eq!</span>(qos, QoSProfile::default());
+<a href=#702 id=702 data-nosnippet>702</a>    }
+<a href=#703 id=703 data-nosnippet>703</a>}
+<a href=#704 id=704 data-nosnippet>704</a>
+<a href=#705 id=705 data-nosnippet>705</a><span class="doccomment">/// The domain a node asked for that its session will not apply:
+<a href=#706 id=706 data-nosnippet>706</a>/// `Some((requested, session))` when the node joins the executor's primary
+<a href=#707 id=707 data-nosnippet>707</a>/// session (slot 0) with a stated domain that differs from the session's.
+<a href=#708 id=708 data-nosnippet>708</a>///
+<a href=#709 id=709 data-nosnippet>709</a>/// A node that opens a session of its own applies its domain to that
+<a href=#710 id=710 data-nosnippet>710</a>/// session, and an extra session's domain is not recorded, so neither is
+<a href=#711 id=711 data-nosnippet>711</a>/// compared.
+<a href=#712 id=712 data-nosnippet>712</a></span><span class="comment">// GitHub #7508.
+<a href=#713 id=713 data-nosnippet>713</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>ignored_domain_request(
+<a href=#714 id=714 data-nosnippet>714</a>    session_idx: u8,
+<a href=#715 id=715 data-nosnippet>715</a>    requested: <span class="prelude-ty">Option</span>&lt;u32&gt;,
+<a href=#716 id=716 data-nosnippet>716</a>    session_domain: u32,
+<a href=#717 id=717 data-nosnippet>717</a>) -&gt; <span class="prelude-ty">Option</span>&lt;(u32, u32)&gt; {
+<a href=#718 id=718 data-nosnippet>718</a>    <span class="kw">match </span>(session_idx, requested) {
+<a href=#719 id=719 data-nosnippet>719</a>        (<span class="number">0</span>, <span class="prelude-val">Some</span>(d)) <span class="kw">if </span>d != session_domain =&gt; <span class="prelude-val">Some</span>((d, session_domain)),
+<a href=#720 id=720 data-nosnippet>720</a>        <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#721 id=721 data-nosnippet>721</a>    }
+<a href=#722 id=722 data-nosnippet>722</a>}
+<a href=#723 id=723 data-nosnippet>723</a>
+<a href=#724 id=724 data-nosnippet>724</a><span class="attr">#[cfg(test)]
+<a href=#725 id=725 data-nosnippet>725</a></span><span class="kw">mod </span>ignored_domain_tests {
+<a href=#726 id=726 data-nosnippet>726</a>    <span class="kw">use </span><span class="kw">super</span>::ignored_domain_request;
+<a href=#727 id=727 data-nosnippet>727</a>
+<a href=#728 id=728 data-nosnippet>728</a>    <span class="doccomment">/// Only a stated, different domain on the primary session is reported.
+<a href=#729 id=729 data-nosnippet>729</a>    </span><span class="comment">// GitHub #7508.
+<a href=#730 id=730 data-nosnippet>730</a>    </span><span class="attr">#[test]
+<a href=#731 id=731 data-nosnippet>731</a>    </span><span class="kw">fn </span>a_node_domain_the_primary_session_does_not_apply_is_reported() {
+<a href=#732 id=732 data-nosnippet>732</a>        <span class="macro">assert_eq!</span>(ignored_domain_request(<span class="number">0</span>, <span class="prelude-val">Some</span>(<span class="number">7</span>), <span class="number">4</span>), <span class="prelude-val">Some</span>((<span class="number">7</span>, <span class="number">4</span>)));
+<a href=#733 id=733 data-nosnippet>733</a>        <span class="macro">assert_eq!</span>(
+<a href=#734 id=734 data-nosnippet>734</a>            ignored_domain_request(<span class="number">0</span>, <span class="prelude-val">Some</span>(<span class="number">4</span>), <span class="number">4</span>),
+<a href=#735 id=735 data-nosnippet>735</a>            <span class="prelude-val">None</span>,
+<a href=#736 id=736 data-nosnippet>736</a>            <span class="string">"the same domain"
+<a href=#737 id=737 data-nosnippet>737</a>        </span>);
+<a href=#738 id=738 data-nosnippet>738</a>        <span class="macro">assert_eq!</span>(ignored_domain_request(<span class="number">0</span>, <span class="prelude-val">None</span>, <span class="number">4</span>), <span class="prelude-val">None</span>, <span class="string">"no domain stated"</span>);
+<a href=#739 id=739 data-nosnippet>739</a>        <span class="macro">assert_eq!</span>(
+<a href=#740 id=740 data-nosnippet>740</a>            ignored_domain_request(<span class="number">1</span>, <span class="prelude-val">Some</span>(<span class="number">7</span>), <span class="number">4</span>),
+<a href=#741 id=741 data-nosnippet>741</a>            <span class="prelude-val">None</span>,
+<a href=#742 id=742 data-nosnippet>742</a>            <span class="string">"an extra session is not compared"
+<a href=#743 id=743 data-nosnippet>743</a>        </span>);
+<a href=#744 id=744 data-nosnippet>744</a>    }
+<a href=#745 id=745 data-nosnippet>745</a>}
 </code></pre></div></section></main></body></html>
