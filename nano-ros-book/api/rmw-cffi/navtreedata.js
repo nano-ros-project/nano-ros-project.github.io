@@ -34,8 +34,8 @@ var NAVTREE =
       [ "Data Structures", "annotated.html", "annotated_dup" ],
       [ "Data Structure Index", "classes.html", null ],
       [ "Data Fields", "functions.html", [
-        [ "All", "functions.html", null ],
-        [ "Variables", "functions_vars.html", null ]
+        [ "All", "functions.html", "functions_dup" ],
+        [ "Variables", "functions_vars.html", "functions_vars" ]
       ] ]
     ] ],
     [ "Files", "files.html", [
@@ -55,7 +55,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"structnros__rmw__vtable__t.html#aa28a69340dac2c3b863cb99a2594e17b"
+"structnros__rmw__vtable__t.html#a049e0115f82a7a0bad650bd74cb6b845"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

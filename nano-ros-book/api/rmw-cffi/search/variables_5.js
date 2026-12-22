@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['e2e_5fcompanion_0',['e2e_companion',['../structrmw__subscription__options__t.html#aa34d44fb70d9f918d62725e6205fbcff',1,'rmw_subscription_options_t']]],
+  ['e2e_5fcompanion_0',['e2e_companion',['../structrmw__publisher__options__t.html#a0533124d5427e1fdfa3b92b1e889573a',1,'rmw_publisher_options_t::e2e_companion'],['../structrmw__subscription__options__t.html#aa34d44fb70d9f918d62725e6205fbcff',1,'rmw_subscription_options_t::e2e_companion']]],
   ['enclave_1',['enclave',['../structrmw__session__options__t.html#ab579ddd98d8538b64bb17c849be493ce',1,'rmw_session_options_t']]],
   ['endpoint_5fgid_2',['endpoint_gid',['../structrmw__topic__endpoint__info__t.html#a4fc520aec64958f28bc51bfb581d8cd4',1,'rmw_topic_endpoint_info_t']]],
   ['endpoint_5ftype_3',['endpoint_type',['../structrmw__topic__endpoint__info__t.html#a22fbf43506fe1a394ebb691a129f7e06',1,'rmw_topic_endpoint_info_t']]],
