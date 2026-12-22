@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-7db48d32.js";
+            window.path_to_searchindex_js = "../searchindex-66bccc6f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-562a5f9d.js"></script>
@@ -1269,32 +1269,29 @@ node path.</p>
 <p><a id="NROS-0052"></a></p>
 <h2 id="nros-0052-the-contract-states-timing-and-no-response-time-was-analysed"><a class="header" href="#nros-0052-the-contract-states-timing-and-no-response-time-was-analysed">NROS-0052: the contract states timing and no response time was analysed</a></h2>
 <p>The contract states timing: a node path’s latency, jitter or supervised
-deadline, an event chain or a hazard. The build analyses response times only
-when it derives the schedule, and this image’s build did not:</p>
-<ul>
-<li>no node declares a callback group, so every callback runs on the default
-sched task and nothing ranks them; or</li>
-<li>every callback group’s sched task has its priority written by hand
-(<code>[tasks.&lt;name&gt;.&lt;rtos&gt;]</code>). Authored priorities are run as written and not
-analysed yet.</li>
-</ul>
+deadline, an event chain or a hazard. But no node declares a callback group,
+so every callback runs on the default sched task and nothing ranks them. The
+build therefore analysed no response time.</p>
 <p>So nothing checked that the image meets the timing its contract states. The
 build goes on: this is a warning, on every image, including one that
 supervises a deadline. The image’s real-time levels (<code>nros rt levels</code>) are
 empty.</p>
+<p>An image whose callback groups all run on sched tasks with hand-written
+priorities (<code>[tasks.&lt;name&gt;.&lt;rtos&gt;]</code>) does not get this warning: its
+priorities are analysed as written.</p>
 <h3 id="what-to-do-8"><a class="header" href="#what-to-do-8">What to do</a></h3>
-<p>To have the response times analysed, declare callback groups and leave their
-priorities to the analysis: remove the <code>[tasks.&lt;name&gt;.&lt;rtos&gt;]</code> sub-tables of
-the sched tasks the groups run on. The build then ranks the callbacks,
-allocates their priorities and reports a verdict for each.</p>
-<p>To keep hand-written priorities and acknowledge that they are not analysed:</p>
+<p>To have the response times analysed, declare a callback group in each node
+and bind it to a sched task. Leave the sched task’s priority out to have it
+allocated, or write it by hand to have it analysed as written. Either way the
+build reports a verdict for each callback.</p>
+<p>To acknowledge that this image is not analysed:</p>
 <pre><code class="language-toml">[lints]
 rt-not-analysed = "allow"
 </code></pre>
 <p><code>deny</code> stops the build instead.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
-<p>declare callback groups and leave their priorities to the analysis (remove the <code>[tasks.&lt;name&gt;.&lt;rtos&gt;]</code> sub-tables), so the build ranks and checks them; or accept it with <code>[lints] rt-not-analysed = "allow"</code></p>
+<p>declare callback groups, so the build can rank the callbacks and check their response times; or accept it with <code>[lints] rt-not-analysed = "allow"</code></p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <style>
