@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-13ce722d.js";
+            window.path_to_searchindex_js = "../searchindex-0005fd60.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-562a5f9d.js"></script>
@@ -240,6 +240,15 @@ because a CMake list cannot hold one.</p>
 uses the compiler and archiver your board’s CMake toolchain file sets, so
 an SDK compiler such as TI Arm Clang builds the whole image and the board
 does not restate it.</p>
+<h2 id="state-how-many-priorities-the-kernel-has"><a class="header" href="#state-how-many-priorities-the-kernel-has">State how many priorities the kernel has</a></h2>
+<p>The SDK’s <code>FreeRTOSConfig.h</code> sets <code>configMAX_PRIORITIES</code>, and only the board
+package knows the value. State it, so a task priority the kernel does not have
+stops the build:</p>
+<pre><code class="language-toml">[board.sched]
+priorities = 32
+</code></pre>
+<p>On ThreadX it is <code>TX_MAX_PRIORITIES</code>. Without it, a priority past the count
+nano-ros’s own boards use builds with a warning.</p>
 <h2 id="build-a-vendor-kernel-older-than-v11"><a class="header" href="#build-a-vendor-kernel-older-than-v11">Build a vendor kernel older than V11</a></h2>
 <p>On FreeRTOS, the board’s CMake module (<code>cmake/nano-ros-board-my-board.cmake</code>)
 usually builds the kernel with <code>nros_freertos_build_kernel(PORT &lt;port&gt;)</code>.
