@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-17a2e5cb.js";
+            window.path_to_searchindex_js = "searchindex-57558da3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-562a5f9d.js"></script>
@@ -34994,6 +34994,10 @@ changes its meaning, and a retired code names the one that replaced it.</p>
 <tr><td><a href="#NROS-0050">NROS-0050</a></td><td>a hazard’s FTTI is overrun by the declared latencies, or cannot be checked</td></tr>
 <tr><td><a href="#NROS-0051">NROS-0051</a></td><td>a contract’s fault reaction cannot be baked as stated</td></tr>
 <tr><td><a href="#NROS-0052">NROS-0052</a></td><td>the contract states timing and no response time was analysed</td></tr>
+<tr><td><a href="#NROS-0057">NROS-0057</a></td><td>an ASIL hazard is declared and no run-time deadline enforcement backs it</td></tr>
+<tr><td><a href="#NROS-0058">NROS-0058</a></td><td>a blocking call waits for a server that cannot run before it</td></tr>
+<tr><td><a href="#NROS-0059">NROS-0059</a></td><td>an async service client states no timeout</td></tr>
+<tr><td><a href="#NROS-0060">NROS-0060</a></td><td>a call the blocking-call rule cannot judge</td></tr>
 </tbody>
 </table>
 </div>
@@ -36028,9 +36032,11 @@ deadline, an event chain or a hazard. But no node declares a callback group,
 so every callback runs on the default sched task and nothing ranks them. The
 build therefore analysed no response time.</p>
 <p>So nothing checked that the image meets the timing its contract states. The
-build goes on: this is a warning, on every image, including one that
-supervises a deadline. The image’s real-time levels (<code>nros rt levels</code>) are
-empty.</p>
+image’s real-time levels (<code>nros rt levels</code>) are empty.</p>
+<p>On an image that supervises nothing this is a warning, and the build goes on.
+On a safety image, one with any <code>supervise:</code> path, it stops the build: a
+supervised deadline with no analysis behind it is not backed by anything the
+build checked.</p>
 <p>An image whose callback groups all run on sched tasks with hand-written
 priorities (<code>[tasks.&lt;name&gt;.&lt;rtos&gt;]</code>) does not get this warning: its
 priorities are analysed as written.</p>
@@ -36043,10 +36049,122 @@ build reports a verdict for each callback.</p>
 <pre><code class="language-toml">[lints]
 rt-not-analysed = "allow"
 </code></pre>
-<p><code>deny</code> stops the build instead.</p>
+<p>On a safety image this is the only way to build it unanalysed, and it records
+that choice in the image’s own <code>system.toml</code>. <code>deny</code> stops any image.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>declare callback groups, so the build can rank the callbacks and check their response times; or accept it with <code>[lints] rt-not-analysed = "allow"</code></p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0057"></a></p>
+<h2 id="nros-0057-an-asil-hazard-is-declared-and-no-run-time-deadline-enforcement-backs-it"><a class="header" href="#nros-0057-an-asil-hazard-is-declared-and-no-run-time-deadline-enforcement-backs-it">NROS-0057: an ASIL hazard is declared and no run-time deadline enforcement backs it</a></h2>
+<p>The contract declares a hazard at an ASIL (<code>integrity: ASIL_A</code> to <code>ASIL_D</code>),
+and no node path in the image is supervised: none states <code>supervise:</code>. So
+nothing enforces a deadline while the image runs. A callback that overruns, or
+a chain that misses its route deadline, is caught only by the fault reactions
+the contract names, such as a heartbeat checked by the application, if they
+catch it at all.</p>
+<p>The build goes on: this is a warning. It names each such hazard.</p>
+<h3 id="what-to-do-9"><a class="header" href="#what-to-do-9">What to do</a></h3>
+<p>Supervise the node paths the hazard depends on. Each needs a route deadline,
+a reaction and a mechanism:</p>
+<pre><code class="language-yaml">nodes:
+  gate:
+    paths:
+      close:
+        supervise:
+          route_deadline_ms: 30.0
+          reaction: /gate/close
+          mechanism: timer
+</code></pre>
+<p>A supervised path makes the image a safety image, so the build then also
+checks that its response times are bounded and stops when they are not.</p>
+<p>If the hazard is covered by other means, accept the warning for this image
+and record how:</p>
+<pre><code class="language-toml">[lints]
+rt-hazard-unsupervised = "allow"
+</code></pre>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>supervise the node paths the hazard depends on (<code>supervise:</code> with a route deadline, a reaction and a mechanism), or accept it for the image with <code>[lints] rt-hazard-unsupervised = "allow"</code> and show by other means how a missed deadline is caught</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0058"></a></p>
+<h2 id="nros-0058-a-blocking-call-waits-for-a-server-that-cannot-run-before-it"><a class="header" href="#nros-0058-a-blocking-call-waits-for-a-server-that-cannot-run-before-it">NROS-0058: a blocking call waits for a server that cannot run before it</a></h2>
+<p>A service or action client states <code>call: blocking</code>, and its server cannot run
+before the client gets its answer. Either the server runs on the client’s own
+level, so it cannot start while the client holds that level’s worker and the
+call deadlocks, or it runs on a level that cannot preempt the client’s, so the
+call waits behind all the work in between: a priority inversion.</p>
+<p>This stops the build on every image, and no <code>[lints]</code> row lowers it: the call
+cannot be answered in time whatever the image accepts. The message names the
+client, the server and the level of each.</p>
+<h3 id="what-to-do-10"><a class="header" href="#what-to-do-10">What to do</a></h3>
+<p>Make the call asynchronous: send the request now, and take the response on a
+later release of the component.</p>
+<pre><code class="language-yaml">nodes:
+  planner:
+    cli:
+      ask:
+        call: async
+        timeout: 50ms
+</code></pre>
+<p>Or move the server to a level that preempts the client’s, by giving its
+callback group a more urgent sched task.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>make the call <code>call: async</code> (send now, take the response on a later release), or run the server at a level that preempts the client’s</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0059"></a></p>
+<h2 id="nros-0059-an-async-service-client-states-no-timeout"><a class="header" href="#nros-0059-an-async-service-client-states-no-timeout">NROS-0059: an async service client states no timeout</a></h2>
+<p>A service client states <code>call: async</code> and no <code>timeout</code>. A request nobody
+answers then stays open until the RMW backend gives it up, and nothing bounds
+when the component learns that no reply came.</p>
+<p>On a plain image this is a warning. On a safety image (one with a <code>supervise:</code>
+path) the safety profile stops the build on it.</p>
+<h3 id="what-to-do-11"><a class="header" href="#what-to-do-11">What to do</a></h3>
+<p>State the time after which the component treats the request as unanswered:</p>
+<pre><code class="language-yaml">nodes:
+  planner:
+    cli:
+      ask:
+        call: async
+        timeout: 50ms
+</code></pre>
+<p>If the component handles a missing reply some other way, accept it for this
+image in <code>system.toml</code>:</p>
+<pre><code class="language-toml">[lints]
+rt-call-unbounded = "warn"
+</code></pre>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>state <code>cli.&lt;endpoint&gt;.timeout</code> on the client in the contract, or accept it for the image with <code>[lints] rt-call-unbounded = "warn"</code> and handle a missing reply in code</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0060"></a></p>
+<h2 id="nros-0060-a-call-the-blocking-call-rule-cannot-judge"><a class="header" href="#nros-0060-a-call-the-blocking-call-rule-cannot-judge">NROS-0060: a call the blocking-call rule cannot judge</a></h2>
+<p>The blocking-call rule cannot judge a call. Either the client of a server it
+could not wait for (one on its own level, or one that cannot preempt it)
+states no <code>call:</code>, or one side of the call runs on no level of the image’s
+sched task table.</p>
+<p>The build goes on: this is a warning. It names the client and the server.</p>
+<h3 id="what-to-do-12"><a class="header" href="#what-to-do-12">What to do</a></h3>
+<p>State how the client calls, so the build can check it:</p>
+<pre><code class="language-yaml">nodes:
+  planner:
+    cli:
+      ask:
+        call: async
+</code></pre>
+<p>and place both nodes’ callback groups on the image’s sched tasks. To silence
+the warning for this image:</p>
+<pre><code class="language-toml">[lints]
+rt-call-unjudged = "allow"
+</code></pre>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>state <code>call: async</code> or <code>call: blocking</code> on the client in the contract, and place both nodes’ callback groups on the image’s sched tasks</p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <style>
