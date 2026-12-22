@@ -36,7 +36,7 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-0c80ce53.js";
+            window.path_to_searchindex_js = "../../searchindex-0483b7f4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../../toc-562a5f9d.js"></script>
@@ -415,6 +415,17 @@ compile. Bound them in a <code>nros-codegen.toml</code> at the workspace root:</
 <li>
 <p><strong>Message strings</strong> are <code>rclcpp::FixedString&lt;N&gt;</code>, not <code>std::string</code>: assign
 with <code>message.data = s.c_str()</code>.</p>
+</li>
+<li>
+<p><strong>OSQP</strong> (<code>&lt;depend&gt;osqp_vendor&lt;/depend&gt;</code>, <code>find_package(osqp)</code>,
+<code>osqp::osqp</code>) builds unchanged on Linux images: OSQP 0.6.2, as on Humble,
+from the store (<code>nros setup --source osqp --source qdldl</code>). Mind its memory
+use: <code>osqp_setup</code> allocates the solver’s workspace on the heap and
+<code>osqp_cleanup</code> frees it. With polishing off, <code>osqp_solve</code> and the
+<code>osqp_update_*</code> calls allocate nothing. With polishing on
+(<code>settings-&gt;polish = 1</code>, which autoware_osqp_interface defaults to), every
+solve allocates and frees again. On an RTOS or bare-metal image
+<code>find_package(osqp)</code> is refused for now.</p>
 </li>
 <li>
 <p><strong>Out of scope:</strong> <code>tf2</code>, <code>image_transport</code>, <code>pluginlib</code>, <code>class_loader</code> and
