@@ -37,7 +37,7 @@
 <a href=#37 id=37 data-nosnippet>37</a>    arena::EntryKind,
 <a href=#38 id=38 data-nosnippet>38</a>    slot_mask::SlotMask,
 <a href=#39 id=39 data-nosnippet>39</a>    spin::Executor,
-<a href=#40 id=40 data-nosnippet>40</a>    types::{DeferNotify, HandleId, SpinOnceResult},
+<a href=#40 id=40 data-nosnippet>40</a>    types::{DeferNotify, HandleId, SpinOnceResult, Took},
 <a href=#41 id=41 data-nosnippet>41</a>};
 <a href=#42 id=42 data-nosnippet>42</a>
 <a href=#43 id=43 data-nosnippet>43</a><span class="kw">impl</span>&lt;<span class="lifetime">'s</span>&gt; Executor&lt;<span class="lifetime">'s</span>&gt; {
@@ -218,7 +218,7 @@
 <a href=#218 id=218 data-nosnippet>218</a>        <span class="kw">for </span>v <span class="kw">in </span>misses {
 <a href=#219 id=219 data-nosnippet>219</a>            <span class="self">self</span>.violations.record(v);
 <a href=#220 id=220 data-nosnippet>220</a>        }
-<a href=#221 id=221 data-nosnippet>221</a>        <span class="self">self</span>.finish_dispatch(slot);
+<a href=#221 id=221 data-nosnippet>221</a>        <span class="self">self</span>.finish_dispatch(slot, Took::of(<span class="kw-2">&amp;</span>processed));
 <a href=#222 id=222 data-nosnippet>222</a>        <span class="comment">// One dispatch takes what one call takes; an attributed slot is asked
 <a href=#223 id=223 data-nosnippet>223</a>        // `has_data` again next spin, exactly as the inline drain arranges.
 <a href=#224 id=224 data-nosnippet>224</a>        </span><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, feature = <span class="string">"rmw-cffi"</span>))]
