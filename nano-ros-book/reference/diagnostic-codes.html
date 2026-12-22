@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-045201ec.js";
+            window.path_to_searchindex_js = "../searchindex-13ce722d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-562a5f9d.js"></script>
@@ -749,6 +749,9 @@ from facts the build does not have yet:</p>
 a scheduling decision, a context switch, the tick handler, an interrupt’s
 entry and exit, and the cache reload after a preemption (on a multi-core
 image the inter-processor interrupt too, which is not charged yet);</li>
+<li>on a multi-core image, what the other cores cost this one through the
+hardware they share (caches, buses, the memory controller, DMA). Nothing
+bounds this yet, and no fact clears it: the bound charges nothing for it;</li>
 <li>the kernel’s tick period, which rounds every timer release;</li>
 <li>the RMW backend’s own work, and the locks inside it;</li>
 <li>an interrupt source’s rate and cost;</li>
