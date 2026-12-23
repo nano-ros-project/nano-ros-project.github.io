@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1d06e93e.js";
+            window.path_to_searchindex_js = "../searchindex-77e62583.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -250,6 +250,7 @@ changes its meaning, and a retired code names the one that replaced it.</p>
 <tr><td><a href="#NROS-0065">NROS-0065</a></td><td>the host decides the image’s cores, so no response bound is a guarantee</td></tr>
 <tr><td><a href="#NROS-0066">NROS-0066</a></td><td>a run observed more than the analysis bounded</td></tr>
 <tr><td><a href="#NROS-0067">NROS-0067</a></td><td>a subscription on an E2E-protected topic is not told about refused frames</td></tr>
+<tr><td><a href="#NROS-0068">NROS-0068</a></td><td>a fault reaction’s hop is not bounded, so <code>within</code> is not shown</td></tr>
 </tbody>
 </table>
 </div>
@@ -1267,11 +1268,22 @@ analysis allows it, or correct the name of the reaction, mode or level.</p>
 different reactions, or the reaction names a node path the model does not
 have. A sched task has one reaction, so the build cannot honour both
 statements.</p>
+<p>It also means the reaction cannot run as the contract states it. Either the
+violation would never start the named path, or the path’s hop is provably over
+the subscriber’s <code>within</code>. A path is started by the violation when the
+subscription triggers it, when it is a timer path that reads the input, or
+when it is an input path that <code>reads:</code> it. A path the silent input triggers
+cannot react to that input’s silence under mechanism <code>application</code>. The hop
+is the path’s <code>max_latency</code>, plus the wait for its next release: one timer
+period plus the release jitter for a timer path.</p>
 <h3 id="what-to-do-7"><a class="header" href="#what-to-do-7">What to do</a></h3>
 <p>The message names the nodes, the sched task and both statements. Make the
 contract’s <code>on_violation</code> and the sched task’s <code>deadline_policy</code> agree, put
 nodes that need different reactions on their own sched tasks, or correct the
-node path.</p>
+node path. For a reaction that cannot start, name the path that evaluates
+the input, often its node’s timer path, and state its release jitter in the
+target’s platform file. For a hop over <code>within</code>, shorten a term or relax
+<code>within</code>.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>make the contract’s <code>on_violation</code> and the sched task’s <code>deadline_policy</code> agree, give nodes that need different reactions their own sched tasks, or name a node path that exists</p>
@@ -1599,6 +1611,26 @@ e2e-plain-subscription = "warn"
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>subscribe with the safety form (<code>_with_safety</code>, or <code>_validated</code> in C), whose callback is handed each refusal, or accept the plain form for the image with <code>[lints] e2e-plain-subscription = "warn"</code></p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0068"></a></p>
+<h2 id="nros-0068-a-fault-reactions-hop-is-not-bounded-so-within-is-not-shown"><a class="header" href="#nros-0068-a-fault-reactions-hop-is-not-bounded-so-within-is-not-shown">NROS-0068: a fault reaction’s hop is not bounded, so <code>within</code> is not shown</a></h2>
+<p>A subscriber’s fault reaction promises to run within <code>within</code> of the violation, and the build adds up the reaction’s hop to check it: the path’s <code>max_latency</code>, plus the wait for the path’s next release (one period plus the release jitter for a timer path, the trigger’s worst gap for a path that <code>reads:</code> the input). One of those terms is not stated, so the build knows only a floor. The floor fits <code>within</code>, so nothing is refused, but nothing shows that the hop holds either.</p>
+<p>This restriction belongs to the analysable profile, the lint group <code>nros::analysable</code>: the conditions under which the response-time analysis applies. A safety image (one with a <code>supervise:</code> path) denies every member of the group, so the build stops; on any other image it is a warning. One <code>[lints]</code> row sets the whole group, and a row naming this lint outranks it:</p>
+<pre><code class="language-toml">[lints]
+"nros::analysable" = "deny"
+rt-profile-reaction = "warn"
+</code></pre>
+<h3 id="what-to-do-20"><a class="header" href="#what-to-do-20">What to do</a></h3>
+<p>The message names the reaction and the term that is missing. State it:</p>
+<ul>
+<li>a timer path’s release jitter, in the target’s platform file under <code>measured: { timers: ... }</code>;</li>
+<li>the path’s <code>max_latency</code>, in the contract;</li>
+<li>for a path that <code>reads:</code> the input, a <code>max_outage</code> on the one input that triggers it.</li>
+</ul>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>state the missing term: the timer’s release jitter in the target’s platform file, the path’s <code>max_latency</code>, or a <code>max_outage</code> on the input that triggers a reading path</p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <style>
