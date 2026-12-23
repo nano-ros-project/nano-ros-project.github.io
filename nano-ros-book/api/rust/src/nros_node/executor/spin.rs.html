@@ -10200,7 +10200,7 @@
 <a href=#10200 id=10200 data-nosnippet>10200</a>        pass_us: <span class="prelude-ty">Option</span>&lt;u64&gt;,
 <a href=#10201 id=10201 data-nosnippet>10201</a>        start_us: <span class="prelude-ty">Option</span>&lt;u64&gt;,
 <a href=#10202 id=10202 data-nosnippet>10202</a>    ) {
-<a href=#10203 id=10203 data-nosnippet>10203</a>        <span class="kw">if </span>!pre.is_some_and(|(elapsed, period)| elapsed.saturating_add(delta_us) &gt;= period) {
+<a href=#10203 id=10203 data-nosnippet>10203</a>        <span class="kw">if </span>pre.is_none_or(|(elapsed, period)| elapsed.saturating_add(delta_us) &lt; period) {
 <a href=#10204 id=10204 data-nosnippet>10204</a>            <span class="kw">return</span>;
 <a href=#10205 id=10205 data-nosnippet>10205</a>        }
 <a href=#10206 id=10206 data-nosnippet>10206</a>        <span class="kw">let </span>since_us = start_us

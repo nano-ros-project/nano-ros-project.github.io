@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-59d71842.js";
+            window.path_to_searchindex_js = "../searchindex-ab164c94.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -248,6 +248,7 @@ changes its meaning, and a retired code names the one that replaced it.</p>
 <tr><td><a href="#NROS-0063">NROS-0063</a></td><td>a shared lock states no protocol, so its blocking has no bound</td></tr>
 <tr><td><a href="#NROS-0064">NROS-0064</a></td><td>the executor’s lock may be held for a whole pass</td></tr>
 <tr><td><a href="#NROS-0065">NROS-0065</a></td><td>the host decides the image’s cores, so no response bound is a guarantee</td></tr>
+<tr><td><a href="#NROS-0066">NROS-0066</a></td><td>a run observed more than the analysis bounded</td></tr>
 <tr><td><a href="#NROS-0067">NROS-0067</a></td><td>a subscription on an E2E-protected topic is not told about refused frames</td></tr>
 </tbody>
 </table>
@@ -1529,6 +1530,36 @@ rt-cores-host = "allow"
 <p>run the image on a board that states its cores for a bound that holds, or accept the note with <code>[lints] rt-cores-host = "allow"</code></p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0066"></a></p>
+<h2 id="nros-0066-a-run-observed-more-than-the-analysis-bounded"><a class="header" href="#nros-0066-a-run-observed-more-than-the-analysis-bounded">NROS-0066: a run observed more than the analysis bounded</a></h2>
+<p><code>nros rt compare</code> read a run’s observations and found one beyond what the
+real-time analysis bounded for the image:</p>
+<ul>
+<li>a callback’s observed response time is above its response-time bound;</li>
+<li>a callback’s observed execution time is above the execution time the
+analysis used; or</li>
+<li>a callback missed its deadline, and the analysis said it meets it.</li>
+</ul>
+<p>A bound that a run exceeds was not a bound. The observation is not the
+defect: some fact the bound rests on is wrong, and every other bound that
+rests on the same fact is suspect too.</p>
+<h3 id="what-to-do-18"><a class="header" href="#what-to-do-18">What to do</a></h3>
+<p>Look for the fact the run broke:</p>
+<ul>
+<li>an execution time stated too small (measure it again, under the load the
+image runs);</li>
+<li>an interrupt source, a kernel overhead or a background load the board’s
+timing profile does not state;</li>
+<li>a message or timer arriving faster than the contract states.</li>
+</ul>
+<p>Correct the fact, rebuild, and compare again. An observation never replaces a
+bound: raising a bound to the observed value hides the wrong fact instead of
+fixing it.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>find the fact the bound rests on that the run broke: an execution time stated too small, an interrupt or a load the image’s timing profile does not state, or a release faster than the contract says; correct it and rebuild</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <p><a id="NROS-0067"></a></p>
 <h2 id="nros-0067-a-subscription-on-an-e2e-protected-topic-is-not-told-about-refused-frames"><a class="header" href="#nros-0067-a-subscription-on-an-e2e-protected-topic-is-not-told-about-refused-frames">NROS-0067: a subscription on an E2E-protected topic is not told about refused frames</a></h2>
 <p>A subscription on a topic the image receives as E2E companion frames uses the
@@ -1544,7 +1575,7 @@ its contract, it is an error on every image, and <code>[lints]</code> cannot low
 <p>The build bakes the level into the image’s companion table, and the
 subscription applies it when it is created. A denied plain subscription
 therefore fails when the image boots, and the error names the topic.</p>
-<h3 id="what-to-do-18"><a class="header" href="#what-to-do-18">What to do</a></h3>
+<h3 id="what-to-do-19"><a class="header" href="#what-to-do-19">What to do</a></h3>
 <p>Subscribe with the safety form, whose callback is handed each refused frame
 too:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
