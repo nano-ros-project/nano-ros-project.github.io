@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1f00bb59.js";
+            window.path_to_searchindex_js = "searchindex-31be6e01.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-b439c3d5.js"></script>
@@ -35226,6 +35226,7 @@ changes its meaning, and a retired code names the one that replaced it.</p>
 <tr><td><a href="#NROS-0066">NROS-0066</a></td><td>a run observed more than the analysis bounded</td></tr>
 <tr><td><a href="#NROS-0067">NROS-0067</a></td><td>a subscription on an E2E-protected topic is not told about refused frames</td></tr>
 <tr><td><a href="#NROS-0068">NROS-0068</a></td><td>a fault reaction’s hop is not bounded, so <code>within</code> is not shown</td></tr>
+<tr><td><a href="#NROS-0069">NROS-0069</a></td><td>a node’s callback groups span sched tasks, so its tasks run on one executor</td></tr>
 </tbody>
 </table>
 </div>
@@ -36606,6 +36607,32 @@ rt-profile-reaction = "warn"
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>state the missing term: the timer’s release jitter in the target’s platform file, the path’s <code>max_latency</code>, or a <code>max_outage</code> on the input that triggers a reading path</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0069"></a></p>
+<h2 id="nros-0069-a-nodes-callback-groups-span-sched-tasks-so-its-tasks-run-on-one-executor"><a class="header" href="#nros-0069-a-nodes-callback-groups-span-sched-tasks-so-its-tasks-run-on-one-executor">NROS-0069: a node’s callback groups span sched tasks, so its tasks run on one executor</a></h2>
+<p>A node binds its callback groups to more than one sched task
+(<code>[[component]] group_tasks = { a = "p0", b = "p3" }</code>). A per-task executor
+builds whole nodes, so the entry cannot give each of those tasks its own
+thread. It runs every task on ONE executor instead, with the tasks as priority
+contexts: no task thread is started, and no task preempts another. The
+response-time analysis assumes each task runs at its own priority, so its
+bounds do not hold for the image as built.</p>
+<p>The entry still records the shape it ran, <code>executor_shape = "sched_contexts"</code>,
+in <code>nros_priority_plan.json</code>, naming the node and each group’s task.</p>
+<p>This restriction belongs to the analysable profile, the lint group <code>nros::analysable</code>: the conditions under which the response-time analysis applies. A safety image (one with a <code>supervise:</code> path) stops on it, and no <code>[lints]</code> table lowers it there. An image that denies the group stops too; on any other image it is a warning. One <code>[lints]</code> row sets the whole group, and a row naming this lint outranks it:</p>
+<pre><code class="language-toml">[lints]
+"nros::analysable" = "deny"
+rt-profile-split-node = "warn"
+</code></pre>
+<p>The Rust entry, <code>nros::main!</code>, refuses this shape on every image.</p>
+<h3 id="what-to-do-21"><a class="header" href="#what-to-do-21">What to do</a></h3>
+<p>Give each callback group that needs its own priority a node of its own, or
+bind all of a node’s groups to one sched task. Each task then gets its own
+executor thread.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>give each group its own node, or bind all of a node’s groups to one sched task, so each task gets its own executor thread</p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <style>
