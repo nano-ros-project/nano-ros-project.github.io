@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"constant":["COMPANION_TYPE_HASH","COMPANION_TYPE_NAME","ENABLED"],"fn":["companion_data_id","set_companion_lookup","set_companion_table"],"struct":["CompanionTable","CompanionTopic"],"type":["CompanionLookup"]};
+window.SIDEBAR_ITEMS = {"constant":["COMPANION_TYPE_HASH","COMPANION_TYPE_NAME","ENABLED"],"enum":["PlainSubscription"],"fn":["companion_data_id","companion_row","set_companion_lookup","set_companion_table"],"struct":["CompanionRow","CompanionTable","CompanionTopic"],"type":["CompanionLookup"]};

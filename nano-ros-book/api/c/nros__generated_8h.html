@@ -291,6 +291,9 @@ Macros</h2></td></tr>
 <tr class="memitem:af49afc7a61fba7389d122554bfc5993d" id="r_af49afc7a61fba7389d122554bfc5993d"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af49afc7a61fba7389d122554bfc5993d">RCL_RET_TIMEOUT</a>&#160;&#160;&#160;-2</td></tr>
 <tr class="memitem:a0d5a6007aa73d16ff8374f76fa78a1f7" id="r_a0d5a6007aa73d16ff8374f76fa78a1f7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d5a6007aa73d16ff8374f76fa78a1f7">RCL_RET_UNSUPPORTED</a>&#160;&#160;&#160;-16</td></tr>
 <tr class="memitem:a563c4179ae5115da136f2b790318a528" id="r_a563c4179ae5115da136f2b790318a528"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a563c4179ae5115da136f2b790318a528">RCLC_ACTION_FEEDBACK_PAYLOAD_OFFSET</a>&#160;&#160;&#160;20</td></tr>
+<tr class="memitem:af4942da5d09497998e873b013d5ae396" id="r_af4942da5d09497998e873b013d5ae396"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4942da5d09497998e873b013d5ae396">RCLC_E2E_COMPANION_PLAIN_ALLOW</a>&#160;&#160;&#160;2</td></tr>
+<tr class="memitem:a00de836eec1550b7235df342bdee7958" id="r_a00de836eec1550b7235df342bdee7958"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00de836eec1550b7235df342bdee7958">RCLC_E2E_COMPANION_PLAIN_DENY</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:a05f327f2fda57aa29b4e95623f676704" id="r_a05f327f2fda57aa29b4e95623f676704"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05f327f2fda57aa29b4e95623f676704">RCLC_E2E_COMPANION_PLAIN_WARN</a>&#160;&#160;&#160;0</td></tr>
 <tr class="memitem:afc0eb0f8b89b092000952551ad532958" id="r_afc0eb0f8b89b092000952551ad532958"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc0eb0f8b89b092000952551ad532958">RCLC_LIFECYCLE_RET_ERROR</a>&#160;&#160;&#160;2</td></tr>
 <tr class="memitem:abfd9f479217e77fb77a6126d15465111" id="r_abfd9f479217e77fb77a6126d15465111"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfd9f479217e77fb77a6126d15465111">RCLC_LIFECYCLE_RET_FAILURE</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memitem:a3d3f0cfcac446a4bb35d456efc8febd5" id="r_a3d3f0cfcac446a4bb35d456efc8febd5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d3f0cfcac446a4bb35d456efc8febd5">RCLC_LIFECYCLE_RET_OK</a>&#160;&#160;&#160;0</td></tr>
@@ -1452,6 +1455,51 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Byte of a feedback message where the feedback fields start (<span class="tt">[encap 4][GoalUuid.uuid 16][fields]</span>), for a caller of <span class="tt"><a class="el" href="#a9edfdaab5bd697d399e3e2aa270d8a9d">rclc_polling_action_client_try_recv_feedback_raw</a></span>; mirror of <span class="tt">nros_node::action_frame::FEEDBACK_PAYLOAD_OFFSET</span>. </p>
+
+</div>
+</div>
+<a id="af4942da5d09497998e873b013d5ae396" name="af4942da5d09497998e873b013d5ae396"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4942da5d09497998e873b013d5ae396">&#9670;&#160;</a></span>RCLC_E2E_COMPANION_PLAIN_ALLOW</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RCLC_E2E_COMPANION_PLAIN_ALLOW&#160;&#160;&#160;2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A plain subscription on the topic is created, with nothing logged. </p>
+
+</div>
+</div>
+<a id="a00de836eec1550b7235df342bdee7958" name="a00de836eec1550b7235df342bdee7958"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00de836eec1550b7235df342bdee7958">&#9670;&#160;</a></span>RCLC_E2E_COMPANION_PLAIN_DENY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RCLC_E2E_COMPANION_PLAIN_DENY&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A plain subscription on the topic is refused (<span class="tt"><a class="el" href="#a76d48fc0e0bd79f133582acd175fa866">RCLC_RET_REJECTED</a></span>). </p>
+
+</div>
+</div>
+<a id="a05f327f2fda57aa29b4e95623f676704" name="a05f327f2fda57aa29b4e95623f676704"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05f327f2fda57aa29b4e95623f676704">&#9670;&#160;</a></span>RCLC_E2E_COMPANION_PLAIN_WARN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RCLC_E2E_COMPANION_PLAIN_WARN&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A plain subscription on the topic is created, and a warning is logged once. </p>
 
 </div>
 </div>
@@ -8661,15 +8709,15 @@ Safety</h1>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Set the topics this image receives as E2E companion frames: <span class="tt">count</span> rows of <span class="tt">topics</span>, each a fully resolved topic and the Data ID its frames carry. <span class="tt">count == 0</span> clears the table.</p>
+<p>Set the topics this image receives as E2E companion frames: <span class="tt">count</span> rows of <span class="tt">topics</span>, each a fully resolved topic, the Data ID its frames carry and what a plain subscription on it gets. <span class="tt">count == 0</span> clears the table.</p>
 <p>The array and its strings are not copied: keep them for the life of the process (a <span class="tt">static</span> array of string literals). Call it before creating any subscription; one created earlier is not affected.</p>
-<p>Returns <span class="tt"><a class="el" href="#a9c0e79b35ead61d10637731040c22c8f">RCL_RET_INVALID_ARGUMENT</a></span> for a NULL array with rows, or a row whose topic is NULL or not absolute (<span class="tt">/...</span>), and <span class="tt"><a class="el" href="#a0d5a6007aa73d16ff8374f76fa78a1f7">RCL_RET_UNSUPPORTED</a></span> without the <span class="tt">safety-e2e</span> capability.</p>
+<p>Returns <span class="tt"><a class="el" href="#a9c0e79b35ead61d10637731040c22c8f">RCL_RET_INVALID_ARGUMENT</a></span> for a NULL array with rows, or a row whose topic is NULL or not absolute (<span class="tt">/...</span>) or whose <span class="tt">plain</span> is not one of the three <span class="tt">RCLC_E2E_COMPANION_PLAIN_*</span> values, and <span class="tt"><a class="el" href="#a0d5a6007aa73d16ff8374f76fa78a1f7">RCL_RET_UNSUPPORTED</a></span> without the <span class="tt">safety-e2e</span> capability.</p>
 <div class="fragment"><div class="line"><span class="keyword">static</span> <span class="keyword">const</span> <a class="code hl_struct" href="structrclc__e2e__companion__topic__t.html">rclc_e2e_companion_topic_t</a> topics[] = {</div>
 <div class="line">    {<span class="stringliteral">&quot;/planning/scenario_planning/trajectory&quot;</span>, 0x0101},</div>
 <div class="line">};</div>
 <div class="line"><a class="code hl_function" href="#a10b9b43244f5c98aa23ff77bfba6039d">rclc_e2e_companion_set_table</a>(topics, 1);</div>
 <div class="ttc" id="anros__generated_8h_html_a10b9b43244f5c98aa23ff77bfba6039d"><div class="ttname"><a href="#a10b9b43244f5c98aa23ff77bfba6039d">rclc_e2e_companion_set_table</a></div><div class="ttdeci">rcl_ret_t rclc_e2e_companion_set_table(const struct rclc_e2e_companion_topic_t *topics, size_t count)</div></div>
-<div class="ttc" id="astructrclc__e2e__companion__topic__t_html"><div class="ttname"><a href="structrclc__e2e__companion__topic__t.html">rclc_e2e_companion_topic_t</a></div><div class="ttdef"><b>Definition</b> nros_generated.h:2280</div></div>
+<div class="ttc" id="astructrclc__e2e__companion__topic__t_html"><div class="ttname"><a href="structrclc__e2e__companion__topic__t.html">rclc_e2e_companion_topic_t</a></div><div class="ttdef"><b>Definition</b> nros_generated.h:2296</div></div>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 Safety</h1>
 <p><span class="tt">topics</span> must point to <span class="tt">count</span> rows, each <span class="tt">topic</span> a NUL-terminated string, all valid for the rest of the process. </p>
@@ -9178,12 +9226,12 @@ Safety</h1>
 <div class="line">    <a class="code hl_struct" href="structrcl__subscription__t.html">rcl_subscription_t</a> *subscription, <span class="keywordtype">void</span> *msg,</div>
 <div class="line">    <a class="code hl_typedef" href="#a97d2ea3f0a98e3b541d0869ab061f498">rclc_subscription_callback_t</a> callback,</div>
 <div class="line">    <a class="code hl_enumeration" href="#a14b591698e24c4d1e0885ac31fcbc5f0">rclc_executor_handle_invocation_t</a> invocation);</div>
-<div class="ttc" id="anros__generated_8h_html_a14b591698e24c4d1e0885ac31fcbc5f0"><div class="ttname"><a href="#a14b591698e24c4d1e0885ac31fcbc5f0">rclc_executor_handle_invocation_t</a></div><div class="ttdeci">rclc_executor_handle_invocation_t</div><div class="ttdef"><b>Definition</b> nros_generated.h:760</div></div>
+<div class="ttc" id="anros__generated_8h_html_a14b591698e24c4d1e0885ac31fcbc5f0"><div class="ttname"><a href="#a14b591698e24c4d1e0885ac31fcbc5f0">rclc_executor_handle_invocation_t</a></div><div class="ttdeci">rclc_executor_handle_invocation_t</div><div class="ttdef"><b>Definition</b> nros_generated.h:776</div></div>
 <div class="ttc" id="anros__generated_8h_html_a94514a5e0569a4b817248d5e59425c8b"><div class="ttname"><a href="#a94514a5e0569a4b817248d5e59425c8b">rclc_executor_add_subscription</a></div><div class="ttdeci">rcl_ret_t rclc_executor_add_subscription(struct rclc_executor_t *executor, struct rcl_subscription_t *subscription, void *msg, rclc_subscription_callback_t callback, enum rclc_executor_handle_invocation_t invocation)</div></div>
-<div class="ttc" id="anros__generated_8h_html_a97d2ea3f0a98e3b541d0869ab061f498"><div class="ttname"><a href="#a97d2ea3f0a98e3b541d0869ab061f498">rclc_subscription_callback_t</a></div><div class="ttdeci">void(* rclc_subscription_callback_t)(const void *msgin)</div><div class="ttdef"><b>Definition</b> nros_generated.h:2879</div></div>
-<div class="ttc" id="anros__generated_8h_html_adb4e248ec4b4ae8775ee1a639be5925b"><div class="ttname"><a href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a></div><div class="ttdeci">int rcl_ret_t</div><div class="ttdef"><b>Definition</b> nros_generated.h:1006</div></div>
-<div class="ttc" id="astructrcl__subscription__t_html"><div class="ttname"><a href="structrcl__subscription__t.html">rcl_subscription_t</a></div><div class="ttdef"><b>Definition</b> nros_generated.h:2452</div></div>
-<div class="ttc" id="astructrclc__executor__t_html"><div class="ttname"><a href="structrclc__executor__t.html">rclc_executor_t</a></div><div class="ttdef"><b>Definition</b> nros_generated.h:1505</div></div>
+<div class="ttc" id="anros__generated_8h_html_a97d2ea3f0a98e3b541d0869ab061f498"><div class="ttname"><a href="#a97d2ea3f0a98e3b541d0869ab061f498">rclc_subscription_callback_t</a></div><div class="ttdeci">void(* rclc_subscription_callback_t)(const void *msgin)</div><div class="ttdef"><b>Definition</b> nros_generated.h:2903</div></div>
+<div class="ttc" id="anros__generated_8h_html_adb4e248ec4b4ae8775ee1a639be5925b"><div class="ttname"><a href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a></div><div class="ttdeci">int rcl_ret_t</div><div class="ttdef"><b>Definition</b> nros_generated.h:1022</div></div>
+<div class="ttc" id="astructrcl__subscription__t_html"><div class="ttname"><a href="structrcl__subscription__t.html">rcl_subscription_t</a></div><div class="ttdef"><b>Definition</b> nros_generated.h:2476</div></div>
+<div class="ttc" id="astructrclc__executor__t_html"><div class="ttname"><a href="structrclc__executor__t.html">rclc_executor_t</a></div><div class="ttdef"><b>Definition</b> nros_generated.h:1521</div></div>
 </div><!-- fragment --><p>[<span class="tt"><a class="el" href="#adf835bd65bbf9ba2b8d67ce24d8616bb">rclc_executor_add_subscription_with_context</a></span>] with a fixed trampoline as the callback and the user's <span class="tt">callback</span> in the arena entry's <span class="tt">context</span> slot. That slot is the executor's state, not the wrapper's, which is why this is thin-wrapper compliant where a wrapper-side table would not be.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
 Returns</h1>
@@ -9478,7 +9526,7 @@ Safety</h1>
 </div><div class="memdoc">
 <p>rclc's <span class="tt"><a class="el" href="#adf835bd65bbf9ba2b8d67ce24d8616bb">rclc_executor_add_subscription_with_context</a></span>, argument for argument:</p>
 <div class="fragment"><div class="line"><a class="code hl_function" href="#adf835bd65bbf9ba2b8d67ce24d8616bb">rclc_executor_add_subscription_with_context</a>(&amp;exec, &amp;sub, &amp;msg, &amp;cb, &amp;ctx, <a class="code hl_enumvalue" href="#a14b591698e24c4d1e0885ac31fcbc5f0ab993376dfaf29b41238e3dadb3c9c0d0">ON_NEW_DATA</a>);</div>
-<div class="ttc" id="anros__generated_8h_html_a14b591698e24c4d1e0885ac31fcbc5f0ab993376dfaf29b41238e3dadb3c9c0d0"><div class="ttname"><a href="#a14b591698e24c4d1e0885ac31fcbc5f0ab993376dfaf29b41238e3dadb3c9c0d0">ON_NEW_DATA</a></div><div class="ttdeci">@ ON_NEW_DATA</div><div class="ttdef"><b>Definition</b> nros_generated.h:764</div></div>
+<div class="ttc" id="anros__generated_8h_html_a14b591698e24c4d1e0885ac31fcbc5f0ab993376dfaf29b41238e3dadb3c9c0d0"><div class="ttname"><a href="#a14b591698e24c4d1e0885ac31fcbc5f0ab993376dfaf29b41238e3dadb3c9c0d0">ON_NEW_DATA</a></div><div class="ttdeci">@ ON_NEW_DATA</div><div class="ttdef"><b>Definition</b> nros_generated.h:780</div></div>
 <div class="ttc" id="anros__generated_8h_html_adf835bd65bbf9ba2b8d67ce24d8616bb"><div class="ttname"><a href="#adf835bd65bbf9ba2b8d67ce24d8616bb">rclc_executor_add_subscription_with_context</a></div><div class="ttdeci">rcl_ret_t rclc_executor_add_subscription_with_context(struct rclc_executor_t *executor, struct rcl_subscription_t *subscription, void *msg, rclc_subscription_callback_with_context_t callback, void *context, enum rclc_executor_handle_invocation_t invocation)</div></div>
 </div><!-- fragment --><p>The deserialiser and the receive-buffer hint come from the descriptor the subscription was created with (<span class="tt">ROSIDL_GET_MSG_TYPE_SUPPORT(...)</span>, kept on the struct by <span class="tt">rclc_subscription_init_*</span>), which is why this takes no more arguments than rclc's. When the descriptor had no codec, so the typed registration carried a seventh argument and a generated per-type macro collapsed it away; both are gone.</p>
 <p>The CONTEXT-LESS form is [<span class="tt"><a class="el" href="#a94514a5e0569a4b817248d5e59425c8b">rclc_executor_add_subscription</a></span>]: this registration with a fixed trampoline, the user's callback held in the arena entry's <span class="tt">context</span> slot &ndash; executor state, not wrapper state.</p>

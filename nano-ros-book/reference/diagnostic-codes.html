@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-79c5e9c7.js";
+            window.path_to_searchindex_js = "../searchindex-59d71842.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -248,6 +248,7 @@ changes its meaning, and a retired code names the one that replaced it.</p>
 <tr><td><a href="#NROS-0063">NROS-0063</a></td><td>a shared lock states no protocol, so its blocking has no bound</td></tr>
 <tr><td><a href="#NROS-0064">NROS-0064</a></td><td>the executor’s lock may be held for a whole pass</td></tr>
 <tr><td><a href="#NROS-0065">NROS-0065</a></td><td>the host decides the image’s cores, so no response bound is a guarantee</td></tr>
+<tr><td><a href="#NROS-0067">NROS-0067</a></td><td>a subscription on an E2E-protected topic is not told about refused frames</td></tr>
 </tbody>
 </table>
 </div>
@@ -1526,6 +1527,47 @@ rt-cores-host = "allow"
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>run the image on a board that states its cores for a bound that holds, or accept the note with <code>[lints] rt-cores-host = "allow"</code></p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0067"></a></p>
+<h2 id="nros-0067-a-subscription-on-an-e2e-protected-topic-is-not-told-about-refused-frames"><a class="header" href="#nros-0067-a-subscription-on-an-e2e-protected-topic-is-not-told-about-refused-frames">NROS-0067: a subscription on an E2E-protected topic is not told about refused frames</a></h2>
+<p>A subscription on a topic the image receives as E2E companion frames uses the
+plain form. The backend verifies every frame and hands the callback only the
+payloads that pass. A refused frame (a CRC mismatch, a wrong Data ID, a
+sequence gap past the limit, a stale or duplicated frame) is skipped and
+logged, and the callback is never told that one was refused. Code that must
+react to a refusal, for example by entering a safe state, cannot do so.</p>
+<p>On a plain image this is a warning, logged once when the subscription is
+created. On a safety image (one with a <code>supervise:</code> path) the safety profile
+denies it. When the subscribing node states <code>e2e: required</code> on the topic in
+its contract, it is an error on every image, and <code>[lints]</code> cannot lower it.</p>
+<p>The build bakes the level into the image’s companion table, and the
+subscription applies it when it is created. A denied plain subscription
+therefore fails when the image boots, and the error names the topic.</p>
+<h3 id="what-to-do-18"><a class="header" href="#what-to-do-18">What to do</a></h3>
+<p>Subscribe with the safety form, whose callback is handed each refused frame
+too:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// register
+node.create_subscription_for_callback_name_with_safety::&lt;Int32&gt;("on_chatter", "/chatter")?;
+
+// on_callback
+if ctx.refusal().is_some() {
+    // a refused frame: enter the safe state
+    return;
+}
+<span class="boring">}</span></code></pre>
+<p>In C, register a <code>_validated</code> callback. In C++, use the safety subscription.</p>
+<p>If the component does not need to know about refusals, accept the plain form
+for this image in <code>system.toml</code>:</p>
+<pre><code class="language-toml">[lints]
+e2e-plain-subscription = "warn"
+</code></pre>
+<p>Use <code>"allow"</code> to silence the warning as well.</p>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>subscribe with the safety form (<code>_with_safety</code>, or <code>_validated</code> in C), whose callback is handed each refusal, or accept the plain form for the image with <code>[lints] e2e-plain-subscription = "warn"</code></p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <style>

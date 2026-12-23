@@ -196,56 +196,114 @@
 <a href=#196 id=196 data-nosnippet>196</a>        // `try_process` was registered for, and nothing else runs it (the slot
 <a href=#197 id=197 data-nosnippet>197</a>        // is marked dispatching). `delta_us` is only read by a timer, which
 <a href=#198 id=198 data-nosnippet>198</a>        // cannot be deferred, so 0 is never observed.
-<a href=#199 id=199 data-nosnippet>199</a>        </span><span class="kw">let </span>processed = <span class="kw">unsafe </span>{ try_process(data_ptr, <span class="number">0</span>, slot <span class="kw">as </span>u8) };
-<a href=#200 id=200 data-nosnippet>200</a>        <span class="kw">let </span>end_us = start_us.and(clock).map(|c| c());
-<a href=#201 id=201 data-nosnippet>201</a>        <span class="comment">// #6572 -- judged on its response, from when the spin first found it
-<a href=#202 id=202 data-nosnippet>202</a>        // ready (it was judged on nothing before). A deferred job is never a
-<a href=#203 id=203 data-nosnippet>203</a>        // timer, so it has no exact release. `Skip`'s containment belongs to
-<a href=#204 id=204 data-nosnippet>204</a>        // the spin's drain; here a miss is reported and acted on.
-<a href=#205 id=205 data-nosnippet>205</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>misses: heapless::Vec&lt;
-<a href=#206 id=206 data-nosnippet>206</a>            <span class="kw">super</span>::monitor::Violation,
-<a href=#207 id=207 data-nosnippet>207</a>            { <span class="kw">super</span>::monitor::MAX_VIOLATIONS },
-<a href=#208 id=208 data-nosnippet>208</a>        &gt; = heapless::Vec::new();
-<a href=#209 id=209 data-nosnippet>209</a>        <span class="kw">let </span><span class="kw-2">mut </span>skip = <span class="number">0u64</span>;
-<a href=#210 id=210 data-nosnippet>210</a>        <span class="self">self</span>.finish_job(
-<a href=#211 id=211 data-nosnippet>211</a>            slot,
-<a href=#212 id=212 data-nosnippet>212</a>            <span class="macro">matches!</span>(processed, <span class="prelude-val">Ok</span>(<span class="bool-val">true</span>)),
-<a href=#213 id=213 data-nosnippet>213</a>            start_us.zip(end_us),
-<a href=#214 id=214 data-nosnippet>214</a>            <span class="prelude-val">None</span>,
-<a href=#215 id=215 data-nosnippet>215</a>            <span class="kw-2">&amp;mut </span>misses,
-<a href=#216 id=216 data-nosnippet>216</a>            <span class="kw-2">&amp;mut </span>skip,
-<a href=#217 id=217 data-nosnippet>217</a>        );
-<a href=#218 id=218 data-nosnippet>218</a>        <span class="kw">for </span>v <span class="kw">in </span>misses {
-<a href=#219 id=219 data-nosnippet>219</a>            <span class="self">self</span>.violations.record(v);
-<a href=#220 id=220 data-nosnippet>220</a>        }
-<a href=#221 id=221 data-nosnippet>221</a>        <span class="self">self</span>.finish_dispatch(slot, Took::of(<span class="kw-2">&amp;</span>processed));
-<a href=#222 id=222 data-nosnippet>222</a>        <span class="comment">// One dispatch takes what one call takes; an attributed slot is asked
-<a href=#223 id=223 data-nosnippet>223</a>        // `has_data` again next spin, exactly as the inline drain arranges.
-<a href=#224 id=224 data-nosnippet>224</a>        </span><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, feature = <span class="string">"rmw-cffi"</span>))]
-<a href=#225 id=225 data-nosnippet>225</a>        </span>{
-<a href=#226 id=226 data-nosnippet>226</a>            <span class="self">self</span>.entity_recheck |= SlotMask::bit(slot) &amp; <span class="self">self</span>.entity_attributed;
-<a href=#227 id=227 data-nosnippet>227</a>        }
-<a href=#228 id=228 data-nosnippet>228</a>        <span class="kw">match </span>processed {
-<a href=#229 id=229 data-nosnippet>229</a>            <span class="prelude-val">Ok</span>(<span class="bool-val">true</span>) =&gt; <span class="kw">match </span>kind {
-<a href=#230 id=230 data-nosnippet>230</a>                EntryKind::Subscription =&gt; result.subscriptions_processed += <span class="number">1</span>,
-<a href=#231 id=231 data-nosnippet>231</a>                EntryKind::Service
-<a href=#232 id=232 data-nosnippet>232</a>                | EntryKind::ServiceClient
-<a href=#233 id=233 data-nosnippet>233</a>                | EntryKind::ActionServer
-<a href=#234 id=234 data-nosnippet>234</a>                | EntryKind::ActionClient =&gt; result.services_handled += <span class="number">1</span>,
-<a href=#235 id=235 data-nosnippet>235</a>                EntryKind::Timer =&gt; result.timers_fired += <span class="number">1</span>,
-<a href=#236 id=236 data-nosnippet>236</a>                EntryKind::GuardCondition | EntryKind::Device =&gt; {}
-<a href=#237 id=237 data-nosnippet>237</a>            },
-<a href=#238 id=238 data-nosnippet>238</a>            <span class="prelude-val">Ok</span>(<span class="bool-val">false</span>) =&gt; {}
-<a href=#239 id=239 data-nosnippet>239</a>            <span class="prelude-val">Err</span>(<span class="kw">_</span>) =&gt; <span class="kw">match </span>kind {
-<a href=#240 id=240 data-nosnippet>240</a>                EntryKind::Subscription =&gt; result.subscription_errors += <span class="number">1</span>,
-<a href=#241 id=241 data-nosnippet>241</a>                EntryKind::Service
-<a href=#242 id=242 data-nosnippet>242</a>                | EntryKind::ServiceClient
-<a href=#243 id=243 data-nosnippet>243</a>                | EntryKind::ActionServer
-<a href=#244 id=244 data-nosnippet>244</a>                | EntryKind::ActionClient =&gt; result.service_errors += <span class="number">1</span>,
-<a href=#245 id=245 data-nosnippet>245</a>                EntryKind::Timer | EntryKind::GuardCondition | EntryKind::Device =&gt; {}
-<a href=#246 id=246 data-nosnippet>246</a>            },
-<a href=#247 id=247 data-nosnippet>247</a>        }
-<a href=#248 id=248 data-nosnippet>248</a>        <span class="bool-val">true
-<a href=#249 id=249 data-nosnippet>249</a>    </span>}
-<a href=#250 id=250 data-nosnippet>250</a>}
+<a href=#199 id=199 data-nosnippet>199</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>processed = <span class="kw">unsafe </span>{ try_process(data_ptr, <span class="number">0</span>, slot <span class="kw">as </span>u8) };
+<a href=#200 id=200 data-nosnippet>200</a>        <span class="comment">// GitHub #7561 -- a burst runs one message per call, as in the spin's
+<a href=#201 id=201 data-nosnippet>201</a>        // dispatch: each message ends its own job. The entry answers a later
+<a href=#202 id=202 data-nosnippet>202</a>        // call from what its first call buffered, or up to its bound.
+<a href=#203 id=203 data-nosnippet>203</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>job_ends: heapless::Vec&lt;u64, { <span class="kw">super</span>::arena::IN_PLACE_DRAIN_LIMIT }&gt; =
+<a href=#204 id=204 data-nosnippet>204</a>            heapless::Vec::new();
+<a href=#205 id=205 data-nosnippet>205</a>        <span class="kw">let </span><span class="kw-2">mut </span>later_jobs = <span class="number">0usize</span>;
+<a href=#206 id=206 data-nosnippet>206</a>        <span class="kw">if </span><span class="self">self</span>.burst_mask.test(slot)
+<a href=#207 id=207 data-nosnippet>207</a>            &amp;&amp; <span class="macro">matches!</span>(kind, EntryKind::Subscription)
+<a href=#208 id=208 data-nosnippet>208</a>            &amp;&amp; <span class="macro">matches!</span>(processed, <span class="prelude-val">Ok</span>(<span class="bool-val">true</span>))
+<a href=#209 id=209 data-nosnippet>209</a>        {
+<a href=#210 id=210 data-nosnippet>210</a>            <span class="kw">loop </span>{
+<a href=#211 id=211 data-nosnippet>211</a>                <span class="kw">let </span>end = start_us.and(clock).map(|c| c());
+<a href=#212 id=212 data-nosnippet>212</a>                <span class="kw">let </span>next = <span class="kw">super</span>::arena::BURST_NEXT | (later_jobs <span class="kw">as </span>u64 + <span class="number">1</span>);
+<a href=#213 id=213 data-nosnippet>213</a>                <span class="comment">// SAFETY: as the first call above.
+<a href=#214 id=214 data-nosnippet>214</a>                </span><span class="kw">match unsafe </span>{ try_process(data_ptr, next, slot <span class="kw">as </span>u8) } {
+<a href=#215 id=215 data-nosnippet>215</a>                    <span class="prelude-val">Ok</span>(<span class="bool-val">true</span>) =&gt; {
+<a href=#216 id=216 data-nosnippet>216</a>                        <span class="kw">if let </span><span class="prelude-val">Some</span>(end) = end {
+<a href=#217 id=217 data-nosnippet>217</a>                            <span class="comment">// Full: the rest is counted with its last job.
+<a href=#218 id=218 data-nosnippet>218</a>                            </span><span class="kw">let _ </span>= job_ends.push(end);
+<a href=#219 id=219 data-nosnippet>219</a>                        }
+<a href=#220 id=220 data-nosnippet>220</a>                        later_jobs += <span class="number">1</span>;
+<a href=#221 id=221 data-nosnippet>221</a>                    }
+<a href=#222 id=222 data-nosnippet>222</a>                    <span class="prelude-val">Ok</span>(<span class="bool-val">false</span>) =&gt; <span class="kw">break</span>,
+<a href=#223 id=223 data-nosnippet>223</a>                    <span class="prelude-val">Err</span>(e) =&gt; {
+<a href=#224 id=224 data-nosnippet>224</a>                        <span class="comment">// As one call that failed part-way answered.
+<a href=#225 id=225 data-nosnippet>225</a>                        </span>processed = <span class="prelude-val">Err</span>(e);
+<a href=#226 id=226 data-nosnippet>226</a>                        <span class="kw">break</span>;
+<a href=#227 id=227 data-nosnippet>227</a>                    }
+<a href=#228 id=228 data-nosnippet>228</a>                }
+<a href=#229 id=229 data-nosnippet>229</a>            }
+<a href=#230 id=230 data-nosnippet>230</a>        }
+<a href=#231 id=231 data-nosnippet>231</a>        <span class="kw">let </span>end_us = start_us.and(clock).map(|c| c());
+<a href=#232 id=232 data-nosnippet>232</a>        <span class="comment">// #6572 -- judged on its response, from when the spin first found it
+<a href=#233 id=233 data-nosnippet>233</a>        // ready (it was judged on nothing before). A deferred job is never a
+<a href=#234 id=234 data-nosnippet>234</a>        // timer, so it has no exact release. `Skip`'s containment belongs to
+<a href=#235 id=235 data-nosnippet>235</a>        // the spin's drain; here a miss is reported and acted on.
+<a href=#236 id=236 data-nosnippet>236</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>misses: heapless::Vec&lt;
+<a href=#237 id=237 data-nosnippet>237</a>            <span class="kw">super</span>::monitor::Violation,
+<a href=#238 id=238 data-nosnippet>238</a>            { <span class="kw">super</span>::monitor::MAX_VIOLATIONS },
+<a href=#239 id=239 data-nosnippet>239</a>        &gt; = heapless::Vec::new();
+<a href=#240 id=240 data-nosnippet>240</a>        <span class="kw">let </span><span class="kw-2">mut </span>skip = <span class="number">0u64</span>;
+<a href=#241 id=241 data-nosnippet>241</a>        <span class="kw">if </span>later_jobs == <span class="number">0 </span>{
+<a href=#242 id=242 data-nosnippet>242</a>            <span class="self">self</span>.finish_job(
+<a href=#243 id=243 data-nosnippet>243</a>                slot,
+<a href=#244 id=244 data-nosnippet>244</a>                <span class="macro">matches!</span>(processed, <span class="prelude-val">Ok</span>(<span class="bool-val">true</span>)),
+<a href=#245 id=245 data-nosnippet>245</a>                start_us.zip(end_us),
+<a href=#246 id=246 data-nosnippet>246</a>                <span class="prelude-val">None</span>,
+<a href=#247 id=247 data-nosnippet>247</a>                <span class="kw-2">&amp;mut </span>misses,
+<a href=#248 id=248 data-nosnippet>248</a>                <span class="kw-2">&amp;mut </span>skip,
+<a href=#249 id=249 data-nosnippet>249</a>            );
+<a href=#250 id=250 data-nosnippet>250</a>        } <span class="kw">else </span>{
+<a href=#251 id=251 data-nosnippet>251</a>            <span class="comment">// Each later message from the slot's first readiness, never
+<a href=#252 id=252 data-nosnippet>252</a>            // from its own call: a response is never short.
+<a href=#253 id=253 data-nosnippet>253</a>            </span><span class="kw">let </span>stamp = <span class="self">self
+<a href=#254 id=254 data-nosnippet>254</a>                </span>.callback_counters
+<a href=#255 id=255 data-nosnippet>255</a>                .get(slot)
+<a href=#256 id=256 data-nosnippet>256</a>                .and_then(|c| c.ready_at())
+<a href=#257 id=257 data-nosnippet>257</a>                .or(start_us);
+<a href=#258 id=258 data-nosnippet>258</a>            <span class="kw">let </span><span class="kw-2">mut </span>from = start_us;
+<a href=#259 id=259 data-nosnippet>259</a>            <span class="kw">let </span>ends = job_ends.iter().copied().map(<span class="prelude-val">Some</span>).chain([end_us]);
+<a href=#260 id=260 data-nosnippet>260</a>            <span class="kw">for </span>(k, to) <span class="kw">in </span>ends.take(later_jobs + <span class="number">1</span>).enumerate() {
+<a href=#261 id=261 data-nosnippet>261</a>                <span class="kw">if </span>k &gt; <span class="number">0
+<a href=#262 id=262 data-nosnippet>262</a>                    </span>&amp;&amp; <span class="kw">let </span>(<span class="prelude-val">Some</span>(c), <span class="prelude-val">Some</span>(stamp)) = (<span class="self">self</span>.callback_counters.get_mut(slot), stamp)
+<a href=#263 id=263 data-nosnippet>263</a>                {
+<a href=#264 id=264 data-nosnippet>264</a>                    c.mark_burst_ready(stamp);
+<a href=#265 id=265 data-nosnippet>265</a>                }
+<a href=#266 id=266 data-nosnippet>266</a>                <span class="self">self</span>.finish_job(slot, <span class="bool-val">true</span>, from.zip(to), <span class="prelude-val">None</span>, <span class="kw-2">&amp;mut </span>misses, <span class="kw-2">&amp;mut </span>skip);
+<a href=#267 id=267 data-nosnippet>267</a>                from = to;
+<a href=#268 id=268 data-nosnippet>268</a>            }
+<a href=#269 id=269 data-nosnippet>269</a>            <span class="comment">// Messages with no end stamp of their own (no clock, or past
+<a href=#270 id=270 data-nosnippet>270</a>            // the stamps kept): counted, and spanned by the last timed job.
+<a href=#271 id=271 data-nosnippet>271</a>            </span><span class="kw">for _ in </span>job_ends.len()..later_jobs {
+<a href=#272 id=272 data-nosnippet>272</a>                <span class="self">self</span>.finish_job(slot, <span class="bool-val">true</span>, <span class="prelude-val">None</span>, <span class="prelude-val">None</span>, <span class="kw-2">&amp;mut </span>misses, <span class="kw-2">&amp;mut </span>skip);
+<a href=#273 id=273 data-nosnippet>273</a>            }
+<a href=#274 id=274 data-nosnippet>274</a>        }
+<a href=#275 id=275 data-nosnippet>275</a>
+<a href=#276 id=276 data-nosnippet>276</a>        <span class="kw">for </span>v <span class="kw">in </span>misses {
+<a href=#277 id=277 data-nosnippet>277</a>            <span class="self">self</span>.violations.record(v);
+<a href=#278 id=278 data-nosnippet>278</a>        }
+<a href=#279 id=279 data-nosnippet>279</a>        <span class="self">self</span>.finish_dispatch(slot, Took::of(<span class="kw-2">&amp;</span>processed));
+<a href=#280 id=280 data-nosnippet>280</a>        <span class="comment">// One dispatch takes what one call takes; an attributed slot is asked
+<a href=#281 id=281 data-nosnippet>281</a>        // `has_data` again next spin, exactly as the inline drain arranges.
+<a href=#282 id=282 data-nosnippet>282</a>        </span><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, feature = <span class="string">"rmw-cffi"</span>))]
+<a href=#283 id=283 data-nosnippet>283</a>        </span>{
+<a href=#284 id=284 data-nosnippet>284</a>            <span class="self">self</span>.entity_recheck |= SlotMask::bit(slot) &amp; <span class="self">self</span>.entity_attributed;
+<a href=#285 id=285 data-nosnippet>285</a>        }
+<a href=#286 id=286 data-nosnippet>286</a>        <span class="kw">match </span>processed {
+<a href=#287 id=287 data-nosnippet>287</a>            <span class="prelude-val">Ok</span>(<span class="bool-val">true</span>) =&gt; <span class="kw">match </span>kind {
+<a href=#288 id=288 data-nosnippet>288</a>                EntryKind::Subscription =&gt; result.subscriptions_processed += <span class="number">1</span>,
+<a href=#289 id=289 data-nosnippet>289</a>                EntryKind::Service
+<a href=#290 id=290 data-nosnippet>290</a>                | EntryKind::ServiceClient
+<a href=#291 id=291 data-nosnippet>291</a>                | EntryKind::ActionServer
+<a href=#292 id=292 data-nosnippet>292</a>                | EntryKind::ActionClient =&gt; result.services_handled += <span class="number">1</span>,
+<a href=#293 id=293 data-nosnippet>293</a>                EntryKind::Timer =&gt; result.timers_fired += <span class="number">1</span>,
+<a href=#294 id=294 data-nosnippet>294</a>                EntryKind::GuardCondition | EntryKind::Device =&gt; {}
+<a href=#295 id=295 data-nosnippet>295</a>            },
+<a href=#296 id=296 data-nosnippet>296</a>            <span class="prelude-val">Ok</span>(<span class="bool-val">false</span>) =&gt; {}
+<a href=#297 id=297 data-nosnippet>297</a>            <span class="prelude-val">Err</span>(<span class="kw">_</span>) =&gt; <span class="kw">match </span>kind {
+<a href=#298 id=298 data-nosnippet>298</a>                EntryKind::Subscription =&gt; result.subscription_errors += <span class="number">1</span>,
+<a href=#299 id=299 data-nosnippet>299</a>                EntryKind::Service
+<a href=#300 id=300 data-nosnippet>300</a>                | EntryKind::ServiceClient
+<a href=#301 id=301 data-nosnippet>301</a>                | EntryKind::ActionServer
+<a href=#302 id=302 data-nosnippet>302</a>                | EntryKind::ActionClient =&gt; result.service_errors += <span class="number">1</span>,
+<a href=#303 id=303 data-nosnippet>303</a>                EntryKind::Timer | EntryKind::GuardCondition | EntryKind::Device =&gt; {}
+<a href=#304 id=304 data-nosnippet>304</a>            },
+<a href=#305 id=305 data-nosnippet>305</a>        }
+<a href=#306 id=306 data-nosnippet>306</a>        <span class="bool-val">true
+<a href=#307 id=307 data-nosnippet>307</a>    </span>}
+<a href=#308 id=308 data-nosnippet>308</a>}
 </code></pre></div></section></main></body></html>

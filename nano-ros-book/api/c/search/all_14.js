@@ -10,13 +10,14 @@ var searchData=
   ['period_5fus_7',['period_us',['../structrclc__sched__context__t.html#acc0962ae7ae6d31d535d823b136716cf',1,'rclc_sched_context_t']]],
   ['pico_20error_20codes_8',['zenoh-pico Error Codes',['../troubleshooting.html#autotoc_md449',1,'']]],
   ['pico_20underlying_20errors_9',['zenoh-pico Underlying Errors',['../error_codes.html#autotoc_md451',1,'']]],
-  ['pointer_20requirement_10',['Stable Pointer Requirement',['../troubleshooting.html#autotoc_md447',1,'']]],
-  ['policy_11',['policy',['../structrclc__qos__override__t.html#a57bdd777a5df3a3808f1d1598d9f84fd',1,'rclc_qos_override_t']]],
-  ['prerequisites_12',['Prerequisites',['../getting_started.html#autotoc_md426',1,'']]],
-  ['priority_13',['priority',['../structrclc__sched__context__t.html#a1b21157cf790c6ff85fd00ad9c87728c',1,'rclc_sched_context_t']]],
-  ['project_14',['1. Create a CMake Project',['../getting_started.html#autotoc_md427',1,'']]],
-  ['publisher_15',['4. Write a Publisher',['../getting_started.html#autotoc_md430',1,'']]],
-  ['publisher_2eh_16',['publisher.h',['../publisher_8h.html',1,'']]],
-  ['publisher_5fchanged_17',['publisher_changed',['../structrclc__integrity__status__t.html#a8ea16452595058c16238884cf3e1539a',1,'rclc_integrity_status_t']]],
-  ['pubsub_18',['pubsub',['../group__grp__pubsub.html',1,'']]]
+  ['plain_10',['plain',['../structrclc__e2e__companion__topic__t.html#a6d5e6ea232df6e83586d91c5cabd78fd',1,'rclc_e2e_companion_topic_t']]],
+  ['pointer_20requirement_11',['Stable Pointer Requirement',['../troubleshooting.html#autotoc_md447',1,'']]],
+  ['policy_12',['policy',['../structrclc__qos__override__t.html#a57bdd777a5df3a3808f1d1598d9f84fd',1,'rclc_qos_override_t']]],
+  ['prerequisites_13',['Prerequisites',['../getting_started.html#autotoc_md426',1,'']]],
+  ['priority_14',['priority',['../structrclc__sched__context__t.html#a1b21157cf790c6ff85fd00ad9c87728c',1,'rclc_sched_context_t']]],
+  ['project_15',['1. Create a CMake Project',['../getting_started.html#autotoc_md427',1,'']]],
+  ['publisher_16',['4. Write a Publisher',['../getting_started.html#autotoc_md430',1,'']]],
+  ['publisher_2eh_17',['publisher.h',['../publisher_8h.html',1,'']]],
+  ['publisher_5fchanged_18',['publisher_changed',['../structrclc__integrity__status__t.html#a8ea16452595058c16238884cf3e1539a',1,'rclc_integrity_status_t']]],
+  ['pubsub_19',['pubsub',['../group__grp__pubsub.html',1,'']]]
 ];

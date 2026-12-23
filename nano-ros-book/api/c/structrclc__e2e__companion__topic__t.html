@@ -98,6 +98,7 @@ $(function(){initNavTree('structrclc__e2e__companion__topic__t.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:a134f6eafd6f39648ff9646ac935aa7a1" id="r_a134f6eafd6f39648ff9646ac935aa7a1"><td class="memItemLeft" align="right" valign="top">uint16_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a134f6eafd6f39648ff9646ac935aa7a1">data_id</a></td></tr>
+<tr class="memitem:a6d5e6ea232df6e83586d91c5cabd78fd" id="r_a6d5e6ea232df6e83586d91c5cabd78fd"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d5e6ea232df6e83586d91c5cabd78fd">plain</a></td></tr>
 <tr class="memitem:aed49b40e89cdf4858622f2e1b6e99ac5" id="r_aed49b40e89cdf4858622f2e1b6e99ac5"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed49b40e89cdf4858622f2e1b6e99ac5">topic</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -115,6 +116,21 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>The Data ID its frames carry. </p>
+
+</div>
+</div>
+<a id="a6d5e6ea232df6e83586d91c5cabd78fd" name="a6d5e6ea232df6e83586d91c5cabd78fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d5e6ea232df6e83586d91c5cabd78fd">&#9670;&#160;</a></span>plain</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t rclc_e2e_companion_topic_t::plain</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>What a plain subscription on this topic gets (one registered without the <span class="tt">_validated</span> form, so never told about a refused frame): <span class="tt"><a class="el" href="nros__generated_8h.html#a05f327f2fda57aa29b4e95623f676704">RCLC_E2E_COMPANION_PLAIN_WARN</a></span> (0, a row that leaves it out), <span class="tt"><a class="el" href="nros__generated_8h.html#a00de836eec1550b7235df342bdee7958">RCLC_E2E_COMPANION_PLAIN_DENY</a></span> or <span class="tt"><a class="el" href="nros__generated_8h.html#af4942da5d09497998e873b013d5ae396">RCLC_E2E_COMPANION_PLAIN_ALLOW</a></span>. A generated entry sets it from the image's lint level (NROS-0067). </p>
 
 </div>
 </div>
