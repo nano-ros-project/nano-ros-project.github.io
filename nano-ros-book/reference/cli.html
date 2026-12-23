@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-8b516767.js";
+            window.path_to_searchindex_js = "../searchindex-70c22448.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -2231,6 +2231,7 @@ Commands:
   table   The response-time table: per callback, C with its evidence, T, J, D, B, R, the slack, the rule that gave R and its verdict
   levels  The priority and level map: per core, the levels, their kernel priorities and classes, and the callbacks in each
   util    Utilisation: per core and per level, U, the bound that applies and the headroom
+  chains  The chain waterfall: per event chain and input route, each step's terms, their sum against the chain's `max_latency`, and whether the requirement is met, missed or not shown (naming what is missing)
   report  Write every view and the findings into one self-contained HTML page that needs no network, for review or to attach to a pull request
   help    Print this message or the help of the given subcommand(s)
 
@@ -2277,6 +2278,21 @@ Arguments:
 Options:
       --build-dir &lt;DIR&gt;  The build directory the levels are read from [default: build]
       --json             Print the view's versioned JSON instead of text
+  -h, --help             Print help
+  -V, --version          Print version
+</code></pre>
+<h4 id="nros-rt-chains"><a class="header" href="#nros-rt-chains"><code>nros rt chains</code></a></h4>
+<pre><code class="language-text">The chain waterfall: per event chain and input route, each step's terms, their sum against the chain's `max_latency`, and whether the requirement is met, missed or not shown (naming what is missing)
+
+Usage: nros rt chains [OPTIONS] [IMAGE]
+
+Arguments:
+  [IMAGE]  The image, as its level files are named. Omitted: the one image the build directory holds levels for
+
+Options:
+      --build-dir &lt;DIR&gt;  The build directory the levels are read from [default: build]
+      --json             Print the view's versioned JSON instead of text
+      --chain &lt;ID&gt;       Only this `event_chains` entry
   -h, --help             Print help
   -V, --version          Print version
 </code></pre>
