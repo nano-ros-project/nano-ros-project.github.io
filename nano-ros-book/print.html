@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-30e7824a.js";
+            window.path_to_searchindex_js = "searchindex-a952c071.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-b439c3d5.js"></script>
@@ -17788,6 +17788,10 @@ make it unbounded:</p>
 </tbody>
 </table>
 </div>
+<p>These bounds are about steady state: the callbacks and a component’s <code>tick</code>.
+A component’s <code>on_shutdown</code> runs once, at a clean stop, after the last spin,
+so no response-time bound includes it. Keep it short anyway: nothing
+schedules around it.</p>
 <h2 id="before-you-start-25"><a class="header" href="#before-you-start-25">Before you start</a></h2>
 <ul>
 <li>A Rust node package that builds with <code>nros build</code>.</li>
