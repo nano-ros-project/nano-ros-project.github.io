@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-9bd652b6.js";
+            window.path_to_searchindex_js = "../searchindex-79618ea5.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -2603,8 +2603,9 @@ application installed a sink first. Zephyr images keep their own recorder,
 the CTF stream (and <code>zephyr.trace_ring_bytes</code> for a RAM ring of it), so this
 knob has no effect there.</p>
 <p>The ring overwrites its oldest records, so it holds the most recent window:
-size it by how far back a capture needs to reach, at about two records per
-traced callback.</p>
+size it by how far back a capture needs to reach, at two records per traced
+job (its start and end), four once the executor also records each job’s
+release and its lag.</p>
 <h3 id="tracetakes"><a class="header" href="#tracetakes"><code>trace.takes</code></a></h3>
 <p>Trace every sample a subscription takes (marker 25, stamp 26/27)</p>
 <ul>
