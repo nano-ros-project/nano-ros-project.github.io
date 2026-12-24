@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-79618ea5.js";
+            window.path_to_searchindex_js = "../searchindex-ec7c1191.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -201,6 +201,12 @@ are generated crates, one per interface package your node depends on
 <li>Executor-driven app? → <a href="../api/rust/nros/struct.Executor.html"><code>nros::Executor</code></a></li>
 <li>Polling or callbacks? → <a href="../background/execution-model.html#two-ways-to-receive">Two ways to receive</a>,
 the two layers of the API and when to use each.</li>
+<li>Waiting, or backing off a retry? → a timer, never a sleep. Node code has
+no sleep in any of the three languages: a callback that sleeps stops the
+transport on its thread for the whole wait. Declare a timer and reset or
+cancel it from the callback. A thread you start yourself, which no executor
+runs, uses its operating system’s own sleep.
+<a href="../api/rust/nros/time/index.html"><code>nros::time</code></a> is the monotonic clock.</li>
 </ul>
 <h2 id="how-to-read-the-rustdoc"><a class="header" href="#how-to-read-the-rustdoc">How to read the rustdoc</a></h2>
 <p>The published pages show the crate with the features listed above turned on.
