@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-1fb10adb.js";
+            window.path_to_searchindex_js = "../searchindex-c836db10.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -2183,6 +2183,10 @@ for topics, Z_FEATURE_LOCAL_SUBSCRIBER, is always on.</p>
 knob. Where the inventory cannot answer (a component that declares
 nothing), the knob keeps zenoh-pico’s own default, 0, and the
 configure says so.</p>
+<p>The derivation is the Zephyr configure’s. On every other road
+(cargo, and cmake outside Zephyr) nothing derives it: unstated or
+-1 compiles it ON, because a single-entry image puts every node on
+one session; a stated 0 turns it off.</p>
 <p>The name is the RMW’s, not zenoh’s, because the boot record in
 nros-node carries the resolved value and its rung, and a core crate
 names no backend. Only the zenoh backend consumes it.</p>
