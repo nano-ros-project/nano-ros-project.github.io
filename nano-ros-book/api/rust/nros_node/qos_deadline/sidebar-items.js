@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["qos_deadline_row","set_qos_deadline_table"],"struct":["QosDeadlineRow","QosDeadlineTable"]};
+window.SIDEBAR_ITEMS = {"fn":["fire_qos_deadline_hook","qos_deadline_row","qos_deadline_row_indexed","set_qos_deadline_hook","set_qos_deadline_rows","set_qos_deadline_table"],"struct":["QosDeadlineRow","QosDeadlineTable"]};

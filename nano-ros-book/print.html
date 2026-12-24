@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-ec7c1191.js";
+            window.path_to_searchindex_js = "searchindex-736f8172.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-b439c3d5.js"></script>
@@ -11249,6 +11249,48 @@ states one. On Cyclone DDS the deadline comes from the QoS profile and the
 argument is ignored.</p>
 </li>
 </ol>
+<h2 id="a-deadline-the-executor-keeps"><a class="header" href="#a-deadline-the-executor-keeps">A deadline the executor keeps</a></h2>
+<p>The setters above hand the deadline to the backend, and its callback runs
+inside the readiness poll. A callback subscription can instead have the
+executor keep its requested deadline: on the executor’s clock, the same on
+every backend, with the handler run once per silent period as a job at the
+subscription’s own level. The deadline is the subscription’s QoS deadline, or
+the image contract’s (<code>qos.deadline</code> on the subscription); when both state one
+they must agree, or the subscription is refused.</p>
+<div class="nros-tabs">
+<div class="nros-tabs-bar" role="radiogroup" aria-label="Language">
+<label class="nros-tab"><input type="radio" name="nros-tabs-b9d1779e-2" value="c" checked=""><span>C</span></label>
+<label class="nros-tab"><input type="radio" name="nros-tabs-b9d1779e-2" value="cpp"><span>C++</span></label>
+</div>
+
+<div class="nros-tab-panel" data-lang="c" role="group" aria-label="C">
+<pre><code class="language-c">static void on_lost(rcl_subscription_t* sub, rclc_count_status_t status, void* ctx) {
+    request_minimum_risk_manoeuvre();
+}
+
+rclc_executor_add_subscription_with_context(&amp;executor, &amp;sub, &amp;msg, on_msg, self, ON_NEW_DATA);
+/* 0: take the deadline from the QoS or the contract. */
+rclc_executor_add_subscription_deadline(&amp;executor, &amp;sub, 0, on_lost, self);
+</code></pre>
+</div>
+
+<div class="nros-tab-panel" data-lang="cpp" role="group" aria-label="C++">
+<pre><code class="language-cpp">rclcpp::SubscriptionOptions options;
+options.event_callbacks.deadline_callback = [this](rclcpp::QOSDeadlineRequestedInfo&amp; info) {
+    this-&gt;on_lost(info.total_count_change);
+};
+sub_ = node.create_subscription&lt;Imu&gt;("/imu", rclcpp::QoS(10), on_imu, options);
+</code></pre>
+<p>The callable allocates nothing, so the same source builds on a hosted and a
+freestanding image. Its capture must be trivially copyable, such as <code>[this]</code>.</p>
+</div>
+
+</div>
+
+<p>A generated C or C++ entry installs the contract’s requested deadlines before
+any subscription exists. A subscription the contract names with no handler of
+its own calls <code>nros_app_reaction_hook</code>, if the application defines it, with
+the contract’s reaction id.</p>
 <h2 id="what-each-backend-generates"><a class="header" href="#what-each-backend-generates">What each backend generates</a></h2>
 <ul>
 <li><strong>zenoh</strong> generates the five core events and both matched and

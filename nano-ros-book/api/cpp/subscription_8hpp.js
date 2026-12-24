@@ -25,12 +25,13 @@ var subscription_8hpp =
       [ "rclcpp::detail::SUB_SHAPE_SHARED_PTR", "namespacerclcpp_1_1detail.html#a3fe670b1fefbd891190783e8581fb97caaaacd550349bb6dac68be2760cb7d807", null ],
       [ "rclcpp::detail::SUB_SHAPE_UNIQUE_PTR", "namespacerclcpp_1_1detail.html#a3fe670b1fefbd891190783e8581fb97cadac194799f79e7b26ea59ee1a67a9faf", null ]
     ] ],
+    [ "rclcpp::detail::apply_event_callbacks", "namespacerclcpp_1_1detail.html#a5a6c97442a57369212c0c48a2b1142a4", null ],
     [ "rclcpp::detail::message_info_from_ffi", "namespacerclcpp_1_1detail.html#ad0f8f1b126c27a443838cfe0a3318133", null ],
     [ "nros_cpp_subscription_register", "subscription_8hpp.html#a648681b7616c53c0ced87693b7d15b98", null ],
     [ "nros_cpp_subscription_register_capturing", "subscription_8hpp.html#a5c916aceb0abbb704f2afda44ca7264e", null ],
     [ "nros_cpp_subscription_register_with_info", "subscription_8hpp.html#a94a5e786faa0d725d52bfe1e947e0a3b", null ],
-    [ "rclcpp::detail::register_subscription_capturing", "namespacerclcpp_1_1detail.html#aa7892f38443f6ae80156a526b7660016", null ],
-    [ "rclcpp::detail::register_subscription_capturing_message_info", "namespacerclcpp_1_1detail.html#a9cc913e4b986fe045a02270eea632d39", null ],
+    [ "rclcpp::detail::register_subscription_capturing", "namespacerclcpp_1_1detail.html#aad255090e43cb072f8989162cb9a0f9d", null ],
+    [ "rclcpp::detail::register_subscription_capturing_message_info", "namespacerclcpp_1_1detail.html#aada4e1c530ce9af2e0a04662bf72d087", null ],
     [ "rclcpp::detail::sub_declval", "namespacerclcpp_1_1detail.html#a699547fdf7bdf765e4f63c562a04c73a", null ],
     [ "rclcpp::SUBSCRIPTION_TOPIC_NAME_MAX", "namespacerclcpp.html#ad4691da12b59536df304c2947a0ba2dd", null ]
 ];

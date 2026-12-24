@@ -518,6 +518,7 @@ var nros__generated_8h =
     [ "rclc_executor_add_service_with_context", "nros__generated_8h.html#a196d5eb73937bc389dc8f5fcabb3f271", null ],
     [ "rclc_executor_add_service_with_request_id", "nros__generated_8h.html#addf8601f660c803f06bebe6ab2247552", null ],
     [ "rclc_executor_add_subscription", "nros__generated_8h.html#a94514a5e0569a4b817248d5e59425c8b", null ],
+    [ "rclc_executor_add_subscription_deadline", "nros__generated_8h.html#ac50e26b1ce50f3e00d34412ffdc94391", null ],
     [ "rclc_executor_add_subscription_in_group", "nros__generated_8h.html#adbb90a1c70709fd470eecc7ca547d7fb", null ],
     [ "rclc_executor_add_subscription_raw", "nros__generated_8h.html#a17be5a54729126f66ab6bd3f06b9d48a", null ],
     [ "rclc_executor_add_subscription_raw_validated", "nros__generated_8h.html#aec2734672f1c0f404442de847a9c7a3b", null ],
