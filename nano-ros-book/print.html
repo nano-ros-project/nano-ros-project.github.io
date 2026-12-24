@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-8eaaed6c.js";
+            window.path_to_searchindex_js = "searchindex-9bd652b6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-b439c3d5.js"></script>
@@ -20907,7 +20907,8 @@ macro refuses a closure on a <code>Deferred</code> node.</p>
 the macros: <code>set_deferred</code> marks a callback, <code>set_defer_notifier</code> says which
 one is queued, and <code>run_deferred</code> or <code>run_deferred_handle</code> runs it from a
 task whose priority nano-ros owns. The queue is one bit per callback slot,
-so it allocates nothing, and a timer cannot be deferred.</p>
+so it allocates nothing. Timers and subscriptions with a requested
+deadline cannot be deferred.</p>
 <h2 id="what-nano-ros-does-not-run-on"><a class="header" href="#what-nano-ros-does-not-run-on">What nano-ros does not run on</a></h2>
 <p>Every shape on this page keeps one promise: nano-ros decides which callback
 runs and at what priority. A loop owned by a foreign async runtime or event
