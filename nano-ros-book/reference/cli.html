@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a73783d0.js";
+            window.path_to_searchindex_js = "../searchindex-1fb10adb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -2504,6 +2504,9 @@ Options:
 
       --precise &lt;VERSION&gt;
           The exact version to move to. Without it, cargo picks the newest semver-compatible one. A different MAJOR is a manifest edit first
+
+      --config &lt;FILE&gt;
+          With `--crate`: the generated cargo settings file (`nros-cargo.toml`) this leaf is built with, handed to every `cargo update` of its lock. A leaf whose graph reaches a crate only through the build's patch table cannot be resolved without it; `nros build` names the file in its drift message
 
       --source &lt;NAME&gt;
           A vendored source (`[source.&lt;name&gt;]`). With an installed SDK: the project's lock accepts this SDK's commit. In a checkout: with `--ref`, its submodule is checked out there and the index `ref` rewritten, forward only

@@ -4819,52 +4819,54 @@
 <a href=#4819 id=4819 data-nosnippet>4819</a>
 <a href=#4820 id=4820 data-nosnippet>4820</a>        <span class="comment">// Emits both the per-pkg `register` wrapper AND the new
 <a href=#4821 id=4821 data-nosnippet>4821</a>        // `__nros_node_nros_dispatch_strategy` ABI symbol.
-<a href=#4822 id=4822 data-nosnippet>4822</a>        </span><span class="macro">nros_macros::node!</span>(DispatchProbe);
-<a href=#4823 id=4823 data-nosnippet>4823</a>    }
-<a href=#4824 id=4824 data-nosnippet>4824</a>
-<a href=#4825 id=4825 data-nosnippet>4825</a>    <span class="comment">// Also `macros`: this asserts the ABI symbol the `node!` invocation above
-<a href=#4826 id=4826 data-nosnippet>4826</a>    // emits, so without the macro there is nothing to assert and the extern
-<a href=#4827 id=4827 data-nosnippet>4827</a>    // would not resolve.
-<a href=#4828 id=4828 data-nosnippet>4828</a>    </span><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, feature = <span class="string">"rmw-cffi"</span>, feature = <span class="string">"macros"</span>))]
-<a href=#4829 id=4829 data-nosnippet>4829</a>    #[test]
-<a href=#4830 id=4830 data-nosnippet>4830</a>    </span><span class="kw">fn </span>node_macro_emits_dispatch_strategy_symbol() {
-<a href=#4831 id=4831 data-nosnippet>4831</a>        <span class="comment">// Re-declare the ABI export the macro just emitted. If the macro
-<a href=#4832 id=4832 data-nosnippet>4832</a>        // elides the symbol (or renames it) this fails to link — exactly
-<a href=#4833 id=4833 data-nosnippet>4833</a>        // the regression the test is meant to catch.
-<a href=#4834 id=4834 data-nosnippet>4834</a>        </span><span class="kw">unsafe extern </span><span class="string">"C" </span>{
-<a href=#4835 id=4835 data-nosnippet>4835</a>            <span class="kw">fn </span>__nros_node_nros_dispatch_strategy() -&gt; u8;
-<a href=#4836 id=4836 data-nosnippet>4836</a>        }
-<a href=#4837 id=4837 data-nosnippet>4837</a>        <span class="kw">let </span>strategy = <span class="kw">unsafe </span>{ __nros_node_nros_dispatch_strategy() };
-<a href=#4838 id=4838 data-nosnippet>4838</a>        <span class="comment">// The probe Node uses the default `DISPATCH = Inline`
-<a href=#4839 id=4839 data-nosnippet>4839</a>        // (discriminant 0) — confirms the macro is splicing
-<a href=#4840 id=4840 data-nosnippet>4840</a>        // `&lt;Type as Component&gt;::DISPATCH as u8`, not a hard-coded zero.
-<a href=#4841 id=4841 data-nosnippet>4841</a>        </span><span class="macro">assert_eq!</span>(strategy, <span class="kw">crate</span>::DispatchStrategy::Inline <span class="kw">as </span>u8);
-<a href=#4842 id=4842 data-nosnippet>4842</a>        <span class="macro">assert_eq!</span>(strategy, <span class="number">0</span>);
-<a href=#4843 id=4843 data-nosnippet>4843</a>    }
-<a href=#4844 id=4844 data-nosnippet>4844</a>}
-<a href=#4845 id=4845 data-nosnippet>4845</a>
-<a href=#4846 id=4846 data-nosnippet>4846</a><span class="doccomment">/// The build-time receive-buffer check a subscription makes, as the IMAGE
-<a href=#4847 id=4847 data-nosnippet>4847</a>/// build sees it.
-<a href=#4848 id=4848 data-nosnippet>4848</a>///
-<a href=#4849 id=4849 data-nosnippet>4849</a>/// Issue 2942 -- the metadata probe compiles each component with the crate's
-<a href=#4850 id=4850 data-nosnippet>4850</a>/// default `NROS_EXECUTOR_SUBSCRIPTION_BUFFER_BYTES`, before the image's
-<a href=#4851 id=4851 data-nosnippet>4851</a>/// closure-derived value exists, so a bounded message over the default failed
-<a href=#4852 id=4852 data-nosnippet>4852</a>/// the probe although the image would have been sized for it. The probe
-<a href=#4853 id=4853 data-nosnippet>4853</a>/// never receives a sample; the image build (which gets the derived buffer)
-<a href=#4854 id=4854 data-nosnippet>4854</a>/// keeps the check. Keyed on `probe-descriptor-text`, the feature only the
-<a href=#4855 id=4855 data-nosnippet>4855</a>/// probe harness names: a host image also has `metadata-mode` (its census
-<a href=#4856 id=4856 data-nosnippet>4856</a>/// producer), so that one would silence the check in real images.
-<a href=#4857 id=4857 data-nosnippet>4857</a></span><span class="attr">#[cfg(not(feature = <span class="string">"probe-descriptor-text"</span>))]
-<a href=#4858 id=4858 data-nosnippet>4858</a></span><span class="kw">const fn </span>subscription_buffer_checked&lt;M: MessageForRmw&gt;() -&gt; bool {
-<a href=#4859 id=4859 data-nosnippet>4859</a>    nros_node::rmw_type_registry::subscription_buffer_ok::&lt;M&gt;()
-<a href=#4860 id=4860 data-nosnippet>4860</a>}
-<a href=#4861 id=4861 data-nosnippet>4861</a>
-<a href=#4862 id=4862 data-nosnippet>4862</a><span class="doccomment">/// See the image-build twin: the probe build does not check the buffer.
-<a href=#4863 id=4863 data-nosnippet>4863</a></span><span class="comment">// `M` is unused here on purpose: the signature must match the twin's, which
-<a href=#4864 id=4864 data-nosnippet>4864</a>// the one call site names with `::&lt;M&gt;`.
-<a href=#4865 id=4865 data-nosnippet>4865</a></span><span class="attr">#[cfg(feature = <span class="string">"probe-descriptor-text"</span>)]
-<a href=#4866 id=4866 data-nosnippet>4866</a>#[allow(clippy::extra_unused_type_parameters)]
-<a href=#4867 id=4867 data-nosnippet>4867</a></span><span class="kw">const fn </span>subscription_buffer_checked&lt;M: MessageForRmw&gt;() -&gt; bool {
-<a href=#4868 id=4868 data-nosnippet>4868</a>    <span class="bool-val">true
-<a href=#4869 id=4869 data-nosnippet>4869</a></span>}
+<a href=#4822 id=4822 data-nosnippet>4822</a>        // Waives the crate-root rule: a probe in a test module, never called
+<a href=#4823 id=4823 data-nosnippet>4823</a>        // by an entry.
+<a href=#4824 id=4824 data-nosnippet>4824</a>        </span><span class="macro">nros_macros::node!</span>(__nros_in_module, DispatchProbe);
+<a href=#4825 id=4825 data-nosnippet>4825</a>    }
+<a href=#4826 id=4826 data-nosnippet>4826</a>
+<a href=#4827 id=4827 data-nosnippet>4827</a>    <span class="comment">// Also `macros`: this asserts the ABI symbol the `node!` invocation above
+<a href=#4828 id=4828 data-nosnippet>4828</a>    // emits, so without the macro there is nothing to assert and the extern
+<a href=#4829 id=4829 data-nosnippet>4829</a>    // would not resolve.
+<a href=#4830 id=4830 data-nosnippet>4830</a>    </span><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, feature = <span class="string">"rmw-cffi"</span>, feature = <span class="string">"macros"</span>))]
+<a href=#4831 id=4831 data-nosnippet>4831</a>    #[test]
+<a href=#4832 id=4832 data-nosnippet>4832</a>    </span><span class="kw">fn </span>node_macro_emits_dispatch_strategy_symbol() {
+<a href=#4833 id=4833 data-nosnippet>4833</a>        <span class="comment">// Re-declare the ABI export the macro just emitted. If the macro
+<a href=#4834 id=4834 data-nosnippet>4834</a>        // elides the symbol (or renames it) this fails to link — exactly
+<a href=#4835 id=4835 data-nosnippet>4835</a>        // the regression the test is meant to catch.
+<a href=#4836 id=4836 data-nosnippet>4836</a>        </span><span class="kw">unsafe extern </span><span class="string">"C" </span>{
+<a href=#4837 id=4837 data-nosnippet>4837</a>            <span class="kw">fn </span>__nros_node_nros_dispatch_strategy() -&gt; u8;
+<a href=#4838 id=4838 data-nosnippet>4838</a>        }
+<a href=#4839 id=4839 data-nosnippet>4839</a>        <span class="kw">let </span>strategy = <span class="kw">unsafe </span>{ __nros_node_nros_dispatch_strategy() };
+<a href=#4840 id=4840 data-nosnippet>4840</a>        <span class="comment">// The probe Node uses the default `DISPATCH = Inline`
+<a href=#4841 id=4841 data-nosnippet>4841</a>        // (discriminant 0) — confirms the macro is splicing
+<a href=#4842 id=4842 data-nosnippet>4842</a>        // `&lt;Type as Component&gt;::DISPATCH as u8`, not a hard-coded zero.
+<a href=#4843 id=4843 data-nosnippet>4843</a>        </span><span class="macro">assert_eq!</span>(strategy, <span class="kw">crate</span>::DispatchStrategy::Inline <span class="kw">as </span>u8);
+<a href=#4844 id=4844 data-nosnippet>4844</a>        <span class="macro">assert_eq!</span>(strategy, <span class="number">0</span>);
+<a href=#4845 id=4845 data-nosnippet>4845</a>    }
+<a href=#4846 id=4846 data-nosnippet>4846</a>}
+<a href=#4847 id=4847 data-nosnippet>4847</a>
+<a href=#4848 id=4848 data-nosnippet>4848</a><span class="doccomment">/// The build-time receive-buffer check a subscription makes, as the IMAGE
+<a href=#4849 id=4849 data-nosnippet>4849</a>/// build sees it.
+<a href=#4850 id=4850 data-nosnippet>4850</a>///
+<a href=#4851 id=4851 data-nosnippet>4851</a>/// Issue 2942 -- the metadata probe compiles each component with the crate's
+<a href=#4852 id=4852 data-nosnippet>4852</a>/// default `NROS_EXECUTOR_SUBSCRIPTION_BUFFER_BYTES`, before the image's
+<a href=#4853 id=4853 data-nosnippet>4853</a>/// closure-derived value exists, so a bounded message over the default failed
+<a href=#4854 id=4854 data-nosnippet>4854</a>/// the probe although the image would have been sized for it. The probe
+<a href=#4855 id=4855 data-nosnippet>4855</a>/// never receives a sample; the image build (which gets the derived buffer)
+<a href=#4856 id=4856 data-nosnippet>4856</a>/// keeps the check. Keyed on `probe-descriptor-text`, the feature only the
+<a href=#4857 id=4857 data-nosnippet>4857</a>/// probe harness names: a host image also has `metadata-mode` (its census
+<a href=#4858 id=4858 data-nosnippet>4858</a>/// producer), so that one would silence the check in real images.
+<a href=#4859 id=4859 data-nosnippet>4859</a></span><span class="attr">#[cfg(not(feature = <span class="string">"probe-descriptor-text"</span>))]
+<a href=#4860 id=4860 data-nosnippet>4860</a></span><span class="kw">const fn </span>subscription_buffer_checked&lt;M: MessageForRmw&gt;() -&gt; bool {
+<a href=#4861 id=4861 data-nosnippet>4861</a>    nros_node::rmw_type_registry::subscription_buffer_ok::&lt;M&gt;()
+<a href=#4862 id=4862 data-nosnippet>4862</a>}
+<a href=#4863 id=4863 data-nosnippet>4863</a>
+<a href=#4864 id=4864 data-nosnippet>4864</a><span class="doccomment">/// See the image-build twin: the probe build does not check the buffer.
+<a href=#4865 id=4865 data-nosnippet>4865</a></span><span class="comment">// `M` is unused here on purpose: the signature must match the twin's, which
+<a href=#4866 id=4866 data-nosnippet>4866</a>// the one call site names with `::&lt;M&gt;`.
+<a href=#4867 id=4867 data-nosnippet>4867</a></span><span class="attr">#[cfg(feature = <span class="string">"probe-descriptor-text"</span>)]
+<a href=#4868 id=4868 data-nosnippet>4868</a>#[allow(clippy::extra_unused_type_parameters)]
+<a href=#4869 id=4869 data-nosnippet>4869</a></span><span class="kw">const fn </span>subscription_buffer_checked&lt;M: MessageForRmw&gt;() -&gt; bool {
+<a href=#4870 id=4870 data-nosnippet>4870</a>    <span class="bool-val">true
+<a href=#4871 id=4871 data-nosnippet>4871</a></span>}
 </code></pre></div></section></main></body></html>
