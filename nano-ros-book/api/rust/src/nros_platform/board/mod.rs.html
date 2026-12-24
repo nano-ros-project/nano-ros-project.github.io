@@ -51,33 +51,39 @@
 <a href=#51 id=51 data-nosnippet>51</a><span class="kw">pub mod </span>rtic_entry;
 <a href=#52 id=52 data-nosnippet>52</a><span class="kw">pub mod </span>runtime;
 <a href=#53 id=53 data-nosnippet>53</a><span class="kw">pub mod </span>sched_task;
-<a href=#54 id=54 data-nosnippet>54</a>
-<a href=#55 id=55 data-nosnippet>55</a><span class="kw">pub use </span>config::BoardConfig;
-<a href=#56 id=56 data-nosnippet>56</a><span class="kw">pub use </span>dispatch::DispatchStrategy;
-<a href=#57 id=57 data-nosnippet>57</a><span class="kw">pub use </span>entry::{BoardEntry, DeployOverlay, LinkKind};
-<a href=#58 id=58 data-nosnippet>58</a><span class="kw">pub use </span>exit::BoardExit;
-<a href=#59 id=59 data-nosnippet>59</a><span class="kw">pub use </span>init::BoardInit;
-<a href=#60 id=60 data-nosnippet>60</a><span class="kw">pub use </span>print::BoardPrint;
-<a href=#61 id=61 data-nosnippet>61</a><span class="kw">pub use </span>rtic_entry::{RticBoardEntry, rtic_dispatchers_agree};
-<a href=#62 id=62 data-nosnippet>62</a><span class="kw">pub use </span>runtime::{
-<a href=#63 id=63 data-nosnippet>63</a>    NodeDispatchRuntime, NullNodeRuntime, RuntimeCtx, RuntimeError, SignaledCallback,
-<a href=#64 id=64 data-nosnippet>64</a>};
-<a href=#65 id=65 data-nosnippet>65</a><span class="kw">pub use </span>sched_task::{
-<a href=#66 id=66 data-nosnippet>66</a>    PriorityDirection, SchedTaskSpec, SchedTaskSpinGap, boot_sched_task_index,
-<a href=#67 id=67 data-nosnippet>67</a>    freertos_priority_for, posix_nice_for, threadx_priority_for,
-<a href=#68 id=68 data-nosnippet>68</a>};
-<a href=#69 id=69 data-nosnippet>69</a>
-<a href=#70 id=70 data-nosnippet>70</a><span class="comment">// Phase 313 W1 (issue #0243) — the phase-214.K.1 `NodeRuntime` →
-<a href=#71 id=71 data-nosnippet>71</a>// `NodeDispatchRuntime` deprecation alias is removed (its one-release cycle long
-<a href=#72 id=72 data-nosnippet>72</a>// elapsed; the only consumers were the internal re-exports). Impls use
-<a href=#73 id=73 data-nosnippet>73</a>// `NodeDispatchRuntime` directly.
-<a href=#74 id=74 data-nosnippet>74</a>
-<a href=#75 id=75 data-nosnippet>75</a></span><span class="doccomment">/// Super-trait every board impl carries (mirrors
-<a href=#76 id=76 data-nosnippet>76</a>/// `nros-board-common::board_init::Board`).
-<a href=#77 id=77 data-nosnippet>77</a>///
-<a href=#78 id=78 data-nosnippet>78</a>/// Blanket-implemented for any type carrying all three contracts;
-<a href=#79 id=79 data-nosnippet>79</a>/// concrete board crates do NOT impl `Board` directly — they impl
-<a href=#80 id=80 data-nosnippet>80</a>/// `BoardInit`/`BoardPrint`/`BoardExit` (and the optional mixins).
-<a href=#81 id=81 data-nosnippet>81</a></span><span class="kw">pub trait </span>Board: BoardInit + BoardPrint + BoardExit {}
-<a href=#82 id=82 data-nosnippet>82</a><span class="kw">impl</span>&lt;T: BoardInit + BoardPrint + BoardExit&gt; Board <span class="kw">for </span>T {}
+<a href=#54 id=54 data-nosnippet>54</a><span class="kw">pub mod </span>start_stop;
+<a href=#55 id=55 data-nosnippet>55</a>
+<a href=#56 id=56 data-nosnippet>56</a><span class="kw">pub use </span>config::BoardConfig;
+<a href=#57 id=57 data-nosnippet>57</a><span class="kw">pub use </span>dispatch::DispatchStrategy;
+<a href=#58 id=58 data-nosnippet>58</a><span class="kw">pub use </span>entry::{BoardEntry, DeployOverlay, LinkKind};
+<a href=#59 id=59 data-nosnippet>59</a><span class="kw">pub use </span>exit::BoardExit;
+<a href=#60 id=60 data-nosnippet>60</a><span class="kw">pub use </span>init::BoardInit;
+<a href=#61 id=61 data-nosnippet>61</a><span class="kw">pub use </span>print::BoardPrint;
+<a href=#62 id=62 data-nosnippet>62</a><span class="kw">pub use </span>rtic_entry::{RticBoardEntry, rtic_dispatchers_agree};
+<a href=#63 id=63 data-nosnippet>63</a><span class="kw">pub use </span>runtime::{
+<a href=#64 id=64 data-nosnippet>64</a>    NodeDispatchRuntime, NullNodeRuntime, RuntimeCtx, RuntimeError, SignaledCallback,
+<a href=#65 id=65 data-nosnippet>65</a>};
+<a href=#66 id=66 data-nosnippet>66</a><span class="kw">pub use </span>sched_task::{
+<a href=#67 id=67 data-nosnippet>67</a>    PriorityDirection, SchedTaskSpec, SchedTaskSpinGap, boot_sched_task_index,
+<a href=#68 id=68 data-nosnippet>68</a>    freertos_priority_for, posix_nice_for, threadx_priority_for,
+<a href=#69 id=69 data-nosnippet>69</a>};
+<a href=#70 id=70 data-nosnippet>70</a><span class="attr">#[cfg(target_has_atomic = <span class="string">"8"</span>)]
+<a href=#71 id=71 data-nosnippet>71</a></span><span class="kw">pub use </span>start_stop::RunningSlot;
+<a href=#72 id=72 data-nosnippet>72</a><span class="kw">pub use </span>start_stop::{
+<a href=#73 id=73 data-nosnippet>73</a>    APP_ALREADY_STARTED, APP_START_FAILED, AppStartFn, AppStopFn, StartError, StartStopBoardEntry,
+<a href=#74 id=74 data-nosnippet>74</a>};
+<a href=#75 id=75 data-nosnippet>75</a>
+<a href=#76 id=76 data-nosnippet>76</a><span class="comment">// Phase 313 W1 (issue #0243) — the phase-214.K.1 `NodeRuntime` →
+<a href=#77 id=77 data-nosnippet>77</a>// `NodeDispatchRuntime` deprecation alias is removed (its one-release cycle long
+<a href=#78 id=78 data-nosnippet>78</a>// elapsed; the only consumers were the internal re-exports). Impls use
+<a href=#79 id=79 data-nosnippet>79</a>// `NodeDispatchRuntime` directly.
+<a href=#80 id=80 data-nosnippet>80</a>
+<a href=#81 id=81 data-nosnippet>81</a></span><span class="doccomment">/// Super-trait every board impl carries (mirrors
+<a href=#82 id=82 data-nosnippet>82</a>/// `nros-board-common::board_init::Board`).
+<a href=#83 id=83 data-nosnippet>83</a>///
+<a href=#84 id=84 data-nosnippet>84</a>/// Blanket-implemented for any type carrying all three contracts;
+<a href=#85 id=85 data-nosnippet>85</a>/// concrete board crates do NOT impl `Board` directly — they impl
+<a href=#86 id=86 data-nosnippet>86</a>/// `BoardInit`/`BoardPrint`/`BoardExit` (and the optional mixins).
+<a href=#87 id=87 data-nosnippet>87</a></span><span class="kw">pub trait </span>Board: BoardInit + BoardPrint + BoardExit {}
+<a href=#88 id=88 data-nosnippet>88</a><span class="kw">impl</span>&lt;T: BoardInit + BoardPrint + BoardExit&gt; Board <span class="kw">for </span>T {}
 </code></pre></div></section></main></body></html>
