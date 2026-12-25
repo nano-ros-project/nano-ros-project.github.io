@@ -133,8 +133,11 @@ $(function(){initNavTree('rclc_8h_source.html','',''); });
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">/* The rcl spellings of the return codes (`RMW_RET_*`). Refuses to compile</span></div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment"> * beside a real `&lt;rcl/types.h&gt;`. */</span></div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#include &quot;rclc/detail/rcl_compat.h&quot;</span></div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#endif </span><span class="comment">/* RCLC_H */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="comment">/* Last: the creating macros wrap functions every header above declares, and</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="comment"> * must not reach those headers&#39; own inline bodies. */</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="preprocessor">#include &quot;rclc/detail/call_site.h&quot;</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">#endif </span><span class="comment">/* RCLC_H */</span><span class="preprocessor"></span></div>
 <div class="ttc" id="aaction_8h_html"><div class="ttname"><a href="action_8h.html">action.h</a></div><div class="ttdoc">Action server and client API.</div></div>
 <div class="ttc" id="acdr_8h_html"><div class="ttname"><a href="cdr_8h.html">cdr.h</a></div><div class="ttdoc">CDR serialization helpers.</div></div>
 <div class="ttc" id="acheck_8h_html"><div class="ttname"><a href="check_8h.html">check.h</a></div><div class="ttdoc">Error-check convenience macros for the nros C API.</div></div>

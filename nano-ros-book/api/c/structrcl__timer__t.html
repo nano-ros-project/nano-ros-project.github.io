@@ -114,6 +114,8 @@ Data Fields</h2></td></tr>
 <tr class="memitem:a53888d8f47a585b135f1afd2a2600cea" id="r_a53888d8f47a585b135f1afd2a2600cea"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53888d8f47a585b135f1afd2a2600cea">handle_id</a></td></tr>
 <tr class="memitem:abd566e24d967c7d6e3ad68f1302b46df" id="r_abd566e24d967c7d6e3ad68f1302b46df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="nros__generated_8h.html#a2b4cdba2dc558822b7bc055d6e822705">rclc_timer_callback_with_info_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd566e24d967c7d6e3ad68f1302b46df">info_callback</a></td></tr>
 <tr class="memitem:ac42e4d4aa5e2c481527d6378f73cf0bf" id="r_ac42e4d4aa5e2c481527d6378f73cf0bf"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac42e4d4aa5e2c481527d6378f73cf0bf">period_ns</a></td></tr>
+<tr class="memitem:a56a81e296b9566864287160ca8d8175b" id="r_a56a81e296b9566864287160ca8d8175b"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a56a81e296b9566864287160ca8d8175b">source_file</a></td></tr>
+<tr class="memitem:a77fcd824fbb4f83463d01b2654154348" id="r_a77fcd824fbb4f83463d01b2654154348"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77fcd824fbb4f83463d01b2654154348">source_line</a></td></tr>
 <tr class="memitem:a5a0f51959aec00cd98bd42b30eac2af2" id="r_a5a0f51959aec00cd98bd42b30eac2af2"><td class="memItemLeft" align="right" valign="top">enum <a class="el" href="nros__generated_8h.html#a58146b7884dfefb4f0a4fc74166e66c5">rclc_timer_state_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a0f51959aec00cd98bd42b30eac2af2">state</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -208,6 +210,36 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Period in nanoseconds </p>
+
+</div>
+</div>
+<a id="a56a81e296b9566864287160ca8d8175b" name="a56a81e296b9566864287160ca8d8175b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56a81e296b9566864287160ca8d8175b">&#9670;&#160;</a></span>source_file</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char* rcl_timer_t::source_file</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The file of the init call that created the timer, as <span class="tt">__FILE__</span> gave it through <span class="tt">&lt;rclc/detail/call_site.h&gt;</span>, or NULL when the call did not come through that macro. A census files it as the timer's <span class="tt">source</span>. APPENDED, so every field above keeps its offset. </p>
+
+</div>
+</div>
+<a id="a77fcd824fbb4f83463d01b2654154348" name="a77fcd824fbb4f83463d01b2654154348"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77fcd824fbb4f83463d01b2654154348">&#9670;&#160;</a></span>source_line</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t rcl_timer_t::source_line</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The line of that call; 0 with a NULL <span class="tt"><a class="el" href="#a56a81e296b9566864287160ca8d8175b">source_file</a></span>. </p>
 
 </div>
 </div>

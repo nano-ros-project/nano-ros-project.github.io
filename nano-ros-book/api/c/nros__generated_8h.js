@@ -738,6 +738,7 @@ var nros__generated_8h =
     [ "rclc_service_request_subscription_get_actual_qos", "nros__generated_8h.html#a61abde2c202283f70fcbdec8ff384a34", null ],
     [ "rclc_service_response_publisher_get_actual_qos", "nros__generated_8h.html#ac57719865368a64e28819a18adbe249e", null ],
     [ "rclc_service_typed_report_error", "nros__generated_8h.html#a4d891f993239b4f9da9bac708fdced28", null ],
+    [ "rclc_set_call_site", "nros__generated_8h.html#ac8a6f35a33c93191fac3d1a8379f62d3", null ],
     [ "rclc_set_custom_transport", "nros__generated_8h.html#a1bf9657d85b9031c4e15f9b431ae3877", null ],
     [ "rclc_set_default_trace_sink", "nros__generated_8h.html#a2c0334d5188125be38a074678b664834", null ],
     [ "rclc_set_trace_sink", "nros__generated_8h.html#ac8c5089a9cd626e898e4f0c58dd36fe0", null ],
