@@ -221,8 +221,11 @@
 <a href=#221 id=221 data-nosnippet>221</a>}
 <a href=#222 id=222 data-nosnippet>222</a>
 <a href=#223 id=223 data-nosnippet>223</a><span class="doccomment">/// The companion message type every companion topic carries.
-<a href=#224 id=224 data-nosnippet>224</a></span><span class="kw">pub const </span>COMPANION_TYPE_NAME: <span class="kw-2">&amp;</span>str = <span class="string">"std_msgs::msg::dds_::UInt8MultiArray_"</span>;
+<a href=#224 id=224 data-nosnippet>224</a></span><span class="kw">pub const </span>COMPANION_TYPE_NAME: <span class="kw-2">&amp;</span>str = nros_rmw::companion_layout::TYPE_NAME;
 <a href=#225 id=225 data-nosnippet>225</a>
-<a href=#226 id=226 data-nosnippet>226</a><span class="doccomment">/// Its type hash as a Humble peer states it (Humble has no type hashes).
-<a href=#227 id=227 data-nosnippet>227</a></span><span class="kw">pub const </span>COMPANION_TYPE_HASH: <span class="kw-2">&amp;</span>str = <span class="string">"TypeHashNotSupported"</span>;
+<a href=#226 id=226 data-nosnippet>226</a><span class="doccomment">/// The type hash a companion subscription is created with: Humble's
+<a href=#227 id=227 data-nosnippet>227</a>/// placeholder. The ROS edition is the backend's build choice, so a backend
+<a href=#228 id=228 data-nosnippet>228</a>/// that keys on the hash states its edition's own
+<a href=#229 id=229 data-nosnippet>229</a>/// ([`nros_rmw::type_hash::edition_hash`]).
+<a href=#230 id=230 data-nosnippet>230</a></span><span class="kw">pub const </span>COMPANION_TYPE_HASH: <span class="kw-2">&amp;</span>str = nros_rmw::type_hash::PLACEHOLDER;
 </code></pre></div></section></main></body></html>
