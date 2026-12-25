@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-df21e037.js";
+            window.path_to_searchindex_js = "searchindex-d2b02051.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-b439c3d5.js"></script>
+        <script src="toc-a9a59051.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -10293,6 +10293,79 @@ the pinned client and agent versions.</li>
 .nros-level-badge .nros-level-type { color: var(--links); font-weight: 600; }
 </style>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="use-the-local-only-backend"><a class="header" href="#use-the-local-only-backend">Use the local-only backend</a></h1>
+<div class="nros-level-badge" data-type="how-to" data-level="2"><span class="nros-level-type">How-to</span> · <span class="nros-level-name">Level 2: Building real applications</span></div>
+
+<p><strong>Needs first:</strong> <a href="#pick-and-configure-the-rmw">Pick and configure the RMW</a></p>
+<p>Use the local-only backend when every node of an image talks only to other
+nodes of the same image, and nothing outside it needs to see them: firmware
+with no network, or a board whose flash cannot spare a network stack.</p>
+<p>The backend, <code>local</code>, has no wire. A publish copies the sample once into a
+slot of the image’s own pool, and every matched subscription in the image
+reads it from there. The image links no network stack and no zenoh-pico, and
+opens no socket. It still behaves like ROS:</p>
+<ul>
+<li><strong>History and depth.</strong> Each subscription keeps its last <em>depth</em> samples. A
+depth deeper than the image was sized for is refused when the subscription
+is created, never cut down. A KEEP_ALL publisher whose subscriber is full is
+refused with an error, and the sample is not dropped silently.</li>
+<li><strong>Reliability.</strong> Nothing is lost inside the image, so reliable and
+best-effort are both served. A reliable subscription still never matches a
+best-effort publisher, as in ROS.</li>
+<li><strong>Durability.</strong> A transient-local subscription created after its publisher
+gets the publisher’s last samples.</li>
+<li><strong>Deadline, lifespan and liveliness</strong>, with their status events: a missed
+deadline is reported, an expired sample is dropped, and a manual-by-topic
+lease that is not renewed is lost.</li>
+<li><strong>Services</strong> are called and answered inside the image.</li>
+</ul>
+<p>Manual-by-node liveliness is not offered: asking for it is refused, as on
+every backend that cannot serve it.</p>
+<h2 id="before-you-start-5"><a class="header" href="#before-you-start-5">Before you start</a></h2>
+<ul>
+<li>A workspace whose image runs on the Linux host board (<code>board = "linux"</code>).
+Embedded boards follow in a later release.</li>
+<li>A contract that states the QoS of each subscription, and a maximum size for
+each message type with an unbounded string or sequence. See
+<a href="#sizing">Sizing</a>.</li>
+</ul>
+<h2 id="steps-4"><a class="header" href="#steps-4">Steps</a></h2>
+<ol>
+<li>
+<p>Select the backend for the image in its bringup’s <code>system.toml</code>:</p>
+<pre><code class="language-toml">[image.linux_local]
+board = "linux"
+launch = "system.launch.xml"
+rmw = "local"
+</code></pre>
+</li>
+<li>
+<p>Build and run it as any other image. Its nodes find each other, and
+nothing outside the image sees them.</p>
+</li>
+</ol>
+<h2 id="sizing"><a class="header" href="#sizing">Sizing</a></h2>
+<p>The backend’s storage is fixed when the image is built, from the image’s
+sizing descriptor (the file <code>nros configure</code> writes for it): how many
+publishers, subscriptions, servers and clients there are, how deep the
+deepest subscription is, and how large the largest message is. Nothing is
+guessed. If the descriptor cannot state one of these, the build stops and
+names what is missing: a subscription with no stated depth, or a message
+type with no maximum size. State it in the contract and build again.</p>
+<h2 id="the-backend-and-the-local-only-mark-are-different-things"><a class="header" href="#the-backend-and-the-local-only-mark-are-different-things">The backend and the local-only mark are different things</a></h2>
+<p><code>rmw = "local"</code> selects this backend, for an image whose endpoints are all
+local. The local-only mark on a topic is something else: a hint, passed to
+whichever backend the image uses, that nothing outside the image reads that
+topic, so the backend may skip the work of announcing it. An image with some
+local topics and some that leave it keeps its network backend and passes the
+mark; only an image with nothing to say to the outside world selects <code>local</code>.</p>
+<style>
+.nros-level-badge { display: inline-block; margin: 0 0 1em; padding: 0.15em 0.7em;
+  border: 1px solid var(--table-border-color); border-radius: 999px;
+  background: var(--table-alternate-bg); color: var(--fg); font-size: 0.85em; }
+.nros-level-badge .nros-level-type { color: var(--links); font-weight: 600; }
+</style>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="switch-the-rmw-per-image"><a class="header" href="#switch-the-rmw-per-image">Switch the RMW per image</a></h1>
 <div class="nros-level-badge" data-type="how-to" data-level="2"><span class="nros-level-type">How-to</span> · <span class="nros-level-name">Level 2: Building real applications</span></div>
 
@@ -10304,14 +10377,14 @@ an image from one backend to another.</p>
 built for one backend, and a second backend is a second image. The backend
 names are <code>zenoh</code>, <code>cyclonedds</code> and <code>xrce</code>, everywhere. A bringup that names
 none builds <code>zenoh</code>.</p>
-<h2 id="before-you-start-5"><a class="header" href="#before-you-start-5">Before you start</a></h2>
+<h2 id="before-you-start-6"><a class="header" href="#before-you-start-6">Before you start</a></h2>
 <ul>
 <li>A workspace whose bringup builds, such as the one from
 <a href="#run-a-talker-on-an-emulated-board">Run a talker</a>.</li>
 <li>Each backend you add provisioned for the board:
 <code>nros setup &lt;board&gt; --rmw &lt;backend&gt;</code>.</li>
 </ul>
-<h2 id="steps-4"><a class="header" href="#steps-4">Steps</a></h2>
+<h2 id="steps-5"><a class="header" href="#steps-5">Steps</a></h2>
 <ol>
 <li>
 <p>Choose the backend every image gets by default, in the bringup’s
@@ -10469,14 +10542,14 @@ tells the build to leave the IP stack out, and tells zenoh-pico to send its
 frames over that UART. On the host, <code>rmw_zenohd</code> listens on the serial
 device and connects the board to every other node. For XRCE-DDS over a UART,
 see <a href="#use-xrce-dds">Use XRCE-DDS</a>; WiFi is not covered yet.</p>
-<h2 id="before-you-start-6"><a class="header" href="#before-you-start-6">Before you start</a></h2>
+<h2 id="before-you-start-7"><a class="header" href="#before-you-start-7">Before you start</a></h2>
 <ul>
 <li>The board provisioned for zenoh, for example
 <code>nros setup mps2-an385-baremetal --rmw zenoh</code>.</li>
 <li>ROS 2 with <code>ros-&lt;distro&gt;-rmw-zenoh-cpp</code> (<a href="#install-ros-2-first">which edition</a>), sourced in each terminal.
 It provides the router.</li>
 </ul>
-<h2 id="steps-5"><a class="header" href="#steps-5">Steps</a></h2>
+<h2 id="steps-6"><a class="header" href="#steps-6">Steps</a></h2>
 <ol>
 <li>
 <p>Scaffold a project. A board that brings a UART out to the host gets a
@@ -10624,7 +10697,7 @@ backend session is a <code>[[domain]]</code> row and each forwarding is a <code>
 row between two of them. The build resolves every topic name to its ROS type
 and generates the forwarder; you write no bridge code. Most images use one
 backend; a bridge image links two and drains both in each executor spin.</p>
-<h2 id="before-you-start-7"><a class="header" href="#before-you-start-7">Before you start</a></h2>
+<h2 id="before-you-start-8"><a class="header" href="#before-you-start-8">Before you start</a></h2>
 <ul>
 <li>A workspace with a Rust node package that publishes what you want to
 forward. The shipped
@@ -10634,7 +10707,7 @@ is this page’s example.</li>
 <code>nros setup linux --rmw zenoh</code> and <code>nros setup linux --rmw cyclonedds</code>.</li>
 <li>ROS 2 with <code>rmw_zenoh_cpp</code> and <code>rmw_cyclonedds_cpp</code> (<a href="#install-ros-2-first">which edition</a>), sourced.</li>
 </ul>
-<h2 id="steps-6"><a class="header" href="#steps-6">Steps</a></h2>
+<h2 id="steps-7"><a class="header" href="#steps-7">Steps</a></h2>
 <ol>
 <li>
 <p>Declare what the node publishes, in its <code>Cargo.toml</code>, so the build can
@@ -10843,14 +10916,14 @@ socket: the zenoh-pico read task holds the session socket for a whole
 receive window, 100 ms by default, so an untuned image sends about once per
 window, about 9 messages a second, however many publishers it has. All of these are build-time settings; an
 embedded image has no run-time configuration.</p>
-<h2 id="before-you-start-8"><a class="header" href="#before-you-start-8">Before you start</a></h2>
+<h2 id="before-you-start-9"><a class="header" href="#before-you-start-9">Before you start</a></h2>
 <ul>
 <li>A zenoh image that builds, and a measure of its publish rate and the
 latency each topic can take.</li>
 <li>The platform’s defaults. Batching and split locking are off, except on the
 <code>native_sim</code> board, whose host sockets need them.</li>
 </ul>
-<h2 id="steps-7"><a class="header" href="#steps-7">Steps</a></h2>
+<h2 id="steps-8"><a class="header" href="#steps-8">Steps</a></h2>
 <ol>
 <li>
 <p>Read the values your platform resolves, and the rung that set each one
@@ -11130,14 +11203,14 @@ event: it fails at <code>create_publisher</code> or <code>create_subscription</c
 </tbody>
 </table>
 </div>
-<h2 id="before-you-start-9"><a class="header" href="#before-you-start-9">Before you start</a></h2>
+<h2 id="before-you-start-10"><a class="header" href="#before-you-start-10">Before you start</a></h2>
 <ul>
 <li>A node package whose subscription or publisher you want to watch.</li>
 <li>Its backend. Not every backend generates every event; the
 <a href="#per-rmw-feature-matrix">Per-RMW feature matrix</a> lists
 which ones each backend implements.</li>
 </ul>
-<h2 id="steps-8"><a class="header" href="#steps-8">Steps</a></h2>
+<h2 id="steps-9"><a class="header" href="#steps-9">Steps</a></h2>
 <ol>
 <li>
 <p>Ask the backend first, if the node must run on more than one. A
@@ -11441,7 +11514,7 @@ What differs in nano-ros is that every queue is static. The build sizes the
 receive rings, the executor arena and the transient-local retention from what
 the contract declares, before any of your code is compiled. A QoS you pass in
 code and never declare is a QoS the image did not reserve for.</p>
-<h2 id="before-you-start-10"><a class="header" href="#before-you-start-10">Before you start</a></h2>
+<h2 id="before-you-start-11"><a class="header" href="#before-you-start-11">Before you start</a></h2>
 <ul>
 <li>A bringup that builds and runs, with a contract beside its launch file
 (<code>&lt;bringup&gt;/launch/&lt;stem&gt;.contract.yaml</code>), or beside <code>system.toml</code> for a
@@ -11452,7 +11525,7 @@ bringup with no <code>launch/</code> directory
 not <code>"chatter"</code>). A contract states resolved names, and the build will not
 match a relative one.</li>
 </ul>
-<h2 id="steps-9"><a class="header" href="#steps-9">Steps</a></h2>
+<h2 id="steps-10"><a class="header" href="#steps-10">Steps</a></h2>
 <ol>
 <li>
 <p><strong>Add a <code>qos:</code> block to the endpoint.</strong> Edit the endpoint’s row under
@@ -11723,14 +11796,14 @@ because the crates that hold the pools compile before your components do. So it
 reads the count from the contract, once per image, before anything is compiled,
 and writes the answers where those crates read them. The steps are the same for
 Rust, C and C++ images.</p>
-<h2 id="before-you-start-11"><a class="header" href="#before-you-start-11">Before you start</a></h2>
+<h2 id="before-you-start-12"><a class="header" href="#before-you-start-12">Before you start</a></h2>
 <ul>
 <li>An image that builds and runs with no contract, so you have a baseline.</li>
 <li>Every node the image launches, and every publisher, subscription, service,
 client, action and timer each one creates. A count over only some of them is
 refused, not guessed at (see step 3).</li>
 </ul>
-<h2 id="steps-10"><a class="header" href="#steps-10">Steps</a></h2>
+<h2 id="steps-11"><a class="header" href="#steps-11">Steps</a></h2>
 <ol>
 <li>
 <p><strong>Build without a contract and note the resolve line.</strong></p>
@@ -11885,7 +11958,7 @@ A contract normally sits beside the launch file it describes, but a generated
 launch file lives under <code>build/</code>, where you cannot author anything. So you
 write the contract beside <code>system.toml</code> instead, as <code>system.contract.yaml</code>, and
 the build carries it to the generated launch file.</p>
-<h2 id="before-you-start-12"><a class="header" href="#before-you-start-12">Before you start</a></h2>
+<h2 id="before-you-start-13"><a class="header" href="#before-you-start-13">Before you start</a></h2>
 <ul>
 <li>A bringup with <code>system.toml</code>, at least one <code>[[component]]</code> row, and no
 <code>launch/</code> directory, that builds. If the bringup has a <code>launch/</code> directory,
@@ -11894,7 +11967,7 @@ launch file instead.</li>
 <li>The name each node registers its endpoints on, written as an absolute name
 at the call site.</li>
 </ul>
-<h2 id="steps-11"><a class="header" href="#steps-11">Steps</a></h2>
+<h2 id="steps-12"><a class="header" href="#steps-12">Steps</a></h2>
 <ol>
 <li><strong>Find each node’s name.</strong> In the generated launch file, a node’s name is
 its <code>[[component]]</code> row’s <code>name</code>, so that is the key you use under
@@ -12111,13 +12184,13 @@ at several points, and each check refuses rather than guesses, because a pool
 sized from a wrong statement fails at boot on a board that may have no
 console. Find the message you have below; each section names the fix. In the
 messages, angle brackets stand for your own names.</p>
-<h2 id="before-you-start-13"><a class="header" href="#before-you-start-13">Before you start</a></h2>
+<h2 id="before-you-start-14"><a class="header" href="#before-you-start-14">Before you start</a></h2>
 <ul>
 <li>The full output of the <code>nros build &lt;image&gt;</code> that failed.</li>
 <li>The contract it read: <code>&lt;bringup&gt;/launch/&lt;stem&gt;.contract.yaml</code>, or
 <code>&lt;bringup&gt;/system.contract.yaml</code> for a bringup with no <code>launch/</code>.</li>
 </ul>
-<h2 id="steps-12"><a class="header" href="#steps-12">Steps</a></h2>
+<h2 id="steps-13"><a class="header" href="#steps-13">Steps</a></h2>
 <ol>
 <li>
 <p><strong>Rebuild the image and keep the output.</strong></p>
@@ -12460,13 +12533,13 @@ entry under <code>build/</code> and hands off to cargo, CMake or west.</li>
 <p>The workspace root has no build file at all. Where ROS 2 has you write a
 launch file and a <code>main()</code> per process, nano-ros generates the entry from the
 image row, so adding a board is adding a row, never a package.</p>
-<h2 id="before-you-start-14"><a class="header" href="#before-you-start-14">Before you start</a></h2>
+<h2 id="before-you-start-15"><a class="header" href="#before-you-start-15">Before you start</a></h2>
 <ul>
 <li>nano-ros installed and the board provisioned, for example
 <code>nros setup linux</code>.</li>
 <li>ROS 2 sourced for the first build, which generates message bindings from it.</li>
 </ul>
-<h2 id="steps-13"><a class="header" href="#steps-13">Steps</a></h2>
+<h2 id="steps-14"><a class="header" href="#steps-14">Steps</a></h2>
 <ol>
 <li>
 <p>Start from a one-node workspace:</p>
@@ -12793,14 +12866,14 @@ Rust: C code you want to keep in C, beside new C++ or Rust nodes.</p>
 a package and a class whatever language implements it, and each node package
 registers itself through a C ABI the generated entry calls. The workspace shape
 does not change with the language, and neither does <code>system.toml</code>.</p>
-<h2 id="before-you-start-15"><a class="header" href="#before-you-start-15">Before you start</a></h2>
+<h2 id="before-you-start-16"><a class="header" href="#before-you-start-16">Before you start</a></h2>
 <ul>
 <li>A workspace with a bringup, as in
 <a href="#organize-a-larger-workspace">Organize a larger workspace</a>.</li>
 <li>ROS 2 sourced for the first build. It generates the message bindings for
 every language.</li>
 </ul>
-<h2 id="steps-14"><a class="header" href="#steps-14">Steps</a></h2>
+<h2 id="steps-15"><a class="header" href="#steps-15">Steps</a></h2>
 <ol>
 <li>
 <p>Add a node package per language. From the workspace root, <code>--lang</code> picks
@@ -13004,12 +13077,12 @@ resolved system, the image’s build settings) and then runs the host build
 tool. A project that stays in west, CMake, NuttX <code>make</code> or an IDE runs the
 preparation step, <code>nros configure</code>, from that tool’s own configure step
 instead.</p>
-<h2 id="before-you-start-16"><a class="header" href="#before-you-start-16">Before you start</a></h2>
+<h2 id="before-you-start-17"><a class="header" href="#before-you-start-17">Before you start</a></h2>
 <ul>
 <li>A workspace with a bringup and at least one image, as in
 <a href="#organize-a-larger-workspace">Organize a larger workspace</a>.</li>
 </ul>
-<h2 id="steps-15"><a class="header" href="#steps-15">Steps</a></h2>
+<h2 id="steps-16"><a class="header" href="#steps-16">Steps</a></h2>
 <h3 id="see-what-the-image-resolves-to"><a class="header" href="#see-what-the-image-resolves-to">See what the image resolves to</a></h3>
 <p><code>nros config show</code> prints the resolved configuration of the bringup, with the
 file and table each value came from:</p>
@@ -13305,12 +13378,12 @@ debug, and profile the build when it takes too long.</p>
 optimization level once, on the image, and the build passes it to every crate
 and library it builds: the cargo profile on the cargo driver,
 <code>CMAKE_BUILD_TYPE</code> on the CMake one.</p>
-<h2 id="before-you-start-17"><a class="header" href="#before-you-start-17">Before you start</a></h2>
+<h2 id="before-you-start-18"><a class="header" href="#before-you-start-18">Before you start</a></h2>
 <ul>
 <li>A workspace with an image, or a CMake project that adds nano-ros as in
 <a href="#build-inside-an-existing-cmake-or-vendor-tree">Build inside an existing CMake or vendor tree</a>.</li>
 </ul>
-<h2 id="steps-16"><a class="header" href="#steps-16">Steps</a></h2>
+<h2 id="steps-17"><a class="header" href="#steps-17">Steps</a></h2>
 <h3 id="set-the-profile-on-the-image"><a class="header" href="#set-the-profile-on-the-image">Set the profile on the image</a></h3>
 <ol>
 <li>
@@ -13514,7 +13587,7 @@ everything below for you. Start at
 builds against, the <em>SDK root</em>. Nothing is on crates.io and there is no
 prebuilt library or install prefix, so “vendoring” nano-ros means pinning and
 mirroring a release, not copying its repository into your tree.</p>
-<h2 id="before-you-start-18"><a class="header" href="#before-you-start-18">Before you start</a></h2>
+<h2 id="before-you-start-19"><a class="header" href="#before-you-start-19">Before you start</a></h2>
 <ul>
 <li>A release installed and pinned, as in
 <a href="#pinning-a-version">Install options, pinning, working offline</a>.</li>
@@ -13522,7 +13595,7 @@ mirroring a release, not copying its repository into your tree.</p>
 CMake build, that also installs Corrosion, which a C or C++ configure needs
 and never downloads.</li>
 </ul>
-<h2 id="steps-17"><a class="header" href="#steps-17">Steps</a></h2>
+<h2 id="steps-18"><a class="header" href="#steps-18">Steps</a></h2>
 <h3 id="add-nano-ros-to-a-cmake-tree"><a class="header" href="#add-nano-ros-to-a-cmake-tree">Add nano-ros to a CMake tree</a></h3>
 <ol>
 <li>
@@ -13668,7 +13741,7 @@ no network.</p>
 as source in its <em>SDK root</em>, which <code>nros build</code> compiles into your project.
 Its <code>nros-sdk-index.toml</code> pins every toolchain and SDK version <code>nros setup</code>
 provisions, so pinning nano-ros is pinning a release.</p>
-<h2 id="before-you-start-19"><a class="header" href="#before-you-start-19">Before you start</a></h2>
+<h2 id="before-you-start-20"><a class="header" href="#before-you-start-20">Before you start</a></h2>
 <ul>
 <li>Linux. The host board is <code>linux</code>; macOS is not supported.</li>
 <li>The host packages <a href="#install">Install</a> lists. Each tool’s
@@ -14007,7 +14080,7 @@ from it. This page’s steps take this route.</li>
 <a href="#use-a-copy-installed-elsewhere">Use a copy installed elsewhere</a> covers
 it.</li>
 </ul>
-<h2 id="before-you-start-20"><a class="header" href="#before-you-start-20">Before you start</a></h2>
+<h2 id="before-you-start-21"><a class="header" href="#before-you-start-21">Before you start</a></h2>
 <ul>
 <li>Your copy of the library’s source, with your patches applied. This page
 uses Eigen 3.4 at <code>$HOME/src/eigen</code>. Eigen is header-only, so the copy is
@@ -14039,7 +14112,7 @@ the package that calls it hosted, and leaves every other package as it was.
 The call does nothing on POSIX, Zephyr and NuttX, whose C++ is already hosted.
 ThreadX on RISC-V refuses it: that board’s C++ library is a freestanding shim,
 with no hosted library to switch to.</p>
-<h2 id="steps-18"><a class="header" href="#steps-18">Steps</a></h2>
+<h2 id="steps-19"><a class="header" href="#steps-19">Steps</a></h2>
 <p>The steps add a package for the library and change three files of the node
 package:</p>
 <pre><code class="language-tree">eigen_ws/
@@ -14408,7 +14481,7 @@ in this book;</li>
 <li><code>--json</code> on either prints the same answer for a script;</li>
 <li>a name it does not know is refused with the nearest names it does.</li>
 </ul>
-<h2 id="steps-19"><a class="header" href="#steps-19">Steps</a></h2>
+<h2 id="steps-20"><a class="header" href="#steps-20">Steps</a></h2>
 <h3 id="search-for-a-word"><a class="header" href="#search-for-a-word">Search for a word</a></h3>
 <p>When you know a word but not which list it is in, search for it:</p>
 <pre><code class="language-bash probe=3105 track=installed">nros search uorb
@@ -16304,7 +16377,7 @@ same application for a real board. The application keeps its own
 <code>CMakeLists.txt</code> and <code>prj.conf</code>; nano-ros joins it as one more Zephyr module.
 The steps run on the <code>native_sim</code> board; its status is on
 <a href="#zephyr-native-sim">its support evidence</a>.</p>
-<h2 id="before-you-start-21"><a class="header" href="#before-you-start-21">Before you start</a></h2>
+<h2 id="before-you-start-22"><a class="header" href="#before-you-start-22">Before you start</a></h2>
 <p>Choose this road when the Zephyr application already exists and owns its
 build, and you want <code>west build</code> and <code>west flash</code> to stay the commands you
 type. It has no bringup and no
@@ -16982,7 +17055,7 @@ the library layer yourself: install a transport, register the backend, open an
 executor over memory you own, and spin it from your own loop.</p>
 <p>The page follows a serial-only board talking XRCE-DDS to a micro-ROS Agent over
 a UART. The same steps hold for USB-CDC and for other byte streams.</p>
-<h2 id="before-you-start-22"><a class="header" href="#before-you-start-22">Before you start</a></h2>
+<h2 id="before-you-start-23"><a class="header" href="#before-you-start-23">Before you start</a></h2>
 <p>You need:</p>
 <ul>
 <li>a board crate or application that already boots, with a panic handler;</li>
@@ -17191,14 +17264,14 @@ as a serial port carrying zenoh to a router on your host.</li>
 launches an image on the host or in an emulator, and refuses a hardware
 image, naming the flashing step instead. <code>nros flash</code> programs a board, and
 <code>nros monitor</code> attaches to its console.</p>
-<h2 id="before-you-start-23"><a class="header" href="#before-you-start-23">Before you start</a></h2>
+<h2 id="before-you-start-24"><a class="header" href="#before-you-start-24">Before you start</a></h2>
 <ul>
 <li>A workspace whose image runs in the board’s twin, as its starter leaves it.</li>
 <li>The board, on a USB cable. A board whose console is on its pins rather
 than on the cable, as the Nucleo-F767ZI’s and the Pico W’s are, needs a
 USB-to-UART adapter to read the console.</li>
 </ul>
-<h2 id="steps-20"><a class="header" href="#steps-20">Steps</a></h2>
+<h2 id="steps-21"><a class="header" href="#steps-21">Steps</a></h2>
 <h3 id="record-the-board"><a class="header" href="#record-the-board">Record the board</a></h3>
 <p>With the board attached, <code>nros bench scan</code> matches each
 attached USB device to a board by its USB id and records it in
@@ -17593,7 +17666,7 @@ not a callback group.</p>
 <p>The scheduling theory behind the choice (fixed-priority preemption,
 rate-monotonic assignment, EDF, priority inversion) belongs to
 <a href="#the-execution-model">The execution model</a>.</p>
-<h2 id="before-you-start-24"><a class="header" href="#before-you-start-24">Before you start</a></h2>
+<h2 id="before-you-start-25"><a class="header" href="#before-you-start-25">Before you start</a></h2>
 <ul>
 <li>A workspace whose image runs on an RTOS or on Linux.</li>
 <li>The capabilities your platform delivers, from the generated
@@ -17601,7 +17674,7 @@ rate-monotonic assignment, EDF, priority inversion) belongs to
 Zephyr, the sporadic server on NuttX, preemption threshold on ThreadX, core
 affinity on most.</li>
 </ul>
-<h2 id="steps-21"><a class="header" href="#steps-21">Steps</a></h2>
+<h2 id="steps-22"><a class="header" href="#steps-22">Steps</a></h2>
 <ol>
 <li>
 <p>Name a callback group for each urgency, in the node’s code.</p>
@@ -17830,12 +17903,12 @@ make it unbounded:</p>
 A component’s <code>on_shutdown</code> runs once, at a clean stop, after the last spin,
 so no response-time bound includes it. Keep it short anyway: nothing
 schedules around it.</p>
-<h2 id="before-you-start-25"><a class="header" href="#before-you-start-25">Before you start</a></h2>
+<h2 id="before-you-start-26"><a class="header" href="#before-you-start-26">Before you start</a></h2>
 <ul>
 <li>A Rust node package that builds with <code>nros build</code>.</li>
 <li><code>rustup</code> with a nightly toolchain, for the stack analysis.</li>
 </ul>
-<h2 id="steps-22"><a class="header" href="#steps-22">Steps</a></h2>
+<h2 id="steps-23"><a class="header" href="#steps-23">Steps</a></h2>
 <ol>
 <li>
 <p>Run Clippy with the loop and recursion lints as errors, from the node
@@ -18019,7 +18092,7 @@ clock, and mark your application’s phases on the same clock. The executor
 emits one <code>(marker_id, arg)</code> event per callback start, end and registration
 through a trace sink: a function you install, or one the platform installs
 for you. Your application emits its own events through the same sink.</p>
-<h2 id="before-you-start-26"><a class="header" href="#before-you-start-26">Before you start</a></h2>
+<h2 id="before-you-start-27"><a class="header" href="#before-you-start-27">Before you start</a></h2>
 <ul>
 <li>An image built with callback tracing: the <code>trace-callbacks</code> feature of
 <code>nros-c</code>, <code>nros-cpp</code> or <code>nros</code>. Without it every call below is a
@@ -18027,7 +18100,7 @@ no-op, and the marker call still checks its id.</li>
 <li>A sink. Zephyr installs one when CTF tracing is on (see the table below).
 Elsewhere, install your own before the executor registers anything.</li>
 </ul>
-<h2 id="steps-23"><a class="header" href="#steps-23">Steps</a></h2>
+<h2 id="steps-24"><a class="header" href="#steps-24">Steps</a></h2>
 <ol>
 <li>
 <p>Install a sink, if the platform does not. The signature is two <code>uint32_t</code>
@@ -18247,14 +18320,14 @@ runs on, verify it from ROS 2, and check it is ready to ship.</p>
 <p>The order is the same on every target: build the image, put it where it
 runs, then verify ROS 2 communication. On a host or an emulator <code>nros run</code>
 does the last two; on hardware <code>nros flash --monitor</code> does.</p>
-<h2 id="before-you-start-27"><a class="header" href="#before-you-start-27">Before you start</a></h2>
+<h2 id="before-you-start-28"><a class="header" href="#before-you-start-28">Before you start</a></h2>
 <ul>
 <li>A workspace whose images build, and the boards provisioned
 (<code>nros setup</code> at the workspace root).</li>
 <li>For a zenoh image, ROS 2’s router; see
 <a href="#ros-2-and-the-zenoh-router">ROS 2 and the zenoh router</a>.</li>
 </ul>
-<h2 id="steps-24"><a class="header" href="#steps-24">Steps</a></h2>
+<h2 id="steps-25"><a class="header" href="#steps-25">Steps</a></h2>
 <ol>
 <li>
 <p>Build every image the workspace declares:</p>
@@ -18440,7 +18513,7 @@ of <code>rclcpp::Logger</code> and <code>rcutils_logging</code>. Every record go
 platform: stderr on Linux, Zephyr’s log subsystem, NuttX’s <code>syslog</code>, a UART on
 FreeRTOS and ThreadX. The table is in
 <a href="#logging-nros-log">Platform differences</a>.</p>
-<h2 id="before-you-start-28"><a class="header" href="#before-you-start-28">Before you start</a></h2>
+<h2 id="before-you-start-29"><a class="header" href="#before-you-start-29">Before you start</a></h2>
 <ul>
 <li>A node package in a workspace that runs, for example the talker of
 <a href="#run-a-talker-on-an-emulated-board">Run a talker</a>.</li>
@@ -18846,12 +18919,12 @@ them. As in rclcpp, the method name carries the choice:</p>
 notice that real time passed; a paused simulator must not pause it. Older
 nano-ros code used <code>create_timer</code> for the wall timer. It no longer means that,
 and there is no alias.</p>
-<h2 id="before-you-start-29"><a class="header" href="#before-you-start-29">Before you start</a></h2>
+<h2 id="before-you-start-30"><a class="header" href="#before-you-start-30">Before you start</a></h2>
 <ul>
 <li>A node package whose timers should follow the simulation.</li>
 <li>A <code>/clock</code> source: a simulator, or <code>ros2 bag play --clock</code>.</li>
 </ul>
-<h2 id="steps-25"><a class="header" href="#steps-25">Steps</a></h2>
+<h2 id="steps-26"><a class="header" href="#steps-26">Steps</a></h2>
 <ol>
 <li>
 <p>Declare the <code>sim_time</code> capability in the image’s <code>system.toml</code>. It is one
@@ -19100,14 +19173,14 @@ application keeps the time and answers this function. The Autoware Safety
 Island’s FreeRTOS images do exactly that; their
 <a href="https://github.com/NEWSLabNTU/autoware-safety-island/blob/nano-ros-next/actuation_module/src/asi_common/src/platform/freertos/board_wall_clock.cpp"><code>board_wall_clock.cpp</code></a>
 is a worked example of the task and the function together.</p>
-<h2 id="before-you-start-30"><a class="header" href="#before-you-start-30">Before you start</a></h2>
+<h2 id="before-you-start-31"><a class="header" href="#before-you-start-31">Before you start</a></h2>
 <ul>
 <li>An image on Linux (POSIX) or FreeRTOS, bare metal or <code>freertos-posix</code>.
 Zephyr, ThreadX and NuttX images refuse <code>board</code> when they build.</li>
 <li>Somewhere the board keeps the time: an RTC, a GNSS fix, or a task of
 its own that syncs it.</li>
 </ul>
-<h2 id="steps-26"><a class="header" href="#steps-26">Steps</a></h2>
+<h2 id="steps-27"><a class="header" href="#steps-27">Steps</a></h2>
 <h3 id="select-the-board"><a class="header" href="#select-the-board">Select the board</a></h3>
 <p>Select the board as the image’s wall-clock source in <code>system.toml</code>:</p>
 <pre><code class="language-toml">[image.robot.knobs.clock]
@@ -19412,13 +19485,13 @@ plain <code>rclcpp::Node</code> does.</li>
 the three stays plain, whether or not the bringup has a launch file.</p>
 <p>A node marked in the launch file needs no code of its own for this: its
 machine runs default transition callbacks, which all succeed.</p>
-<h2 id="before-you-start-31"><a class="header" href="#before-you-start-31">Before you start</a></h2>
+<h2 id="before-you-start-32"><a class="header" href="#before-you-start-32">Before you start</a></h2>
 <ul>
 <li>A workspace with a launch file, as at the end of
 <a href="#parameters-and-launch-files">Parameters and launch files</a>.</li>
 <li>ROS 2 sourced on the host, for the <code>ros2 lifecycle</code> verbs.</li>
 </ul>
-<h2 id="steps-27"><a class="header" href="#steps-27">Steps</a></h2>
+<h2 id="steps-28"><a class="header" href="#steps-28">Steps</a></h2>
 <pre><code class="language-tree">sensor_ws/
 └── src/
     └── sensor_node_bringup/
@@ -19779,14 +19852,14 @@ following does not cover. Find the symptom, then apply its fix.</p>
 <li>Several backends in one binary:
 <a href="#if-it-doesnt-work-24">Bridge between backends</a>.</li>
 </ul>
-<h2 id="before-you-start-32"><a class="header" href="#before-you-start-32">Before you start</a></h2>
+<h2 id="before-you-start-33"><a class="header" href="#before-you-start-33">Before you start</a></h2>
 <p>Run the doctor in the workspace. It checks the SDK paths, toolchains and
 environment, and names what is missing:</p>
 <pre><code class="language-bash">nros doctor
 </code></pre>
 <p>Outside a workspace it checks the install instead, and reports store entries
 you can remove, with the command to remove them.</p>
-<h2 id="steps-28"><a class="header" href="#steps-28">Steps</a></h2>
+<h2 id="steps-29"><a class="header" href="#steps-29">Steps</a></h2>
 <ol>
 <li>Run <code>nros doctor</code> and fix what it names.</li>
 <li>Run the failing step again with <code>--dry-run</code> where it has one
@@ -19981,7 +20054,7 @@ root carries the CMake side: the <code>ament_*</code> verbs, <code>Find&lt;pkg&g
 for the most-cited ROS 2 packages, and <code>diagnostic_updater</code>. So a port is
 mostly build glue. What the source still needs is what the compiler names:
 nano-ros has no exceptions, and a few handles observe rather than own.</p>
-<h2 id="before-you-start-33"><a class="header" href="#before-you-start-33">Before you start</a></h2>
+<h2 id="before-you-start-34"><a class="header" href="#before-you-start-34">Before you start</a></h2>
 <ul>
 <li>nano-ros installed, the host provisioned with <code>nros setup linux</code>, and ROS 2
 sourced for the first configure.</li>
@@ -19990,7 +20063,7 @@ For a project with its own message packages, source the project’s install
 too (<code>source &lt;project&gt;/install/setup.bash</code>); nano-ros generates its own
 bindings from those <code>.msg</code> files.</li>
 </ul>
-<h2 id="steps-29"><a class="header" href="#steps-29">Steps</a></h2>
+<h2 id="steps-30"><a class="header" href="#steps-30">Steps</a></h2>
 <ol>
 <li>
 <p>Keep the package’s <code>CMakeLists.txt</code> as it is. It needs no nano-ros line:</p>
@@ -20396,13 +20469,13 @@ libraries and no runtime plugin loading:</p>
 </div>
 <p>The full account of the differences is in
 <a href="#how-nano-ros-differs-from-ros-2-and-micro-ros">How nano-ros differs from ROS 2</a>.</p>
-<h2 id="before-you-start-34"><a class="header" href="#before-you-start-34">Before you start</a></h2>
+<h2 id="before-you-start-35"><a class="header" href="#before-you-start-35">Before you start</a></h2>
 <ul>
 <li>A ROS 2 Humble workspace that builds with <code>colcon build</code>.</li>
 <li>ROS 2 Humble installed. nano-ros generates its message bindings from it,
 and its zenoh router is ROS 2’s <code>rmw_zenohd</code>.</li>
 </ul>
-<h2 id="steps-30"><a class="header" href="#steps-30">Steps</a></h2>
+<h2 id="steps-31"><a class="header" href="#steps-31">Steps</a></h2>
 <ol>
 <li>
 <p>Install the CLI and provision the host, in place of the distro install
@@ -30778,6 +30851,7 @@ implementation, and the source is the worked example to copy.</p>
 </thead>
 <tbody>
 <tr><td><code>cyclonedds</code> or <code>rmw-cyclonedds</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/cyclonedds/nros-rmw-cyclonedds"><code>nros_rmw_cyclonedds</code></a></td><td>The Cyclone DDS RMW backend for nano-ros — full DDS/RTPS, used where a nano-ros node must speak natively to stock ROS 2 peers.</td><td>cargo crate <code>nros-rmw-cyclonedds-sys</code>, CMake target <code>nros_rmw_cyclonedds</code></td></tr>
+<tr><td><code>local</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/local/nros-rmw-local"><code>nros_rmw_local</code></a></td><td>The local-only RMW backend for nano-ros: every endpoint lives in the image, so it has no wire and links no network stack, and it keeps ROS QoS semantics. An image whose endpoints are all local selects it with <code>rmw = "local"</code>.</td><td>cargo crate <code>nros-rmw-local</code></td></tr>
 <tr><td><code>uorb</code> or <code>rmw-uorb</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/uorb/nros-rmw-uorb"><code>nros_rmw_uorb</code></a></td><td>The uORB RMW backend for nano-ros — PX4’s in-process message bus.</td><td>CMake target <code>nros_rmw_uorb</code></td></tr>
 <tr><td><code>xrce</code> or <code>rmw-xrce</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/xrce/nros-rmw-xrce"><code>nros_rmw_xrce</code></a></td><td>The Micro XRCE-DDS RMW backend for nano-ros — client/agent transport for constrained targets that cannot host a full DDS stack.</td><td>cargo crate <code>nros-rmw-xrce-cffi</code>, CMake target <code>nros_rmw_xrce</code></td></tr>
 <tr><td><code>zenoh</code> or <code>rmw-zenoh</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/zenoh/nros-rmw-zenoh"><code>nros_rmw_zenoh</code></a></td><td>The zenoh RMW backend for nano-ros (zenoh-pico on embedded targets).</td><td>cargo crate <code>nros-rmw-zenoh</code></td></tr>
@@ -34506,7 +34580,7 @@ a machine (<code>nros setup</code>, prebuilt-vs-source rules)</li>
 <tr><td>Test-matrix platform</td><td>Linux</td></tr>
 <tr><td>Runs on</td><td>host executable</td></tr>
 <tr><td>Cadence</td><td>daily</td></tr>
-<tr><td>Breadth</td><td>witness — Runtime: Pubsub, ExecutorBoundNode, CustomLink, Service, Action, Port, PortSmoke, PortMonitor, PortWorkspace, Params, Qos, CustomMsg, Safety, Logging, EntryPubsub, AdvertisedState, Lifecycle, Remap, BeforeBoot, ChainMerges, RealtimeSchedTasks, Multihost in Rust, C, C++, Mixed over zenoh, cyclonedds, XRCE-DDS</td></tr>
+<tr><td>Breadth</td><td>witness — Runtime: Pubsub, ExecutorBoundNode, CustomLink, Service, Action, Port, PortSmoke, PortMonitor, PortWorkspace, Params, Qos, CustomMsg, Safety, Logging, EntryPubsub, AdvertisedState, Lifecycle, Remap, BeforeBoot, ChainMerges, RealtimeSchedTasks, Multihost in Rust, C, C++, Mixed over zenoh, cyclonedds, XRCE-DDS, local</td></tr>
 <tr><td>Book</td><td>Run: <a href="#run-it-on-this-machine">linux host</a></td></tr>
 <tr><td>Book probe tracks</td><td><code>linux</code> (weekly), <code>linux-rust</code> (weekly), <code>linux-c</code> (weekly), <code>platform-linux</code>, <code>custom-rmw</code></td></tr>
 </tbody>
@@ -37060,7 +37134,7 @@ executor thread.</p>
 supports. By the end of this page, <code>nros board info</code> resolves your board from
 your own tree, and an image built for it runs. If nano-ros has no platform for
 your RTOS yet, <a href="#add-a-platform">add the platform</a> first.</p>
-<h2 id="before-you-start-35"><a class="header" href="#before-you-start-35">Before you start</a></h2>
+<h2 id="before-you-start-36"><a class="header" href="#before-you-start-36">Before you start</a></h2>
 <ul>
 <li>
 <p>nano-ros is <a href="#install">installed</a>, and you have built and run an
@@ -37087,7 +37161,7 @@ image on one of its own boards.</p>
 </div>
 </li>
 </ul>
-<h2 id="steps-31"><a class="header" href="#steps-31">Steps</a></h2>
+<h2 id="steps-32"><a class="header" href="#steps-32">Steps</a></h2>
 <ol>
 <li>
 <p>Scaffold the board package outside nano-ros:</p>
@@ -37360,7 +37434,7 @@ pages.</li>
 installs, such as TI’s Processor SDK RTOS, not from nano-ros. By the end of
 this page, an image builds against that SDK with no copy of it in your board
 package.</p>
-<h2 id="before-you-start-36"><a class="header" href="#before-you-start-36">Before you start</a></h2>
+<h2 id="before-you-start-37"><a class="header" href="#before-you-start-37">Before you start</a></h2>
 <ul>
 <li>Your board package exists and <code>nros board info my-board</code> resolves it, as
 <a href="#add-a-board">Add a board</a> leaves it.</li>
@@ -37480,7 +37554,7 @@ platform, and an image runs on it.</p>
 <p>Today a platform is registered inside nano-ros itself, so the last part of
 this task is a contribution to nano-ros, not a package you keep on your own.
 Step 5 says what that contribution touches.</p>
-<h2 id="before-you-start-37"><a class="header" href="#before-you-start-37">Before you start</a></h2>
+<h2 id="before-you-start-38"><a class="header" href="#before-you-start-38">Before you start</a></h2>
 <ul>
 <li>Check that you need a platform. If your RTOS is one nano-ros supports
 (FreeRTOS, Zephyr, NuttX, ThreadX, bare metal, POSIX), you need a board
@@ -37497,7 +37571,7 @@ functions.</li>
 <a href="#platform-and-rmw-apis">Platform API and C ABI</a> reference links
 their rendered documentation.</li>
 </ul>
-<h2 id="steps-32"><a class="header" href="#steps-32">Steps</a></h2>
+<h2 id="steps-33"><a class="header" href="#steps-33">Steps</a></h2>
 <ol>
 <li>
 <p>Scaffold the platform package:</p>
@@ -37692,7 +37766,7 @@ RMW session runs over your link.</p>
 <p>This is nano-ros’s counterpart of micro-ROS’s
 <code>rmw_uros_set_custom_transport</code>. When a link nano-ros builds in (Ethernet,
 serial, WiFi) fits, use that instead: a built-in link is smaller.</p>
-<h2 id="before-you-start-38"><a class="header" href="#before-you-start-38">Before you start</a></h2>
+<h2 id="before-you-start-39"><a class="header" href="#before-you-start-39">Before you start</a></h2>
 <ul>
 <li>You have an image that builds and runs on its board, and the RMW is
 zenoh-pico or XRCE-DDS. Cyclone DDS binds the platform’s socket stack and
@@ -37700,7 +37774,7 @@ does not use this hook.</li>
 <li>You have a driver for your link with an open, a close, a blocking write and
 a read that takes a timeout.</li>
 </ul>
-<h2 id="steps-33"><a class="header" href="#steps-33">Steps</a></h2>
+<h2 id="steps-34"><a class="header" href="#steps-34">Steps</a></h2>
 <h3 id="1-write-the-four-callbacks"><a class="header" href="#1-write-the-four-callbacks">1. Write the four callbacks</a></h3>
 <p>Each callback takes the <code>user_data</code> pointer you register, so per-link state
 travels through it:</p>
@@ -37985,7 +38059,7 @@ the end of this page an image selects your backend by name and publishes
 through it.</p>
 <p>If the protocol is zenoh or XRCE-DDS and only the wire is new,
 <a href="#add-a-transport">add a transport</a> instead: four functions, not a backend.</p>
-<h2 id="before-you-start-39"><a class="header" href="#before-you-start-39">Before you start</a></h2>
+<h2 id="before-you-start-40"><a class="header" href="#before-you-start-40">Before you start</a></h2>
 <ul>
 <li>You know how nano-ros’s RMW layer differs from ROS 2’s: the caller owns
 the I/O buffers, one call drives I/O instead of wait sets, and the backend
@@ -37999,7 +38073,7 @@ backend through that table.</li>
 <a href="#install">installed</a>, and ROS 2 Humble (on Jazzy, replace
 <code>humble</code> in each command).</li>
 </ul>
-<h2 id="steps-34"><a class="header" href="#steps-34">Steps</a></h2>
+<h2 id="steps-35"><a class="header" href="#steps-35">Steps</a></h2>
 <ol>
 <li>
 <p>Implement the session and its four entity kinds. In Rust, these are the
@@ -38515,7 +38589,7 @@ generator your team runs on every workspace. Both are ordinary packages in
 your workspace, built for the host by <code>nros build</code>, with no change to
 nano-ros. By the end of this page, <code>nros run</code> drives your runner, or
 <code>nros &lt;verb&gt;</code> runs your command.</p>
-<h2 id="before-you-start-40"><a class="header" href="#before-you-start-40">Before you start</a></h2>
+<h2 id="before-you-start-41"><a class="header" href="#before-you-start-41">Before you start</a></h2>
 <ul>
 <li>You have a workspace with a <code>src/</code> directory that <code>nros build</code> builds.</li>
 <li>The Rust scaffolds build with the host’s Rust toolchain. A C++ package
@@ -38664,7 +38738,7 @@ board. Each section below is one such change: what was removed, what replaces
 it, and the edit that moves your project over. A single renamed variable,
 board or command needs no page: nano-ros refuses the old name and the
 refusal names what to write instead.</p>
-<h2 id="before-you-start-41"><a class="header" href="#before-you-start-41">Before you start</a></h2>
+<h2 id="before-you-start-42"><a class="header" href="#before-you-start-42">Before you start</a></h2>
 <ul>
 <li>Install the current release (<a href="#install">Install</a>), and keep the
 old project’s build directory out of the way: a cache an older release wrote

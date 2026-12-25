@@ -36,10 +36,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-df21e037.js";
+            window.path_to_searchindex_js = "../searchindex-d2b02051.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-b439c3d5.js"></script>
+        <script src="../toc-a9a59051.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -379,6 +379,7 @@ implementation, and the source is the worked example to copy.</p>
 </thead>
 <tbody>
 <tr><td><code>cyclonedds</code> or <code>rmw-cyclonedds</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/cyclonedds/nros-rmw-cyclonedds"><code>nros_rmw_cyclonedds</code></a></td><td>The Cyclone DDS RMW backend for nano-ros — full DDS/RTPS, used where a nano-ros node must speak natively to stock ROS 2 peers.</td><td>cargo crate <code>nros-rmw-cyclonedds-sys</code>, CMake target <code>nros_rmw_cyclonedds</code></td></tr>
+<tr><td><code>local</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/local/nros-rmw-local"><code>nros_rmw_local</code></a></td><td>The local-only RMW backend for nano-ros: every endpoint lives in the image, so it has no wire and links no network stack, and it keeps ROS QoS semantics. An image whose endpoints are all local selects it with <code>rmw = "local"</code>.</td><td>cargo crate <code>nros-rmw-local</code></td></tr>
 <tr><td><code>uorb</code> or <code>rmw-uorb</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/uorb/nros-rmw-uorb"><code>nros_rmw_uorb</code></a></td><td>The uORB RMW backend for nano-ros — PX4’s in-process message bus.</td><td>CMake target <code>nros_rmw_uorb</code></td></tr>
 <tr><td><code>xrce</code> or <code>rmw-xrce</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/xrce/nros-rmw-xrce"><code>nros_rmw_xrce</code></a></td><td>The Micro XRCE-DDS RMW backend for nano-ros — client/agent transport for constrained targets that cannot host a full DDS stack.</td><td>cargo crate <code>nros-rmw-xrce-cffi</code>, CMake target <code>nros_rmw_xrce</code></td></tr>
 <tr><td><code>zenoh</code> or <code>rmw-zenoh</code></td><td><a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/rmw/zenoh/nros-rmw-zenoh"><code>nros_rmw_zenoh</code></a></td><td>The zenoh RMW backend for nano-ros (zenoh-pico on embedded targets).</td><td>cargo crate <code>nros-rmw-zenoh</code></td></tr>
