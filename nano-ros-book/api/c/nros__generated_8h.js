@@ -507,6 +507,7 @@ var nros__generated_8h =
     [ "rclc_duration_from_nanoseconds", "nros__generated_8h.html#abaf6a89d84f3070b171f2d1169aa1837", null ],
     [ "rclc_e2e_companion_set_fault_callback", "nros__generated_8h.html#a77767e316d6023dd2dbf7e5678df914f", null ],
     [ "rclc_e2e_companion_set_table", "nros__generated_8h.html#a10b9b43244f5c98aa23ff77bfba6039d", null ],
+    [ "rclc_e2e_set_time_base_valid", "nros__generated_8h.html#a4584e154c460e7f5954027b327770cf9", null ],
     [ "rclc_executor_add_action_server", "nros__generated_8h.html#ae40a54763bbdef707c8f38adc121122e", null ],
     [ "rclc_executor_add_client", "nros__generated_8h.html#a75f2367768b75bbd9f1ab47f357c7352", null ],
     [ "rclc_executor_add_client_with_request_id", "nros__generated_8h.html#a05be2a3003af28453df915531f0e4896", null ],

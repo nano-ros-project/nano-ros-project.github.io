@@ -704,6 +704,7 @@ Functions</h2></td></tr>
 <tr class="memitem:abaf6a89d84f3070b171f2d1169aa1837" id="r_abaf6a89d84f3070b171f2d1169aa1837"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structrcl__duration__t.html">rcl_duration_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abaf6a89d84f3070b171f2d1169aa1837">rclc_duration_from_nanoseconds</a> (int64_t nanoseconds)</td></tr>
 <tr class="memitem:a77767e316d6023dd2dbf7e5678df914f" id="r_a77767e316d6023dd2dbf7e5678df914f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77767e316d6023dd2dbf7e5678df914f">rclc_e2e_companion_set_fault_callback</a> (<a class="el" href="#a5973370d9a4790d5e14107354109564e">rclc_e2e_companion_fault_callback_t</a> callback, void *context)</td></tr>
 <tr class="memitem:a10b9b43244f5c98aa23ff77bfba6039d" id="r_a10b9b43244f5c98aa23ff77bfba6039d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10b9b43244f5c98aa23ff77bfba6039d">rclc_e2e_companion_set_table</a> (const struct <a class="el" href="structrclc__e2e__companion__topic__t.html">rclc_e2e_companion_topic_t</a> *topics, size_t count)</td></tr>
+<tr class="memitem:a4584e154c460e7f5954027b327770cf9" id="r_a4584e154c460e7f5954027b327770cf9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4584e154c460e7f5954027b327770cf9">rclc_e2e_set_time_base_valid</a> (bool valid)</td></tr>
 <tr class="memitem:ae40a54763bbdef707c8f38adc121122e" id="r_ae40a54763bbdef707c8f38adc121122e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae40a54763bbdef707c8f38adc121122e">rclc_executor_add_action_server</a> (struct <a class="el" href="structrclc__executor__t.html">rclc_executor_t</a> *executor, rclc_action_server_t *action_server, size_t handles_number, void *ros_goal_request, size_t ros_goal_request_size, <a class="el" href="#af4be65cc2ef9171cb1561f43241264aa">rclc_action_server_handle_goal_callback_t</a> goal_callback, <a class="el" href="#a391a0c6e37eb45138adedb6f5742f4a8">rclc_action_server_handle_cancel_callback_t</a> cancel_callback, void *context)</td></tr>
 <tr class="memitem:a75f2367768b75bbd9f1ab47f357c7352" id="r_a75f2367768b75bbd9f1ab47f357c7352"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75f2367768b75bbd9f1ab47f357c7352">rclc_executor_add_client</a> (struct <a class="el" href="structrclc__executor__t.html">rclc_executor_t</a> *executor, struct <a class="el" href="structrcl__client__t.html">rcl_client_t</a> *client, void *response_msg, <a class="el" href="#a287c166df5117e16475e3ab457d65262">rclc_client_callback_t</a> callback)</td></tr>
 <tr class="memitem:a05be2a3003af28453df915531f0e4896" id="r_a05be2a3003af28453df915531f0e4896"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05be2a3003af28453df915531f0e4896">rclc_executor_add_client_with_request_id</a> (struct <a class="el" href="structrclc__executor__t.html">rclc_executor_t</a> *executor, struct <a class="el" href="structrcl__client__t.html">rcl_client_t</a> *client, void *response_msg, <a class="el" href="#a4845a3a8f46fde18af167e68e0a61193">rclc_client_callback_with_request_id_t</a> callback)</td></tr>
@@ -8722,6 +8723,26 @@ Safety</h1>
 </div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 Safety</h1>
 <p><span class="tt">topics</span> must point to <span class="tt">count</span> rows, each <span class="tt">topic</span> a NUL-terminated string, all valid for the rest of the process. </p>
+
+</div>
+</div>
+<a id="a4584e154c460e7f5954027b327770cf9" name="a4584e154c460e7f5954027b327770cf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4584e154c460e7f5954027b327770cf9">&#9670;&#160;</a></span>rclc_e2e_set_time_base_valid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a> rclc_e2e_set_time_base_valid </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>valid</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Mark this image's time base valid or invalid, for every E2E age check.</p>
+<p>A clock that reads a plausible date can still be wrong: not yet synchronised, or just stepped. While the time base is invalid, every message age is unknown, so a subscription with a latency bound reads each message as late: reported, never passed. That covers companion frames and nano-ros's own frames. Call it again with <span class="tt">true</span> once the time base is trusted. Valid by default.</p>
+<p>Returns <span class="tt"><a class="el" href="#a0d5a6007aa73d16ff8374f76fa78a1f7">RCL_RET_UNSUPPORTED</a></span> without the <span class="tt">safety-e2e</span> capability. </p>
 
 </div>
 </div>

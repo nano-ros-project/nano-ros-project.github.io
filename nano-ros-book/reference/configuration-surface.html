@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-586a1239.js";
+            window.path_to_searchindex_js = "../searchindex-8d1a05da.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -193,7 +193,7 @@ depends on, and <code>nros knob show &lt;knob&gt;</code> prints one entry.</p>
 <p>A knob has other spellings inside the build, such as an environment
 variable or a Kconfig symbol. Those carry the value between build
 layers. They are not places to set it, so this page does not list them.</p>
-<p>196 knobs in 30 groups.</p>
+<p>197 knobs in 30 groups.</p>
 <h2 id="action"><a class="header" href="#action"><code>action</code></a></h2>
 <p>Knobs for action servers and clients.</p>
 <div class="table-wrapper">
@@ -2148,6 +2148,7 @@ spin – so raise it, or state the depths, rather than trimming it to fit.</p>
 <tr><th>Knob</th><th>Scope</th><th>Default</th><th>What it is</th></tr>
 </thead>
 <tbody>
+<tr><td><a href="#rmwgraph_introspection"><code>rmw.graph_introspection</code></a></td><td>image</td><td><code>true</code></td><td>Let the image’s own code query the ROS graph</td></tr>
 <tr><td><a href="#rmwlocal_queryable"><code>rmw.local_queryable</code></a></td><td>image</td><td><code>-1</code></td><td>Same-session query delivery (-1 = derive, 0 = off, 1 = on)</td></tr>
 <tr><td><a href="#rmwmatched_only_wire"><code>rmw.matched_only_wire</code></a></td><td>image</td><td><code>false</code></td><td>Publish on the wire only while a remote subscriber is matched</td></tr>
 <tr><td><a href="#rmwmax_backends"><code>rmw.max_backends</code></a></td><td>image</td><td>per platform</td><td>(no description yet)</td></tr>
@@ -2158,6 +2159,27 @@ spin – so raise it, or state the depths, rather than trimming it to fit.</p>
 </tbody>
 </table>
 </div>
+<h3 id="rmwgraph_introspection"><a class="header" href="#rmwgraph_introspection"><code>rmw.graph_introspection</code></a></h3>
+<p>Let the image’s own code query the ROS graph</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.rmw] graph_introspection</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> true or false</li>
+<li><strong>Default:</strong> <code>true</code></li>
+</ul>
+<p>Whether the image’s OWN code can enumerate the ROS graph: node names,
+topic and service names and types, endpoint counts and info, and the
+graph-change guard condition, from the Rust TickCtx, the C rcl graph
+API or C++. On by default.</p>
+<p>Off, the RMW adapter’s twelve graph slots are empty, so every such query
+answers “cannot tell” (Unsupported, RMW_RET_UNSUPPORTED from C), the
+same answer a backend with no graph (XRCE) gives – never an empty list,
+which would read as “no peers”. About 5 KiB of flash on a Cortex-M3
+zenoh image that never queries the graph.</p>
+<p>It turns off the image’s own queries only. The image’s endpoints stay
+visible to outside tools (ros2 node list, ros2 topic info) through their
+liveliness tokens, and a service client’s readiness check keeps working
+through the backend’s discovery.</p>
 <h3 id="rmwlocal_queryable"><a class="header" href="#rmwlocal_queryable"><code>rmw.local_queryable</code></a></h3>
 <p>Same-session query delivery (-1 = derive, 0 = off, 1 = on)</p>
 <ul>
