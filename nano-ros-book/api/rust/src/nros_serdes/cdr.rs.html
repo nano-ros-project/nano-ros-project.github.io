@@ -1751,105 +1751,134 @@
 <a href=#1751 id=1751 data-nosnippet>1751</a>
 <a href=#1752 id=1752 data-nosnippet>1752</a>    <span class="comment">// ---- Alignment arithmetic correctness ----
 <a href=#1753 id=1753 data-nosnippet>1753</a>
-<a href=#1754 id=1754 data-nosnippet>1754</a>    </span><span class="attr">#[kani::proof]
-<a href=#1755 id=1755 data-nosnippet>1755</a>    </span><span class="kw">fn </span>cdr_alignment_no_overflow() {
-<a href=#1756 id=1756 data-nosnippet>1756</a>        <span class="kw">let </span>offset: usize = kani::any();
-<a href=#1757 id=1757 data-nosnippet>1757</a>        <span class="kw">let </span>alignment: usize = kani::any();
-<a href=#1758 id=1758 data-nosnippet>1758</a>        kani::assume(alignment &gt; <span class="number">0 </span>&amp;&amp; alignment &lt;= <span class="number">8</span>);
-<a href=#1759 id=1759 data-nosnippet>1759</a>        kani::assume(offset &lt;= <span class="number">1024</span>); <span class="comment">// Realistic buffer size
-<a href=#1760 id=1760 data-nosnippet>1760</a>        </span><span class="kw">let </span>padding = (alignment - (offset % alignment)) % alignment;
-<a href=#1761 id=1761 data-nosnippet>1761</a>        <span class="kw">let </span>aligned = offset + padding;
-<a href=#1762 id=1762 data-nosnippet>1762</a>        <span class="macro">assert!</span>(aligned % alignment == <span class="number">0</span>);
-<a href=#1763 id=1763 data-nosnippet>1763</a>        <span class="macro">assert!</span>(aligned &gt;= offset);
-<a href=#1764 id=1764 data-nosnippet>1764</a>        <span class="macro">assert!</span>(aligned &lt; offset + alignment);
-<a href=#1765 id=1765 data-nosnippet>1765</a>    }
-<a href=#1766 id=1766 data-nosnippet>1766</a>
-<a href=#1767 id=1767 data-nosnippet>1767</a>    <span class="comment">// ---- Position tracking consistency ----
-<a href=#1768 id=1768 data-nosnippet>1768</a>
-<a href=#1769 id=1769 data-nosnippet>1769</a>    </span><span class="attr">#[kani::proof]
-<a href=#1770 id=1770 data-nosnippet>1770</a>    #[kani::unwind(<span class="number">5</span>)]
-<a href=#1771 id=1771 data-nosnippet>1771</a>    </span><span class="kw">fn </span>cdr_writer_position_monotonic() {
-<a href=#1772 id=1772 data-nosnippet>1772</a>        <span class="kw">let </span><span class="kw-2">mut </span>buf = [<span class="number">0u8</span>; <span class="number">32</span>];
-<a href=#1773 id=1773 data-nosnippet>1773</a>        <span class="kw">let </span><span class="kw-2">mut </span>writer = CdrWriter::new(<span class="kw-2">&amp;mut </span>buf);
-<a href=#1774 id=1774 data-nosnippet>1774</a>        <span class="kw">let </span>pos0 = writer.position();
-<a href=#1775 id=1775 data-nosnippet>1775</a>
-<a href=#1776 id=1776 data-nosnippet>1776</a>        <span class="kw">let </span>val: u8 = kani::any();
-<a href=#1777 id=1777 data-nosnippet>1777</a>        <span class="kw">if </span>writer.write_u8(val).is_ok() {
-<a href=#1778 id=1778 data-nosnippet>1778</a>            <span class="macro">assert!</span>(writer.position() &gt; pos0);
-<a href=#1779 id=1779 data-nosnippet>1779</a>        }
-<a href=#1780 id=1780 data-nosnippet>1780</a>    }
-<a href=#1781 id=1781 data-nosnippet>1781</a>
-<a href=#1782 id=1782 data-nosnippet>1782</a>    <span class="attr">#[kani::proof]
-<a href=#1783 id=1783 data-nosnippet>1783</a>    #[kani::unwind(<span class="number">5</span>)]
-<a href=#1784 id=1784 data-nosnippet>1784</a>    </span><span class="kw">fn </span>cdr_writer_remaining_consistent() {
-<a href=#1785 id=1785 data-nosnippet>1785</a>        <span class="kw">const </span>BUF_LEN: usize = <span class="number">32</span>;
-<a href=#1786 id=1786 data-nosnippet>1786</a>        <span class="kw">let </span><span class="kw-2">mut </span>buf = [<span class="number">0u8</span>; BUF_LEN];
-<a href=#1787 id=1787 data-nosnippet>1787</a>        <span class="kw">let </span><span class="kw-2">mut </span>writer = CdrWriter::new(<span class="kw-2">&amp;mut </span>buf);
-<a href=#1788 id=1788 data-nosnippet>1788</a>        <span class="macro">assert_eq!</span>(writer.position() + writer.remaining(), BUF_LEN);
-<a href=#1789 id=1789 data-nosnippet>1789</a>
-<a href=#1790 id=1790 data-nosnippet>1790</a>        <span class="kw">let </span>val: u32 = kani::any();
-<a href=#1791 id=1791 data-nosnippet>1791</a>        <span class="kw">let _ </span>= writer.write_u32(val);
-<a href=#1792 id=1792 data-nosnippet>1792</a>        <span class="macro">assert_eq!</span>(writer.position() + writer.remaining(), BUF_LEN);
-<a href=#1793 id=1793 data-nosnippet>1793</a>    }
-<a href=#1794 id=1794 data-nosnippet>1794</a>}
+<a href=#1754 id=1754 data-nosnippet>1754</a>    </span><span class="doccomment">/// `CdrWriter::align` (XCDR1) moves the position to the next multiple of
+<a href=#1755 id=1755 data-nosnippet>1755</a>    /// the alignment, by less than one alignment, and writes zeros there.
+<a href=#1756 id=1756 data-nosnippet>1756</a>    </span><span class="attr">#[kani::proof]
+<a href=#1757 id=1757 data-nosnippet>1757</a>    #[kani::unwind(<span class="number">9</span>)]
+<a href=#1758 id=1758 data-nosnippet>1758</a>    </span><span class="kw">fn </span>cdr_alignment_no_overflow() {
+<a href=#1759 id=1759 data-nosnippet>1759</a>        <span class="kw">let </span>offset: usize = kani::any();
+<a href=#1760 id=1760 data-nosnippet>1760</a>        <span class="kw">let </span>alignment: usize = kani::any();
+<a href=#1761 id=1761 data-nosnippet>1761</a>        kani::assume(alignment &gt; <span class="number">0 </span>&amp;&amp; alignment &lt;= <span class="number">8</span>);
+<a href=#1762 id=1762 data-nosnippet>1762</a>        kani::assume(offset &lt;= <span class="number">16</span>);
+<a href=#1763 id=1763 data-nosnippet>1763</a>        <span class="kw">let </span><span class="kw-2">mut </span>buf = [<span class="number">0xffu8</span>; <span class="number">32</span>];
+<a href=#1764 id=1764 data-nosnippet>1764</a>        <span class="kw">let </span><span class="kw-2">mut </span>writer = CdrWriter::new_at(<span class="kw-2">&amp;mut </span>buf, offset).unwrap();
+<a href=#1765 id=1765 data-nosnippet>1765</a>        writer.align(alignment).unwrap();
+<a href=#1766 id=1766 data-nosnippet>1766</a>        <span class="kw">let </span>aligned = writer.position();
+<a href=#1767 id=1767 data-nosnippet>1767</a>        <span class="macro">assert!</span>(aligned % alignment == <span class="number">0</span>);
+<a href=#1768 id=1768 data-nosnippet>1768</a>        <span class="macro">assert!</span>(aligned &gt;= offset);
+<a href=#1769 id=1769 data-nosnippet>1769</a>        <span class="macro">assert!</span>(aligned &lt; offset + alignment);
+<a href=#1770 id=1770 data-nosnippet>1770</a>        <span class="macro">assert!</span>(buf[offset..aligned].iter().all(|b| <span class="kw-2">*</span>b == <span class="number">0</span>));
+<a href=#1771 id=1771 data-nosnippet>1771</a>    }
+<a href=#1772 id=1772 data-nosnippet>1772</a>
+<a href=#1773 id=1773 data-nosnippet>1773</a>    <span class="doccomment">/// A write that does not fit returns an error having written no payload:
+<a href=#1774 id=1774 data-nosnippet>1774</a>    /// an unaligned write leaves the position where it was, and an aligned
+<a href=#1775 id=1775 data-nosnippet>1775</a>    /// one moves it at most to the alignment boundary (`align` runs before
+<a href=#1776 id=1776 data-nosnippet>1776</a>    /// the size check, so its zero padding stays).
+<a href=#1777 id=1777 data-nosnippet>1777</a>    </span><span class="attr">#[kani::proof]
+<a href=#1778 id=1778 data-nosnippet>1778</a>    #[kani::unwind(<span class="number">9</span>)]
+<a href=#1779 id=1779 data-nosnippet>1779</a>    </span><span class="kw">fn </span>cdr_write_failure_writes_no_payload() {
+<a href=#1780 id=1780 data-nosnippet>1780</a>        <span class="kw">let </span>used: usize = kani::any();
+<a href=#1781 id=1781 data-nosnippet>1781</a>        kani::assume(used &lt;= <span class="number">8</span>);
+<a href=#1782 id=1782 data-nosnippet>1782</a>        <span class="kw">let </span><span class="kw-2">mut </span>buf = [<span class="number">0xffu8</span>; <span class="number">8</span>];
+<a href=#1783 id=1783 data-nosnippet>1783</a>        <span class="kw">let </span><span class="kw-2">mut </span>writer = CdrWriter::new_at(<span class="kw-2">&amp;mut </span>buf, used).unwrap();
+<a href=#1784 id=1784 data-nosnippet>1784</a>        <span class="kw">let </span>before = writer.position();
+<a href=#1785 id=1785 data-nosnippet>1785</a>        <span class="kw">if </span>writer.write_u8(kani::any()).is_err() {
+<a href=#1786 id=1786 data-nosnippet>1786</a>            <span class="macro">assert_eq!</span>(writer.position(), before);
+<a href=#1787 id=1787 data-nosnippet>1787</a>        }
+<a href=#1788 id=1788 data-nosnippet>1788</a>        <span class="kw">let </span>before = writer.position();
+<a href=#1789 id=1789 data-nosnippet>1789</a>        <span class="kw">if </span>writer.write_u64(kani::any()).is_err() {
+<a href=#1790 id=1790 data-nosnippet>1790</a>            <span class="kw">let </span>after = writer.position();
+<a href=#1791 id=1791 data-nosnippet>1791</a>            <span class="macro">assert!</span>(after == before || (after % <span class="number">8 </span>== <span class="number">0 </span>&amp;&amp; after - before &lt; <span class="number">8</span>));
+<a href=#1792 id=1792 data-nosnippet>1792</a>            <span class="macro">assert!</span>(buf[after..].iter().all(|b| <span class="kw-2">*</span>b == <span class="number">0xff</span>));
+<a href=#1793 id=1793 data-nosnippet>1793</a>        }
+<a href=#1794 id=1794 data-nosnippet>1794</a>    }
 <a href=#1795 id=1795 data-nosnippet>1795</a>
-<a href=#1796 id=1796 data-nosnippet>1796</a><span class="attr">#[cfg(test)]
-<a href=#1797 id=1797 data-nosnippet>1797</a></span><span class="kw">mod </span>first_member_offset_tests {
-<a href=#1798 id=1798 data-nosnippet>1798</a>    <span class="kw">extern crate </span>std;
-<a href=#1799 id=1799 data-nosnippet>1799</a>    <span class="kw">use super</span>::{DeserError, first_member_offset};
-<a href=#1800 id=1800 data-nosnippet>1800</a>    <span class="kw">use </span>std::vec;
-<a href=#1801 id=1801 data-nosnippet>1801</a>
-<a href=#1802 id=1802 data-nosnippet>1802</a>    <span class="comment">// GitHub #6840 -- each representation kind, with a body that starts with
-<a href=#1803 id=1803 data-nosnippet>1803</a>    // a bool, so an offset off by the DHEADER would land on a real byte.
-<a href=#1804 id=1804 data-nosnippet>1804</a>    </span><span class="attr">#[test]
-<a href=#1805 id=1805 data-nosnippet>1805</a>    </span><span class="kw">fn </span>the_first_member_offset_follows_the_representation_kind() {
-<a href=#1806 id=1806 data-nosnippet>1806</a>        <span class="kw">let </span>body = [<span class="number">0x01</span>, <span class="number">0xAA</span>, <span class="number">0xBB</span>, <span class="number">0xCC</span>, <span class="number">0xDD</span>];
-<a href=#1807 id=1807 data-nosnippet>1807</a>        <span class="kw">let </span>with = |id: [u8; <span class="number">2</span>], dheader: bool| {
-<a href=#1808 id=1808 data-nosnippet>1808</a>            <span class="kw">let </span><span class="kw-2">mut </span>v = <span class="macro">vec!</span>[id[<span class="number">0</span>], id[<span class="number">1</span>], <span class="number">0x00</span>, <span class="number">0x00</span>];
-<a href=#1809 id=1809 data-nosnippet>1809</a>            <span class="kw">if </span>dheader {
-<a href=#1810 id=1810 data-nosnippet>1810</a>                v.extend_from_slice(<span class="kw-2">&amp;</span>[<span class="number">0x05</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>]);
-<a href=#1811 id=1811 data-nosnippet>1811</a>            }
-<a href=#1812 id=1812 data-nosnippet>1812</a>            v.extend_from_slice(<span class="kw-2">&amp;</span>body);
-<a href=#1813 id=1813 data-nosnippet>1813</a>            v
-<a href=#1814 id=1814 data-nosnippet>1814</a>        };
-<a href=#1815 id=1815 data-nosnippet>1815</a>        <span class="kw">let </span>cases: <span class="kw-2">&amp;</span>[([u8; <span class="number">2</span>], bool, <span class="prelude-ty">Result</span>&lt;usize, DeserError&gt;)] = <span class="kw-2">&amp;</span>[
-<a href=#1816 id=1816 data-nosnippet>1816</a>            ([<span class="number">0x00</span>, <span class="number">0x00</span>], <span class="bool-val">false</span>, <span class="prelude-val">Ok</span>(<span class="number">4</span>)),                          <span class="comment">// CDR_BE
-<a href=#1817 id=1817 data-nosnippet>1817</a>            </span>([<span class="number">0x00</span>, <span class="number">0x01</span>], <span class="bool-val">false</span>, <span class="prelude-val">Ok</span>(<span class="number">4</span>)),                          <span class="comment">// CDR_LE
-<a href=#1818 id=1818 data-nosnippet>1818</a>            </span>([<span class="number">0x00</span>, <span class="number">0x06</span>], <span class="bool-val">false</span>, <span class="prelude-val">Ok</span>(<span class="number">4</span>)),                          <span class="comment">// PLAIN_CDR2 BE: no DHEADER
-<a href=#1819 id=1819 data-nosnippet>1819</a>            </span>([<span class="number">0x00</span>, <span class="number">0x07</span>], <span class="bool-val">false</span>, <span class="prelude-val">Ok</span>(<span class="number">4</span>)),                          <span class="comment">// PLAIN_CDR2 LE: no DHEADER
-<a href=#1820 id=1820 data-nosnippet>1820</a>            </span>([<span class="number">0x00</span>, <span class="number">0x08</span>], <span class="bool-val">true</span>, <span class="prelude-val">Ok</span>(<span class="number">8</span>)),                           <span class="comment">// DELIMIT_CDR2 BE
-<a href=#1821 id=1821 data-nosnippet>1821</a>            </span>([<span class="number">0x00</span>, <span class="number">0x09</span>], <span class="bool-val">true</span>, <span class="prelude-val">Ok</span>(<span class="number">8</span>)),                           <span class="comment">// DELIMIT_CDR2 LE
-<a href=#1822 id=1822 data-nosnippet>1822</a>            </span>([<span class="number">0x00</span>, <span class="number">0x02</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)), <span class="comment">// PL_CDR
-<a href=#1823 id=1823 data-nosnippet>1823</a>            </span>([<span class="number">0x00</span>, <span class="number">0x03</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)),
-<a href=#1824 id=1824 data-nosnippet>1824</a>            ([<span class="number">0x00</span>, <span class="number">0x0a</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)), <span class="comment">// PL_CDR2
-<a href=#1825 id=1825 data-nosnippet>1825</a>            </span>([<span class="number">0x00</span>, <span class="number">0x0b</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)),
-<a href=#1826 id=1826 data-nosnippet>1826</a>            ([<span class="number">0x00</span>, <span class="number">0x04</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)), <span class="comment">// XML
-<a href=#1827 id=1827 data-nosnippet>1827</a>            </span>([<span class="number">0x01</span>, <span class="number">0x01</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)),
-<a href=#1828 id=1828 data-nosnippet>1828</a>        ];
-<a href=#1829 id=1829 data-nosnippet>1829</a>        <span class="kw">for </span>(id, dheader, want) <span class="kw">in </span>cases {
-<a href=#1830 id=1830 data-nosnippet>1830</a>            <span class="kw">let </span>bytes = with(<span class="kw-2">*</span>id, <span class="kw-2">*</span>dheader);
-<a href=#1831 id=1831 data-nosnippet>1831</a>            <span class="kw">let </span>got = first_member_offset(<span class="kw-2">&amp;</span>bytes);
-<a href=#1832 id=1832 data-nosnippet>1832</a>            <span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>got, want, <span class="string">"id {id:02x?}"</span>);
-<a href=#1833 id=1833 data-nosnippet>1833</a>            <span class="kw">if let </span><span class="prelude-val">Ok</span>(at) = got {
-<a href=#1834 id=1834 data-nosnippet>1834</a>                <span class="macro">assert_eq!</span>(bytes[at], <span class="number">0x01</span>, <span class="string">"id {id:02x?}: the bool, not a header byte"</span>);
-<a href=#1835 id=1835 data-nosnippet>1835</a>            }
-<a href=#1836 id=1836 data-nosnippet>1836</a>        }
-<a href=#1837 id=1837 data-nosnippet>1837</a>    }
-<a href=#1838 id=1838 data-nosnippet>1838</a>
-<a href=#1839 id=1839 data-nosnippet>1839</a>    <span class="attr">#[test]
-<a href=#1840 id=1840 data-nosnippet>1840</a>    </span><span class="kw">fn </span>a_buffer_with_nothing_after_the_header_is_refused() {
-<a href=#1841 id=1841 data-nosnippet>1841</a>        <span class="macro">assert_eq!</span>(
-<a href=#1842 id=1842 data-nosnippet>1842</a>            first_member_offset(<span class="kw-2">&amp;</span>[<span class="number">0x00</span>, <span class="number">0x01</span>]),
-<a href=#1843 id=1843 data-nosnippet>1843</a>            <span class="prelude-val">Err</span>(DeserError::InvalidHeader)
-<a href=#1844 id=1844 data-nosnippet>1844</a>        );
-<a href=#1845 id=1845 data-nosnippet>1845</a>        <span class="macro">assert_eq!</span>(
-<a href=#1846 id=1846 data-nosnippet>1846</a>            first_member_offset(<span class="kw-2">&amp;</span>[<span class="number">0x00</span>, <span class="number">0x01</span>, <span class="number">0</span>, <span class="number">0</span>]),
-<a href=#1847 id=1847 data-nosnippet>1847</a>            <span class="prelude-val">Err</span>(DeserError::UnexpectedEof)
-<a href=#1848 id=1848 data-nosnippet>1848</a>        );
-<a href=#1849 id=1849 data-nosnippet>1849</a>        <span class="macro">assert_eq!</span>(
-<a href=#1850 id=1850 data-nosnippet>1850</a>            first_member_offset(<span class="kw-2">&amp;</span>[<span class="number">0x00</span>, <span class="number">0x09</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">5</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>]),
-<a href=#1851 id=1851 data-nosnippet>1851</a>            <span class="prelude-val">Err</span>(DeserError::UnexpectedEof)
-<a href=#1852 id=1852 data-nosnippet>1852</a>        );
-<a href=#1853 id=1853 data-nosnippet>1853</a>    }
-<a href=#1854 id=1854 data-nosnippet>1854</a>}
+<a href=#1796 id=1796 data-nosnippet>1796</a>    <span class="comment">// ---- Position tracking consistency ----
+<a href=#1797 id=1797 data-nosnippet>1797</a>
+<a href=#1798 id=1798 data-nosnippet>1798</a>    </span><span class="attr">#[kani::proof]
+<a href=#1799 id=1799 data-nosnippet>1799</a>    #[kani::unwind(<span class="number">5</span>)]
+<a href=#1800 id=1800 data-nosnippet>1800</a>    </span><span class="kw">fn </span>cdr_writer_position_monotonic() {
+<a href=#1801 id=1801 data-nosnippet>1801</a>        <span class="kw">let </span><span class="kw-2">mut </span>buf = [<span class="number">0u8</span>; <span class="number">32</span>];
+<a href=#1802 id=1802 data-nosnippet>1802</a>        <span class="kw">let </span><span class="kw-2">mut </span>writer = CdrWriter::new(<span class="kw-2">&amp;mut </span>buf);
+<a href=#1803 id=1803 data-nosnippet>1803</a>        <span class="kw">let </span>pos0 = writer.position();
+<a href=#1804 id=1804 data-nosnippet>1804</a>
+<a href=#1805 id=1805 data-nosnippet>1805</a>        <span class="kw">let </span>val: u8 = kani::any();
+<a href=#1806 id=1806 data-nosnippet>1806</a>        <span class="kw">if </span>writer.write_u8(val).is_ok() {
+<a href=#1807 id=1807 data-nosnippet>1807</a>            <span class="macro">assert!</span>(writer.position() &gt; pos0);
+<a href=#1808 id=1808 data-nosnippet>1808</a>        }
+<a href=#1809 id=1809 data-nosnippet>1809</a>    }
+<a href=#1810 id=1810 data-nosnippet>1810</a>
+<a href=#1811 id=1811 data-nosnippet>1811</a>    <span class="attr">#[kani::proof]
+<a href=#1812 id=1812 data-nosnippet>1812</a>    #[kani::unwind(<span class="number">5</span>)]
+<a href=#1813 id=1813 data-nosnippet>1813</a>    </span><span class="kw">fn </span>cdr_writer_remaining_consistent() {
+<a href=#1814 id=1814 data-nosnippet>1814</a>        <span class="kw">const </span>BUF_LEN: usize = <span class="number">32</span>;
+<a href=#1815 id=1815 data-nosnippet>1815</a>        <span class="kw">let </span><span class="kw-2">mut </span>buf = [<span class="number">0u8</span>; BUF_LEN];
+<a href=#1816 id=1816 data-nosnippet>1816</a>        <span class="kw">let </span><span class="kw-2">mut </span>writer = CdrWriter::new(<span class="kw-2">&amp;mut </span>buf);
+<a href=#1817 id=1817 data-nosnippet>1817</a>        <span class="macro">assert_eq!</span>(writer.position() + writer.remaining(), BUF_LEN);
+<a href=#1818 id=1818 data-nosnippet>1818</a>
+<a href=#1819 id=1819 data-nosnippet>1819</a>        <span class="kw">let </span>val: u32 = kani::any();
+<a href=#1820 id=1820 data-nosnippet>1820</a>        <span class="kw">let _ </span>= writer.write_u32(val);
+<a href=#1821 id=1821 data-nosnippet>1821</a>        <span class="macro">assert_eq!</span>(writer.position() + writer.remaining(), BUF_LEN);
+<a href=#1822 id=1822 data-nosnippet>1822</a>    }
+<a href=#1823 id=1823 data-nosnippet>1823</a>}
+<a href=#1824 id=1824 data-nosnippet>1824</a>
+<a href=#1825 id=1825 data-nosnippet>1825</a><span class="attr">#[cfg(test)]
+<a href=#1826 id=1826 data-nosnippet>1826</a></span><span class="kw">mod </span>first_member_offset_tests {
+<a href=#1827 id=1827 data-nosnippet>1827</a>    <span class="kw">extern crate </span>std;
+<a href=#1828 id=1828 data-nosnippet>1828</a>    <span class="kw">use super</span>::{DeserError, first_member_offset};
+<a href=#1829 id=1829 data-nosnippet>1829</a>    <span class="kw">use </span>std::vec;
+<a href=#1830 id=1830 data-nosnippet>1830</a>
+<a href=#1831 id=1831 data-nosnippet>1831</a>    <span class="comment">// GitHub #6840 -- each representation kind, with a body that starts with
+<a href=#1832 id=1832 data-nosnippet>1832</a>    // a bool, so an offset off by the DHEADER would land on a real byte.
+<a href=#1833 id=1833 data-nosnippet>1833</a>    </span><span class="attr">#[test]
+<a href=#1834 id=1834 data-nosnippet>1834</a>    </span><span class="kw">fn </span>the_first_member_offset_follows_the_representation_kind() {
+<a href=#1835 id=1835 data-nosnippet>1835</a>        <span class="kw">let </span>body = [<span class="number">0x01</span>, <span class="number">0xAA</span>, <span class="number">0xBB</span>, <span class="number">0xCC</span>, <span class="number">0xDD</span>];
+<a href=#1836 id=1836 data-nosnippet>1836</a>        <span class="kw">let </span>with = |id: [u8; <span class="number">2</span>], dheader: bool| {
+<a href=#1837 id=1837 data-nosnippet>1837</a>            <span class="kw">let </span><span class="kw-2">mut </span>v = <span class="macro">vec!</span>[id[<span class="number">0</span>], id[<span class="number">1</span>], <span class="number">0x00</span>, <span class="number">0x00</span>];
+<a href=#1838 id=1838 data-nosnippet>1838</a>            <span class="kw">if </span>dheader {
+<a href=#1839 id=1839 data-nosnippet>1839</a>                v.extend_from_slice(<span class="kw-2">&amp;</span>[<span class="number">0x05</span>, <span class="number">0x00</span>, <span class="number">0x00</span>, <span class="number">0x00</span>]);
+<a href=#1840 id=1840 data-nosnippet>1840</a>            }
+<a href=#1841 id=1841 data-nosnippet>1841</a>            v.extend_from_slice(<span class="kw-2">&amp;</span>body);
+<a href=#1842 id=1842 data-nosnippet>1842</a>            v
+<a href=#1843 id=1843 data-nosnippet>1843</a>        };
+<a href=#1844 id=1844 data-nosnippet>1844</a>        <span class="kw">let </span>cases: <span class="kw-2">&amp;</span>[([u8; <span class="number">2</span>], bool, <span class="prelude-ty">Result</span>&lt;usize, DeserError&gt;)] = <span class="kw-2">&amp;</span>[
+<a href=#1845 id=1845 data-nosnippet>1845</a>            ([<span class="number">0x00</span>, <span class="number">0x00</span>], <span class="bool-val">false</span>, <span class="prelude-val">Ok</span>(<span class="number">4</span>)),                          <span class="comment">// CDR_BE
+<a href=#1846 id=1846 data-nosnippet>1846</a>            </span>([<span class="number">0x00</span>, <span class="number">0x01</span>], <span class="bool-val">false</span>, <span class="prelude-val">Ok</span>(<span class="number">4</span>)),                          <span class="comment">// CDR_LE
+<a href=#1847 id=1847 data-nosnippet>1847</a>            </span>([<span class="number">0x00</span>, <span class="number">0x06</span>], <span class="bool-val">false</span>, <span class="prelude-val">Ok</span>(<span class="number">4</span>)),                          <span class="comment">// PLAIN_CDR2 BE: no DHEADER
+<a href=#1848 id=1848 data-nosnippet>1848</a>            </span>([<span class="number">0x00</span>, <span class="number">0x07</span>], <span class="bool-val">false</span>, <span class="prelude-val">Ok</span>(<span class="number">4</span>)),                          <span class="comment">// PLAIN_CDR2 LE: no DHEADER
+<a href=#1849 id=1849 data-nosnippet>1849</a>            </span>([<span class="number">0x00</span>, <span class="number">0x08</span>], <span class="bool-val">true</span>, <span class="prelude-val">Ok</span>(<span class="number">8</span>)),                           <span class="comment">// DELIMIT_CDR2 BE
+<a href=#1850 id=1850 data-nosnippet>1850</a>            </span>([<span class="number">0x00</span>, <span class="number">0x09</span>], <span class="bool-val">true</span>, <span class="prelude-val">Ok</span>(<span class="number">8</span>)),                           <span class="comment">// DELIMIT_CDR2 LE
+<a href=#1851 id=1851 data-nosnippet>1851</a>            </span>([<span class="number">0x00</span>, <span class="number">0x02</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)), <span class="comment">// PL_CDR
+<a href=#1852 id=1852 data-nosnippet>1852</a>            </span>([<span class="number">0x00</span>, <span class="number">0x03</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)),
+<a href=#1853 id=1853 data-nosnippet>1853</a>            ([<span class="number">0x00</span>, <span class="number">0x0a</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)), <span class="comment">// PL_CDR2
+<a href=#1854 id=1854 data-nosnippet>1854</a>            </span>([<span class="number">0x00</span>, <span class="number">0x0b</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)),
+<a href=#1855 id=1855 data-nosnippet>1855</a>            ([<span class="number">0x00</span>, <span class="number">0x04</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)), <span class="comment">// XML
+<a href=#1856 id=1856 data-nosnippet>1856</a>            </span>([<span class="number">0x01</span>, <span class="number">0x01</span>], <span class="bool-val">false</span>, <span class="prelude-val">Err</span>(DeserError::InvalidHeader)),
+<a href=#1857 id=1857 data-nosnippet>1857</a>        ];
+<a href=#1858 id=1858 data-nosnippet>1858</a>        <span class="kw">for </span>(id, dheader, want) <span class="kw">in </span>cases {
+<a href=#1859 id=1859 data-nosnippet>1859</a>            <span class="kw">let </span>bytes = with(<span class="kw-2">*</span>id, <span class="kw-2">*</span>dheader);
+<a href=#1860 id=1860 data-nosnippet>1860</a>            <span class="kw">let </span>got = first_member_offset(<span class="kw-2">&amp;</span>bytes);
+<a href=#1861 id=1861 data-nosnippet>1861</a>            <span class="macro">assert_eq!</span>(<span class="kw-2">&amp;</span>got, want, <span class="string">"id {id:02x?}"</span>);
+<a href=#1862 id=1862 data-nosnippet>1862</a>            <span class="kw">if let </span><span class="prelude-val">Ok</span>(at) = got {
+<a href=#1863 id=1863 data-nosnippet>1863</a>                <span class="macro">assert_eq!</span>(bytes[at], <span class="number">0x01</span>, <span class="string">"id {id:02x?}: the bool, not a header byte"</span>);
+<a href=#1864 id=1864 data-nosnippet>1864</a>            }
+<a href=#1865 id=1865 data-nosnippet>1865</a>        }
+<a href=#1866 id=1866 data-nosnippet>1866</a>    }
+<a href=#1867 id=1867 data-nosnippet>1867</a>
+<a href=#1868 id=1868 data-nosnippet>1868</a>    <span class="attr">#[test]
+<a href=#1869 id=1869 data-nosnippet>1869</a>    </span><span class="kw">fn </span>a_buffer_with_nothing_after_the_header_is_refused() {
+<a href=#1870 id=1870 data-nosnippet>1870</a>        <span class="macro">assert_eq!</span>(
+<a href=#1871 id=1871 data-nosnippet>1871</a>            first_member_offset(<span class="kw-2">&amp;</span>[<span class="number">0x00</span>, <span class="number">0x01</span>]),
+<a href=#1872 id=1872 data-nosnippet>1872</a>            <span class="prelude-val">Err</span>(DeserError::InvalidHeader)
+<a href=#1873 id=1873 data-nosnippet>1873</a>        );
+<a href=#1874 id=1874 data-nosnippet>1874</a>        <span class="macro">assert_eq!</span>(
+<a href=#1875 id=1875 data-nosnippet>1875</a>            first_member_offset(<span class="kw-2">&amp;</span>[<span class="number">0x00</span>, <span class="number">0x01</span>, <span class="number">0</span>, <span class="number">0</span>]),
+<a href=#1876 id=1876 data-nosnippet>1876</a>            <span class="prelude-val">Err</span>(DeserError::UnexpectedEof)
+<a href=#1877 id=1877 data-nosnippet>1877</a>        );
+<a href=#1878 id=1878 data-nosnippet>1878</a>        <span class="macro">assert_eq!</span>(
+<a href=#1879 id=1879 data-nosnippet>1879</a>            first_member_offset(<span class="kw-2">&amp;</span>[<span class="number">0x00</span>, <span class="number">0x09</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">5</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>]),
+<a href=#1880 id=1880 data-nosnippet>1880</a>            <span class="prelude-val">Err</span>(DeserError::UnexpectedEof)
+<a href=#1881 id=1881 data-nosnippet>1881</a>        );
+<a href=#1882 id=1882 data-nosnippet>1882</a>    }
+<a href=#1883 id=1883 data-nosnippet>1883</a>}
 </code></pre></div></section></main></body></html>
