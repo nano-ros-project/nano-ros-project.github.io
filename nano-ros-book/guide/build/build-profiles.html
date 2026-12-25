@@ -36,7 +36,7 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-5d0777ec.js";
+            window.path_to_searchindex_js = "../../searchindex-cac4eae1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../../toc-b439c3d5.js"></script>
@@ -282,6 +282,21 @@ small C++ image with debuggable Rust:</p>
     -DCMAKE_BUILD_TYPE=MinSizeRel -DNROS_CARGO_PROFILE=nros-relwithdebinfo
 </code></pre>
 <p>An unrecognized build type is an error, never a guess.</p>
+<h3 id="change-the-optimisation-level"><a class="header" href="#change-the-optimisation-level">Change the optimisation level</a></h3>
+<p>To build one image at another optimisation level and keep the rest of its
+profile, state <code>opt_level</code> on its <code>[image.&lt;id&gt;]</code>:</p>
+<pre><code class="language-toml">[image.mps2]
+board = "mps2-an385-baremetal"
+profile = "nros-minsizerel"
+opt_level = "z"
+</code></pre>
+<p>It takes what cargo’s <code>opt-level</code> takes: <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>"s"</code> or <code>"z"</code>.
+The level applies to every profile the image may build with, on all three
+build roads, and build scripts compiling C see it as <code>OPT_LEVEL</code>.</p>
+<p>A <code>CARGO_PROFILE_NROS_*_OPT_LEVEL</code> variable does not do this. nano-ros
+defines its <code>nros-*</code> profiles where cargo ranks them above the environment, so
+such a variable would be ignored, and the build stops instead and names the
+setting to use.</p>
 <h3 id="use-a-profile-of-your-own"><a class="header" href="#use-a-profile-of-your-own">Use a profile of your own</a></h3>
 <p>Name any profile. When the name is not one of the <code>nros-*</code> profiles, you own
 its definition, and nano-ros passes the name through and injects nothing:</p>

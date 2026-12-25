@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5d0777ec.js";
+            window.path_to_searchindex_js = "searchindex-cac4eae1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-b439c3d5.js"></script>
@@ -13399,6 +13399,21 @@ small C++ image with debuggable Rust:</p>
     -DCMAKE_BUILD_TYPE=MinSizeRel -DNROS_CARGO_PROFILE=nros-relwithdebinfo
 </code></pre>
 <p>An unrecognized build type is an error, never a guess.</p>
+<h3 id="change-the-optimisation-level"><a class="header" href="#change-the-optimisation-level">Change the optimisation level</a></h3>
+<p>To build one image at another optimisation level and keep the rest of its
+profile, state <code>opt_level</code> on its <code>[image.&lt;id&gt;]</code>:</p>
+<pre><code class="language-toml">[image.mps2]
+board = "mps2-an385-baremetal"
+profile = "nros-minsizerel"
+opt_level = "z"
+</code></pre>
+<p>It takes what cargo’s <code>opt-level</code> takes: <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>"s"</code> or <code>"z"</code>.
+The level applies to every profile the image may build with, on all three
+build roads, and build scripts compiling C see it as <code>OPT_LEVEL</code>.</p>
+<p>A <code>CARGO_PROFILE_NROS_*_OPT_LEVEL</code> variable does not do this. nano-ros
+defines its <code>nros-*</code> profiles where cargo ranks them above the environment, so
+such a variable would be ignored, and the build stops instead and names the
+setting to use.</p>
 <h3 id="use-a-profile-of-your-own"><a class="header" href="#use-a-profile-of-your-own">Use a profile of your own</a></h3>
 <p>Name any profile. When the name is not one of the <code>nros-*</code> profiles, you own
 its definition, and nano-ros passes the name through and injects nothing:</p>
@@ -28619,6 +28634,7 @@ Precedence, highest first: a command-line or build flag, <code>[image.&lt;id&gt;
 <tr><td><code>panic</code></td><td>Panic policy: <code>platform</code>, <code>halt</code> or <code>own</code></td></tr>
 <tr><td><code>before_boot</code></td><td><code>"&lt;pkg&gt;::&lt;fn&gt;"</code> the generated entry calls before the board boots. Rust only</td></tr>
 <tr><td><code>profile</code></td><td>Build profile: a cargo profile (<code>dev</code>, <code>release</code>, <code>nros-relwithdebinfo</code>, <code>nros-minsizerel</code>, or one of your own) or a CMake build type (<code>Debug</code>, <code>Release</code>, <code>RelWithDebInfo</code>, <code>MinSizeRel</code>). Each pair names the same build. A CMake image builds its C, C++ and Rust with it. A cargo profile of your own has no build type there and is refused: drop <code>profile</code> from that image and set the type with <code>nros build &lt;image&gt; -- -DCMAKE_BUILD_TYPE=&lt;type&gt;</code>. A Zephyr image refuses <code>profile</code> and takes its optimisation from Kconfig. See <a href="#build-profiles">Build profiles</a></td></tr>
+<tr><td><code>opt_level</code></td><td>Optimisation level for this image’s Rust, over whichever profile it builds with: <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>"s"</code> or <code>"z"</code>, as cargo’s <code>opt-level</code>. Build scripts see it as <code>OPT_LEVEL</code>. Absent: the profile’s own level. See <a href="#build-profiles">Build profiles</a></td></tr>
 <tr><td><code>variant</code></td><td>Framework build variant (Zephyr <code>prj_&lt;buildtype&gt;.conf</code>)</td></tr>
 <tr><td><code>features</code></td><td>Capability axes for this image, added to <code>[system]</code>’s</td></tr>
 <tr><td><code>build</code></td><td><code>[image.&lt;id&gt;.build] cmake_args = ["-DFOO=ON", …]</code>: arguments for every CMake configure of this image, one argument per entry, after <code>[image_defaults.build]</code>’s and before <code>nros build --cmake-args=</code>. The same rules as <code>--cmake-args=</code> apply: <code>-D</code>, <code>-U</code>, <code>-W*</code>, <code>--log-level</code>, <code>--log-context</code> and <code>--debug-find</code> only, and a name <code>nros build</code> passes itself or a <code>-DCONFIG_*</code> is refused, saying where it goes instead. There is no <code>cargo_args</code>: put features in the package’s manifest. <a href="#build-arguments">Build arguments</a> lists every rule</td></tr>
