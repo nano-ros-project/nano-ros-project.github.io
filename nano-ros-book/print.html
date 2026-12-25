@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-afab2767.js";
+            window.path_to_searchindex_js = "searchindex-5d0777ec.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-b439c3d5.js"></script>
@@ -22438,6 +22438,19 @@ their licenses, from the image’s generated cargo root — the directory
 </code></pre>
 <p>That lists every crate cargo resolved, build-time ones included. None of
 them is a fork: every crate comes from crates.io or from this repository.</p>
+<h2 id="test-data"><a class="header" href="#test-data">Test data</a></h2>
+<p>Files the test suites read, which no image compiles in and no published crate
+ships.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Component</th><th>Used by</th><th>License</th><th>Upstream</th><th>Patches</th></tr>
+</thead>
+<tbody>
+<tr><td>AMALTHEA XMI schema (<code>amalthea-xmi.xsd</code>, APP4MC 3.3.0)</td><td>the <code>nros-rt-views</code> tests that validate <code>nros rt export --format amalthea</code></td><td>EPL-2.0</td><td><a href="https://projects.eclipse.org/projects/automotive.app4mc">eclipse-app4mc</a></td><td>none; kept unmodified in <code>packages/tooling/nros-rt-views/tests/data/amalthea/</code>, whose README gives its origin and checksum</td></tr>
+</tbody>
+</table>
+</div>
 <h2 id="forks"><a class="header" href="#forks">Forks</a></h2>
 <p>nano-ros builds some of these from a patch branch on its own fork rather than
 from the upstream release. Each fork’s page lists the commits it carries on
@@ -32758,7 +32771,7 @@ Commands:
   chains       The chain waterfall: per event chain and input route, each step's terms, their sum against the chain's `max_latency`, and whether the requirement is met, missed or not shown (naming what is missing)
   sensitivity  Sensitivity: per callback with a stated C, how far that C can grow before a verdict that holds today is lost, and which callback is first not shown to meet its deadline
   compare      Bound against observation: per callback, the observed maxima of a run (response time, execution time, missed deadlines) beside the bounds the analysis gave. An observation above its bound is an error: the bound was not one, so a fact it rests on is wrong
-  export       Export the image's levels for other tools: `json` (the four levels in one versioned document) or `dot` (a Graphviz graph: the levels, the topics, or the event chains)
+  export       Export the image's levels for other tools: `json` (the four levels in one versioned document), `dot` (a Graphviz graph: the levels, the topics, or the event chains) or `amalthea` (an Eclipse APP4MC model for a third-party timing tool)
   report       Write every view and the findings into one self-contained HTML page that needs no network, for review or to attach to a pull request
   help         Print this message or the help of the given subcommand(s)
 
@@ -32853,7 +32866,7 @@ Options:
   -V, --version          Print version
 </code></pre>
 <h4 id="nros-rt-export"><a class="header" href="#nros-rt-export"><code>nros rt export</code></a></h4>
-<pre><code class="language-text">Export the image's levels for other tools: `json` (the four levels in one versioned document) or `dot` (a Graphviz graph: the levels, the topics, or the event chains)
+<pre><code class="language-text">Export the image's levels for other tools: `json` (the four levels in one versioned document), `dot` (a Graphviz graph: the levels, the topics, or the event chains) or `amalthea` (an Eclipse APP4MC model for a third-party timing tool)
 
 Usage: nros rt export [OPTIONS] --format &lt;FORMAT&gt; [IMAGE]
 
@@ -32871,8 +32884,9 @@ Options:
           What to write
 
           Possible values:
-          - json: The four level files in one versioned document
-          - dot:  A Graphviz graph (`--graph`)
+          - json:     The four level files in one versioned document
+          - dot:      A Graphviz graph (`--graph`)
+          - amalthea: An Eclipse APP4MC AMALTHEA model (XMI, `.amxmi`): cores, tasks, runnables, priorities, activations and event chains
 
       --graph &lt;GRAPH&gt;
           With `--format dot`, which graph
