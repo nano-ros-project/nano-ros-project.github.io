@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-c061cbe4.js";
+            window.path_to_searchindex_js = "../searchindex-df21e037.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-b439c3d5.js"></script>
@@ -1614,9 +1614,10 @@ build walks one.</p>
 </ul>
 </li>
 </ul>
-<p>Bytes of the application heap. On FreeRTOS it is heap_4’s arena
-(configTOTAL_HEAP_SIZE; the board build converts it to the KiB its
-FreeRTOSConfig.h takes, and derives it when unset). On Zephyr it is the
+<p>Bytes of the application heap. On FreeRTOS it is the kernel heap’s
+arena, <code>ucHeap</code> (configTOTAL_HEAP_SIZE; the board build converts it to
+the KiB its FreeRTOSConfig.h takes, and derives it when unset), which
+nano-ros’s TLSF heap (heap_tlsf.c) manages in place of heap_4. On Zephyr it is the
 nros heap arena, with the defaults below. ThreadX’s byte pool is its
 own knob, threadx.byte_pool_bytes. On bare metal (mps2-an385, stm32f4)
 it is the platform crate’s static free-list heap, read at compile time
