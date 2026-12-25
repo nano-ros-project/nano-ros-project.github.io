@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-58a836ed.js";
+            window.path_to_searchindex_js = "searchindex-48e02ce0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-b439c3d5.js"></script>
@@ -17609,6 +17609,22 @@ class = "telem_pkg::Telem"
 name = "telem_node"
 group_tasks = { telem = "low" }
 </code></pre>
+<p>The group id <code>default</code> names the node’s default group: every callback
+its code creates in no named group. Every node has one, so binding it
+needs no change to the code. It is how you place a node whose package
+registers it with <code>rclcpp_components_register_node</code> or
+<code>autoware_agnocast_wrapper_register_node</code>, which declare no callback
+groups. Such a node runs all its callbacks on the task you name:</p>
+<pre><code class="language-toml">[[component]]
+pkg = "stop_mode_pkg"
+class = "stop_mode_pkg::StopModeOperator"
+name = "stop_mode_operator"
+group_tasks = { default = "high" }
+</code></pre>
+<p>A node that also has named groups keeps the <code>default</code> binding beside
+them. If its groups then name more than one task, it is a node whose
+groups span sched tasks, and runs on one executor (see
+<a href="#NROS-0069">NROS-0069</a>).</p>
 </li>
 <li>
 <p>Declare the sched tasks. A key on <code>[tasks.&lt;name&gt;]</code> applies on every
