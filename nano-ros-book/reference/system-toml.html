@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-ef66d748.js";
+            window.path_to_searchindex_js = "../searchindex-5cbdf118.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-a9a59051.js"></script>
@@ -264,6 +264,24 @@ Precedence, highest first: a command-line or build flag, <code>[image.&lt;id&gt;
 </div>
 <p><code>[system] default_images = ["&lt;id&gt;", …]</code> is what a bare <code>nros build</code> builds.
 Without it, a workspace with more than one image lists them and stops.</p>
+<h2 id="system-entities"><a class="header" href="#system-entities"><code>[system] entities</code></a></h2>
+<p>How an image whose program is not a <code>[[component]]</code> gets its entity counts.
+Each value applies to a bringup that declares no <code>[[component]]</code> and authors
+no launch, where the image runs its own program as its <code>entry</code>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Value</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>"defaults"</code></td><td>Size the image at the built-in defaults, chosen on purpose</td></tr>
+<tr><td><code>"census"</code></td><td>On Linux, build the entry’s program for the host once, count what it creates, and size the image from that. On a cross board a C or C++ entry is counted this way without it</td></tr>
+<tr><td><code>[]</code></td><td>The program registers no ROS entity, such as a self-test whose <code>main</code> is the test, so every count is zero and nothing is built or run to count it. An image on the <code>local</code> backend, which has no default sizes, needs it to build. Refused on an image whose program the bringup describes</td></tr>
+</tbody>
+</table>
+</div>
+<p>A list of entities goes on the <code>[[component]]</code> that creates them, never on
+<code>[system]</code>.</p>
 <h2 id="images-that-never-run-together-image_alternatives"><a class="header" href="#images-that-never-run-together-image_alternatives">Images that never run together: <code>[image_alternatives]</code></a></h2>
 <pre><code class="language-toml">[image_alternatives]
 fvp-tap = ["fvp-tap", "fvp-tap-stats", "fvp-tap-trace", "fvp-tap-trace-ring"]
