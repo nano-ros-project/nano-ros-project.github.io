@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1cad1818.js";
+            window.path_to_searchindex_js = "searchindex-25f8e0bd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a9a59051.js"></script>
@@ -37043,7 +37043,12 @@ react to a refusal, for example by entering a safe state, cannot do so.</p>
 <p>On a plain image this is a warning, logged once when the subscription is
 created. On a safety image (one with a <code>supervise:</code> path) the safety profile
 denies it. When the subscribing node states <code>e2e: required</code> on the topic in
-its contract, it is an error on every image, and <code>[lints]</code> cannot lower it.</p>
+its contract, the plain form is allowed only if the image has installed its
+fault sink by the time the subscription is created
+(<code>nros::companion::set_fault_hook</code>, or <code>rclc_e2e_companion_set_fault_callback</code>
+in C): every sample withheld from the subscription, and every frame refused,
+then reaches the sink. Without the sink it is an error on every image, and
+<code>[lints]</code> cannot lower it.</p>
 <p>The build bakes the level into the image’s companion table, and the
 subscription applies it when it is created. A denied plain subscription
 therefore fails when the image boots, and the error names the topic.</p>
@@ -37062,6 +37067,13 @@ if ctx.refusal().is_some() {
 }
 <span class="boring">}</span></code></pre>
 <p>In C, register a <code>_validated</code> callback. In C++, use the safety subscription.</p>
+<p>On a topic a subscriber requires, installing the fault sink before the
+subscription is created is the other answer:</p>
+<pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
+</span><span class="boring">fn main() {
+</span>// register, before creating the subscription
+nros::companion::set_fault_hook(Some(sink));
+<span class="boring">}</span></code></pre>
 <p>If the component does not need to know about refusals, accept the plain form
 for this image in <code>system.toml</code>:</p>
 <pre><code class="language-toml">[lints]

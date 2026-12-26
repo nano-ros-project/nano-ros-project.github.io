@@ -18,6 +18,6 @@ var searchData=
   ['project_15',['1. Create a CMake Project',['../getting_started.html#autotoc_md429',1,'']]],
   ['publisher_16',['4. Write a Publisher',['../getting_started.html#autotoc_md432',1,'']]],
   ['publisher_2eh_17',['publisher.h',['../publisher_8h.html',1,'']]],
-  ['publisher_5fchanged_18',['publisher_changed',['../structrclc__integrity__status__t.html#a8ea16452595058c16238884cf3e1539a',1,'rclc_integrity_status_t']]],
+  ['publisher_5fchanged_18',['publisher_changed',['../structrclc__e2e__companion__fault__t.html#a4a81db173f67f6e0e2363f4d4b85cc0d',1,'rclc_e2e_companion_fault_t::publisher_changed'],['../structrclc__integrity__status__t.html#a8ea16452595058c16238884cf3e1539a',1,'rclc_integrity_status_t::publisher_changed']]],
   ['pubsub_19',['pubsub',['../group__grp__pubsub.html',1,'']]]
 ];

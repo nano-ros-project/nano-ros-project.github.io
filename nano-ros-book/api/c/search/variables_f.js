@@ -5,5 +5,5 @@ var searchData=
   ['plain_2',['plain',['../structrclc__e2e__companion__topic__t.html#a6d5e6ea232df6e83586d91c5cabd78fd',1,'rclc_e2e_companion_topic_t']]],
   ['policy_3',['policy',['../structrclc__qos__override__t.html#a57bdd777a5df3a3808f1d1598d9f84fd',1,'rclc_qos_override_t']]],
   ['priority_4',['priority',['../structrclc__sched__context__t.html#a1b21157cf790c6ff85fd00ad9c87728c',1,'rclc_sched_context_t']]],
-  ['publisher_5fchanged_5',['publisher_changed',['../structrclc__integrity__status__t.html#a8ea16452595058c16238884cf3e1539a',1,'rclc_integrity_status_t']]]
+  ['publisher_5fchanged_5',['publisher_changed',['../structrclc__e2e__companion__fault__t.html#a4a81db173f67f6e0e2363f4d4b85cc0d',1,'rclc_e2e_companion_fault_t::publisher_changed'],['../structrclc__integrity__status__t.html#a8ea16452595058c16238884cf3e1539a',1,'rclc_integrity_status_t::publisher_changed']]]
 ];

@@ -91,8 +91,10 @@ var nros__generated_8h =
     [ "RCL_RET_TIMEOUT", "nros__generated_8h.html#af49afc7a61fba7389d122554bfc5993d", null ],
     [ "RCL_RET_UNSUPPORTED", "nros__generated_8h.html#a0d5a6007aa73d16ff8374f76fa78a1f7", null ],
     [ "RCLC_ACTION_FEEDBACK_PAYLOAD_OFFSET", "nros__generated_8h.html#a563c4179ae5115da136f2b790318a528", null ],
+    [ "RCLC_E2E_COMPANION_AGE_UNKNOWN", "nros__generated_8h.html#aceabf3579fb78f337d95322563670352", null ],
     [ "RCLC_E2E_COMPANION_PLAIN_ALLOW", "nros__generated_8h.html#af4942da5d09497998e873b013d5ae396", null ],
     [ "RCLC_E2E_COMPANION_PLAIN_DENY", "nros__generated_8h.html#a00de836eec1550b7235df342bdee7958", null ],
+    [ "RCLC_E2E_COMPANION_PLAIN_DENY_WITHOUT_SINK", "nros__generated_8h.html#a6ff95363fecac72f3aa4fa90780154b4", null ],
     [ "RCLC_E2E_COMPANION_PLAIN_WARN", "nros__generated_8h.html#a05f327f2fda57aa29b4e95623f676704", null ],
     [ "RCLC_LIFECYCLE_RET_ERROR", "nros__generated_8h.html#afc0eb0f8b89b092000952551ad532958", null ],
     [ "RCLC_LIFECYCLE_RET_FAILURE", "nros__generated_8h.html#abfd9f479217e77fb77a6126d15465111", null ],
@@ -238,7 +240,8 @@ var nros__generated_8h =
       [ "RCLC_E2E_COMPANION_SHORT_HEADER", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35a3b946f431b046114c39249a70d32ca23", null ],
       [ "RCLC_E2E_COMPANION_LENGTH_MISMATCH", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35aee15c75d6c83e5ca28e6b7e339d413e6", null ],
       [ "RCLC_E2E_COMPANION_CRC_MISMATCH", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35ad6cfb02cb9892e67626ca7bf492a2e95", null ],
-      [ "RCLC_E2E_COMPANION_WRONG_DATA_ID", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35a97cb338220de1eddcb7492c853fa40ac", null ]
+      [ "RCLC_E2E_COMPANION_WRONG_DATA_ID", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35a97cb338220de1eddcb7492c853fa40ac", null ],
+      [ "RCLC_E2E_COMPANION_JUDGED", "nros__generated_8h.html#a9c0246191a6570eff35350ddf118ed35a4ec668d2ec1edfac5a271a312548005f", null ]
     ] ],
     [ "rclc_executor_handle_invocation_t", "nros__generated_8h.html#a14b591698e24c4d1e0885ac31fcbc5f0", [
       [ "ON_NEW_DATA", "nros__generated_8h.html#a14b591698e24c4d1e0885ac31fcbc5f0ab993376dfaf29b41238e3dadb3c9c0d0", null ],

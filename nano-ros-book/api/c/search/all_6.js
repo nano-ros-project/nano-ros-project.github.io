@@ -18,7 +18,7 @@ var searchData=
   ['actionserverinternal_15',['ActionServerInternal',['../structActionServerInternal.html',1,'']]],
   ['actual_5fcall_5ftime_16',['actual_call_time',['../structrcl__timer__call__info__t.html#aa740881d93b5689f7ca2955a25a6cb70',1,'rcl_timer_call_info_t']]],
   ['adopt_20bounded_17',['ADOPT-BOUNDED',['../nros__generated_8h.html#autotoc_md162',1,'']]],
-  ['age_5fms_18',['age_ms',['../structrclc__integrity__status__t.html#a2233b050ebddf23949b9841fe3467e1b',1,'rclc_integrity_status_t']]],
+  ['age_5fms_18',['age_ms',['../structrclc__e2e__companion__fault__t.html#a090af3e4aa9bce408f16b146c8fbdb09',1,'rclc_e2e_companion_fault_t::age_ms'],['../structrclc__integrity__status__t.html#a2233b050ebddf23949b9841fe3467e1b',1,'rclc_integrity_status_t::age_ms']]],
   ['alive_5fcount_19',['alive_count',['../structrclc__liveliness__changed__status__t.html#a746b00c7ef31e213a182bcf75d2214cd',1,'rclc_liveliness_changed_status_t']]],
   ['alive_5fcount_5fchange_20',['alive_count_change',['../structrclc__liveliness__changed__status__t.html#afedb1fa0e21a176586f1cb79ec59a16d',1,'rclc_liveliness_changed_status_t']]],
   ['allocate_21',['allocate',['../structrcl__allocator__t.html#ac8dd4e57b1abe23307fdb63304959ead',1,'rcl_allocator_t']]],

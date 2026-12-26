@@ -99,6 +99,7 @@ $(function(){initNavTree('structrmw__subscription__options__t.html','',''); });
 Data Fields</h2></td></tr>
 <tr class="memitem:af5b2054746686863dd1aa4961357f589" id="r_af5b2054746686863dd1aa4961357f589"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5b2054746686863dd1aa4961357f589">arrival_rate_mhz</a></td></tr>
 <tr class="memitem:aa34d44fb70d9f918d62725e6205fbcff" id="r_aa34d44fb70d9f918d62725e6205fbcff"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa34d44fb70d9f918d62725e6205fbcff">e2e_companion</a></td></tr>
+<tr class="memitem:a794ccbef10be93318d51a1d7ab89844d" id="r_a794ccbef10be93318d51a1d7ab89844d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a794ccbef10be93318d51a1d7ab89844d">e2e_max_latency_ms</a></td></tr>
 <tr class="memitem:a06c9e8d4afbf2e99f2d0e5370b628412" id="r_a06c9e8d4afbf2e99f2d0e5370b628412"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06c9e8d4afbf2e99f2d0e5370b628412">rx_buffer_hint</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -137,8 +138,24 @@ Data Fields</h2></td></tr>
 </div><div class="memdoc">
 <p>The subscription receives E2E companion frames: each sample arrives wrapped in a frame on the companion topic, and the backend unwraps and verifies it before handing back the original message. <span class="tt">0</span> = an ordinary subscription, which every caller that names nothing passes. Otherwise <span class="tt"><a class="el" href="rmw__entity_8h.html#a6a0d248b5360ea0262dfdb333ecf165b">NROS_RMW_E2E_COMPANION_PRESENT</a> | data_id</span>, where <span class="tt">data_id</span> (the low 16 bits) is the Data ID the frames must carry; the present bit is separate because <span class="tt">0</span> is a valid Data ID.</p>
 <ul>
-<li>NOT advisory: a backend that does not verify companion frames MUST refuse the subscription (<span class="tt"><a class="el" href="rmw__ret_8h.html#a32b3737346f1d3871e3447dd3efcba0e">NROS_RMW_RET_UNSUPPORTED</a></span>). Opening it as an ordinary subscription would hand the caller frames it cannot decode, so it would receive nothing and say nothing. </li>
+<li>NOT advisory: a backend that does not verify companion frames MUST refuse the subscription (<span class="tt"><a class="el" href="rmw__ret_8h.html#a32b3737346f1d3871e3447dd3efcba0e">NROS_RMW_RET_UNSUPPORTED</a></span>). Opening it as an ordinary subscription would hand the caller frames it cannot decode, so it would receive nothing and say nothing.</li>
+<li><span class="tt"><a class="el" href="rmw__entity_8h.html#ac8926e1299b6c55895c35d47e28c6e35">NROS_RMW_E2E_COMPANION_PLAIN</a></span> set: the subscription is never told a verdict (a plain one), so the backend withholds a repeated or late message from it rather than hand it on as a good one. Every frame that is not valid is reported to the image-wide fault hook either way. </li>
 </ul>
+
+</div>
+</div>
+<a id="a794ccbef10be93318d51a1d7ab89844d" name="a794ccbef10be93318d51a1d7ab89844d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a794ccbef10be93318d51a1d7ab89844d">&#9670;&#160;</a></span>e2e_max_latency_ms</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t rmw_subscription_options_t::e2e_max_latency_ms</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The latency bound, in ms, a companion subscription's backend judges each frame against (the one the subscription states, else its contract's <span class="tt">max_latency</span>); <span class="tt">0</span> = no bound. Read only when <span class="tt"><a class="el" href="#aa34d44fb70d9f918d62725e6205fbcff">e2e_companion</a></span> is present. </p>
 
 </div>
 </div>
