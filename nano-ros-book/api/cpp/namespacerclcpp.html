@@ -264,6 +264,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a1bf882868bbcc6d29c5c9010ab1ff6d6" id="r_a1bf882868bbcc6d29c5c9010ab1ff6d6"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bf882868bbcc6d29c5c9010ab1ff6d6">rclc_qos_policy_kind_to_cstr</a> (uint32_t policy)</td></tr>
 <tr class="memitem:a8f414fbca6e66a00beb3875e90e2e693" id="r_a8f414fbca6e66a00beb3875e90e2e693"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f414fbca6e66a00beb3875e90e2e693">remove_on_shutdown_callback</a> (<a class="el" href="classrclcpp_1_1OnShutdownCallbackHandle.html">OnShutdownCallbackHandle</a> <a class="el" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>)</td></tr>
 <tr class="memitem:ac33ec5f4640ebf1c04344687826a295d" id="r_ac33ec5f4640ebf1c04344687826a295d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac33ec5f4640ebf1c04344687826a295d">remove_pre_shutdown_callback</a> (<a class="el" href="classrclcpp_1_1PreShutdownCallbackHandle.html">PreShutdownCallbackHandle</a> <a class="el" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>)</td></tr>
+<tr class="memitem:ab13256fd61b35d54f79b63c51abad6b9" id="r_ab13256fd61b35d54f79b63c51abad6b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab13256fd61b35d54f79b63c51abad6b9">set_timing_cycle_reader</a> (uint64_t(*reader)(void), uint64_t clock_hz)</td></tr>
 <tr class="memitem:ab3b8947089dd83bb225a9ab71cbaecb6" id="r_ab3b8947089dd83bb225a9ab71cbaecb6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3b8947089dd83bb225a9ab71cbaecb6">shutdown</a> ()</td></tr>
 <tr class="memitem:a4c68305e3db6e92ce4f0bff9d7f421fc" id="r_a4c68305e3db6e92ce4f0bff9d7f421fc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c68305e3db6e92ce4f0bff9d7f421fc">shutdown_in</a> ()</td></tr>
 <tr class="memitem:a4b07190250efea00b8c180f4b5fdb5b9" id="r_a4b07190250efea00b8c180f4b5fdb5b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b07190250efea00b8c180f4b5fdb5b9">spin</a> (const <a class="el" href="classrclcpp_1_1Node.html#a6b86f6bbd391d9fdb876f544370a4656">Node::SharedPtr</a> &amp;node)</td></tr>
@@ -530,8 +531,8 @@ have". The <span class="tt">colcon-parity</span> gate then failed, and it named 
 <p>Mirror of <span class="tt"><a class="el" href="#a7b4ff5f1e516740d7e11ea97fe6f5532">rclcpp::FutureReturnCode</a></span>.</p>
 <p><span class="tt"><a class="el" href="#a8b43eca8eea937421e61fae5b2bddaae">spin_until_future_complete</a></span> used to return <span class="tt">void</span>, so a caller could not tell success from timeout and the standard idiom</p>
 <div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_function" href="#a8b43eca8eea937421e61fae5b2bddaae">rclcpp::spin_until_future_complete</a>(node, fut) == <a class="code hl_enumvalue" href="#a7b4ff5f1e516740d7e11ea97fe6f5532ad0749aaba8b833466dfcbb0428e4f89c">rclcpp::FutureReturnCode::SUCCESS</a>) { … }</div>
-<div class="ttc" id="anamespacerclcpp_html_a7b4ff5f1e516740d7e11ea97fe6f5532ad0749aaba8b833466dfcbb0428e4f89c"><div class="ttname"><a href="#a7b4ff5f1e516740d7e11ea97fe6f5532ad0749aaba8b833466dfcbb0428e4f89c">rclcpp::FutureReturnCode::SUCCESS</a></div><div class="ttdeci">@ SUCCESS</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:623</div></div>
-<div class="ttc" id="anamespacerclcpp_html_a8b43eca8eea937421e61fae5b2bddaae"><div class="ttname"><a href="#a8b43eca8eea937421e61fae5b2bddaae">rclcpp::spin_until_future_complete</a></div><div class="ttdeci">FutureReturnCode spin_until_future_complete(const Node::SharedPtr &amp;node, Future &amp;&amp;future, int32_t timeout_ms=-1)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1117</div></div>
+<div class="ttc" id="anamespacerclcpp_html_a7b4ff5f1e516740d7e11ea97fe6f5532ad0749aaba8b833466dfcbb0428e4f89c"><div class="ttname"><a href="#a7b4ff5f1e516740d7e11ea97fe6f5532ad0749aaba8b833466dfcbb0428e4f89c">rclcpp::FutureReturnCode::SUCCESS</a></div><div class="ttdeci">@ SUCCESS</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:634</div></div>
+<div class="ttc" id="anamespacerclcpp_html_a8b43eca8eea937421e61fae5b2bddaae"><div class="ttname"><a href="#a8b43eca8eea937421e61fae5b2bddaae">rclcpp::spin_until_future_complete</a></div><div class="ttdeci">FutureReturnCode spin_until_future_complete(const Node::SharedPtr &amp;node, Future &amp;&amp;future, int32_t timeout_ms=-1)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1128</div></div>
 </div><!-- fragment --><p>could not be written against the shim at all. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a7b4ff5f1e516740d7e11ea97fe6f5532ad0749aaba8b833466dfcbb0428e4f89c" name="a7b4ff5f1e516740d7e11ea97fe6f5532ad0749aaba8b833466dfcbb0428e4f89c"></a>SUCCESS&#160;</td><td class="fielddoc"></td></tr>
@@ -1595,6 +1596,36 @@ declaration", a warning that becomes an error on this tree's <span class="tt">-W
 </table>
 </div><div class="memdoc">
 <p>Remove a callback registered with [<span class="tt"><a class="el" href="#ad1704753d87a399be16d8b4c343d6a4a">pre_shutdown</a></span>]. <span class="tt">true</span> when <span class="tt"><a class="el" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a></span> named a live one — "it was not there" is an ordinary answer, as in rclcpp. </p>
+
+</div>
+</div>
+<a id="ab13256fd61b35d54f79b63c51abad6b9" name="ab13256fd61b35d54f79b63c51abad6b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab13256fd61b35d54f79b63c51abad6b9">&#9670;&#160;</a></span>set_timing_cycle_reader()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aef2a2a291a5f86b76210832a8a9dc16a">Result</a> rclcpp::set_timing_cycle_reader </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t(*</td>          <td class="paramname"><span class="paramname"><em>reader&#160;</em></span>)(void), </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>clock_hz</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Give the executor's timing probe a cycle counter: <span class="tt">reader</span> counts at <span class="tt">clock_hz</span>; <span class="tt">nullptr</span> goes back to the platform clock. Call before the executor spins. On a tick-based kernel (FreeRTOS at 1 kHz) the platform clock reads 0 or one tick, so install the CPU's counter; on a Cortex-R52 that is PMCCNTR at the core clock (see <span class="tt">rclc_set_timing_cycle_reader</span> for the enable sequence). Returns <span class="tt"><a class="el" href="#acc8ee03165615e163238adbc7616b885afa89fcc81e9dcfd52671c968fe4e6ddf" title="Operation not allowed for this entity/backend.">ErrorCode::NotAllowed</a></span> in a build without the <span class="tt">pass-timing-probe</span> feature, where it does nothing. </p>
 
 </div>
 </div>

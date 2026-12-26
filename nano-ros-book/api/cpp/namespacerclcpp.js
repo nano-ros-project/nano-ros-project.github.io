@@ -143,6 +143,7 @@ var namespacerclcpp =
     [ "rclc_qos_policy_kind_to_cstr", "namespacerclcpp.html#a1bf882868bbcc6d29c5c9010ab1ff6d6", null ],
     [ "remove_on_shutdown_callback", "namespacerclcpp.html#a8f414fbca6e66a00beb3875e90e2e693", null ],
     [ "remove_pre_shutdown_callback", "namespacerclcpp.html#ac33ec5f4640ebf1c04344687826a295d", null ],
+    [ "set_timing_cycle_reader", "namespacerclcpp.html#ab13256fd61b35d54f79b63c51abad6b9", null ],
     [ "shutdown", "namespacerclcpp.html#ab3b8947089dd83bb225a9ab71cbaecb6", null ],
     [ "shutdown_in", "namespacerclcpp.html#a4c68305e3db6e92ce4f0bff9d7f421fc", null ],
     [ "spin", "namespacerclcpp.html#a4b07190250efea00b8c180f4b5fdb5b9", null ],

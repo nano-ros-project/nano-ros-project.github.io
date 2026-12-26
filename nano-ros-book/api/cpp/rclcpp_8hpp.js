@@ -40,6 +40,7 @@ var rclcpp_8hpp =
     [ "rclcpp::remove_pre_shutdown_callback", "namespacerclcpp.html#ac33ec5f4640ebf1c04344687826a295d", null ],
     [ "rclcpp::detail::report_param_value_type_mismatch", "namespacerclcpp_1_1detail.html#a58393a04d098ffdca6c14b3e6a53655e", null ],
     [ "rclcpp::detail::require_created", "namespacerclcpp_1_1detail.html#a5500268c63cb40aa008814f53a1e3f87", null ],
+    [ "rclcpp::set_timing_cycle_reader", "namespacerclcpp.html#ab13256fd61b35d54f79b63c51abad6b9", null ],
     [ "rclcpp::shutdown", "namespacerclcpp.html#ab3b8947089dd83bb225a9ab71cbaecb6", null ],
     [ "rclcpp::spin", "namespacerclcpp.html#a4b07190250efea00b8c180f4b5fdb5b9", null ],
     [ "rclcpp::spin", "namespacerclcpp.html#a9aeeef25d8e5d51c4953e1732d7a667a", null ],
