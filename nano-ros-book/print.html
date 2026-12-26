@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-25f8e0bd.js";
+            window.path_to_searchindex_js = "searchindex-5422c62d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a9a59051.js"></script>
@@ -11184,9 +11184,11 @@ samples lost to a slow consumer, or the first subscriber appearing.</p>
 <a href="https://docs.ros.org/en/humble/Concepts/Intermediate/About-Quality-of-Service-Settings.html">QoS</a>
 policies behind them. Two things differ in nano-ros. A callback you register
 runs from inside <code>spin_once</code>, on the executor thread, like a message
-callback; there is no waitset to poll. And an incompatible QoS pair is not an
-event: it fails at <code>create_publisher</code> or <code>create_subscription</code> with
-<code>NROS_RMW_RET_INCOMPATIBLE_QOS</code>, so you see it at start-up.</p>
+callback; there is no waitset to poll. And a QoS the backend cannot serve at
+all is not an event: it fails at <code>create_publisher</code> or <code>create_subscription</code>
+with <code>NROS_RMW_RET_INCOMPATIBLE_QOS</code>, so you see it at start-up. Two endpoints
+that each work but do not match each other are reported as the
+incompatible-QoS pair below, on a backend that can tell.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -11200,6 +11202,7 @@ event: it fails at <code>create_publisher</code> or <code>create_subscription</c
 <tr><td><code>OfferedDeadlineMissed</code></td><td>publisher</td><td>this publisher fell behind its offered rate</td></tr>
 <tr><td><code>PublicationMatched</code>, <code>SubscriptionMatched</code></td><td>either</td><td>an endpoint on the other side appears or leaves</td></tr>
 <tr><td><code>PublisherIncompatibleType</code>, <code>SubscriptionIncompatibleType</code></td><td>either</td><td>the same topic name appears with another type</td></tr>
+<tr><td><code>OfferedIncompatibleQos</code>, <code>RequestedIncompatibleQos</code></td><td>either</td><td>an endpoint on the same topic and type has QoS that does not match; the status names the policies that disagree</td></tr>
 </tbody>
 </table>
 </div>
@@ -11378,6 +11381,10 @@ being asked, so its events arrive with its next publish or
 the client. The agent’s DDS entity keeps an infinite deadline, so a DDS
 peer matching on deadline sees none.</li>
 </ul>
+<p>No backend generates the incompatible-QoS pair yet. Registering for it is
+refused on a backend that does not, as for any event the backend does not
+generate. In Rust it is <code>on_incompatible_qos</code> on a publisher or a
+subscription.</p>
 <p>A subscription with any status callback is asked on every spin, not only
 when data arrives, so a publisher leaving is noticed at the next spin after
 the backend sees it. A subscription with no status callback costs an idle

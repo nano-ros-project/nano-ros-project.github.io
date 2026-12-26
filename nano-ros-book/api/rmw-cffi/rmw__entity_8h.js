@@ -1,6 +1,7 @@
 var rmw__entity_8h =
 [
     [ "rmw_byte_span_t", "structrmw__byte__span__t.html", "structrmw__byte__span__t" ],
+    [ "rmw_client_options_t", "structrmw__client__options__t.html", "structrmw__client__options__t" ],
     [ "rmw_client_t", "structrmw__client__t.html", "structrmw__client__t" ],
     [ "rmw_gid_t", "structrmw__gid__t.html", "structrmw__gid__t" ],
     [ "rmw_message_info_t", "structrmw__message__info__t.html", "structrmw__message__info__t" ],
@@ -13,6 +14,7 @@ var rmw__entity_8h =
     [ "rmw_qos_profile_t", "structrmw__qos__profile__t.html", "structrmw__qos__profile__t" ],
     [ "rmw_request_id_t", "structrmw__request__id__t.html", "structrmw__request__id__t" ],
     [ "rmw_service_info_t", "structrmw__service__info__t.html", "structrmw__service__info__t" ],
+    [ "rmw_service_options_t", "structrmw__service__options__t.html", "structrmw__service__options__t" ],
     [ "rmw_service_t", "structrmw__service__t.html", "structrmw__service__t" ],
     [ "rmw_service_type_support_t", "structrmw__service__type__support__t.html", "structrmw__service__type__support__t" ],
     [ "rmw_session_options_t", "structrmw__session__options__t.html", "structrmw__session__options__t" ],
@@ -35,6 +37,8 @@ var rmw__entity_8h =
     [ "NROS_RMW_HISTORY_KEEP_LAST", "rmw__entity_8h.html#a7f6de4641b1e6815bbd5acda34f6d742", null ],
     [ "NROS_RMW_HISTORY_SYSTEM_DEFAULT", "rmw__entity_8h.html#a720fd9c8d85dd2fcb53e31c23d3c39cc", null ],
     [ "NROS_RMW_HISTORY_UNKNOWN", "rmw__entity_8h.html#ae2e4c72daadb27a1401d190b98d15bf1", null ],
+    [ "NROS_RMW_LOCALITY_LOCAL", "rmw__entity_8h.html#a2f1f7803db40ff6417940a4f8d1ebdfc", null ],
+    [ "NROS_RMW_LOCALITY_UNKNOWN", "rmw__entity_8h.html#a7d8e0efbd7f72fe65aaec95a0a35d649", null ],
     [ "NROS_RMW_MESSAGE_INFO_T_DEFINED", "rmw__entity_8h.html#a841662b3116ce04c1c0f22104a7ceb65", null ],
     [ "NROS_RMW_QOS_POLICY_AVOID_ROS_NAMESPACE_CONVENTIONS", "rmw__entity_8h.html#aa0b366a1278b2dcea2b724b62622d841", null ],
     [ "NROS_RMW_QOS_POLICY_CORE", "rmw__entity_8h.html#a4e2f1b7e3d0a405a4678b090e4f71190", null ],

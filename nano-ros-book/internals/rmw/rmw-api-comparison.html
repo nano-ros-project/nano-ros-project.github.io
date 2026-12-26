@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-753a826e.js";
+            window.path_to_searchindex_js = "../searchindex-a1a8f676.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-57725ad4.js"></script>
@@ -538,12 +538,13 @@ text-transform:uppercase;margin:0 0 .45rem;opacity:.95}
 <td class="c">
 <pre><span class="ret">rmw_ret_t</span>
 <span class="pu">(*</span><span class="fn">create_client</span><span class="pu">)</span><span class="pu">(</span>
-  <span class="ty">const rmw_node_t *node</span><span class="pu">,</span>
-  <span class="ty add">const rmw_service_type_support_t *type_support</span><span class="pu">,</span>
-  <span class="ty">const char *service_name</span><span class="pu">,</span>
+  <span class="ty">const rmw_node_t* node</span><span class="pu">,</span>
+  <span class="ty add">const rmw_service_type_support_t* type_support</span><span class="pu">,</span>
+  <span class="ty">const char* service_name</span><span class="pu">,</span>
   <span class="ty add">uint32_t domain_id</span><span class="pu">,</span>
-  <span class="ty">const rmw_qos_profile_t *qos</span><span class="pu">,</span>
-  <span class="ty add">rmw_client_t *out</span>
+  <span class="ty">const rmw_qos_profile_t* qos</span><span class="pu">,</span>
+  <span class="ty add">const rmw_client_options_t* options</span><span class="pu">,</span>
+  <span class="ty add">rmw_client_t* out</span>
 <span class="pu">)</span></pre>
 </td>
 <td class="why">
@@ -629,12 +630,13 @@ EntryKind::GuardCondition; no transport variation, and once `wait` is declined t
 <td class="c">
 <pre><span class="ret">rmw_ret_t</span>
 <span class="pu">(*</span><span class="fn">create_service</span><span class="pu">)</span><span class="pu">(</span>
-  <span class="ty">const rmw_node_t *node</span><span class="pu">,</span>
-  <span class="ty add">const rmw_service_type_support_t *type_support</span><span class="pu">,</span>
-  <span class="ty">const char *service_name</span><span class="pu">,</span>
+  <span class="ty">const rmw_node_t* node</span><span class="pu">,</span>
+  <span class="ty add">const rmw_service_type_support_t* type_support</span><span class="pu">,</span>
+  <span class="ty">const char* service_name</span><span class="pu">,</span>
   <span class="ty add">uint32_t domain_id</span><span class="pu">,</span>
-  <span class="ty">const rmw_qos_profile_t *qos</span><span class="pu">,</span>
-  <span class="ty add">rmw_service_t *out</span>
+  <span class="ty">const rmw_qos_profile_t* qos</span><span class="pu">,</span>
+  <span class="ty add">const rmw_service_options_t* options</span><span class="pu">,</span>
+  <span class="ty add">rmw_service_t* out</span>
 <span class="pu">)</span></pre>
 </td>
 <td class="why">

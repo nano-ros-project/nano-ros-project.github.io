@@ -97,14 +97,31 @@ $(function(){initNavTree('structrmw__subscription__options__t.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
+<tr class="memitem:aece7953eacbed2d5ae336c1c8f13d04a" id="r_aece7953eacbed2d5ae336c1c8f13d04a"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aece7953eacbed2d5ae336c1c8f13d04a">_reserved</a> [3]</td></tr>
 <tr class="memitem:af5b2054746686863dd1aa4961357f589" id="r_af5b2054746686863dd1aa4961357f589"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5b2054746686863dd1aa4961357f589">arrival_rate_mhz</a></td></tr>
 <tr class="memitem:aa34d44fb70d9f918d62725e6205fbcff" id="r_aa34d44fb70d9f918d62725e6205fbcff"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa34d44fb70d9f918d62725e6205fbcff">e2e_companion</a></td></tr>
 <tr class="memitem:a794ccbef10be93318d51a1d7ab89844d" id="r_a794ccbef10be93318d51a1d7ab89844d"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a794ccbef10be93318d51a1d7ab89844d">e2e_max_latency_ms</a></td></tr>
+<tr class="memitem:ab3e2027b49fbdb7dacd139cbb183f7d4" id="r_ab3e2027b49fbdb7dacd139cbb183f7d4"><td class="memItemLeft" align="right" valign="top">uint8_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3e2027b49fbdb7dacd139cbb183f7d4">locality</a></td></tr>
 <tr class="memitem:a06c9e8d4afbf2e99f2d0e5370b628412" id="r_a06c9e8d4afbf2e99f2d0e5370b628412"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06c9e8d4afbf2e99f2d0e5370b628412">rx_buffer_hint</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Subscription creation options — the home for subscription-side transport hints (upstream: <span class="tt"><a class="el" href="structrmw__subscription__options__t.html">rmw_subscription_options_t</a></span>). Passed as a NULLable trailing param to <span class="tt">create_subscription</span>; NULL = all defaults. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="aece7953eacbed2d5ae336c1c8f13d04a" name="aece7953eacbed2d5ae336c1c8f13d04a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aece7953eacbed2d5ae336c1c8f13d04a">&#9670;&#160;</a></span>_reserved</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t rmw_subscription_options_t::_reserved[3]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reserved; must be zero. </p>
+
+</div>
+</div>
 <a id="af5b2054746686863dd1aa4961357f589" name="af5b2054746686863dd1aa4961357f589"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af5b2054746686863dd1aa4961357f589">&#9670;&#160;</a></span>arrival_rate_mhz</h2>
 
@@ -116,7 +133,7 @@ Data Fields</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>The rate this subscription DECLARED it can take, <span class="tt">arrival_curve.rate_hz</span>, in millihertz. <span class="tt">0</span> = undeclared, which is what every caller that names nothing passes, so the field took the old <span class="tt">_reserved[4]</span> bytes and the struct is the same 8 bytes it was.</p>
+<p>The rate this subscription DECLARED it can take, <span class="tt">arrival_curve.rate_hz</span>, in millihertz. <span class="tt">0</span> = undeclared, which is what every caller that names nothing passes, so the field took the old <span class="tt"><a class="el" href="#aece7953eacbed2d5ae336c1c8f13d04a">_reserved</a>[4]</span> bytes and the struct is the same 8 bytes it was.</p>
 <ul>
 <li>ADVISORY, like <span class="tt"><a class="el" href="#a06c9e8d4afbf2e99f2d0e5370b628412">rx_buffer_hint</a></span>. A backend MAY ignore it. zenoh does: its enforcement point 1 is the router's downsampling rule, which a deployment step installs, so the device has nothing to ask for.</li>
 <li>The XRCE backend asks the agent for <span class="tt">max_bytes_per_second = rate_hz x <a class="el" href="#a06c9e8d4afbf2e99f2d0e5370b628412">rx_buffer_hint</a></span>, and only when that is safe to ask for: <span class="tt">rate_hz &gt;= 1</span> (the agent's token bucket holds one second of the rate, and a sample bigger than the bucket stops the stream for good), a non-zero <span class="tt"><a class="el" href="#a06c9e8d4afbf2e99f2d0e5370b628412">rx_buffer_hint</a></span>, and a product that fits the wire field's <span class="tt">uint16_t</span>. Otherwise it asks for everything, as before, and logs why.</li>
@@ -156,6 +173,21 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>The latency bound, in ms, a companion subscription's backend judges each frame against (the one the subscription states, else its contract's <span class="tt">max_latency</span>); <span class="tt">0</span> = no bound. Read only when <span class="tt"><a class="el" href="#aa34d44fb70d9f918d62725e6205fbcff">e2e_companion</a></span> is present. </p>
+
+</div>
+</div>
+<a id="ab3e2027b49fbdb7dacd139cbb183f7d4" name="ab3e2027b49fbdb7dacd139cbb183f7d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3e2027b49fbdb7dacd139cbb183f7d4">&#9670;&#160;</a></span>locality</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t rmw_subscription_options_t::locality</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Where this subscription's publishers are (<span class="tt">NROS_RMW_LOCALITY_*</span>). APPENDED: a caller owns the struct it passes, so a backend built against the older, smaller header reads within this one and sees no mark, which is <span class="tt"><a class="el" href="rmw__entity_8h.html#a7d8e0efbd7f72fe65aaec95a0a35d649">NROS_RMW_LOCALITY_UNKNOWN</a></span>. </p>
 
 </div>
 </div>
