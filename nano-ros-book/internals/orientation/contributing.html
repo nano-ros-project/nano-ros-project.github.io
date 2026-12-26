@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a1a8f676.js";
+            window.path_to_searchindex_js = "../searchindex-2fcb89cc.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-57725ad4.js"></script>
@@ -220,6 +220,7 @@ cargo build --release --manifest-path packages/cli/nros-launch-resolve/Cargo.tom
 cargo build --release --manifest-path packages/runners/Cargo.toml --workspace
 cargo build --release --manifest-path packages/rmw/zenoh/nros_zenoh_tools/Cargo.toml
 cargo build --release --manifest-path packages/rmw/xrce/nros_px4_tools/Cargo.toml
+cargo build --release --manifest-path packages/tooling/nros_viewer/Cargo.toml
 export PATH="$PWD/packages/cli/target/release:$PATH"
 </code></pre>
 <p>All of them are needed for a workspace flow: <code>nros configure</code> and <code>nros build</code> call <code>nros-launch-resolve</code> to resolve launch files, and <code>nros run</code>
