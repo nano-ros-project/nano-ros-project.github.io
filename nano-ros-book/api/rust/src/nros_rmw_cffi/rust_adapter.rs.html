@@ -2950,331 +2950,329 @@
 <a href=#2950 id=2950 data-nosnippet>2950</a>    &gt;,
 <a href=#2951 id=2951 data-nosnippet>2951</a>    user_ctx: <span class="kw-2">*mut </span>c_void,
 <a href=#2952 id=2952 data-nosnippet>2952</a>) -&gt; NrosRmwRet {
-<a href=#2953 id=2953 data-nosnippet>2953</a>    <span class="comment">// Phase 124.E.1 — delegate to the Rust backend's
-<a href=#2954 id=2954 data-nosnippet>2954</a>    // `Publisher::publish_streamed` impl. Default trait body fires
-<a href=#2955 id=2955 data-nosnippet>2955</a>    // the staging-buffer fallback (124.E.2); concrete backends opt
-<a href=#2956 id=2956 data-nosnippet>2956</a>    // in by overriding for true streamed publish into the network
-<a href=#2957 id=2957 data-nosnippet>2957</a>    // buffer.
-<a href=#2958 id=2958 data-nosnippet>2958</a>    </span><span class="kw">let </span><span class="prelude-val">Some</span>(p) = (<span class="kw">unsafe </span>{ publisher_ref::&lt;R::Publisher&gt;(publisher) }) <span class="kw">else </span>{
-<a href=#2959 id=2959 data-nosnippet>2959</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
-<a href=#2960 id=2960 data-nosnippet>2960</a>    };
-<a href=#2961 id=2961 data-nosnippet>2961</a>    <span class="comment">// Generated ABI marks the callbacks nullable; the trait surface is not.
-<a href=#2962 id=2962 data-nosnippet>2962</a>    </span><span class="kw">let </span>(<span class="prelude-val">Some</span>(size_cb), <span class="prelude-val">Some</span>(chunk_cb)) = (size_cb, chunk_cb) <span class="kw">else </span>{
-<a href=#2963 id=2963 data-nosnippet>2963</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
-<a href=#2964 id=2964 data-nosnippet>2964</a>    };
-<a href=#2965 id=2965 data-nosnippet>2965</a>    <span class="comment">// SAFETY: this trampoline is entered from the C ABI with the same
-<a href=#2966 id=2966 data-nosnippet>2966</a>    // callback/user_ctx lifetime contract required by `Publisher::publish_streamed`.
-<a href=#2967 id=2967 data-nosnippet>2967</a>    </span><span class="kw">match unsafe </span>{ Publisher::publish_streamed(p, size_cb, chunk_cb, user_ctx) } {
-<a href=#2968 id=2968 data-nosnippet>2968</a>        <span class="prelude-val">Ok</span>(()) =&gt; NROS_RMW_RET_OK,
-<a href=#2969 id=2969 data-nosnippet>2969</a>        <span class="prelude-val">Err</span>(e) =&gt; ret_from_error(<span class="kw-2">&amp;</span>e),
-<a href=#2970 id=2970 data-nosnippet>2970</a>    }
-<a href=#2971 id=2971 data-nosnippet>2971</a>}
-<a href=#2972 id=2972 data-nosnippet>2972</a>
-<a href=#2973 id=2973 data-nosnippet>2973</a><span class="kw">unsafe extern </span><span class="string">"C" </span><span class="kw">fn </span>take_sequence_trampoline&lt;R: RustBackend&gt;(
-<a href=#2974 id=2974 data-nosnippet>2974</a>    subscriber: <span class="kw-2">*const </span>NrosRmwSubscription,
-<a href=#2975 id=2975 data-nosnippet>2975</a>    buf: <span class="kw-2">*mut </span>u8,
-<a href=#2976 id=2976 data-nosnippet>2976</a>    per_msg_cap: usize,
-<a href=#2977 id=2977 data-nosnippet>2977</a>    max_msgs: usize,
-<a href=#2978 id=2978 data-nosnippet>2978</a>    out_lens: <span class="kw-2">*mut </span>usize,
-<a href=#2979 id=2979 data-nosnippet>2979</a>    taken: <span class="kw-2">*mut </span>usize,
-<a href=#2980 id=2980 data-nosnippet>2980</a>) -&gt; NrosRmwRet {
-<a href=#2981 id=2981 data-nosnippet>2981</a>    <span class="comment">// Phase 376 W3.b/W3.d step A — the COUNT is an out-parameter, matching
-<a href=#2982 id=2982 data-nosnippet>2982</a>    // upstream's `size_t *taken`.
-<a href=#2983 id=2983 data-nosnippet>2983</a>    </span><span class="kw">if </span>taken.is_null() {
-<a href=#2984 id=2984 data-nosnippet>2984</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
-<a href=#2985 id=2985 data-nosnippet>2985</a>    }
-<a href=#2986 id=2986 data-nosnippet>2986</a>    <span class="comment">// Phase 124.D.1 — delegate to the Rust backend's
-<a href=#2987 id=2987 data-nosnippet>2987</a>    // `Subscription::take_sequence` impl. Default trait body
-<a href=#2988 id=2988 data-nosnippet>2988</a>    // loop-drives `take_serialized`; concrete backends opt in by
-<a href=#2989 id=2989 data-nosnippet>2989</a>    // overriding for a native batch take.
-<a href=#2990 id=2990 data-nosnippet>2990</a>    </span><span class="kw">let </span><span class="prelude-val">Some</span>(s) = (<span class="kw">unsafe </span>{ subscription_mut::&lt;R::Subscription&gt;(subscriber) }) <span class="kw">else </span>{
-<a href=#2991 id=2991 data-nosnippet>2991</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
-<a href=#2992 id=2992 data-nosnippet>2992</a>    };
-<a href=#2993 id=2993 data-nosnippet>2993</a>    <span class="kw">if </span>buf.is_null() || out_lens.is_null() || per_msg_cap == <span class="number">0 </span>{
-<a href=#2994 id=2994 data-nosnippet>2994</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
-<a href=#2995 id=2995 data-nosnippet>2995</a>    }
-<a href=#2996 id=2996 data-nosnippet>2996</a>    <span class="comment">// SAFETY: caller pinky-promised a contiguous block of
-<a href=#2997 id=2997 data-nosnippet>2997</a>    // `max_msgs * per_msg_cap` bytes at `buf` and at least
-<a href=#2998 id=2998 data-nosnippet>2998</a>    // `max_msgs` `usize` slots at `out_lens`. The buffer is
-<a href=#2999 id=2999 data-nosnippet>2999</a>    // exclusively borrowed for the duration of this call.
-<a href=#3000 id=3000 data-nosnippet>3000</a>    </span><span class="kw">let </span>buf_slice =
-<a href=#3001 id=3001 data-nosnippet>3001</a>        <span class="kw">unsafe </span>{ core::slice::from_raw_parts_mut(buf, max_msgs.saturating_mul(per_msg_cap)) };
-<a href=#3002 id=3002 data-nosnippet>3002</a>    <span class="kw">let </span>lens_slice = <span class="kw">unsafe </span>{ core::slice::from_raw_parts_mut(out_lens, max_msgs) };
-<a href=#3003 id=3003 data-nosnippet>3003</a>    <span class="kw">match </span>Subscription::take_sequence(s, buf_slice, per_msg_cap, max_msgs, lens_slice) {
-<a href=#3004 id=3004 data-nosnippet>3004</a>        <span class="prelude-val">Ok</span>(count) =&gt; {
-<a href=#3005 id=3005 data-nosnippet>3005</a>            <span class="comment">// SAFETY: checked non-null above.
-<a href=#3006 id=3006 data-nosnippet>3006</a>            </span><span class="kw">unsafe </span>{ <span class="kw-2">*</span>taken = count };
-<a href=#3007 id=3007 data-nosnippet>3007</a>            NROS_RMW_RET_OK
-<a href=#3008 id=3008 data-nosnippet>3008</a>        }
-<a href=#3009 id=3009 data-nosnippet>3009</a>        <span class="prelude-val">Err</span>(e) =&gt; ret_from_error(<span class="kw-2">&amp;</span>e),
-<a href=#3010 id=3010 data-nosnippet>3010</a>    }
-<a href=#3011 id=3011 data-nosnippet>3011</a>}
-<a href=#3012 id=3012 data-nosnippet>3012</a>
-<a href=#3013 id=3013 data-nosnippet>3013</a><span class="comment">// ============================================================================
-<a href=#3014 id=3014 data-nosnippet>3014</a>// Pointer plumbing — keep one place where each entity's
-<a href=#3015 id=3015 data-nosnippet>3015</a>// `backend_data` is dereferenced.
-<a href=#3016 id=3016 data-nosnippet>3016</a>// ============================================================================
+<a href=#2953 id=2953 data-nosnippet>2953</a>    <span class="comment">// Delegate to the Rust backend's `Publisher::publish_streamed`. A
+<a href=#2954 id=2954 data-nosnippet>2954</a>    // backend that keeps the trait default answers `Unsupported` before
+<a href=#2955 id=2955 data-nosnippet>2955</a>    // either callback runs, and the caller stages the message itself.
+<a href=#2956 id=2956 data-nosnippet>2956</a>    </span><span class="kw">let </span><span class="prelude-val">Some</span>(p) = (<span class="kw">unsafe </span>{ publisher_ref::&lt;R::Publisher&gt;(publisher) }) <span class="kw">else </span>{
+<a href=#2957 id=2957 data-nosnippet>2957</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
+<a href=#2958 id=2958 data-nosnippet>2958</a>    };
+<a href=#2959 id=2959 data-nosnippet>2959</a>    <span class="comment">// Generated ABI marks the callbacks nullable; the trait surface is not.
+<a href=#2960 id=2960 data-nosnippet>2960</a>    </span><span class="kw">let </span>(<span class="prelude-val">Some</span>(size_cb), <span class="prelude-val">Some</span>(chunk_cb)) = (size_cb, chunk_cb) <span class="kw">else </span>{
+<a href=#2961 id=2961 data-nosnippet>2961</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
+<a href=#2962 id=2962 data-nosnippet>2962</a>    };
+<a href=#2963 id=2963 data-nosnippet>2963</a>    <span class="comment">// SAFETY: this trampoline is entered from the C ABI with the same
+<a href=#2964 id=2964 data-nosnippet>2964</a>    // callback/user_ctx lifetime contract required by `Publisher::publish_streamed`.
+<a href=#2965 id=2965 data-nosnippet>2965</a>    </span><span class="kw">match unsafe </span>{ Publisher::publish_streamed(p, size_cb, chunk_cb, user_ctx) } {
+<a href=#2966 id=2966 data-nosnippet>2966</a>        <span class="prelude-val">Ok</span>(()) =&gt; NROS_RMW_RET_OK,
+<a href=#2967 id=2967 data-nosnippet>2967</a>        <span class="prelude-val">Err</span>(e) =&gt; ret_from_error(<span class="kw-2">&amp;</span>e),
+<a href=#2968 id=2968 data-nosnippet>2968</a>    }
+<a href=#2969 id=2969 data-nosnippet>2969</a>}
+<a href=#2970 id=2970 data-nosnippet>2970</a>
+<a href=#2971 id=2971 data-nosnippet>2971</a><span class="kw">unsafe extern </span><span class="string">"C" </span><span class="kw">fn </span>take_sequence_trampoline&lt;R: RustBackend&gt;(
+<a href=#2972 id=2972 data-nosnippet>2972</a>    subscriber: <span class="kw-2">*const </span>NrosRmwSubscription,
+<a href=#2973 id=2973 data-nosnippet>2973</a>    buf: <span class="kw-2">*mut </span>u8,
+<a href=#2974 id=2974 data-nosnippet>2974</a>    per_msg_cap: usize,
+<a href=#2975 id=2975 data-nosnippet>2975</a>    max_msgs: usize,
+<a href=#2976 id=2976 data-nosnippet>2976</a>    out_lens: <span class="kw-2">*mut </span>usize,
+<a href=#2977 id=2977 data-nosnippet>2977</a>    taken: <span class="kw-2">*mut </span>usize,
+<a href=#2978 id=2978 data-nosnippet>2978</a>) -&gt; NrosRmwRet {
+<a href=#2979 id=2979 data-nosnippet>2979</a>    <span class="comment">// Phase 376 W3.b/W3.d step A — the COUNT is an out-parameter, matching
+<a href=#2980 id=2980 data-nosnippet>2980</a>    // upstream's `size_t *taken`.
+<a href=#2981 id=2981 data-nosnippet>2981</a>    </span><span class="kw">if </span>taken.is_null() {
+<a href=#2982 id=2982 data-nosnippet>2982</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
+<a href=#2983 id=2983 data-nosnippet>2983</a>    }
+<a href=#2984 id=2984 data-nosnippet>2984</a>    <span class="comment">// Phase 124.D.1 — delegate to the Rust backend's
+<a href=#2985 id=2985 data-nosnippet>2985</a>    // `Subscription::take_sequence` impl. Default trait body
+<a href=#2986 id=2986 data-nosnippet>2986</a>    // loop-drives `take_serialized`; concrete backends opt in by
+<a href=#2987 id=2987 data-nosnippet>2987</a>    // overriding for a native batch take.
+<a href=#2988 id=2988 data-nosnippet>2988</a>    </span><span class="kw">let </span><span class="prelude-val">Some</span>(s) = (<span class="kw">unsafe </span>{ subscription_mut::&lt;R::Subscription&gt;(subscriber) }) <span class="kw">else </span>{
+<a href=#2989 id=2989 data-nosnippet>2989</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
+<a href=#2990 id=2990 data-nosnippet>2990</a>    };
+<a href=#2991 id=2991 data-nosnippet>2991</a>    <span class="kw">if </span>buf.is_null() || out_lens.is_null() || per_msg_cap == <span class="number">0 </span>{
+<a href=#2992 id=2992 data-nosnippet>2992</a>        <span class="kw">return </span>NROS_RMW_RET_INVALID_ARGUMENT;
+<a href=#2993 id=2993 data-nosnippet>2993</a>    }
+<a href=#2994 id=2994 data-nosnippet>2994</a>    <span class="comment">// SAFETY: caller pinky-promised a contiguous block of
+<a href=#2995 id=2995 data-nosnippet>2995</a>    // `max_msgs * per_msg_cap` bytes at `buf` and at least
+<a href=#2996 id=2996 data-nosnippet>2996</a>    // `max_msgs` `usize` slots at `out_lens`. The buffer is
+<a href=#2997 id=2997 data-nosnippet>2997</a>    // exclusively borrowed for the duration of this call.
+<a href=#2998 id=2998 data-nosnippet>2998</a>    </span><span class="kw">let </span>buf_slice =
+<a href=#2999 id=2999 data-nosnippet>2999</a>        <span class="kw">unsafe </span>{ core::slice::from_raw_parts_mut(buf, max_msgs.saturating_mul(per_msg_cap)) };
+<a href=#3000 id=3000 data-nosnippet>3000</a>    <span class="kw">let </span>lens_slice = <span class="kw">unsafe </span>{ core::slice::from_raw_parts_mut(out_lens, max_msgs) };
+<a href=#3001 id=3001 data-nosnippet>3001</a>    <span class="kw">match </span>Subscription::take_sequence(s, buf_slice, per_msg_cap, max_msgs, lens_slice) {
+<a href=#3002 id=3002 data-nosnippet>3002</a>        <span class="prelude-val">Ok</span>(count) =&gt; {
+<a href=#3003 id=3003 data-nosnippet>3003</a>            <span class="comment">// SAFETY: checked non-null above.
+<a href=#3004 id=3004 data-nosnippet>3004</a>            </span><span class="kw">unsafe </span>{ <span class="kw-2">*</span>taken = count };
+<a href=#3005 id=3005 data-nosnippet>3005</a>            NROS_RMW_RET_OK
+<a href=#3006 id=3006 data-nosnippet>3006</a>        }
+<a href=#3007 id=3007 data-nosnippet>3007</a>        <span class="prelude-val">Err</span>(e) =&gt; ret_from_error(<span class="kw-2">&amp;</span>e),
+<a href=#3008 id=3008 data-nosnippet>3008</a>    }
+<a href=#3009 id=3009 data-nosnippet>3009</a>}
+<a href=#3010 id=3010 data-nosnippet>3010</a>
+<a href=#3011 id=3011 data-nosnippet>3011</a><span class="comment">// ============================================================================
+<a href=#3012 id=3012 data-nosnippet>3012</a>// Pointer plumbing — keep one place where each entity's
+<a href=#3013 id=3013 data-nosnippet>3013</a>// `backend_data` is dereferenced.
+<a href=#3014 id=3014 data-nosnippet>3014</a>// ============================================================================
+<a href=#3015 id=3015 data-nosnippet>3015</a>//
+<a href=#3016 id=3016 data-nosnippet>3016</a>// Validity contract:
 <a href=#3017 id=3017 data-nosnippet>3017</a>//
-<a href=#3018 id=3018 data-nosnippet>3018</a>// Validity contract:
-<a href=#3019 id=3019 data-nosnippet>3019</a>//
-<a href=#3020 id=3020 data-nosnippet>3020</a>//   - The C-side wrappers (`CffiSession`, `CffiPublisher`, …) hand
-<a href=#3021 id=3021 data-nosnippet>3021</a>//     each trampoline an entity-struct pointer whose `backend_data`
-<a href=#3022 id=3022 data-nosnippet>3022</a>//     was last written by *this* adapter's create-trampoline. That
-<a href=#3023 id=3023 data-nosnippet>3023</a>//     write is `box_handle(handle)` (a fallible `Box`) of `R::Session` /
-<a href=#3024 id=3024 data-nosnippet>3024</a>//     `R::Publisher` / … so the pointer aliases a valid Box&lt;T&gt;.
-<a href=#3025 id=3025 data-nosnippet>3025</a>//   - `_mut` variants give `&amp;mut T`; the runtime serialises access
-<a href=#3026 id=3026 data-nosnippet>3026</a>//     per the executor's single-thread invariant.
-<a href=#3027 id=3027 data-nosnippet>3027</a>//   - `take_box` reclaims ownership; subsequent calls see a null
-<a href=#3028 id=3028 data-nosnippet>3028</a>//     `backend_data` and return `INVALID_ARGUMENT`.
-<a href=#3029 id=3029 data-nosnippet>3029</a>
-<a href=#3030 id=3030 data-nosnippet>3030</a></span><span class="attr">#[inline]
-<a href=#3031 id=3031 data-nosnippet>3031</a></span><span class="kw">unsafe fn </span>session_data_mut(session: <span class="kw-2">*mut </span>NrosRmwSession) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
-<a href=#3032 id=3032 data-nosnippet>3032</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>session).backend_data }
-<a href=#3033 id=3033 data-nosnippet>3033</a>}
-<a href=#3034 id=3034 data-nosnippet>3034</a>
-<a href=#3035 id=3035 data-nosnippet>3035</a><span class="attr">#[inline]
-<a href=#3036 id=3036 data-nosnippet>3036</a></span><span class="kw">unsafe fn </span>publisher_data_mut(publisher: <span class="kw-2">*mut </span>NrosRmwPublisher) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
-<a href=#3037 id=3037 data-nosnippet>3037</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>publisher).backend_data }
-<a href=#3038 id=3038 data-nosnippet>3038</a>}
-<a href=#3039 id=3039 data-nosnippet>3039</a>
-<a href=#3040 id=3040 data-nosnippet>3040</a><span class="attr">#[inline]
-<a href=#3041 id=3041 data-nosnippet>3041</a></span><span class="kw">unsafe fn </span>subscription_data_mut(subscriber: <span class="kw-2">*mut </span>NrosRmwSubscription) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
-<a href=#3042 id=3042 data-nosnippet>3042</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>subscriber).backend_data }
-<a href=#3043 id=3043 data-nosnippet>3043</a>}
-<a href=#3044 id=3044 data-nosnippet>3044</a>
-<a href=#3045 id=3045 data-nosnippet>3045</a><span class="attr">#[inline]
-<a href=#3046 id=3046 data-nosnippet>3046</a></span><span class="kw">unsafe fn </span>service_data_mut(server: <span class="kw-2">*mut </span>NrosRmwService) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
-<a href=#3047 id=3047 data-nosnippet>3047</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>server).backend_data }
-<a href=#3048 id=3048 data-nosnippet>3048</a>}
-<a href=#3049 id=3049 data-nosnippet>3049</a>
-<a href=#3050 id=3050 data-nosnippet>3050</a><span class="attr">#[inline]
-<a href=#3051 id=3051 data-nosnippet>3051</a></span><span class="kw">unsafe fn </span>client_data_mut(client: <span class="kw-2">*mut </span>NrosRmwClient) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
-<a href=#3052 id=3052 data-nosnippet>3052</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>client).backend_data }
-<a href=#3053 id=3053 data-nosnippet>3053</a>}
-<a href=#3054 id=3054 data-nosnippet>3054</a>
-<a href=#3055 id=3055 data-nosnippet>3055</a><span class="attr">#[inline]
-<a href=#3056 id=3056 data-nosnippet>3056</a></span><span class="kw">unsafe fn </span>session_mut&lt;<span class="lifetime">'a</span>, T&gt;(session: <span class="kw-2">*mut </span>NrosRmwSession) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T&gt; {
-<a href=#3057 id=3057 data-nosnippet>3057</a>    <span class="kw">if </span>session.is_null() {
-<a href=#3058 id=3058 data-nosnippet>3058</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
-<a href=#3059 id=3059 data-nosnippet>3059</a>    }
-<a href=#3060 id=3060 data-nosnippet>3060</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>session).backend_data } <span class="kw">as </span><span class="kw-2">*mut </span>T;
-<a href=#3061 id=3061 data-nosnippet>3061</a>    <span class="kw">if </span>p.is_null() {
-<a href=#3062 id=3062 data-nosnippet>3062</a>        <span class="prelude-val">None
-<a href=#3063 id=3063 data-nosnippet>3063</a>    </span>} <span class="kw">else </span>{
-<a href=#3064 id=3064 data-nosnippet>3064</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>p })
-<a href=#3065 id=3065 data-nosnippet>3065</a>    }
-<a href=#3066 id=3066 data-nosnippet>3066</a>}
-<a href=#3067 id=3067 data-nosnippet>3067</a>
-<a href=#3068 id=3068 data-nosnippet>3068</a><span class="attr">#[inline]
-<a href=#3069 id=3069 data-nosnippet>3069</a></span><span class="kw">unsafe fn </span>session_ref&lt;<span class="lifetime">'a</span>, T&gt;(session: <span class="kw-2">*const </span>NrosRmwSession) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>T&gt; {
-<a href=#3070 id=3070 data-nosnippet>3070</a>    <span class="kw">if </span>session.is_null() {
-<a href=#3071 id=3071 data-nosnippet>3071</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
-<a href=#3072 id=3072 data-nosnippet>3072</a>    }
-<a href=#3073 id=3073 data-nosnippet>3073</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>session).backend_data } <span class="kw">as </span><span class="kw-2">*const </span>T;
-<a href=#3074 id=3074 data-nosnippet>3074</a>    <span class="kw">if </span>p.is_null() {
-<a href=#3075 id=3075 data-nosnippet>3075</a>        <span class="prelude-val">None
-<a href=#3076 id=3076 data-nosnippet>3076</a>    </span>} <span class="kw">else </span>{
-<a href=#3077 id=3077 data-nosnippet>3077</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>p })
-<a href=#3078 id=3078 data-nosnippet>3078</a>    }
-<a href=#3079 id=3079 data-nosnippet>3079</a>}
-<a href=#3080 id=3080 data-nosnippet>3080</a>
-<a href=#3081 id=3081 data-nosnippet>3081</a><span class="attr">#[inline]
-<a href=#3082 id=3082 data-nosnippet>3082</a></span><span class="kw">unsafe fn </span>publisher_ref&lt;<span class="lifetime">'a</span>, T&gt;(publisher: <span class="kw-2">*const </span>NrosRmwPublisher) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>T&gt; {
-<a href=#3083 id=3083 data-nosnippet>3083</a>    <span class="kw">if </span>publisher.is_null() {
-<a href=#3084 id=3084 data-nosnippet>3084</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
-<a href=#3085 id=3085 data-nosnippet>3085</a>    }
-<a href=#3086 id=3086 data-nosnippet>3086</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>publisher).backend_data } <span class="kw">as </span><span class="kw-2">*const </span>T;
-<a href=#3087 id=3087 data-nosnippet>3087</a>    <span class="kw">if </span>p.is_null() {
-<a href=#3088 id=3088 data-nosnippet>3088</a>        <span class="prelude-val">None
-<a href=#3089 id=3089 data-nosnippet>3089</a>    </span>} <span class="kw">else </span>{
-<a href=#3090 id=3090 data-nosnippet>3090</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>p })
-<a href=#3091 id=3091 data-nosnippet>3091</a>    }
-<a href=#3092 id=3092 data-nosnippet>3092</a>}
-<a href=#3093 id=3093 data-nosnippet>3093</a>
-<a href=#3094 id=3094 data-nosnippet>3094</a><span class="attr">#[inline]
-<a href=#3095 id=3095 data-nosnippet>3095</a></span><span class="kw">unsafe fn </span>subscription_mut&lt;<span class="lifetime">'a</span>, T&gt;(subscriber: <span class="kw-2">*const </span>NrosRmwSubscription) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T&gt; {
-<a href=#3096 id=3096 data-nosnippet>3096</a>    <span class="kw">if </span>subscriber.is_null() {
-<a href=#3097 id=3097 data-nosnippet>3097</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
-<a href=#3098 id=3098 data-nosnippet>3098</a>    }
-<a href=#3099 id=3099 data-nosnippet>3099</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>subscriber).backend_data } <span class="kw">as </span><span class="kw-2">*mut </span>T;
-<a href=#3100 id=3100 data-nosnippet>3100</a>    <span class="kw">if </span>p.is_null() {
-<a href=#3101 id=3101 data-nosnippet>3101</a>        <span class="prelude-val">None
-<a href=#3102 id=3102 data-nosnippet>3102</a>    </span>} <span class="kw">else </span>{
-<a href=#3103 id=3103 data-nosnippet>3103</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>p })
-<a href=#3104 id=3104 data-nosnippet>3104</a>    }
-<a href=#3105 id=3105 data-nosnippet>3105</a>}
-<a href=#3106 id=3106 data-nosnippet>3106</a>
-<a href=#3107 id=3107 data-nosnippet>3107</a><span class="attr">#[inline]
-<a href=#3108 id=3108 data-nosnippet>3108</a></span><span class="kw">unsafe fn </span>subscription_ref&lt;<span class="lifetime">'a</span>, T&gt;(subscriber: <span class="kw-2">*const </span>NrosRmwSubscription) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>T&gt; {
-<a href=#3109 id=3109 data-nosnippet>3109</a>    <span class="kw">if </span>subscriber.is_null() {
-<a href=#3110 id=3110 data-nosnippet>3110</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
-<a href=#3111 id=3111 data-nosnippet>3111</a>    }
-<a href=#3112 id=3112 data-nosnippet>3112</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>subscriber).backend_data } <span class="kw">as </span><span class="kw-2">*const </span>T;
-<a href=#3113 id=3113 data-nosnippet>3113</a>    <span class="kw">if </span>p.is_null() {
-<a href=#3114 id=3114 data-nosnippet>3114</a>        <span class="prelude-val">None
-<a href=#3115 id=3115 data-nosnippet>3115</a>    </span>} <span class="kw">else </span>{
-<a href=#3116 id=3116 data-nosnippet>3116</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>p })
-<a href=#3117 id=3117 data-nosnippet>3117</a>    }
-<a href=#3118 id=3118 data-nosnippet>3118</a>}
-<a href=#3119 id=3119 data-nosnippet>3119</a>
-<a href=#3120 id=3120 data-nosnippet>3120</a><span class="attr">#[inline]
-<a href=#3121 id=3121 data-nosnippet>3121</a></span><span class="kw">unsafe fn </span>service_mut&lt;<span class="lifetime">'a</span>, T&gt;(server: <span class="kw-2">*const </span>NrosRmwService) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T&gt; {
-<a href=#3122 id=3122 data-nosnippet>3122</a>    <span class="kw">if </span>server.is_null() {
-<a href=#3123 id=3123 data-nosnippet>3123</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
-<a href=#3124 id=3124 data-nosnippet>3124</a>    }
-<a href=#3125 id=3125 data-nosnippet>3125</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>server).backend_data } <span class="kw">as </span><span class="kw-2">*mut </span>T;
-<a href=#3126 id=3126 data-nosnippet>3126</a>    <span class="kw">if </span>p.is_null() {
-<a href=#3127 id=3127 data-nosnippet>3127</a>        <span class="prelude-val">None
-<a href=#3128 id=3128 data-nosnippet>3128</a>    </span>} <span class="kw">else </span>{
-<a href=#3129 id=3129 data-nosnippet>3129</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>p })
-<a href=#3130 id=3130 data-nosnippet>3130</a>    }
-<a href=#3131 id=3131 data-nosnippet>3131</a>}
-<a href=#3132 id=3132 data-nosnippet>3132</a>
-<a href=#3133 id=3133 data-nosnippet>3133</a><span class="attr">#[inline]
-<a href=#3134 id=3134 data-nosnippet>3134</a></span><span class="kw">unsafe fn </span>service_ref&lt;<span class="lifetime">'a</span>, T&gt;(server: <span class="kw-2">*const </span>NrosRmwService) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>T&gt; {
-<a href=#3135 id=3135 data-nosnippet>3135</a>    <span class="kw">if </span>server.is_null() {
-<a href=#3136 id=3136 data-nosnippet>3136</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
-<a href=#3137 id=3137 data-nosnippet>3137</a>    }
-<a href=#3138 id=3138 data-nosnippet>3138</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>server).backend_data } <span class="kw">as </span><span class="kw-2">*const </span>T;
-<a href=#3139 id=3139 data-nosnippet>3139</a>    <span class="kw">if </span>p.is_null() {
-<a href=#3140 id=3140 data-nosnippet>3140</a>        <span class="prelude-val">None
-<a href=#3141 id=3141 data-nosnippet>3141</a>    </span>} <span class="kw">else </span>{
-<a href=#3142 id=3142 data-nosnippet>3142</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>p })
-<a href=#3143 id=3143 data-nosnippet>3143</a>    }
-<a href=#3144 id=3144 data-nosnippet>3144</a>}
-<a href=#3145 id=3145 data-nosnippet>3145</a>
-<a href=#3146 id=3146 data-nosnippet>3146</a><span class="attr">#[inline]
-<a href=#3147 id=3147 data-nosnippet>3147</a></span><span class="kw">unsafe fn </span>client_mut&lt;<span class="lifetime">'a</span>, T&gt;(client: <span class="kw-2">*const </span>NrosRmwClient) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T&gt; {
-<a href=#3148 id=3148 data-nosnippet>3148</a>    <span class="kw">if </span>client.is_null() {
-<a href=#3149 id=3149 data-nosnippet>3149</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
-<a href=#3150 id=3150 data-nosnippet>3150</a>    }
-<a href=#3151 id=3151 data-nosnippet>3151</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>client).backend_data } <span class="kw">as </span><span class="kw-2">*mut </span>T;
-<a href=#3152 id=3152 data-nosnippet>3152</a>    <span class="kw">if </span>p.is_null() {
-<a href=#3153 id=3153 data-nosnippet>3153</a>        <span class="prelude-val">None
-<a href=#3154 id=3154 data-nosnippet>3154</a>    </span>} <span class="kw">else </span>{
-<a href=#3155 id=3155 data-nosnippet>3155</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>p })
-<a href=#3156 id=3156 data-nosnippet>3156</a>    }
-<a href=#3157 id=3157 data-nosnippet>3157</a>}
-<a href=#3158 id=3158 data-nosnippet>3158</a>
-<a href=#3159 id=3159 data-nosnippet>3159</a><span class="doccomment">/// Issue 1551 (defect 2) — box a handle the backend just created, FALLIBLY.
-<a href=#3160 id=3160 data-nosnippet>3160</a>///
-<a href=#3161 id=3161 data-nosnippet>3161</a>/// This used to be `Box::into_raw(Box::new(handle))` at five sites. `Box::new`
-<a href=#3162 id=3162 data-nosnippet>3162</a>/// cannot fail: on an exhausted heap it calls `handle_alloc_error`, and in a
-<a href=#3163 id=3163 data-nosnippet>3163</a>/// `std` build libstd's OOM hook writes to fd 2 — which on Zephyr
-<a href=#3164 id=3164 data-nosnippet>3164</a>/// `native_sim` is issue 0589's `zvfs_write` recursion, so the image died
-<a href=#3165 id=3165 data-nosnippet>3165</a>/// with SIGSEGV (exit 139, ~104,735 frames deep) and the hook's own message
-<a href=#3166 id=3166 data-nosnippet>3166</a>/// never appeared. Every C caller of these trampolines already handles
-<a href=#3167 id=3167 data-nosnippet>3167</a>/// `NROS_RMW_RET_BAD_ALLOC`; the allocation simply never gave it the chance.
-<a href=#3168 id=3168 data-nosnippet>3168</a>///
-<a href=#3169 id=3169 data-nosnippet>3169</a>/// On `Err` the handle comes BACK to the caller, which disposes of it (for an
-<a href=#3170 id=3170 data-nosnippet>3170</a>/// entity, dropping it undeclares what the backend declared; a session is
-<a href=#3171 id=3171 data-nosnippet>3171</a>/// closed first, as `destroy_session_trampoline` does). The diagnostic goes
-<a href=#3172 id=3172 data-nosnippet>3172</a>/// through `nros_log` (issue 0589: never std stdio), whose formatting is a
-<a href=#3173 id=3173 data-nosnippet>3173</a>/// fixed stack buffer, so reporting an exhausted heap does not itself need
-<a href=#3174 id=3174 data-nosnippet>3174</a>/// the heap.
-<a href=#3175 id=3175 data-nosnippet>3175</a></span><span class="kw">fn </span>box_handle&lt;T&gt;(kind: <span class="kw-2">&amp;</span>str, value: T) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="kw-2">*mut </span>c_void, T&gt; {
-<a href=#3176 id=3176 data-nosnippet>3176</a>    <span class="kw">match </span>nros_rmw::fallible::try_box(value) {
-<a href=#3177 id=3177 data-nosnippet>3177</a>        <span class="prelude-val">Ok</span>(boxed) =&gt; <span class="prelude-val">Ok</span>(Box::into_raw(boxed) <span class="kw">as </span><span class="kw-2">*mut </span>c_void),
-<a href=#3178 id=3178 data-nosnippet>3178</a>        <span class="prelude-val">Err</span>(value) =&gt; {
-<a href=#3179 id=3179 data-nosnippet>3179</a>            heap_exhausted(kind, core::mem::size_of::&lt;T&gt;());
-<a href=#3180 id=3180 data-nosnippet>3180</a>            <span class="prelude-val">Err</span>(value)
-<a href=#3181 id=3181 data-nosnippet>3181</a>        }
-<a href=#3182 id=3182 data-nosnippet>3182</a>    }
-<a href=#3183 id=3183 data-nosnippet>3183</a>}
-<a href=#3184 id=3184 data-nosnippet>3184</a>
-<a href=#3185 id=3185 data-nosnippet>3185</a><span class="doccomment">/// #6561 -- box an entity handle inside its wake registration
-<a href=#3186 id=3186 data-nosnippet>3186</a>/// ([`Hosted`]), building the `Hosted` IN the allocation.
-<a href=#3187 id=3187 data-nosnippet>3187</a>///
-<a href=#3188 id=3188 data-nosnippet>3188</a>/// `box_handle(kind, Hosted::new(inner, rearm))` held the handle three times
-<a href=#3189 id=3189 data-nosnippet>3189</a>/// in the create trampoline's frame: the backend's result, the `Hosted` built
-<a href=#3190 id=3190 data-nosnippet>3190</a>/// from it, and the value `try_box` takes by value. A zenoh service client is
-<a href=#3191 id=3191 data-nosnippet>3191</a>/// over a kilobyte, so `create_client_trampoline` reached 4,272 B on the mps2
-<a href=#3192 id=3192 data-nosnippet>3192</a>/// bare-metal images, over the 4 KiB `max_frame` cap. Here the box comes
-<a href=#3193 id=3193 data-nosnippet>3193</a>/// first and the `Hosted` is written into it, so the frame holds the handle
-<a href=#3194 id=3194 data-nosnippet>3194</a>/// once. `inline(always)` keeps it so: an out-of-line call would take `inner`
-<a href=#3195 id=3195 data-nosnippet>3195</a>/// by value and copy it again.
-<a href=#3196 id=3196 data-nosnippet>3196</a>///
-<a href=#3197 id=3197 data-nosnippet>3197</a>/// On `Err` the handle comes back, exactly as from [`box_handle`]: the caller
-<a href=#3198 id=3198 data-nosnippet>3198</a>/// drops it, which undeclares the entity the backend just made.
-<a href=#3199 id=3199 data-nosnippet>3199</a></span><span class="attr">#[cfg(feature = <span class="string">"alloc"</span>)]
-<a href=#3200 id=3200 data-nosnippet>3200</a>#[inline(always)]
-<a href=#3201 id=3201 data-nosnippet>3201</a></span><span class="kw">fn </span>box_hosted&lt;T&gt;(
-<a href=#3202 id=3202 data-nosnippet>3202</a>    kind: <span class="kw-2">&amp;</span>str,
-<a href=#3203 id=3203 data-nosnippet>3203</a>    inner: T,
-<a href=#3204 id=3204 data-nosnippet>3204</a>    rearm: <span class="kw">fn</span>(<span class="kw-2">&amp;</span>T, <span class="kw-2">&amp;</span>core::task::Waker) -&gt; bool,
-<a href=#3205 id=3205 data-nosnippet>3205</a>) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="kw-2">*mut </span>c_void, T&gt; {
-<a href=#3206 id=3206 data-nosnippet>3206</a>    <span class="kw">let </span><span class="prelude-val">Some</span>(slot) = nros_rmw::fallible::try_box_uninit::&lt;Hosted&lt;T&gt;&gt;() <span class="kw">else </span>{
-<a href=#3207 id=3207 data-nosnippet>3207</a>        heap_exhausted(kind, core::mem::size_of::&lt;Hosted&lt;T&gt;&gt;());
-<a href=#3208 id=3208 data-nosnippet>3208</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(inner);
-<a href=#3209 id=3209 data-nosnippet>3209</a>    };
-<a href=#3210 id=3210 data-nosnippet>3210</a>    <span class="prelude-val">Ok</span>(Box::into_raw(Box::write(slot, Hosted::new(inner, rearm))) <span class="kw">as </span><span class="kw-2">*mut </span>c_void)
-<a href=#3211 id=3211 data-nosnippet>3211</a>}
-<a href=#3212 id=3212 data-nosnippet>3212</a>
-<a href=#3213 id=3213 data-nosnippet>3213</a><span class="doccomment">/// The heap could not hold a `bytes`-byte handle box for a `kind`. Cold and
-<a href=#3214 id=3214 data-nosnippet>3214</a>/// out of line, so its formatting never sits in a create trampoline's frame.
-<a href=#3215 id=3215 data-nosnippet>3215</a></span><span class="attr">#[cold]
-<a href=#3216 id=3216 data-nosnippet>3216</a>#[inline(never)]
-<a href=#3217 id=3217 data-nosnippet>3217</a></span><span class="kw">fn </span>heap_exhausted(kind: <span class="kw-2">&amp;</span>str, bytes: usize) {
-<a href=#3218 id=3218 data-nosnippet>3218</a>    <span class="macro">nros_log::log_error!</span>(
-<a href=#3219 id=3219 data-nosnippet>3219</a>        nros_log::get_logger(<span class="string">"nros_rmw_cffi"</span>),
-<a href=#3220 id=3220 data-nosnippet>3220</a>        <span class="string">"heap exhausted: could not allocate {} bytes for a {} handle; \
-<a href=#3221 id=3221 data-nosnippet>3221</a>         the {} is NOT created (NROS_RMW_RET_BAD_ALLOC). Raise the \
-<a href=#3222 id=3222 data-nosnippet>3222</a>         platform heap (Zephyr: CONFIG_NROS_MEMORY_HEAP_BYTES)"</span>,
-<a href=#3223 id=3223 data-nosnippet>3223</a>        bytes,
-<a href=#3224 id=3224 data-nosnippet>3224</a>        kind,
-<a href=#3225 id=3225 data-nosnippet>3225</a>        kind
-<a href=#3226 id=3226 data-nosnippet>3226</a>    );
-<a href=#3227 id=3227 data-nosnippet>3227</a>}
-<a href=#3228 id=3228 data-nosnippet>3228</a>
-<a href=#3229 id=3229 data-nosnippet>3229</a><span class="attr">#[inline]
-<a href=#3230 id=3230 data-nosnippet>3230</a></span><span class="kw">unsafe fn </span>take_box&lt;T&gt;(slot: <span class="kw-2">&amp;mut *mut </span>c_void) -&gt; <span class="prelude-ty">Option</span>&lt;Box&lt;T&gt;&gt; {
-<a href=#3231 id=3231 data-nosnippet>3231</a>    <span class="kw">if </span>slot.is_null() {
-<a href=#3232 id=3232 data-nosnippet>3232</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
-<a href=#3233 id=3233 data-nosnippet>3233</a>    }
-<a href=#3234 id=3234 data-nosnippet>3234</a>    <span class="kw">let </span>ptr = <span class="kw-2">*</span>slot <span class="kw">as </span><span class="kw-2">*mut </span>T;
-<a href=#3235 id=3235 data-nosnippet>3235</a>    <span class="kw-2">*</span>slot = core::ptr::null_mut();
-<a href=#3236 id=3236 data-nosnippet>3236</a>    <span class="kw">if </span>ptr.is_null() {
-<a href=#3237 id=3237 data-nosnippet>3237</a>        <span class="prelude-val">None
-<a href=#3238 id=3238 data-nosnippet>3238</a>    </span>} <span class="kw">else </span>{
-<a href=#3239 id=3239 data-nosnippet>3239</a>        <span class="comment">// SAFETY: this pointer was minted by `Box::into_raw` in the
-<a href=#3240 id=3240 data-nosnippet>3240</a>        // corresponding create-trampoline; we are taking ownership
-<a href=#3241 id=3241 data-nosnippet>3241</a>        // back and the slot has been cleared so no second take is
-<a href=#3242 id=3242 data-nosnippet>3242</a>        // possible.
-<a href=#3243 id=3243 data-nosnippet>3243</a>        </span><span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ Box::from_raw(ptr) })
-<a href=#3244 id=3244 data-nosnippet>3244</a>    }
-<a href=#3245 id=3245 data-nosnippet>3245</a>}
-<a href=#3246 id=3246 data-nosnippet>3246</a>
-<a href=#3247 id=3247 data-nosnippet>3247</a><span class="attr">#[cfg(test)]
-<a href=#3248 id=3248 data-nosnippet>3248</a></span><span class="kw">mod </span>tests {
-<a href=#3249 id=3249 data-nosnippet>3249</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
-<a href=#3250 id=3250 data-nosnippet>3250</a>
-<a href=#3251 id=3251 data-nosnippet>3251</a>    <span class="doccomment">/// issue 0829 — the inbound edge RAISES a 0 policy back to the sentinel, so
-<a href=#3252 id=3252 data-nosnippet>3252</a>    /// a C caller's "unstated" survives to the Rust backend that has to resolve
-<a href=#3253 id=3253 data-nosnippet>3253</a>    /// it. Before this, `qos_from_cffi` folded 0 to RELIABLE / VOLATILE /
-<a href=#3254 id=3254 data-nosnippet>3254</a>    /// KEEP_LAST here at the edge, which made every Rust backend answer the
-<a href=#3255 id=3255 data-nosnippet>3255</a>    /// sentinel identically — the thing upstream deliberately does not do.
-<a href=#3256 id=3256 data-nosnippet>3256</a>    ///
-<a href=#3257 id=3257 data-nosnippet>3257</a>    /// This is the round trip: profile -&gt; C struct -&gt; profile.
-<a href=#3258 id=3258 data-nosnippet>3258</a>    </span><span class="attr">#[test]
-<a href=#3259 id=3259 data-nosnippet>3259</a>    </span><span class="kw">fn </span>a_zero_filled_c_profile_reads_back_as_the_sentinel() {
-<a href=#3260 id=3260 data-nosnippet>3260</a>        <span class="kw">let </span>raised = qos_from_cffi(<span class="kw-2">&amp;</span><span class="kw">crate</span>::NROS_RMW_QOS_PROFILE_SYSTEM_DEFAULT);
-<a href=#3261 id=3261 data-nosnippet>3261</a>        <span class="macro">assert_eq!</span>(raised, nros_rmw::QoSProfile::QOS_PROFILE_SYSTEM_DEFAULT);
-<a href=#3262 id=3262 data-nosnippet>3262</a>        <span class="macro">assert!</span>(raised.has_unresolved_system_default());
-<a href=#3263 id=3263 data-nosnippet>3263</a>    }
-<a href=#3264 id=3264 data-nosnippet>3264</a>
-<a href=#3265 id=3265 data-nosnippet>3265</a>    <span class="doccomment">/// UNKNOWN is NOT the sentinel and must keep its old fold: it is a
-<a href=#3266 id=3266 data-nosnippet>3266</a>    /// read-back artefact ("the backend could not determine this"), not a
-<a href=#3267 id=3267 data-nosnippet>3267</a>    /// request, so there is no absence to carry.
-<a href=#3268 id=3268 data-nosnippet>3268</a>    </span><span class="attr">#[test]
-<a href=#3269 id=3269 data-nosnippet>3269</a>    </span><span class="kw">fn </span>unknown_is_not_raised_to_the_sentinel() {
-<a href=#3270 id=3270 data-nosnippet>3270</a>        <span class="kw">let </span><span class="kw-2">mut </span>q = <span class="kw">crate</span>::NROS_RMW_QOS_PROFILE_SYSTEM_DEFAULT;
-<a href=#3271 id=3271 data-nosnippet>3271</a>        q.reliability = <span class="kw">crate</span>::generated::NROS_RMW_RELIABILITY_UNKNOWN <span class="kw">as </span>u8;
-<a href=#3272 id=3272 data-nosnippet>3272</a>        <span class="kw">let </span>raised = qos_from_cffi(<span class="kw-2">&amp;</span>q);
-<a href=#3273 id=3273 data-nosnippet>3273</a>        <span class="macro">assert_eq!</span>(
-<a href=#3274 id=3274 data-nosnippet>3274</a>            raised.reliability,
-<a href=#3275 id=3275 data-nosnippet>3275</a>            nros_rmw::QoSReliabilityPolicy::Reliable,
-<a href=#3276 id=3276 data-nosnippet>3276</a>            <span class="string">"UNKNOWN must keep folding to the ROS default, not become a sentinel"
-<a href=#3277 id=3277 data-nosnippet>3277</a>        </span>);
-<a href=#3278 id=3278 data-nosnippet>3278</a>    }
-<a href=#3279 id=3279 data-nosnippet>3279</a>}
+<a href=#3018 id=3018 data-nosnippet>3018</a>//   - The C-side wrappers (`CffiSession`, `CffiPublisher`, …) hand
+<a href=#3019 id=3019 data-nosnippet>3019</a>//     each trampoline an entity-struct pointer whose `backend_data`
+<a href=#3020 id=3020 data-nosnippet>3020</a>//     was last written by *this* adapter's create-trampoline. That
+<a href=#3021 id=3021 data-nosnippet>3021</a>//     write is `box_handle(handle)` (a fallible `Box`) of `R::Session` /
+<a href=#3022 id=3022 data-nosnippet>3022</a>//     `R::Publisher` / … so the pointer aliases a valid Box&lt;T&gt;.
+<a href=#3023 id=3023 data-nosnippet>3023</a>//   - `_mut` variants give `&amp;mut T`; the runtime serialises access
+<a href=#3024 id=3024 data-nosnippet>3024</a>//     per the executor's single-thread invariant.
+<a href=#3025 id=3025 data-nosnippet>3025</a>//   - `take_box` reclaims ownership; subsequent calls see a null
+<a href=#3026 id=3026 data-nosnippet>3026</a>//     `backend_data` and return `INVALID_ARGUMENT`.
+<a href=#3027 id=3027 data-nosnippet>3027</a>
+<a href=#3028 id=3028 data-nosnippet>3028</a></span><span class="attr">#[inline]
+<a href=#3029 id=3029 data-nosnippet>3029</a></span><span class="kw">unsafe fn </span>session_data_mut(session: <span class="kw-2">*mut </span>NrosRmwSession) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
+<a href=#3030 id=3030 data-nosnippet>3030</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>session).backend_data }
+<a href=#3031 id=3031 data-nosnippet>3031</a>}
+<a href=#3032 id=3032 data-nosnippet>3032</a>
+<a href=#3033 id=3033 data-nosnippet>3033</a><span class="attr">#[inline]
+<a href=#3034 id=3034 data-nosnippet>3034</a></span><span class="kw">unsafe fn </span>publisher_data_mut(publisher: <span class="kw-2">*mut </span>NrosRmwPublisher) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
+<a href=#3035 id=3035 data-nosnippet>3035</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>publisher).backend_data }
+<a href=#3036 id=3036 data-nosnippet>3036</a>}
+<a href=#3037 id=3037 data-nosnippet>3037</a>
+<a href=#3038 id=3038 data-nosnippet>3038</a><span class="attr">#[inline]
+<a href=#3039 id=3039 data-nosnippet>3039</a></span><span class="kw">unsafe fn </span>subscription_data_mut(subscriber: <span class="kw-2">*mut </span>NrosRmwSubscription) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
+<a href=#3040 id=3040 data-nosnippet>3040</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>subscriber).backend_data }
+<a href=#3041 id=3041 data-nosnippet>3041</a>}
+<a href=#3042 id=3042 data-nosnippet>3042</a>
+<a href=#3043 id=3043 data-nosnippet>3043</a><span class="attr">#[inline]
+<a href=#3044 id=3044 data-nosnippet>3044</a></span><span class="kw">unsafe fn </span>service_data_mut(server: <span class="kw-2">*mut </span>NrosRmwService) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
+<a href=#3045 id=3045 data-nosnippet>3045</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>server).backend_data }
+<a href=#3046 id=3046 data-nosnippet>3046</a>}
+<a href=#3047 id=3047 data-nosnippet>3047</a>
+<a href=#3048 id=3048 data-nosnippet>3048</a><span class="attr">#[inline]
+<a href=#3049 id=3049 data-nosnippet>3049</a></span><span class="kw">unsafe fn </span>client_data_mut(client: <span class="kw-2">*mut </span>NrosRmwClient) -&gt; <span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw-2">mut *mut </span>c_void {
+<a href=#3050 id=3050 data-nosnippet>3050</a>    <span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut </span>(<span class="kw-2">*</span>client).backend_data }
+<a href=#3051 id=3051 data-nosnippet>3051</a>}
+<a href=#3052 id=3052 data-nosnippet>3052</a>
+<a href=#3053 id=3053 data-nosnippet>3053</a><span class="attr">#[inline]
+<a href=#3054 id=3054 data-nosnippet>3054</a></span><span class="kw">unsafe fn </span>session_mut&lt;<span class="lifetime">'a</span>, T&gt;(session: <span class="kw-2">*mut </span>NrosRmwSession) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T&gt; {
+<a href=#3055 id=3055 data-nosnippet>3055</a>    <span class="kw">if </span>session.is_null() {
+<a href=#3056 id=3056 data-nosnippet>3056</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
+<a href=#3057 id=3057 data-nosnippet>3057</a>    }
+<a href=#3058 id=3058 data-nosnippet>3058</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>session).backend_data } <span class="kw">as </span><span class="kw-2">*mut </span>T;
+<a href=#3059 id=3059 data-nosnippet>3059</a>    <span class="kw">if </span>p.is_null() {
+<a href=#3060 id=3060 data-nosnippet>3060</a>        <span class="prelude-val">None
+<a href=#3061 id=3061 data-nosnippet>3061</a>    </span>} <span class="kw">else </span>{
+<a href=#3062 id=3062 data-nosnippet>3062</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>p })
+<a href=#3063 id=3063 data-nosnippet>3063</a>    }
+<a href=#3064 id=3064 data-nosnippet>3064</a>}
+<a href=#3065 id=3065 data-nosnippet>3065</a>
+<a href=#3066 id=3066 data-nosnippet>3066</a><span class="attr">#[inline]
+<a href=#3067 id=3067 data-nosnippet>3067</a></span><span class="kw">unsafe fn </span>session_ref&lt;<span class="lifetime">'a</span>, T&gt;(session: <span class="kw-2">*const </span>NrosRmwSession) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>T&gt; {
+<a href=#3068 id=3068 data-nosnippet>3068</a>    <span class="kw">if </span>session.is_null() {
+<a href=#3069 id=3069 data-nosnippet>3069</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
+<a href=#3070 id=3070 data-nosnippet>3070</a>    }
+<a href=#3071 id=3071 data-nosnippet>3071</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>session).backend_data } <span class="kw">as </span><span class="kw-2">*const </span>T;
+<a href=#3072 id=3072 data-nosnippet>3072</a>    <span class="kw">if </span>p.is_null() {
+<a href=#3073 id=3073 data-nosnippet>3073</a>        <span class="prelude-val">None
+<a href=#3074 id=3074 data-nosnippet>3074</a>    </span>} <span class="kw">else </span>{
+<a href=#3075 id=3075 data-nosnippet>3075</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>p })
+<a href=#3076 id=3076 data-nosnippet>3076</a>    }
+<a href=#3077 id=3077 data-nosnippet>3077</a>}
+<a href=#3078 id=3078 data-nosnippet>3078</a>
+<a href=#3079 id=3079 data-nosnippet>3079</a><span class="attr">#[inline]
+<a href=#3080 id=3080 data-nosnippet>3080</a></span><span class="kw">unsafe fn </span>publisher_ref&lt;<span class="lifetime">'a</span>, T&gt;(publisher: <span class="kw-2">*const </span>NrosRmwPublisher) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>T&gt; {
+<a href=#3081 id=3081 data-nosnippet>3081</a>    <span class="kw">if </span>publisher.is_null() {
+<a href=#3082 id=3082 data-nosnippet>3082</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
+<a href=#3083 id=3083 data-nosnippet>3083</a>    }
+<a href=#3084 id=3084 data-nosnippet>3084</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>publisher).backend_data } <span class="kw">as </span><span class="kw-2">*const </span>T;
+<a href=#3085 id=3085 data-nosnippet>3085</a>    <span class="kw">if </span>p.is_null() {
+<a href=#3086 id=3086 data-nosnippet>3086</a>        <span class="prelude-val">None
+<a href=#3087 id=3087 data-nosnippet>3087</a>    </span>} <span class="kw">else </span>{
+<a href=#3088 id=3088 data-nosnippet>3088</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>p })
+<a href=#3089 id=3089 data-nosnippet>3089</a>    }
+<a href=#3090 id=3090 data-nosnippet>3090</a>}
+<a href=#3091 id=3091 data-nosnippet>3091</a>
+<a href=#3092 id=3092 data-nosnippet>3092</a><span class="attr">#[inline]
+<a href=#3093 id=3093 data-nosnippet>3093</a></span><span class="kw">unsafe fn </span>subscription_mut&lt;<span class="lifetime">'a</span>, T&gt;(subscriber: <span class="kw-2">*const </span>NrosRmwSubscription) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T&gt; {
+<a href=#3094 id=3094 data-nosnippet>3094</a>    <span class="kw">if </span>subscriber.is_null() {
+<a href=#3095 id=3095 data-nosnippet>3095</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
+<a href=#3096 id=3096 data-nosnippet>3096</a>    }
+<a href=#3097 id=3097 data-nosnippet>3097</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>subscriber).backend_data } <span class="kw">as </span><span class="kw-2">*mut </span>T;
+<a href=#3098 id=3098 data-nosnippet>3098</a>    <span class="kw">if </span>p.is_null() {
+<a href=#3099 id=3099 data-nosnippet>3099</a>        <span class="prelude-val">None
+<a href=#3100 id=3100 data-nosnippet>3100</a>    </span>} <span class="kw">else </span>{
+<a href=#3101 id=3101 data-nosnippet>3101</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>p })
+<a href=#3102 id=3102 data-nosnippet>3102</a>    }
+<a href=#3103 id=3103 data-nosnippet>3103</a>}
+<a href=#3104 id=3104 data-nosnippet>3104</a>
+<a href=#3105 id=3105 data-nosnippet>3105</a><span class="attr">#[inline]
+<a href=#3106 id=3106 data-nosnippet>3106</a></span><span class="kw">unsafe fn </span>subscription_ref&lt;<span class="lifetime">'a</span>, T&gt;(subscriber: <span class="kw-2">*const </span>NrosRmwSubscription) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>T&gt; {
+<a href=#3107 id=3107 data-nosnippet>3107</a>    <span class="kw">if </span>subscriber.is_null() {
+<a href=#3108 id=3108 data-nosnippet>3108</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
+<a href=#3109 id=3109 data-nosnippet>3109</a>    }
+<a href=#3110 id=3110 data-nosnippet>3110</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>subscriber).backend_data } <span class="kw">as </span><span class="kw-2">*const </span>T;
+<a href=#3111 id=3111 data-nosnippet>3111</a>    <span class="kw">if </span>p.is_null() {
+<a href=#3112 id=3112 data-nosnippet>3112</a>        <span class="prelude-val">None
+<a href=#3113 id=3113 data-nosnippet>3113</a>    </span>} <span class="kw">else </span>{
+<a href=#3114 id=3114 data-nosnippet>3114</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>p })
+<a href=#3115 id=3115 data-nosnippet>3115</a>    }
+<a href=#3116 id=3116 data-nosnippet>3116</a>}
+<a href=#3117 id=3117 data-nosnippet>3117</a>
+<a href=#3118 id=3118 data-nosnippet>3118</a><span class="attr">#[inline]
+<a href=#3119 id=3119 data-nosnippet>3119</a></span><span class="kw">unsafe fn </span>service_mut&lt;<span class="lifetime">'a</span>, T&gt;(server: <span class="kw-2">*const </span>NrosRmwService) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T&gt; {
+<a href=#3120 id=3120 data-nosnippet>3120</a>    <span class="kw">if </span>server.is_null() {
+<a href=#3121 id=3121 data-nosnippet>3121</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
+<a href=#3122 id=3122 data-nosnippet>3122</a>    }
+<a href=#3123 id=3123 data-nosnippet>3123</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>server).backend_data } <span class="kw">as </span><span class="kw-2">*mut </span>T;
+<a href=#3124 id=3124 data-nosnippet>3124</a>    <span class="kw">if </span>p.is_null() {
+<a href=#3125 id=3125 data-nosnippet>3125</a>        <span class="prelude-val">None
+<a href=#3126 id=3126 data-nosnippet>3126</a>    </span>} <span class="kw">else </span>{
+<a href=#3127 id=3127 data-nosnippet>3127</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>p })
+<a href=#3128 id=3128 data-nosnippet>3128</a>    }
+<a href=#3129 id=3129 data-nosnippet>3129</a>}
+<a href=#3130 id=3130 data-nosnippet>3130</a>
+<a href=#3131 id=3131 data-nosnippet>3131</a><span class="attr">#[inline]
+<a href=#3132 id=3132 data-nosnippet>3132</a></span><span class="kw">unsafe fn </span>service_ref&lt;<span class="lifetime">'a</span>, T&gt;(server: <span class="kw-2">*const </span>NrosRmwService) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span>T&gt; {
+<a href=#3133 id=3133 data-nosnippet>3133</a>    <span class="kw">if </span>server.is_null() {
+<a href=#3134 id=3134 data-nosnippet>3134</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
+<a href=#3135 id=3135 data-nosnippet>3135</a>    }
+<a href=#3136 id=3136 data-nosnippet>3136</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>server).backend_data } <span class="kw">as </span><span class="kw-2">*const </span>T;
+<a href=#3137 id=3137 data-nosnippet>3137</a>    <span class="kw">if </span>p.is_null() {
+<a href=#3138 id=3138 data-nosnippet>3138</a>        <span class="prelude-val">None
+<a href=#3139 id=3139 data-nosnippet>3139</a>    </span>} <span class="kw">else </span>{
+<a href=#3140 id=3140 data-nosnippet>3140</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>p })
+<a href=#3141 id=3141 data-nosnippet>3141</a>    }
+<a href=#3142 id=3142 data-nosnippet>3142</a>}
+<a href=#3143 id=3143 data-nosnippet>3143</a>
+<a href=#3144 id=3144 data-nosnippet>3144</a><span class="attr">#[inline]
+<a href=#3145 id=3145 data-nosnippet>3145</a></span><span class="kw">unsafe fn </span>client_mut&lt;<span class="lifetime">'a</span>, T&gt;(client: <span class="kw-2">*const </span>NrosRmwClient) -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>T&gt; {
+<a href=#3146 id=3146 data-nosnippet>3146</a>    <span class="kw">if </span>client.is_null() {
+<a href=#3147 id=3147 data-nosnippet>3147</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
+<a href=#3148 id=3148 data-nosnippet>3148</a>    }
+<a href=#3149 id=3149 data-nosnippet>3149</a>    <span class="kw">let </span>p = <span class="kw">unsafe </span>{ (<span class="kw-2">*</span>client).backend_data } <span class="kw">as </span><span class="kw-2">*mut </span>T;
+<a href=#3150 id=3150 data-nosnippet>3150</a>    <span class="kw">if </span>p.is_null() {
+<a href=#3151 id=3151 data-nosnippet>3151</a>        <span class="prelude-val">None
+<a href=#3152 id=3152 data-nosnippet>3152</a>    </span>} <span class="kw">else </span>{
+<a href=#3153 id=3153 data-nosnippet>3153</a>        <span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ <span class="kw-2">&amp;mut *</span>p })
+<a href=#3154 id=3154 data-nosnippet>3154</a>    }
+<a href=#3155 id=3155 data-nosnippet>3155</a>}
+<a href=#3156 id=3156 data-nosnippet>3156</a>
+<a href=#3157 id=3157 data-nosnippet>3157</a><span class="doccomment">/// Issue 1551 (defect 2) — box a handle the backend just created, FALLIBLY.
+<a href=#3158 id=3158 data-nosnippet>3158</a>///
+<a href=#3159 id=3159 data-nosnippet>3159</a>/// This used to be `Box::into_raw(Box::new(handle))` at five sites. `Box::new`
+<a href=#3160 id=3160 data-nosnippet>3160</a>/// cannot fail: on an exhausted heap it calls `handle_alloc_error`, and in a
+<a href=#3161 id=3161 data-nosnippet>3161</a>/// `std` build libstd's OOM hook writes to fd 2 — which on Zephyr
+<a href=#3162 id=3162 data-nosnippet>3162</a>/// `native_sim` is issue 0589's `zvfs_write` recursion, so the image died
+<a href=#3163 id=3163 data-nosnippet>3163</a>/// with SIGSEGV (exit 139, ~104,735 frames deep) and the hook's own message
+<a href=#3164 id=3164 data-nosnippet>3164</a>/// never appeared. Every C caller of these trampolines already handles
+<a href=#3165 id=3165 data-nosnippet>3165</a>/// `NROS_RMW_RET_BAD_ALLOC`; the allocation simply never gave it the chance.
+<a href=#3166 id=3166 data-nosnippet>3166</a>///
+<a href=#3167 id=3167 data-nosnippet>3167</a>/// On `Err` the handle comes BACK to the caller, which disposes of it (for an
+<a href=#3168 id=3168 data-nosnippet>3168</a>/// entity, dropping it undeclares what the backend declared; a session is
+<a href=#3169 id=3169 data-nosnippet>3169</a>/// closed first, as `destroy_session_trampoline` does). The diagnostic goes
+<a href=#3170 id=3170 data-nosnippet>3170</a>/// through `nros_log` (issue 0589: never std stdio), whose formatting is a
+<a href=#3171 id=3171 data-nosnippet>3171</a>/// fixed stack buffer, so reporting an exhausted heap does not itself need
+<a href=#3172 id=3172 data-nosnippet>3172</a>/// the heap.
+<a href=#3173 id=3173 data-nosnippet>3173</a></span><span class="kw">fn </span>box_handle&lt;T&gt;(kind: <span class="kw-2">&amp;</span>str, value: T) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="kw-2">*mut </span>c_void, T&gt; {
+<a href=#3174 id=3174 data-nosnippet>3174</a>    <span class="kw">match </span>nros_rmw::fallible::try_box(value) {
+<a href=#3175 id=3175 data-nosnippet>3175</a>        <span class="prelude-val">Ok</span>(boxed) =&gt; <span class="prelude-val">Ok</span>(Box::into_raw(boxed) <span class="kw">as </span><span class="kw-2">*mut </span>c_void),
+<a href=#3176 id=3176 data-nosnippet>3176</a>        <span class="prelude-val">Err</span>(value) =&gt; {
+<a href=#3177 id=3177 data-nosnippet>3177</a>            heap_exhausted(kind, core::mem::size_of::&lt;T&gt;());
+<a href=#3178 id=3178 data-nosnippet>3178</a>            <span class="prelude-val">Err</span>(value)
+<a href=#3179 id=3179 data-nosnippet>3179</a>        }
+<a href=#3180 id=3180 data-nosnippet>3180</a>    }
+<a href=#3181 id=3181 data-nosnippet>3181</a>}
+<a href=#3182 id=3182 data-nosnippet>3182</a>
+<a href=#3183 id=3183 data-nosnippet>3183</a><span class="doccomment">/// #6561 -- box an entity handle inside its wake registration
+<a href=#3184 id=3184 data-nosnippet>3184</a>/// ([`Hosted`]), building the `Hosted` IN the allocation.
+<a href=#3185 id=3185 data-nosnippet>3185</a>///
+<a href=#3186 id=3186 data-nosnippet>3186</a>/// `box_handle(kind, Hosted::new(inner, rearm))` held the handle three times
+<a href=#3187 id=3187 data-nosnippet>3187</a>/// in the create trampoline's frame: the backend's result, the `Hosted` built
+<a href=#3188 id=3188 data-nosnippet>3188</a>/// from it, and the value `try_box` takes by value. A zenoh service client is
+<a href=#3189 id=3189 data-nosnippet>3189</a>/// over a kilobyte, so `create_client_trampoline` reached 4,272 B on the mps2
+<a href=#3190 id=3190 data-nosnippet>3190</a>/// bare-metal images, over the 4 KiB `max_frame` cap. Here the box comes
+<a href=#3191 id=3191 data-nosnippet>3191</a>/// first and the `Hosted` is written into it, so the frame holds the handle
+<a href=#3192 id=3192 data-nosnippet>3192</a>/// once. `inline(always)` keeps it so: an out-of-line call would take `inner`
+<a href=#3193 id=3193 data-nosnippet>3193</a>/// by value and copy it again.
+<a href=#3194 id=3194 data-nosnippet>3194</a>///
+<a href=#3195 id=3195 data-nosnippet>3195</a>/// On `Err` the handle comes back, exactly as from [`box_handle`]: the caller
+<a href=#3196 id=3196 data-nosnippet>3196</a>/// drops it, which undeclares the entity the backend just made.
+<a href=#3197 id=3197 data-nosnippet>3197</a></span><span class="attr">#[cfg(feature = <span class="string">"alloc"</span>)]
+<a href=#3198 id=3198 data-nosnippet>3198</a>#[inline(always)]
+<a href=#3199 id=3199 data-nosnippet>3199</a></span><span class="kw">fn </span>box_hosted&lt;T&gt;(
+<a href=#3200 id=3200 data-nosnippet>3200</a>    kind: <span class="kw-2">&amp;</span>str,
+<a href=#3201 id=3201 data-nosnippet>3201</a>    inner: T,
+<a href=#3202 id=3202 data-nosnippet>3202</a>    rearm: <span class="kw">fn</span>(<span class="kw-2">&amp;</span>T, <span class="kw-2">&amp;</span>core::task::Waker) -&gt; bool,
+<a href=#3203 id=3203 data-nosnippet>3203</a>) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="kw-2">*mut </span>c_void, T&gt; {
+<a href=#3204 id=3204 data-nosnippet>3204</a>    <span class="kw">let </span><span class="prelude-val">Some</span>(slot) = nros_rmw::fallible::try_box_uninit::&lt;Hosted&lt;T&gt;&gt;() <span class="kw">else </span>{
+<a href=#3205 id=3205 data-nosnippet>3205</a>        heap_exhausted(kind, core::mem::size_of::&lt;Hosted&lt;T&gt;&gt;());
+<a href=#3206 id=3206 data-nosnippet>3206</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(inner);
+<a href=#3207 id=3207 data-nosnippet>3207</a>    };
+<a href=#3208 id=3208 data-nosnippet>3208</a>    <span class="prelude-val">Ok</span>(Box::into_raw(Box::write(slot, Hosted::new(inner, rearm))) <span class="kw">as </span><span class="kw-2">*mut </span>c_void)
+<a href=#3209 id=3209 data-nosnippet>3209</a>}
+<a href=#3210 id=3210 data-nosnippet>3210</a>
+<a href=#3211 id=3211 data-nosnippet>3211</a><span class="doccomment">/// The heap could not hold a `bytes`-byte handle box for a `kind`. Cold and
+<a href=#3212 id=3212 data-nosnippet>3212</a>/// out of line, so its formatting never sits in a create trampoline's frame.
+<a href=#3213 id=3213 data-nosnippet>3213</a></span><span class="attr">#[cold]
+<a href=#3214 id=3214 data-nosnippet>3214</a>#[inline(never)]
+<a href=#3215 id=3215 data-nosnippet>3215</a></span><span class="kw">fn </span>heap_exhausted(kind: <span class="kw-2">&amp;</span>str, bytes: usize) {
+<a href=#3216 id=3216 data-nosnippet>3216</a>    <span class="macro">nros_log::log_error!</span>(
+<a href=#3217 id=3217 data-nosnippet>3217</a>        nros_log::get_logger(<span class="string">"nros_rmw_cffi"</span>),
+<a href=#3218 id=3218 data-nosnippet>3218</a>        <span class="string">"heap exhausted: could not allocate {} bytes for a {} handle; \
+<a href=#3219 id=3219 data-nosnippet>3219</a>         the {} is NOT created (NROS_RMW_RET_BAD_ALLOC). Raise the \
+<a href=#3220 id=3220 data-nosnippet>3220</a>         platform heap (Zephyr: CONFIG_NROS_MEMORY_HEAP_BYTES)"</span>,
+<a href=#3221 id=3221 data-nosnippet>3221</a>        bytes,
+<a href=#3222 id=3222 data-nosnippet>3222</a>        kind,
+<a href=#3223 id=3223 data-nosnippet>3223</a>        kind
+<a href=#3224 id=3224 data-nosnippet>3224</a>    );
+<a href=#3225 id=3225 data-nosnippet>3225</a>}
+<a href=#3226 id=3226 data-nosnippet>3226</a>
+<a href=#3227 id=3227 data-nosnippet>3227</a><span class="attr">#[inline]
+<a href=#3228 id=3228 data-nosnippet>3228</a></span><span class="kw">unsafe fn </span>take_box&lt;T&gt;(slot: <span class="kw-2">&amp;mut *mut </span>c_void) -&gt; <span class="prelude-ty">Option</span>&lt;Box&lt;T&gt;&gt; {
+<a href=#3229 id=3229 data-nosnippet>3229</a>    <span class="kw">if </span>slot.is_null() {
+<a href=#3230 id=3230 data-nosnippet>3230</a>        <span class="kw">return </span><span class="prelude-val">None</span>;
+<a href=#3231 id=3231 data-nosnippet>3231</a>    }
+<a href=#3232 id=3232 data-nosnippet>3232</a>    <span class="kw">let </span>ptr = <span class="kw-2">*</span>slot <span class="kw">as </span><span class="kw-2">*mut </span>T;
+<a href=#3233 id=3233 data-nosnippet>3233</a>    <span class="kw-2">*</span>slot = core::ptr::null_mut();
+<a href=#3234 id=3234 data-nosnippet>3234</a>    <span class="kw">if </span>ptr.is_null() {
+<a href=#3235 id=3235 data-nosnippet>3235</a>        <span class="prelude-val">None
+<a href=#3236 id=3236 data-nosnippet>3236</a>    </span>} <span class="kw">else </span>{
+<a href=#3237 id=3237 data-nosnippet>3237</a>        <span class="comment">// SAFETY: this pointer was minted by `Box::into_raw` in the
+<a href=#3238 id=3238 data-nosnippet>3238</a>        // corresponding create-trampoline; we are taking ownership
+<a href=#3239 id=3239 data-nosnippet>3239</a>        // back and the slot has been cleared so no second take is
+<a href=#3240 id=3240 data-nosnippet>3240</a>        // possible.
+<a href=#3241 id=3241 data-nosnippet>3241</a>        </span><span class="prelude-val">Some</span>(<span class="kw">unsafe </span>{ Box::from_raw(ptr) })
+<a href=#3242 id=3242 data-nosnippet>3242</a>    }
+<a href=#3243 id=3243 data-nosnippet>3243</a>}
+<a href=#3244 id=3244 data-nosnippet>3244</a>
+<a href=#3245 id=3245 data-nosnippet>3245</a><span class="attr">#[cfg(test)]
+<a href=#3246 id=3246 data-nosnippet>3246</a></span><span class="kw">mod </span>tests {
+<a href=#3247 id=3247 data-nosnippet>3247</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#3248 id=3248 data-nosnippet>3248</a>
+<a href=#3249 id=3249 data-nosnippet>3249</a>    <span class="doccomment">/// issue 0829 — the inbound edge RAISES a 0 policy back to the sentinel, so
+<a href=#3250 id=3250 data-nosnippet>3250</a>    /// a C caller's "unstated" survives to the Rust backend that has to resolve
+<a href=#3251 id=3251 data-nosnippet>3251</a>    /// it. Before this, `qos_from_cffi` folded 0 to RELIABLE / VOLATILE /
+<a href=#3252 id=3252 data-nosnippet>3252</a>    /// KEEP_LAST here at the edge, which made every Rust backend answer the
+<a href=#3253 id=3253 data-nosnippet>3253</a>    /// sentinel identically — the thing upstream deliberately does not do.
+<a href=#3254 id=3254 data-nosnippet>3254</a>    ///
+<a href=#3255 id=3255 data-nosnippet>3255</a>    /// This is the round trip: profile -&gt; C struct -&gt; profile.
+<a href=#3256 id=3256 data-nosnippet>3256</a>    </span><span class="attr">#[test]
+<a href=#3257 id=3257 data-nosnippet>3257</a>    </span><span class="kw">fn </span>a_zero_filled_c_profile_reads_back_as_the_sentinel() {
+<a href=#3258 id=3258 data-nosnippet>3258</a>        <span class="kw">let </span>raised = qos_from_cffi(<span class="kw-2">&amp;</span><span class="kw">crate</span>::NROS_RMW_QOS_PROFILE_SYSTEM_DEFAULT);
+<a href=#3259 id=3259 data-nosnippet>3259</a>        <span class="macro">assert_eq!</span>(raised, nros_rmw::QoSProfile::QOS_PROFILE_SYSTEM_DEFAULT);
+<a href=#3260 id=3260 data-nosnippet>3260</a>        <span class="macro">assert!</span>(raised.has_unresolved_system_default());
+<a href=#3261 id=3261 data-nosnippet>3261</a>    }
+<a href=#3262 id=3262 data-nosnippet>3262</a>
+<a href=#3263 id=3263 data-nosnippet>3263</a>    <span class="doccomment">/// UNKNOWN is NOT the sentinel and must keep its old fold: it is a
+<a href=#3264 id=3264 data-nosnippet>3264</a>    /// read-back artefact ("the backend could not determine this"), not a
+<a href=#3265 id=3265 data-nosnippet>3265</a>    /// request, so there is no absence to carry.
+<a href=#3266 id=3266 data-nosnippet>3266</a>    </span><span class="attr">#[test]
+<a href=#3267 id=3267 data-nosnippet>3267</a>    </span><span class="kw">fn </span>unknown_is_not_raised_to_the_sentinel() {
+<a href=#3268 id=3268 data-nosnippet>3268</a>        <span class="kw">let </span><span class="kw-2">mut </span>q = <span class="kw">crate</span>::NROS_RMW_QOS_PROFILE_SYSTEM_DEFAULT;
+<a href=#3269 id=3269 data-nosnippet>3269</a>        q.reliability = <span class="kw">crate</span>::generated::NROS_RMW_RELIABILITY_UNKNOWN <span class="kw">as </span>u8;
+<a href=#3270 id=3270 data-nosnippet>3270</a>        <span class="kw">let </span>raised = qos_from_cffi(<span class="kw-2">&amp;</span>q);
+<a href=#3271 id=3271 data-nosnippet>3271</a>        <span class="macro">assert_eq!</span>(
+<a href=#3272 id=3272 data-nosnippet>3272</a>            raised.reliability,
+<a href=#3273 id=3273 data-nosnippet>3273</a>            nros_rmw::QoSReliabilityPolicy::Reliable,
+<a href=#3274 id=3274 data-nosnippet>3274</a>            <span class="string">"UNKNOWN must keep folding to the ROS default, not become a sentinel"
+<a href=#3275 id=3275 data-nosnippet>3275</a>        </span>);
+<a href=#3276 id=3276 data-nosnippet>3276</a>    }
+<a href=#3277 id=3277 data-nosnippet>3277</a>}
 </code></pre></div></section></main></body></html>

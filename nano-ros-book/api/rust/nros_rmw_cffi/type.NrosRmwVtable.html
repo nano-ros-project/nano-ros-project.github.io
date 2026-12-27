@@ -454,7 +454,8 @@ There is no per-publisher buffer and none of it is in <code>.bss</code>:
 <code>EmbeddedPublisher::publish</code> serialises into a per-CALL STACK
 array of <code>DEFAULT_TX_BUF</code> (= <code>NROS_EXECUTOR_SUBSCRIPTION_BUFFER_BYTES</code>,
 1024 by default), and the runtime’s own NULL-slot fallback
-stages into a 4 KiB stack array and refuses anything larger.
+stages into a frame of the image’s publish stage
+(<code>executor.publish_stage_bytes</code>) and refuses anything larger.
 The saving is real and it is STACK — which on an MCU with
 small per-task stacks is the tighter budget of the two — but a
 reason has to name the thing it is about.</p>
@@ -476,14 +477,14 @@ callbacks per-call rather than binding them to publisher
 state, so different messages on the same publisher can use
 different serialisation strategies.</p>
 <p>NULL function pointer = backend doesn’t stream; the runtime
-stages into a 4 KiB buffer on the CALLER’s stack and then
-<code>publish</code>es it, refusing a total larger than that with
-<code>NROS_RMW_RET_BUFFER_TOO_SMALL</code>. The cap is a constant in
-<code>CffiPublisher::publish_streamed</code>, not a knob: this said
-“the configured NROS_MAX_STREAM_CHUNK” until 2026-09-11 and
-no such setting has ever existed, so a reader looking for
-the knob to raise found nothing and had no way to know the
-limit was 4096.</p>
+stages the message on the CALLER’s stack, in a frame of the
+image’s publish stage (<code>executor.publish_stage_bytes</code>, by default
+the largest type the image publishes), and then <code>publish</code>es it,
+refusing a total larger than that before any chunk is asked for. A slot that returns
+<code>NROS_RMW_RET_UNSUPPORTED</code> must not have invoked either callback,
+so the runtime can stage instead. This used to be a fixed 4 KiB
+buffer the runtime held on its own stack, past the embedded frame
+cap and at a size no image chose.</p>
 </div><span id="structfield.ping_session" class="structfield section-header"><a href="#structfield.ping_session" class="anchor field">§</a><code>ping_session: <a class="enum" href="https://doc.rust-lang.org/1.99.0/core/option/enum.Option.html" title="enum core::option::Option">Option</a>&lt;unsafe extern &quot;C&quot; <a class="primitive" href="https://doc.rust-lang.org/1.99.0/core/primitive.fn.html">fn</a>(<a class="primitive" href="https://doc.rust-lang.org/1.99.0/core/primitive.pointer.html">*mut </a><a class="struct" href="generated/struct.rmw_session_t.html" title="struct nros_rmw_cffi::generated::rmw_session_t">rmw_session_t</a>, <a class="primitive" href="https://doc.rust-lang.org/1.99.0/core/primitive.i32.html">i32</a>) -&gt; <a class="primitive" href="https://doc.rust-lang.org/1.99.0/core/primitive.i32.html">i32</a>&gt;</code></span><div class="docblock"><p>Session-level connectivity probe.</p>
 <p>Sends a wire-level round-trip probe (“is the peer / agent /
 router still reachable?”) and waits up to <code>timeout_ms</code> for
