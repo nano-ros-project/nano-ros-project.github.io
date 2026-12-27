@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-3dee8f4b.js";
+            window.path_to_searchindex_js = "../searchindex-339e6684.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-a9a59051.js"></script>
@@ -222,6 +222,7 @@
 <tr><td><a href="#s32z270-rtu0-zephyr"><code>nros-board-zephyr</code> (s32z270-rtu0-zephyr)</a></td><td>Builds</td><td><code>s32z270</code> (target)</td></tr>
 <tr><td><a href="#s32k344-safety-island"><code>s32k344-safety-island</code></a></td><td>Boots on hardware, manual (2026-10-26); reads <em>Builds</em> from 2027-02-24</td><td><code>mr-canhubk344</code></td></tr>
 <tr><td><a href="#nucleo-f767zi-zephyr"><code>nros-board-nucleo-f767zi-zephyr</code> (ZephyrNucleoF767zi)</a></td><td>Boots, manual (2026-11-01); reads <em>Builds</em> from 2027-03-02</td><td><code>renode:nucleo_f767zi</code>, <code>nucleo-f767zi</code> (target)</td></tr>
+<tr><td><a href="#nucleo-h753zi-chibios"><code>nros-board-nucleo-h753zi-chibios</code> (ChibiosNucleoH753zi)</a></td><td>Boots, manual (2026-12-26); reads <em>Builds</em> from 2027-04-26</td><td><code>renode:nucleo_h753zi</code></td></tr>
 <tr><td><a href="#rpi-pico-w-zephyr"><code>nros-board-rpi-pico-w-zephyr</code></a></td><td>Builds</td><td><code>rpi-pico-w</code> (target)</td></tr>
 <tr><td><a href="#px4-sitl"><code>px4-sitl</code> (Px4)</a></td><td>Boots, manual (2026-11-03); reads <em>Builds</em> from 2027-03-04</td><td>host executable</td></tr>
 </tbody>
@@ -601,6 +602,27 @@
 </table>
 </div>
 <p>ST Nucleo-F767ZI (STM32F767ZI, Cortex-M7F, 384 KiB sram0) on Zephyr 3.7. Its Renode twin boots the C talker over serial (USART3, the ST-LINK VCP) and over ethernet. Its RAM budget, <code>max_large_subscribers = 0</code>, is the board descriptor’s <code>[knobs.entity]</code>, which every image inherits; the ethernet image adds its own knobs (see the descriptor header).</p>
+<p><a href="#boards">Back to the board list</a></p>
+<p><a id="nucleo-h753zi-chibios"></a></p>
+<h3 id="nros-board-nucleo-h753zi-chibios-chibiosnucleoh753zi"><a class="header" href="#nros-board-nucleo-h753zi-chibios-chibiosnucleoh753zi">nros-board-nucleo-h753zi-chibios (ChibiosNucleoH753zi)</a></h3>
+<p><strong>Status:</strong> Boots, manual (2026-12-26); reads <em>Builds</em> from 2027-04-26</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th></th></tr>
+</thead>
+<tbody>
+<tr><td>Package</td><td><code>nros-board-nucleo-h753zi-chibios</code></td></tr>
+<tr><td>Test-matrix platform</td><td>ChibiosNucleoH753zi</td></tr>
+<tr><td>Runs on</td><td><code>renode:nucleo_h753zi</code></td></tr>
+<tr><td>Cadence</td><td>manual, last run 2026-12-26</td></tr>
+<tr><td>Breadth</td><td>witness — Runtime: PlatformConformance in Rust over local</td></tr>
+<tr><td>Book</td><td>—</td></tr>
+<tr><td>Book probe tracks</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p>ST Nucleo-H753ZI (STM32H743, Cortex-M7F) on ChibiOS/RT 21.11, with the kernel options a host flight firmware uses (no condvars, 32-bit system time at 1 MHz). Its Renode twin runs the platform conformance image.</p>
 <p><a href="#boards">Back to the board list</a></p>
 <p><a id="rpi-pico-w-zephyr"></a></p>
 <h3 id="nros-board-rpi-pico-w-zephyr"><a class="header" href="#nros-board-rpi-pico-w-zephyr">nros-board-rpi-pico-w-zephyr</a></h3>
