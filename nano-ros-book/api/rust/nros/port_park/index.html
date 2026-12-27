@@ -22,4 +22,8 @@ all, it passes every test, and it is invisible in a quiet run.</p>
 </div></details><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.install_port_park.html" title="fn nros::port_park::install_port_park">install_<wbr>port_<wbr>park</a></dt><dd>Install <code>park</code> on <code>executor</code>, waiting on the executor’s own wake object.
 The park is its worker’s: the one-level
 executor has one worker, and a worker of a scheduler with several levels
-parks on its own wake object, which only its band’s arrivals signal.</dd></dl></section></div></main></body></html>
+parks on its own wake object, which only its band’s arrivals signal.</dd><dt><a class="fn" href="fn.install_port_park_abs.html" title="fn nros::port_park::install_port_park_abs">install_<wbr>port_<wbr>park_<wbr>abs</a></dt><dd>Install <code>park</code> as <code>executor</code>’s ABSOLUTE park: a
+<code>ParkUntilFn</code> whose deadline is an instant on the platform clock, waiting
+on the executor’s own wake object. Install the relative park
+(<a href="fn.install_port_park.html" title="fn nros::port_park::install_port_park"><code>install_port_park</code></a>) too: the executor falls back to it whenever the
+absolute one answers “cannot” or its clock is not the platform clock.</dd></dl></section></div></main></body></html>

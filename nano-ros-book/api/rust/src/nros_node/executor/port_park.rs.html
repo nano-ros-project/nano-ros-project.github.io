@@ -45,4 +45,20 @@
 <a href=#45 id=45 data-nosnippet>45</a>    executor.set_park_primitive(park, wake, granularity_us);
 <a href=#46 id=46 data-nosnippet>46</a>    <span class="bool-val">true
 <a href=#47 id=47 data-nosnippet>47</a></span>}
+<a href=#48 id=48 data-nosnippet>48</a>
+<a href=#49 id=49 data-nosnippet>49</a><span class="doccomment">/// Install `park` as `executor`'s ABSOLUTE park: a
+<a href=#50 id=50 data-nosnippet>50</a>/// `ParkUntilFn` whose deadline is an instant on the platform clock, waiting
+<a href=#51 id=51 data-nosnippet>51</a>/// on the executor's own wake object. Install the relative park
+<a href=#52 id=52 data-nosnippet>52</a>/// ([`install_port_park`]) too: the executor falls back to it whenever the
+<a href=#53 id=53 data-nosnippet>53</a>/// absolute one answers "cannot" or its clock is not the platform clock.
+<a href=#54 id=54 data-nosnippet>54</a>///
+<a href=#55 id=55 data-nosnippet>55</a>/// Returns `false`, and installs nothing, when this build has no wake object.
+<a href=#56 id=56 data-nosnippet>56</a></span><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, feature = <span class="string">"rmw-cffi"</span>))]
+<a href=#57 id=57 data-nosnippet>57</a></span><span class="kw">pub fn </span>install_port_park_abs(executor: <span class="kw-2">&amp;mut </span>Executor&lt;<span class="lifetime">'_</span>&gt;, park: ParkUntilFn) -&gt; bool {
+<a href=#58 id=58 data-nosnippet>58</a>    <span class="kw">let </span>wake = executor.wake_raw_ptr();
+<a href=#59 id=59 data-nosnippet>59</a>    <span class="kw">if </span>wake.is_null() {
+<a href=#60 id=60 data-nosnippet>60</a>        <span class="kw">return </span><span class="bool-val">false</span>;
+<a href=#61 id=61 data-nosnippet>61</a>    }
+<a href=#62 id=62 data-nosnippet>62</a>    executor.set_park_abs_primitive_on_platform_clock(<span class="prelude-val">Some</span>((park, wake)))
+<a href=#63 id=63 data-nosnippet>63</a>}
 </code></pre></div></section></main></body></html>

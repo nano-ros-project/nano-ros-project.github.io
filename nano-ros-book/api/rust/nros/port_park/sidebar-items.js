@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"fn":["install_port_park"]};
+window.SIDEBAR_ITEMS = {"fn":["install_port_park","install_port_park_abs"]};

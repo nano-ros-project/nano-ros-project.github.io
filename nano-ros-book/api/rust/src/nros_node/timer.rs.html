@@ -207,7 +207,7 @@
 <a href=#207 id=207 data-nosnippet>207</a>    ///
 <a href=#208 id=208 data-nosnippet>208</a>    /// The executor asks this in two places, and both are asking the same
 <a href=#209 id=209 data-nosnippet>209</a>    /// thing: `period_us - elapsed_us` is offered to
-<a href=#210 id=210 data-nosnippet>210</a>    /// `next_wake_bound_attributed_us` as a park bound, and `period_us` is
+<a href=#210 id=210 data-nosnippet>210</a>    /// `next_wake_bound_attributed_at` as a park bound, and `period_us` is
 <a href=#211 id=211 data-nosnippet>211</a>    /// compared against the declared spin period by
 <a href=#212 id=212 data-nosnippet>212</a>    /// `audit_spin_quantization`. Both quantities on the other side of those
 <a href=#213 id=213 data-nosnippet>213</a>    /// comparisons are wall microseconds — what the port's park primitive
@@ -233,7 +233,7 @@
 <a href=#233 id=233 data-nosnippet>233</a>    ///   the image would wake once per timer period forever. Contributing
 <a href=#234 id=234 data-nosnippet>234</a>    ///   nothing restores the pre-436 bound for these timers, which is the
 <a href=#235 id=235 data-nosnippet>235</a>    ///   caller's budget — never unbounded, because
-<a href=#236 id=236 data-nosnippet>236</a>    ///   `next_wake_bound_attributed_us` seeds the `min` with it — and that
+<a href=#236 id=236 data-nosnippet>236</a>    ///   `next_wake_bound_attributed_at` seeds the `min` with it — and that
 <a href=#237 id=237 data-nosnippet>237</a>    ///   bound IS property 1 of phase-430: a ROS-time timer's wake source is a
 <a href=#238 id=238 data-nosnippet>238</a>    ///   `/clock` MESSAGE, and a message wakes `drive_io` like any sample, so
 <a href=#239 id=239 data-nosnippet>239</a>    ///   the timer's own deadline tells the executor nothing it does not
@@ -262,7 +262,7 @@
 <a href=#262 id=262 data-nosnippet>262</a>    ///     A `Ros` timer standing alone is paced by `spin_once`'s own budget
 <a href=#263 id=263 data-nosnippet>263</a>    ///     instead of by its period, so a 10 ms timer under a 100 ms budget
 <a href=#264 id=264 data-nosnippet>264</a>    ///     fires late — the pre-436 behaviour of every timer in the tree, and
-<a href=#265 id=265 data-nosnippet>265</a>    ///     never unbounded, because `next_wake_bound_attributed_us` seeds its
+<a href=#265 id=265 data-nosnippet>265</a>    ///     never unbounded, because `next_wake_bound_attributed_at` seeds its
 <a href=#266 id=266 data-nosnippet>266</a>    ///     `min` with that budget. An image that wants its standalone ROS
 <a href=#267 id=267 data-nosnippet>267</a>    ///     timer paced to the millisecond spins to the millisecond, which is
 <a href=#268 id=268 data-nosnippet>268</a>    ///     what `bins/sim-clock-listener` already does at 5 ms.
