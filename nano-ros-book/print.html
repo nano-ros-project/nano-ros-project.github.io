@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-848969b4.js";
+            window.path_to_searchindex_js = "searchindex-7660f04f.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a9a59051.js"></script>
@@ -36204,6 +36204,11 @@ platform file, so it is served at most Q every P.</p>
 <pre><code class="language-toml">[lints]
 rt-unbounded-release = "allow"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-unbounded-release</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-unbounded-release = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>state what bounds its arrivals in the contract: <code>max_rate</code>, <code>arrival_curve: { min_interarrival }</code>, or a budget in the platform file</p>
@@ -36254,6 +36259,11 @@ deadline). Then do one of:</p>
 <p>A safety image (one that supervises a deadline) refuses to build with this
 finding. Elsewhere it is a warning.</p>
 <p>An image that accepts the miss can lower it in <code>system.toml</code> (<code>rt-deadline-infeasible = "warn"</code> under <code>[lints]</code>), and one that never wants it can raise it to <code>"deny"</code>.</p>
+<p>On a safety image, a row that lowers <code>rt-deadline-infeasible</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-deadline-infeasible = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>the reason names the deadline and its terms; relax the deadline, lower the execution time, move work to another core, or give the image more cores</p>
@@ -36308,6 +36318,11 @@ finding, because its guarantee assumes what was asked.</p>
 <pre><code class="language-toml">[lints]
 rt-realization = "allow"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-realization</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-realization = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>the reason names the parameter and what was done instead; choose a board or kernel configuration that provides it, or accept the weaker form</p>
@@ -36347,6 +36362,11 @@ image:</p>
 <pre><code class="language-toml">[lints]
 rt-premise = "allow"   # or "deny"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-premise</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-premise = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>state the fact the reason names: in the board’s timing profile, the RMW’s descriptor, or the contract</p>
@@ -36383,6 +36403,11 @@ refuse it on one that is not a safety image:</p>
 <pre><code class="language-toml">[lints]
 rt-evidence = "allow"   # or "deny"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-evidence</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-evidence = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>bound the execution time the reason names in the board’s WCET profile: measure it on the target with a stated margin, or name the tool that bounded it (<code>bound_method</code>)</p>
@@ -36481,6 +36506,11 @@ finding. Elsewhere it is a warning. To change that for one image:</p>
 <pre><code class="language-toml">[lints]
 rt-ftti = "warn"   # or "deny"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-ftti</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-ftti = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>the reason names the level, its deadline and each realized term; shorten the slowest term (the monitor’s window, the reaction’s period or response time), or bound the verdict it names</p>
@@ -36728,10 +36758,15 @@ it accepts the assumption explicitly:</p>
 <pre><code class="language-toml">[lints]
 rt-link-assumption = "warn"   # or "allow"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-link-assumption</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-link-assumption = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p><code>allow</code> hides the warning. The assumption stays in the report.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
-<p>confirm the board’s <code>deferral_us</code> against the network the image runs on; the report lists it as an assumption. A safety image accepts it explicitly with <code>[lints] rt-link-assumption = "warn"</code></p>
+<p>confirm the board’s <code>deferral_us</code> against the network the image runs on; the report lists it as an assumption. A safety image accepts it explicitly, with a reason: <code>[lints] rt-link-assumption = { level = "warn", reason = "…" }</code></p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <p><a id="NROS-0047"></a></p>
@@ -36877,6 +36912,11 @@ build reports a verdict for each callback.</p>
 <pre><code class="language-toml">[lints]
 rt-not-analysed = "allow"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-not-analysed</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-not-analysed = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>On a safety image this is the only way to build it unanalysed, and it records
 that choice in the image’s own <code>system.toml</code>. <code>deny</code> stops any image.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
@@ -36965,6 +37005,11 @@ image in <code>system.toml</code>:</p>
 <pre><code class="language-toml">[lints]
 rt-call-unbounded = "warn"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-call-unbounded</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-call-unbounded = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>state <code>cli.&lt;endpoint&gt;.timeout</code> on the client in the contract, or accept it for the image with <code>[lints] rt-call-unbounded = "warn"</code> and handle a missing reply in code</p>
@@ -37006,6 +37051,11 @@ includes it.</p>
 "nros::analysable" = "deny"
 rt-profile-interrupts = "warn"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-profile-interrupts</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-profile-interrupts = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <h3 id="what-to-do-13"><a class="header" href="#what-to-do-13">What to do</a></h3>
 <p>State the board’s interrupt sources in the timing profile the image selects,
 one row each, or say there are none:</p>
@@ -37032,6 +37082,11 @@ finishes later than its bound says.</p>
 <pre><code class="language-toml">[lints]
 rt-profile-suspension = "warn"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-profile-suspension</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-profile-suspension = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <h3 id="what-to-do-14"><a class="header" href="#what-to-do-14">What to do</a></h3>
 <p>State <code>suspension</code> beside each path’s execution-time bound: <code>none</code> for a
 callback that never waits, or the wait it makes. Make a call that waits an
@@ -37051,6 +37106,11 @@ blocking that callback sees has no bound.</p>
 <pre><code class="language-toml">[lints]
 rt-profile-lock-protocol = "warn"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-profile-lock-protocol</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-profile-lock-protocol = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <h3 id="what-to-do-15"><a class="header" href="#what-to-do-15">What to do</a></h3>
 <p>State the lock’s protocol (<code>inheritance</code> or <code>ceiling</code>) and its longest
 hold, measured through the platform’s mutex functions, in the RMW’s
@@ -37073,6 +37133,11 @@ that no bound includes.</p>
 <pre><code class="language-toml">[lints]
 rt-profile-pass-lock = "warn"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-profile-pass-lock</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-profile-pass-lock = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <h3 id="what-to-do-16"><a class="header" href="#what-to-do-16">What to do</a></h3>
 <p>Build the image without <code>executor.measure_whole_tail</code> for anything but
 measurement, and run its work on one level per core. Until the executor states
@@ -37183,6 +37248,11 @@ for this image in <code>system.toml</code>:</p>
 <pre><code class="language-toml">[lints]
 e2e-plain-subscription = "warn"
 </code></pre>
+<p>On a safety image, a row that lowers <code>e2e-plain-subscription</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+e2e-plain-subscription = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>Use <code>"allow"</code> to silence the warning as well.</p>
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
@@ -37197,6 +37267,11 @@ e2e-plain-subscription = "warn"
 "nros::analysable" = "deny"
 rt-profile-reaction = "warn"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-profile-reaction</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-profile-reaction = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <h3 id="what-to-do-20"><a class="header" href="#what-to-do-20">What to do</a></h3>
 <p>The message names the reaction and the term that is missing. State it:</p>
 <ul>
@@ -37225,6 +37300,11 @@ in <code>nros_priority_plan.json</code>, naming the node and each group’s task
 "nros::analysable" = "deny"
 rt-profile-split-node = "warn"
 </code></pre>
+<p>On a safety image, a row that lowers <code>rt-profile-split-node</code> must say why, or it does not apply and the build still stops:</p>
+<pre><code class="language-toml">[lints]
+rt-profile-split-node = { level = "warn", reason = "what catches the gap instead" }
+</code></pre>
+<p>The build prints every such override, and the report records each as an accepted assumption.</p>
 <p>The Rust entry, <code>nros::main!</code>, refuses this shape on every image.</p>
 <h3 id="what-to-do-21"><a class="header" href="#what-to-do-21">What to do</a></h3>
 <p>Give each callback group that needs its own priority a node of its own, or
