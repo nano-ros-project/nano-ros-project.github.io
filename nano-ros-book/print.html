@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-339e6684.js";
+            window.path_to_searchindex_js = "searchindex-848969b4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a9a59051.js"></script>
@@ -21677,6 +21677,20 @@ also states <code>rmw = "zenoh"</code>: the protocol is zenoh-only. Cyclone DDS 
 XRCE-DDS have no place to carry the CRC, so an image that declares <code>safety</code>
 with one of them as its RMW does not build: the build stops and names the
 RMWs that carry it.</p>
+<p>Receiving companion frames is different. An image that only consumes topics a
+stock ROS 2 publisher protects with companion frames needs no CRC carrier,
+because each frame is an ordinary message on its own topic. Declare
+<code>e2e-companion</code> for that:</p>
+<pre><code class="language-toml">[image.linux_cyclonedds]
+board = "linux"
+rmw = "cyclonedds"
+features = ["e2e-companion"]
+</code></pre>
+<p>The runtime then checks every companion frame on any RMW, Cyclone DDS
+included, exactly as zenoh does. It makes no claim about the image’s other
+topics: a validated subscription of an ordinary topic on such an RMW still
+reports <code>crc_valid = None</code>, and declaring <code>safety</code> beside it still stops the
+build.</p>
 <h2 id="compared-with-autosar-e2e"><a class="header" href="#compared-with-autosar-e2e">Compared with AUTOSAR E2E</a></h2>
 <div class="table-wrapper">
 <table>
