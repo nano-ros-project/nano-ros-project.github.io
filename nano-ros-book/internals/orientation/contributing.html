@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-2fcb89cc.js";
+            window.path_to_searchindex_js = "../searchindex-010b6f69.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-57725ad4.js"></script>
@@ -246,7 +246,8 @@ knows the checkout it was built in. Without ROS 2 it says so:</p>
 <p>On a host without <code>just</code> it also prints one line about RTOS SDK path
 defaults (<code>FREERTOS_DIR</code>, <code>NUTTX_DIR</code>, <code>THREADX_DIR</code>, …) not being
 loaded — only the in-tree <code>just</code> recipes (test lanes, fixture builds)
-read them (<code>cargo install just</code>).</p>
+read them (<code>cargo install just</code>; 1.48.0 or newer, since the justfiles use
+<code>set lazy</code>, and <code>activate.sh</code> names an older one).</p>
 <h3 id="provisioning-through-just"><a class="header" href="#provisioning-through-just">Provisioning through <code>just</code></a></h3>
 <p>The <code>just</code> setup recipes are thin wrappers over the same <code>nros setup</code>
 index — <code>just setup &lt;module&gt;</code> calls <code>nros setup &lt;board&gt;</code> under the hood,
