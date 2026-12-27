@@ -919,6 +919,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ac245f1198e5c40cfcc5308ecd1e51f56" id="r_ac245f1198e5c40cfcc5308ecd1e51f56"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac245f1198e5c40cfcc5308ecd1e51f56">rclc_polling_subscription_take_sequence</a> (struct <a class="el" href="structrclc__polling__subscription__t.html">rclc_polling_subscription_t</a> *subscription, uint8_t *buf, size_t per_msg_cap, size_t max_msgs, size_t *out_lens)</td></tr>
 <tr class="memitem:a6154ff1ad7c9fc952d990047253329de" id="r_a6154ff1ad7c9fc952d990047253329de"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6154ff1ad7c9fc952d990047253329de">rclc_polling_subscription_take_serialized</a> (struct <a class="el" href="structrclc__polling__subscription__t.html">rclc_polling_subscription_t</a> *subscription, uint8_t *buf, size_t buf_len)</td></tr>
 <tr class="memitem:aa7fb5703f6dfbab6ccc9a0124d987f74" id="r_aa7fb5703f6dfbab6ccc9a0124d987f74"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7fb5703f6dfbab6ccc9a0124d987f74">rclc_polling_subscription_take_validated</a> (struct <a class="el" href="structrclc__polling__subscription__t.html">rclc_polling_subscription_t</a> *subscription, uint8_t *buf, size_t buf_len, struct <a class="el" href="structrclc__integrity__status__t.html">rclc_integrity_status_t</a> *out_status)</td></tr>
+<tr class="memitem:a03a4ee9797024969a57758851b3ee17e" id="r_a03a4ee9797024969a57758851b3ee17e"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03a4ee9797024969a57758851b3ee17e">rclc_print_timing_report</a> (void)</td></tr>
 <tr class="memitem:a60be4eb989ff1d5979c61e54fad889e8" id="r_a60be4eb989ff1d5979c61e54fad889e8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60be4eb989ff1d5979c61e54fad889e8">rclc_publish_serialized</a> (const struct <a class="el" href="structrcl__publisher__t.html">rcl_publisher_t</a> *publisher, const uint8_t *data, size_t len)</td></tr>
 <tr class="memitem:a31274ae28268eac4fd068014f78ee4ab" id="r_a31274ae28268eac4fd068014f78ee4ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31274ae28268eac4fd068014f78ee4ab">rclc_publisher_commit</a> (const struct <a class="el" href="structrcl__publisher__t.html">rcl_publisher_t</a> *publisher, void *token, size_t actual_len)</td></tr>
 <tr class="memitem:af87d4f6c73c0625de145f8e3f8d287f8" id="r_af87d4f6c73c0625de145f8e3f8d287f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af87d4f6c73c0625de145f8e3f8d287f8">rclc_publisher_discard</a> (const struct <a class="el" href="structrcl__publisher__t.html">rcl_publisher_t</a> *publisher, void *token)</td></tr>
@@ -944,7 +945,7 @@ Functions</h2></td></tr>
 <tr class="memitem:ac8a6f35a33c93191fac3d1a8379f62d3" id="r_ac8a6f35a33c93191fac3d1a8379f62d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8a6f35a33c93191fac3d1a8379f62d3">rclc_set_call_site</a> (const char *file, int line)</td></tr>
 <tr class="memitem:a1bf9657d85b9031c4e15f9b431ae3877" id="r_a1bf9657d85b9031c4e15f9b431ae3877"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bf9657d85b9031c4e15f9b431ae3877">rclc_set_custom_transport</a> (const struct <a class="el" href="structnros__transport__ops__t.html">nros_transport_ops_t</a> *ops)</td></tr>
 <tr class="memitem:a2c0334d5188125be38a074678b664834" id="r_a2c0334d5188125be38a074678b664834"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c0334d5188125be38a074678b664834">rclc_set_default_trace_sink</a> (void(*sink)(uint32_t, uint32_t))</td></tr>
-<tr class="memitem:acd38a2ba8cf7527d904b429fa020a131" id="r_acd38a2ba8cf7527d904b429fa020a131"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd38a2ba8cf7527d904b429fa020a131">rclc_set_timing_cycle_reader</a> (uint64_t(*reader)(void), uint64_t clock_hz)</td></tr>
+<tr class="memitem:ac176e27a2fbf374286e86d5af574d8dc" id="r_ac176e27a2fbf374286e86d5af574d8dc"><td class="memItemLeft" align="right" valign="top">int32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac176e27a2fbf374286e86d5af574d8dc">rclc_set_timing_cycle_reader</a> (uint64_t(*reader)(void), uint64_t clock_hz, uint32_t bits)</td></tr>
 <tr class="memitem:ac8c5089a9cd626e898e4f0c58dd36fe0" id="r_ac8c5089a9cd626e898e4f0c58dd36fe0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8c5089a9cd626e898e4f0c58dd36fe0">rclc_set_trace_sink</a> (void(*sink)(uint32_t, uint32_t))</td></tr>
 <tr class="memitem:a65f8b754c1419301aad59817d68731ba" id="r_a65f8b754c1419301aad59817d68731ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65f8b754c1419301aad59817d68731ba">rclc_subscription_get_actual_qos</a> (const struct <a class="el" href="structrcl__subscription__t.html">rcl_subscription_t</a> *subscription, struct <a class="el" href="structrclc__qos__t.html">rclc_qos_t</a> *out_qos)</td></tr>
 <tr class="memitem:a6fe60580dcf7bb4f5b9dea2968714bc3" id="r_a6fe60580dcf7bb4f5b9dea2968714bc3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#adb4e248ec4b4ae8775ee1a639be5925b">rcl_ret_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fe60580dcf7bb4f5b9dea2968714bc3">rclc_subscription_get_publisher_count</a> (const struct <a class="el" href="structrcl__subscription__t.html">rcl_subscription_t</a> *subscription, struct <a class="el" href="structrclc__executor__t.html">rclc_executor_t</a> *executor, size_t *out_count)</td></tr>
@@ -15486,6 +15487,26 @@ Safety</h1>
 
 </div>
 </div>
+<a id="a03a4ee9797024969a57758851b3ee17e" name="a03a4ee9797024969a57758851b3ee17e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a03a4ee9797024969a57758851b3ee17e">&#9670;&#160;</a></span>rclc_print_timing_report()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t rclc_print_timing_report </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Print the timing probe's table now, through the <span class="tt">nros</span> logger, as the <span class="tt">NROS_TIMING_V1</span> lines <span class="tt">scripts/bench/timing-log-to-profile.py</span> reads.</p>
+<p>The table also prints when the first executor closes; this is for an image that never stops its executor. Safe to call from any task: it only reads the probe's counters, and it does not reset them, so readings stay high-water marks over the whole run and the report at close still prints. Prints nothing while nothing has been measured.</p>
+<p>Returns 1 when the probe is built in (<span class="tt">pass-timing-probe</span>), 0 when it is not, in which case the call does nothing. </p>
+
+</div>
+</div>
 <a id="a60be4eb989ff1d5979c61e54fad889e8" name="a60be4eb989ff1d5979c61e54fad889e8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a60be4eb989ff1d5979c61e54fad889e8">&#9670;&#160;</a></span>rclc_publish_serialized()</h2>
 
@@ -16542,8 +16563,8 @@ Safety</h1>
 
 </div>
 </div>
-<a id="acd38a2ba8cf7527d904b429fa020a131" name="acd38a2ba8cf7527d904b429fa020a131"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd38a2ba8cf7527d904b429fa020a131">&#9670;&#160;</a></span>rclc_set_timing_cycle_reader()</h2>
+<a id="ac176e27a2fbf374286e86d5af574d8dc" name="ac176e27a2fbf374286e86d5af574d8dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac176e27a2fbf374286e86d5af574d8dc">&#9670;&#160;</a></span>rclc_set_timing_cycle_reader()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -16556,25 +16577,21 @@ Safety</h1>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>clock_hz</em></span>&#160;)</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>clock_hz</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>bits</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Install <span class="tt">reader</span> as the counter the executor's timing probe reads, counting at <span class="tt">clock_hz</span>; <span class="tt">NULL</span> goes back to the platform clock.</p>
-<p>Without a reader the probe reads the platform clock (<span class="tt"><a class="el" href="#a5ff7dc4b59dc4d20f91cfccb66936125">nros_platform_clock_ns</a></span>). On a port whose clock is the kernel tick, such as FreeRTOS at 1 kHz, every reading is then 0 or one tick, so install the CPU's cycle counter instead, before the executor spins. On a Cortex-R52 the counter is PMCCNTR, counting at the CPU clock:</p>
-<div class="fragment"><div class="line"><span class="comment">// Extend the 32-bit PMCCNTR to 64 bits: the probe subtracts 64-bit</span></div>
-<div class="line"><span class="comment">// readings, so a reader must not wrap inside one bracket. Called only</span></div>
-<div class="line"><span class="comment">// from the executor&#39;s thread; a wrap missed while idle shifts the high</span></div>
-<div class="line"><span class="comment">// word between brackets, never inside one.</span></div>
-<div class="line"><span class="keyword">static</span> uint64_t read_pmccntr(<span class="keywordtype">void</span>) {</div>
-<div class="line">    <span class="keyword">static</span> uint32_t last, high;</div>
+<p>Install <span class="tt">reader</span> as the counter the executor's timing probe reads, counting at <span class="tt">clock_hz</span> and <span class="tt">bits</span> wide; <span class="tt">NULL</span> goes back to the platform clock.</p>
+<p>Without a reader the probe reads the platform clock (<span class="tt"><a class="el" href="#a5ff7dc4b59dc4d20f91cfccb66936125">nros_platform_clock_ns</a></span>). On a port whose clock is the kernel tick, such as FreeRTOS at 1 kHz, every reading is then 0 or one tick, so install the CPU's cycle counter instead, before the executor spins. On a Cortex-R52 the counter is PMCCNTR, 32 bits, counting at the CPU clock:</p>
+<div class="fragment"><div class="line"><span class="keyword">static</span> uint64_t read_pmccntr(<span class="keywordtype">void</span>) {</div>
 <div class="line">    uint32_t c;</div>
 <div class="line">    __asm__ <span class="keyword">volatile</span>(<span class="stringliteral">&quot;mrc p15, 0, %0, c9, c13, 0&quot;</span> : <span class="stringliteral">&quot;=r&quot;</span>(c)); <span class="comment">// PMCCNTR</span></div>
-<div class="line">    <span class="keywordflow">if</span> (c &lt; last) {</div>
-<div class="line">        high++;</div>
-<div class="line">    }</div>
-<div class="line">    last = c;</div>
-<div class="line">    <span class="keywordflow">return</span> ((uint64_t)high &lt;&lt; 32) | c;</div>
+<div class="line">    <span class="keywordflow">return</span> c;</div>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line"><span class="keyword">static</span> <span class="keywordtype">void</span> enable_pmccntr(<span class="keywordtype">void</span>) {</div>
@@ -16585,13 +16602,13 @@ Safety</h1>
 <div class="line">}</div>
 <div class="line"> </div>
 <div class="line">enable_pmccntr();</div>
-<div class="line"><a class="code hl_function" href="#acd38a2ba8cf7527d904b429fa020a131">rclc_set_timing_cycle_reader</a>(read_pmccntr, 800000000u); <span class="comment">// the core&#39;s Hz</span></div>
-<div class="ttc" id="anros__generated_8h_html_acd38a2ba8cf7527d904b429fa020a131"><div class="ttname"><a href="#acd38a2ba8cf7527d904b429fa020a131">rclc_set_timing_cycle_reader</a></div><div class="ttdeci">int32_t rclc_set_timing_cycle_reader(uint64_t(*reader)(void), uint64_t clock_hz)</div></div>
-</div><!-- fragment --><p>The reader must return a count that does not wrap within one reading: a 64-bit counter, or a narrower one extended in software as above. A 32-bit PMCCNTR wraps about every 5 s at 800 MHz.</p>
+<div class="line"><a class="code hl_function" href="#ac176e27a2fbf374286e86d5af574d8dc">rclc_set_timing_cycle_reader</a>(read_pmccntr, 800000000u, 32); <span class="comment">// Hz, bits</span></div>
+<div class="ttc" id="anros__generated_8h_html_ac176e27a2fbf374286e86d5af574d8dc"><div class="ttname"><a href="#ac176e27a2fbf374286e86d5af574d8dc">rclc_set_timing_cycle_reader</a></div><div class="ttdeci">int32_t rclc_set_timing_cycle_reader(uint64_t(*reader)(void), uint64_t clock_hz, uint32_t bits)</div></div>
+</div><!-- fragment --><p>A reader returns its raw count: the probe takes each difference modulo <span class="tt">2^bits</span>, so a 32-bit counter needs no extension in software (<span class="tt">bits</span> of 0 or 64 and above mean 64). That is correct only while a reading spans less than one wrap (<span class="tt">2^bits / clock_hz</span>; a 32-bit PMCCNTR wraps about every 5.4 s at 800 MHz), since a longer one reads as a short one. The report states the counter's width, and <span class="tt">wrap_safe 0</span> when a reading passes half a wrap, which the profile writer refuses.</p>
 <p>Returns 1 when the probe is built in (<span class="tt">pass-timing-probe</span>), 0 when it is not, in which case the call does nothing.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 Safety</h1>
-<p><span class="tt">reader</span> must be a valid function pointer with this C ABI, or <span class="tt">NULL</span>. It is called on every pass of every executor, from each executor's own thread, so it must be re-entrant, must not block and must not unwind. It must remain valid until it is replaced or cleared. </p>
+<p><span class="tt">reader</span> must be a valid function pointer with this C ABI, or <span class="tt">NULL</span>. It is called on every pass of every executor, from each executor's own task, so it must be re-entrant, must not block and must not unwind. It must remain valid until it is replaced or cleared. </p>
 
 </div>
 </div>

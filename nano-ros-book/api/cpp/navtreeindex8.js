@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"structrclcpp_1_1detail_1_1subscription__callback__adapter_3_01M_00_01F_00_01SUB__SHAPE__NONE_01_4_1_1Refused.html#aa3b9232f53511f7a0d7c6959e41cf621":[14,0,0,0,22,0,0],
 "structrclcpp_1_1detail_1_1subscription__callback__adapter_3_01M_00_01F_00_01SUB__SHAPE__REF_01_4.html":[13,0,0,1,23],
 "structrclcpp_1_1detail_1_1subscription__callback__adapter_3_01M_00_01F_00_01SUB__SHAPE__REF_01_4.html":[14,0,0,0,23],
 "structrclcpp_1_1detail_1_1subscription__callback__adapter_3_01M_00_01F_00_01SUB__SHAPE__REF_01_4.html#aa688a6df039adbc7acb7314d9413e5c8":[13,0,0,1,23,0],
