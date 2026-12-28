@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-bf3d3efc.js";
+            window.path_to_searchindex_js = "searchindex-6f7bc206.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a9a59051.js"></script>
@@ -24364,7 +24364,7 @@ depends on, and <code>nros knob show &lt;knob&gt;</code> prints one entry.</p>
 <p>A knob has other spellings inside the build, such as an environment
 variable or a Kconfig symbol. Those carry the value between build
 layers. They are not places to set it, so this page does not list them.</p>
-<p>199 knobs in 30 groups.</p>
+<p>205 knobs in 31 groups.</p>
 <h2 id="action"><a class="header" href="#action"><code>action</code></a></h2>
 <p>Knobs for action servers and clients.</p>
 <div class="table-wrapper">
@@ -24556,6 +24556,111 @@ reads it to choose the <code>rosout</code> cargo feature.</p>
 hand-written application’s module reads it to choose the <code>sim-time</code>
 cargo feature: every node serving parameters then declares
 <code>use_sim_time</code>, and setting it true subscribes <code>/clock</code>.</p>
+<h2 id="chibios"><a class="header" href="#chibios"><code>chibios</code></a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Knob</th><th>Scope</th><th>Default</th><th>What it is</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="#chibioshost_config_dir"><code>chibios.host_config_dir</code></a></td><td>image</td><td>per platform</td><td>The directory holding the host’s own chconf.h (and the halconf.h and</td></tr>
+<tr><td><a href="#chibioshost_include_dirs"><code>chibios.host_include_dirs</code></a></td><td>image</td><td>per platform</td><td>The host’s ChibiOS kernel include directories, <code>:</code>-separated: its</td></tr>
+<tr><td><a href="#chibioshost_sizeof_mutex"><code>chibios.host_sizeof_mutex</code></a></td><td>image</td><td>per platform</td><td>sizeof(mutex_t) in the host’s build. Required with chibios.host_config_dir,</td></tr>
+<tr><td><a href="#chibioshost_sizeof_semaphore"><code>chibios.host_sizeof_semaphore</code></a></td><td>image</td><td>per platform</td><td>sizeof(semaphore_t) in the host’s build. Required with</td></tr>
+<tr><td><a href="#chibioshost_sizeof_thread"><code>chibios.host_sizeof_thread</code></a></td><td>image</td><td>per platform</td><td>sizeof(thread_t) in the host’s build, as the host’s own compiler reports</td></tr>
+<tr><td><a href="#chibiospriority_ceiling"><code>chibios.priority_ceiling</code></a></td><td>image</td><td>per platform</td><td>The highest ChibiOS priority a nano-ros task may hold. The port compresses</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="chibioshost_config_dir"><a class="header" href="#chibioshost_config_dir"><code>chibios.host_config_dir</code></a></h3>
+<p>The directory holding the host’s own chconf.h (and the halconf.h and</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.chibios] host_config_dir</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] chibios.host_config_dir</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Package:</strong> <code>nros_platform_chibios</code></li>
+<li><strong>Values:</strong> an integer of 0 or more</li>
+<li><strong>Default:</strong> set per platform and board; <code>nros knob list --platform &lt;p&gt;</code> shows the value one platform gets, and which rung set it</li>
+</ul>
+<p>The directory holding the host’s own chconf.h (and the halconf.h and
+mcuconf.h beside it), for an image whose host firmware owns main and the
+ChibiOS kernel, as ArduPilot does. Stating it builds the image’s archive
+against the host’s kernel instead of its board’s: the port and its shim
+only, no kernel, HAL, main or vector table, so the archive links into the
+host’s own image. Empty, the default, builds the board’s self-hosted image.</p>
+<h3 id="chibioshost_include_dirs"><a class="header" href="#chibioshost_include_dirs"><code>chibios.host_include_dirs</code></a></h3>
+<p>The host’s ChibiOS kernel include directories, <code>:</code>-separated: its</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.chibios] host_include_dirs</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] chibios.host_include_dirs</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Package:</strong> <code>nros_platform_chibios</code></li>
+<li><strong>Values:</strong> an integer of 0 or more</li>
+<li><strong>Default:</strong> set per platform and board; <code>nros knob list --platform &lt;p&gt;</code> shows the value one platform gets, and which rung set it</li>
+</ul>
+<p>The host’s ChibiOS kernel include directories, <code>:</code>-separated: its
+os/rt/include, the port’s and the HAL’s and OSAL’s include dirs, as the
+host’s own build passes them. Required with chibios.host_config_dir, so
+the port compiles against exactly the kernel it will link into.</p>
+<h3 id="chibioshost_sizeof_mutex"><a class="header" href="#chibioshost_sizeof_mutex"><code>chibios.host_sizeof_mutex</code></a></h3>
+<p>sizeof(mutex_t) in the host’s build. Required with chibios.host_config_dir,</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.chibios] host_sizeof_mutex</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] chibios.host_sizeof_mutex</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Package:</strong> <code>nros_platform_chibios</code></li>
+<li><strong>Values:</strong> an integer of 0 or more</li>
+<li><strong>Default:</strong> set per platform and board; <code>nros knob list --platform &lt;p&gt;</code> shows the value one platform gets, and which rung set it</li>
+</ul>
+<p>sizeof(mutex_t) in the host’s build. Required with chibios.host_config_dir,
+and asserted at compile time, as chibios.host_sizeof_thread is.</p>
+<h3 id="chibioshost_sizeof_semaphore"><a class="header" href="#chibioshost_sizeof_semaphore"><code>chibios.host_sizeof_semaphore</code></a></h3>
+<p>sizeof(semaphore_t) in the host’s build. Required with</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.chibios] host_sizeof_semaphore</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] chibios.host_sizeof_semaphore</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Package:</strong> <code>nros_platform_chibios</code></li>
+<li><strong>Values:</strong> an integer of 0 or more</li>
+<li><strong>Default:</strong> set per platform and board; <code>nros knob list --platform &lt;p&gt;</code> shows the value one platform gets, and which rung set it</li>
+</ul>
+<p>sizeof(semaphore_t) in the host’s build. Required with
+chibios.host_config_dir, and asserted at compile time, as
+chibios.host_sizeof_thread is.</p>
+<h3 id="chibioshost_sizeof_thread"><a class="header" href="#chibioshost_sizeof_thread"><code>chibios.host_sizeof_thread</code></a></h3>
+<p>sizeof(thread_t) in the host’s build, as the host’s own compiler reports</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.chibios] host_sizeof_thread</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] chibios.host_sizeof_thread</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Package:</strong> <code>nros_platform_chibios</code></li>
+<li><strong>Values:</strong> an integer of 0 or more</li>
+<li><strong>Default:</strong> set per platform and board; <code>nros knob list --platform &lt;p&gt;</code> shows the value one platform gets, and which rung set it</li>
+</ul>
+<p>sizeof(thread_t) in the host’s build, as the host’s own compiler reports
+it. Required with chibios.host_config_dir: the port asserts it at compile
+time, so a header or config mismatch (CH_DBG_FILL_THREADS and
+CH_DBG_ENABLE_STACK_CHECK change the layout) fails the build instead of
+corrupting the host’s threads. Stated by the image, never guessed.</p>
+<h3 id="chibiospriority_ceiling"><a class="header" href="#chibiospriority_ceiling"><code>chibios.priority_ceiling</code></a></h3>
+<p>The highest ChibiOS priority a nano-ros task may hold. The port compresses</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.chibios] priority_ceiling</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] chibios.priority_ceiling</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Package:</strong> <code>nros_platform_chibios</code></li>
+<li><strong>Values:</strong> an integer of 0 or more</li>
+<li><strong>Default:</strong> set per platform and board; <code>nros knob list --platform &lt;p&gt;</code> shows the value one platform gets, and which rung set it</li>
+</ul>
+<p>The highest ChibiOS priority a nano-ros task may hold. The port compresses
+every nano-ros priority onto LOWPRIO..=this, so no nano-ros task outranks a
+host thread above it. NORMALPRIO (128) when nothing states it.</p>
+<p>A host-owned image sets it below its host’s own threads: ArduPilot runs its
+IO, storage and UART threads at 58-60 and its main and timer threads at
+180-181, so a drone image states 57.</p>
+<p>A lower ceiling leaves fewer ChibiOS priorities for the image’s sched tasks.
+The build refuses an image whose sched tasks would land on one ChibiOS
+priority and run as equals, naming both.</p>
 <h2 id="clock"><a class="header" href="#clock"><code>clock</code></a></h2>
 <p>Knobs for the wall clock and its sources.</p>
 <div class="table-wrapper">
@@ -34233,6 +34338,12 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_ARENA_EXHAUSTION_IS_FATAL</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:438</code></td><td><code>packages/core/nros-node</code></td><td><strong>not-a-size</strong>: a switch: on, an executor arena that cannot fit a registration halts through the platform’s fatal hook instead of returning BufferTooSmall; it changes no storage</td></tr>
 <tr><td><code>NROS_BOOT_REPORT</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:421</code></td><td><code>packages/core/nros-node</code></td><td><strong>pool</strong> <code>nros_node::boot_report::NROS_BOOT_REPORT</code>: a switch, not a count: on (the native_sim default, and wherever CONFIG_NROS_BOOT_REPORT=y) it links the one boot-record static, measured per image by <code>mem-report</code>; off, it links nothing</td></tr>
 <tr><td><code>NROS_CAPABILITY_PARAM_SERVICES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:359</code></td><td><code>packages/core/nros-params</code></td><td><strong>executor</strong>: a switch: the bringup declares <code>param_services</code> (Zephyr Kconfig); like <code>NROS_PARAMS_STORE</code> it makes the executor’s storage carve the parameter store; whether the six services’ sets and request/reply pair are carved too is the <code>param-services</code> cargo feature</td></tr>
+<tr><td><code>NROS_CHIBIOS_HOST_CONFIG_DIR</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-board-build/src/chibios_sources.rs:71</code></td><td><code>packages/tooling/nros-board-build</code></td><td><strong>not-a-size</strong>: the host firmware’s ChibiOS config directory an image is built against: a path, no storage</td></tr>
+<tr><td><code>NROS_CHIBIOS_HOST_INCLUDE_DIRS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-board-build/src/chibios_sources.rs:74</code></td><td><code>packages/tooling/nros-board-build</code></td><td><strong>not-a-size</strong>: the host firmware’s ChibiOS include directories: paths, no storage</td></tr>
+<tr><td><code>NROS_CHIBIOS_HOST_SIZEOF_MUTEX</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-board-build/src/chibios_sources.rs:85</code></td><td><code>packages/tooling/nros-board-build</code></td><td><strong>not-a-size</strong>: the host kernel’s <code>sizeof(mutex_t)</code>, checked by a compile-time assert in the port; it sizes nothing</td></tr>
+<tr><td><code>NROS_CHIBIOS_HOST_SIZEOF_SEMAPHORE</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-board-build/src/chibios_sources.rs:90</code></td><td><code>packages/tooling/nros-board-build</code></td><td><strong>not-a-size</strong>: the host kernel’s <code>sizeof(semaphore_t)</code>, checked by a compile-time assert in the port; it sizes nothing</td></tr>
+<tr><td><code>NROS_CHIBIOS_HOST_SIZEOF_THREAD</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-board-build/src/chibios_sources.rs:80</code></td><td><code>packages/tooling/nros-board-build</code></td><td><strong>not-a-size</strong>: the host kernel’s <code>sizeof(thread_t)</code>, checked by a compile-time assert in the port; it sizes nothing</td></tr>
+<tr><td><code>NROS_CHIBIOS_PRIORITY_CEILING</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-board-build/src/chibios_sources.rs:154</code></td><td><code>packages/tooling/nros-board-build</code></td><td><strong>not-a-size</strong>: the highest ChibiOS priority the image’s tasks map under: a priority, no storage</td></tr>
 <tr><td><code>NROS_CLOCK_BOARD_RESYNC_INTERVAL_MS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/src/clock_selection.rs:114</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: a time: how often the board’s wall-clock hook is asked again after boot, 0 = once; the posix and freertos ports’ builds read it for the re-ask task</td></tr>
 <tr><td><code>NROS_CLOCK_BOARD_RESYNC_STACK_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/src/clock_selection.rs:121</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>stack</strong>: the board wall-clock re-ask task’s stack, a floor the port raises; a POSIX pthread stack or a FreeRTOS task stack from <code>ucHeap</code>, never a symbol of its own, and only when the re-ask interval is above 0</td></tr>
 <tr><td><code>NROS_CLOCK_EPOCH_FAILURE</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/src/clock_selection.rs:131</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: a choice: unstamped or halt when no wall-clock source answers; the posix and freertos ports’ builds read it for their resolution policy</td></tr>
@@ -34303,7 +34414,7 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_RUNTIME_MAX_COMPONENTS</code></td><td style="text-align: right">4</td><td><code>packages/api/nros</code></td><td><strong>component</strong>: component slots of the runtime’s type-erased pool</td></tr>
 <tr><td><code>NROS_SERVICE_INBOX_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:175</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::USER_SERVICE_INBOX</code>: slot bytes of each user-service inbox ring (<code>InboxStorage</code> element); its default is DERIVED from the declared request types, so no static figure exists either</td></tr>
 <tr><td><code>NROS_SERVICE_INBOX_DEPTH</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:181</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::USER_SERVICE_INBOX</code>: ring depth of each user-service inbox (<code>InboxStorage</code> element)</td></tr>
-<tr><td><code>NROS_SERVICE_TIMEOUT_MS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-platform-config/src/platform_config.rs:1486</code></td><td><code>packages/tooling/nros-platform-config</code></td><td><strong>not-a-size</strong>: milliseconds</td></tr>
+<tr><td><code>NROS_SERVICE_TIMEOUT_MS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-platform-config/src/platform_config.rs:1500</code></td><td><code>packages/tooling/nros-platform-config</code></td><td><strong>not-a-size</strong>: milliseconds</td></tr>
 <tr><td><code>NROS_SLOT_LARGE_COUNT</code></td><td style="text-align: right">0</td><td><code>packages/core/nros-node</code></td><td>prices <code>LARGE</code> (0 B at defaults)</td></tr>
 <tr><td><code>NROS_SLOT_LARGE_SLOT_BYTES</code></td><td style="text-align: right">65536</td><td><code>packages/core/nros-node</code></td><td>prices <code>LARGE</code> (0 B at defaults)</td></tr>
 <tr><td><code>NROS_SLOT_SMALL_COUNT</code></td><td style="text-align: right">0</td><td><code>packages/core/nros-node</code></td><td>prices <code>SMALL</code> (0 B at defaults)</td></tr>
