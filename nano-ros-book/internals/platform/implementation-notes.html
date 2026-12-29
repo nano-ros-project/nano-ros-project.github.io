@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-010b6f69.js";
+            window.path_to_searchindex_js = "../searchindex-d689b3e0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-57725ad4.js"></script>
@@ -544,7 +544,7 @@ safe, a spin exchanges keepalives/data, not declares.</li>
 </ul>
 <h2 id="nuttx--zenoh-pico-cooperation-phase-225o"><a class="header" href="#nuttx--zenoh-pico-cooperation-phase-225o">NuttX ↔ zenoh-pico cooperation (Phase 225.O)</a></h2>
 <p>zenoh-pico is <strong>not</strong> platform-agnostic on the C side and is not meant to be;
-the Phase 227.3 “platform-agnostic” refactor (<code>365d5cdce</code>) only made the
+the Phase 227.3 “platform-agnostic” refactor (<code>86e6e386a</code>) only made the
 <strong>Rust shim</strong> (<code>nros-rmw-zenoh</code>) generic (no <code>target_os</code>/NuttX branches —
 just feature gates). zenoh-pico C keeps per-platform system layers and
 <code>#ifdef ZENOH_NUTTX</code> accommodations. How NuttX wires up:</p>
