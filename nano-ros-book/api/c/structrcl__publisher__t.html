@@ -113,6 +113,7 @@ Collaboration diagram for rcl_publisher_t:</div>
 Data Fields</h2></td></tr>
 <tr class="memitem:acf57aaa8f6341a5c63637e01a1b0b50e" id="r_acf57aaa8f6341a5c63637e01a1b0b50e"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf57aaa8f6341a5c63637e01a1b0b50e">_gate</a> [2]</td></tr>
 <tr class="memitem:ac9f4f74658b7d9e09a243eb59099256e" id="r_ac9f4f74658b7d9e09a243eb59099256e"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9f4f74658b7d9e09a243eb59099256e">_opaque</a> [PUBLISHER_OPAQUE_U64S]</td></tr>
+<tr class="memitem:affc9466a4ee76549130a20851966b503" id="r_affc9466a4ee76549130a20851966b503"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affc9466a4ee76549130a20851966b503">_tx</a> [2]</td></tr>
 <tr class="memitem:a8d5cb2c1fb2df89c1fef32d8e24ae5cf" id="r_a8d5cb2c1fb2df89c1fef32d8e24ae5cf"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structrclc__node__ref__t.html">rclc_node_ref_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d5cb2c1fb2df89c1fef32d8e24ae5cf">node</a></td></tr>
 <tr class="memitem:af8922492b7a544599778010464493b57" id="r_af8922492b7a544599778010464493b57"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structrcl__publisher__options__t.html">rcl_publisher_options_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8922492b7a544599778010464493b57">options</a></td></tr>
 <tr class="memitem:a5d55fda12ed5e063b1a25237de30519d" id="r_a5d55fda12ed5e063b1a25237de30519d"><td class="memItemLeft" align="right" valign="top">enum <a class="el" href="nros__generated_8h.html#a897c6b0c4088e8ae8491fed06c2361b6">rclc_publisher_state_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d55fda12ed5e063b1a25237de30519d">state</a></td></tr>
@@ -154,6 +155,21 @@ Data Fields</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Inline opaque storage for the RMW publisher handle. Avoids heap allocation — managed by rclc_publisher_init_default/fini. </p>
+
+</div>
+</div>
+<a id="affc9466a4ee76549130a20851966b503" name="affc9466a4ee76549130a20851966b503"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affc9466a4ee76549130a20851966b503">&#9670;&#160;</a></span>_tx</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t rcl_publisher_t::_tx[2]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The publisher's publish staging slot, claimed by its init: where <span class="tt"><a class="el" href="nros__generated_8h.html#abf5b202add6646b6c1d071941942d52b">rcl_publish</a></span> serialises a message, so no stack frame scales with it. Opaque; all zero means no slot (a publisher its init did not make), which publishes through the image's shared slot or is refused. APPENDED. </p>
 
 </div>
 </div>

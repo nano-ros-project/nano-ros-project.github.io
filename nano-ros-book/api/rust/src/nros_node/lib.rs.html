@@ -381,93 +381,95 @@
 <a href=#381 id=381 data-nosnippet>381</a>
 <a href=#382 id=382 data-nosnippet>382</a><span class="comment">// Re-export RMW-dependent executor types
 <a href=#383 id=383 data-nosnippet>383</a></span><span class="attr">#[cfg(any(has_rmw, test))]
-<a href=#384 id=384 data-nosnippet>384</a></span><span class="kw">pub use </span>executor::streamed::{StreamChunkCb, StreamSizeCb, publish_streamed_or_stage};
-<a href=#385 id=385 data-nosnippet>385</a><span class="attr">#[cfg(any(has_rmw, test))]
-<a href=#386 id=386 data-nosnippet>386</a></span><span class="kw">pub use </span>executor::{
-<a href=#387 id=387 data-nosnippet>387</a>    ActionClient, ActionClientCore, ActionServer, ActionServerCore, ActionServerHandle,
-<a href=#388 id=388 data-nosnippet>388</a>    ActionServerRawHandle, ActiveGoal, CallbackGroup, CompletedGoal, Completion, CompletionCell,
-<a href=#389 id=389 data-nosnippet>389</a>    EmbeddedPublisher, EmbeddedRawPublisher, EmbeddedServiceClient, EmbeddedServiceServer,
-<a href=#390 id=390 data-nosnippet>390</a>    Executor, FeedbackStream, GoalFeedbackStream, LoanError, Node, NodeHandle, Promise,
-<a href=#391 id=391 data-nosnippet>391</a>    PublishLoan, RawActionClientSpec, RawActionServerSpec, RawActiveGoal, RawServiceClient,
-<a href=#392 id=392 data-nosnippet>392</a>    RawServiceServer, RawSubscription, RecvView, RemapRefused, SessionHandle, Subscription,
-<a href=#393 id=393 data-nosnippet>393</a>    action_channel_type, executor_storage_layout, executor_storage_layout_with,
-<a href=#394 id=394 data-nosnippet>394</a>    executor_storage_u64_len,
-<a href=#395 id=395 data-nosnippet>395</a>};
-<a href=#396 id=396 data-nosnippet>396</a><span class="attr">#[cfg(any(has_rmw, test))]
-<a href=#397 id=397 data-nosnippet>397</a></span><span class="kw">pub use </span>executor::{
-<a href=#398 id=398 data-nosnippet>398</a>    ExecutorInlineStorage, ExecutorSizing, INLINE_BACKING_U64S, INLINE_SIZING, OwnedSessionSlot,
-<a href=#399 id=399 data-nosnippet>399</a>    RegionUnit, RegionUnits, levels_backing_bytes, levels_executor_sizing,
-<a href=#400 id=400 data-nosnippet>400</a>    sched_task_backing_bytes, sched_task_executor_sizing, sched_task_sizing,
-<a href=#401 id=401 data-nosnippet>401</a>};
-<a href=#402 id=402 data-nosnippet>402</a>
-<a href=#403 id=403 data-nosnippet>403</a><span class="comment">// issue 0687 — the selector's CAP (its reader lives at the hosted edge, in
-<a href=#404 id=404 data-nosnippet>404</a>// `nros::env`) and the hosted wall clock the edge installs on a resolved
-<a href=#405 id=405 data-nosnippet>405</a>// config. Both are consumed by `nros`, which builds what this crate takes.
-<a href=#406 id=406 data-nosnippet>406</a></span><span class="kw">pub use </span>executor::{RMW_SELECTOR_CAP, default_epoch_us_fn};
-<a href=#407 id=407 data-nosnippet>407</a>
-<a href=#408 id=408 data-nosnippet>408</a><span class="comment">// Phase 173.5 — bridge multi-session spec (consumed by the generated
-<a href=#409 id=409 data-nosnippet>409</a>// orchestration package's `Executor::open_multi`). Gated to match
-<a href=#410 id=410 data-nosnippet>410</a>// `executor::SessionSpec` (needs the cffi vtable surface).
-<a href=#411 id=411 data-nosnippet>411</a></span><span class="attr">#[cfg(all(any(has_rmw, test), feature = <span class="string">"rmw-cffi"</span>))]
-<a href=#412 id=412 data-nosnippet>412</a></span><span class="kw">pub use </span>executor::SessionSpec;
-<a href=#413 id=413 data-nosnippet>413</a>
-<a href=#414 id=414 data-nosnippet>414</a><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, any(has_rmw, test)))]
-<a href=#415 id=415 data-nosnippet>415</a></span><span class="kw">pub use </span>executor::SpinPeriodResult;
-<a href=#416 id=416 data-nosnippet>416</a>
-<a href=#417 id=417 data-nosnippet>417</a><span class="comment">// ---------------------------------------------------------------------------
-<a href=#418 id=418 data-nosnippet>418</a>// phase-361 W8.e / issue 0594 — capabilities REQUIRE the heap / the standard
-<a href=#419 id=419 data-nosnippet>419</a>// library, they do not enable it. Turning `alloc` or `std` on for the user
-<a href=#420 id=420 data-nosnippet>420</a>// silently changes what their firmware image is; naming the feature they must
-<a href=#421 id=421 data-nosnippet>421</a>// add does not.
-<a href=#422 id=422 data-nosnippet>422</a>// ---------------------------------------------------------------------------
-<a href=#423 id=423 data-nosnippet>423</a>// Issue 1812 — the parameter store (`param-store` since issue 1897) no longer
-<a href=#424 id=424 data-nosnippet>424</a>// requires `alloc`. The store, the
-<a href=#425 id=425 data-nosnippet>425</a>// service state, the shared buffer pair and the staging slot a remote set
-<a href=#426 id=426 data-nosnippet>426</a>// decodes into are all CARVED from the executor backing when the build knows
-<a href=#427 id=427 data-nosnippet>427</a>// the image builds a store (`nros_params::IMPLIED_STORE_SLOTS`). Without a
-<a href=#428 id=428 data-nosnippet>428</a>// heap there is no fallback for a build that does not know, so that build is
-<a href=#429 id=429 data-nosnippet>429</a>// refused HERE, naming the knob, rather than at the first declaration.
-<a href=#430 id=430 data-nosnippet>430</a>// (`lifecycle-services` keeps its own guard below: its processor is still
-<a href=#431 id=431 data-nosnippet>431</a>// boxed, which is a separate item.)
-<a href=#432 id=432 data-nosnippet>432</a>// Issue 1812 -- a heap-free param store needs a carve.
-<a href=#433 id=433 data-nosnippet>433</a></span><span class="attr">#[cfg(all(feature = <span class="string">"param-store"</span>, not(feature = <span class="string">"alloc"</span>), any(has_rmw, test)))]
-<a href=#434 id=434 data-nosnippet>434</a></span><span class="kw">const _</span>: () = <span class="macro">assert!</span>(
-<a href=#435 id=435 data-nosnippet>435</a>    nros_params::IMPLIED_STORE_SLOTS &gt; <span class="number">0</span>,
-<a href=#436 id=436 data-nosnippet>436</a>    <span class="string">"`param-store` without `alloc` needs the parameter store carved from the executor \
-<a href=#437 id=437 data-nosnippet>437</a>     backing, and this build carves none: set NROS_PARAMS_STORE=1 (sized by \
-<a href=#438 id=438 data-nosnippet>438</a>     NROS_PARAMS_MAX_PARAMETERS), or declare `params:` in the contract / `param_services` in the \
-<a href=#439 id=439 data-nosnippet>439</a>     bringup, or add \"alloc\" to this crate's features"
-<a href=#440 id=440 data-nosnippet>440</a></span>);
-<a href=#441 id=441 data-nosnippet>441</a><span class="attr">#[cfg(all(feature = <span class="string">"profile-mode"</span>, not(feature = <span class="string">"alloc"</span>)))]
-<a href=#442 id=442 data-nosnippet>442</a></span><span class="macro">compile_error!</span>(<span class="string">"`profile-mode` records into a heap-allocated table: add \"alloc\""</span>);
-<a href=#443 id=443 data-nosnippet>443</a><span class="attr">#[cfg(all(feature = <span class="string">"lifecycle-services"</span>, not(feature = <span class="string">"alloc"</span>)))]
-<a href=#444 id=444 data-nosnippet>444</a></span><span class="macro">compile_error!</span>(<span class="string">"`lifecycle-services` allocates: add \"alloc\" to this crate's features"</span>);
-<a href=#445 id=445 data-nosnippet>445</a><span class="comment">// phase-359 W10 — the forwarder's WORKER is a platform task now, not a
-<a href=#446 id=446 data-nosnippet>446</a>// `std::thread`, and it signals a `NodeWake` rather than a `Condvar`. Two of
-<a href=#447 id=447 data-nosnippet>447</a>// the three requirements are therefore no longer `std`: it needs the heap for
-<a href=#448 id=448 data-nosnippet>448</a>// its context (`alloc`) and a linked platform for `nros_platform_task_*` /
-<a href=#449 id=449 data-nosnippet>449</a>// `nros_platform_wake_*` (`rmw-cffi`, the same proxy `node_wake` uses).
-<a href=#450 id=450 data-nosnippet>450</a>//
-<a href=#451 id=451 data-nosnippet>451</a>// `std` REMAINS required, for one reason with a known end: the wake state it
-<a href=#452 id=452 data-nosnippet>452</a>// forwards into is still `WakeCtx`, the condvar-carrying type gated on `std`.
-<a href=#453 id=453 data-nosnippet>453</a>// Deleting that type — the campaign's next W10 step, and the one this port
-<a href=#454 id=454 data-nosnippet>454</a>// unblocked — is what removes this line.
-<a href=#455 id=455 data-nosnippet>455</a></span><span class="attr">#[cfg(all(feature = <span class="string">"signal-fd-wake"</span>, not(feature = <span class="string">"alloc"</span>)))]
-<a href=#456 id=456 data-nosnippet>456</a></span><span class="macro">compile_error!</span>(<span class="string">"`signal-fd-wake` allocates: add \"alloc\" to this crate's features"</span>);
-<a href=#457 id=457 data-nosnippet>457</a><span class="attr">#[cfg(all(feature = <span class="string">"signal-fd-wake"</span>, not(feature = <span class="string">"rmw-cffi"</span>)))]
-<a href=#458 id=458 data-nosnippet>458</a></span><span class="macro">compile_error!</span>(
-<a href=#459 id=459 data-nosnippet>459</a>    <span class="string">"`signal-fd-wake` needs the platform task + wake ABI: add \"rmw-cffi\" to this crate's features"
-<a href=#460 id=460 data-nosnippet>460</a></span>);
-<a href=#461 id=461 data-nosnippet>461</a><span class="comment">// phase-359 W10 — this guard said `signal-fd-wake` "still reaches the std-gated
-<a href=#462 id=462 data-nosnippet>462</a>// `WakeCtx`: add \"std\" (phase-359 W10 removes this)". It did remove it: the
-<a href=#463 id=463 data-nosnippet>463</a>// wake context is `alloc`-gated, its worker is a platform task, and the only
-<a href=#464 id=464 data-nosnippet>464</a>// `std::` left in `WakeSignalFd` is a comment about what it stopped returning.
-<a href=#465 id=465 data-nosnippet>465</a>// What the feature actually needs is the allocator the context is built on.
-<a href=#466 id=466 data-nosnippet>466</a></span><span class="attr">#[cfg(all(feature = <span class="string">"signal-fd-wake"</span>, not(feature = <span class="string">"alloc"</span>)))]
-<a href=#467 id=467 data-nosnippet>467</a></span><span class="macro">compile_error!</span>(<span class="string">"`signal-fd-wake` builds on the `alloc`-gated wake context: add \"alloc\""</span>);
-<a href=#468 id=468 data-nosnippet>468</a><span class="comment">// issue 0687 — `env` used to be declared here, and to require `std` for the
-<a href=#469 id=469 data-nosnippet>469</a>// same reason every capability in this block does. It is gone: reading the
-<a href=#470 id=470 data-nosnippet>470</a>// process environment moved to the hosted edge (`nros::env`), so the guard has
-<a href=#471 id=471 data-nosnippet>471</a>// nothing left to guard. What replaced it is a VALUE — `ExecutorConfig::
-<a href=#472 id=472 data-nosnippet>472</a>// resolve_with` takes an `EnvRung` — which needs no capability at all.
+<a href=#384 id=384 data-nosnippet>384</a></span><span class="kw">pub use </span>executor::streamed::{
+<a href=#385 id=385 data-nosnippet>385</a>    StreamChunkCb, StreamSizeCb, publish_streamed_or_stage, publish_streamed_staged,
+<a href=#386 id=386 data-nosnippet>386</a>};
+<a href=#387 id=387 data-nosnippet>387</a><span class="attr">#[cfg(any(has_rmw, test))]
+<a href=#388 id=388 data-nosnippet>388</a></span><span class="kw">pub use </span>executor::{
+<a href=#389 id=389 data-nosnippet>389</a>    ActionClient, ActionClientCore, ActionServer, ActionServerCore, ActionServerHandle,
+<a href=#390 id=390 data-nosnippet>390</a>    ActionServerRawHandle, ActiveGoal, CallbackGroup, CompletedGoal, Completion, CompletionCell,
+<a href=#391 id=391 data-nosnippet>391</a>    EmbeddedPublisher, EmbeddedRawPublisher, EmbeddedServiceClient, EmbeddedServiceServer,
+<a href=#392 id=392 data-nosnippet>392</a>    Executor, FeedbackStream, GoalFeedbackStream, LoanError, Node, NodeHandle, Promise,
+<a href=#393 id=393 data-nosnippet>393</a>    PublishLoan, RawActionClientSpec, RawActionServerSpec, RawActiveGoal, RawServiceClient,
+<a href=#394 id=394 data-nosnippet>394</a>    RawServiceServer, RawSubscription, RecvView, RemapRefused, SessionHandle, Subscription,
+<a href=#395 id=395 data-nosnippet>395</a>    action_channel_type, executor_storage_layout, executor_storage_layout_with,
+<a href=#396 id=396 data-nosnippet>396</a>    executor_storage_u64_len,
+<a href=#397 id=397 data-nosnippet>397</a>};
+<a href=#398 id=398 data-nosnippet>398</a><span class="attr">#[cfg(any(has_rmw, test))]
+<a href=#399 id=399 data-nosnippet>399</a></span><span class="kw">pub use </span>executor::{
+<a href=#400 id=400 data-nosnippet>400</a>    ExecutorInlineStorage, ExecutorSizing, INLINE_BACKING_U64S, INLINE_SIZING, OwnedSessionSlot,
+<a href=#401 id=401 data-nosnippet>401</a>    RegionUnit, RegionUnits, levels_backing_bytes, levels_executor_sizing,
+<a href=#402 id=402 data-nosnippet>402</a>    sched_task_backing_bytes, sched_task_executor_sizing, sched_task_sizing,
+<a href=#403 id=403 data-nosnippet>403</a>};
+<a href=#404 id=404 data-nosnippet>404</a>
+<a href=#405 id=405 data-nosnippet>405</a><span class="comment">// issue 0687 — the selector's CAP (its reader lives at the hosted edge, in
+<a href=#406 id=406 data-nosnippet>406</a>// `nros::env`) and the hosted wall clock the edge installs on a resolved
+<a href=#407 id=407 data-nosnippet>407</a>// config. Both are consumed by `nros`, which builds what this crate takes.
+<a href=#408 id=408 data-nosnippet>408</a></span><span class="kw">pub use </span>executor::{RMW_SELECTOR_CAP, default_epoch_us_fn};
+<a href=#409 id=409 data-nosnippet>409</a>
+<a href=#410 id=410 data-nosnippet>410</a><span class="comment">// Phase 173.5 — bridge multi-session spec (consumed by the generated
+<a href=#411 id=411 data-nosnippet>411</a>// orchestration package's `Executor::open_multi`). Gated to match
+<a href=#412 id=412 data-nosnippet>412</a>// `executor::SessionSpec` (needs the cffi vtable surface).
+<a href=#413 id=413 data-nosnippet>413</a></span><span class="attr">#[cfg(all(any(has_rmw, test), feature = <span class="string">"rmw-cffi"</span>))]
+<a href=#414 id=414 data-nosnippet>414</a></span><span class="kw">pub use </span>executor::SessionSpec;
+<a href=#415 id=415 data-nosnippet>415</a>
+<a href=#416 id=416 data-nosnippet>416</a><span class="attr">#[cfg(all(feature = <span class="string">"alloc"</span>, any(has_rmw, test)))]
+<a href=#417 id=417 data-nosnippet>417</a></span><span class="kw">pub use </span>executor::SpinPeriodResult;
+<a href=#418 id=418 data-nosnippet>418</a>
+<a href=#419 id=419 data-nosnippet>419</a><span class="comment">// ---------------------------------------------------------------------------
+<a href=#420 id=420 data-nosnippet>420</a>// phase-361 W8.e / issue 0594 — capabilities REQUIRE the heap / the standard
+<a href=#421 id=421 data-nosnippet>421</a>// library, they do not enable it. Turning `alloc` or `std` on for the user
+<a href=#422 id=422 data-nosnippet>422</a>// silently changes what their firmware image is; naming the feature they must
+<a href=#423 id=423 data-nosnippet>423</a>// add does not.
+<a href=#424 id=424 data-nosnippet>424</a>// ---------------------------------------------------------------------------
+<a href=#425 id=425 data-nosnippet>425</a>// Issue 1812 — the parameter store (`param-store` since issue 1897) no longer
+<a href=#426 id=426 data-nosnippet>426</a>// requires `alloc`. The store, the
+<a href=#427 id=427 data-nosnippet>427</a>// service state, the shared buffer pair and the staging slot a remote set
+<a href=#428 id=428 data-nosnippet>428</a>// decodes into are all CARVED from the executor backing when the build knows
+<a href=#429 id=429 data-nosnippet>429</a>// the image builds a store (`nros_params::IMPLIED_STORE_SLOTS`). Without a
+<a href=#430 id=430 data-nosnippet>430</a>// heap there is no fallback for a build that does not know, so that build is
+<a href=#431 id=431 data-nosnippet>431</a>// refused HERE, naming the knob, rather than at the first declaration.
+<a href=#432 id=432 data-nosnippet>432</a>// (`lifecycle-services` keeps its own guard below: its processor is still
+<a href=#433 id=433 data-nosnippet>433</a>// boxed, which is a separate item.)
+<a href=#434 id=434 data-nosnippet>434</a>// Issue 1812 -- a heap-free param store needs a carve.
+<a href=#435 id=435 data-nosnippet>435</a></span><span class="attr">#[cfg(all(feature = <span class="string">"param-store"</span>, not(feature = <span class="string">"alloc"</span>), any(has_rmw, test)))]
+<a href=#436 id=436 data-nosnippet>436</a></span><span class="kw">const _</span>: () = <span class="macro">assert!</span>(
+<a href=#437 id=437 data-nosnippet>437</a>    nros_params::IMPLIED_STORE_SLOTS &gt; <span class="number">0</span>,
+<a href=#438 id=438 data-nosnippet>438</a>    <span class="string">"`param-store` without `alloc` needs the parameter store carved from the executor \
+<a href=#439 id=439 data-nosnippet>439</a>     backing, and this build carves none: set NROS_PARAMS_STORE=1 (sized by \
+<a href=#440 id=440 data-nosnippet>440</a>     NROS_PARAMS_MAX_PARAMETERS), or declare `params:` in the contract / `param_services` in the \
+<a href=#441 id=441 data-nosnippet>441</a>     bringup, or add \"alloc\" to this crate's features"
+<a href=#442 id=442 data-nosnippet>442</a></span>);
+<a href=#443 id=443 data-nosnippet>443</a><span class="attr">#[cfg(all(feature = <span class="string">"profile-mode"</span>, not(feature = <span class="string">"alloc"</span>)))]
+<a href=#444 id=444 data-nosnippet>444</a></span><span class="macro">compile_error!</span>(<span class="string">"`profile-mode` records into a heap-allocated table: add \"alloc\""</span>);
+<a href=#445 id=445 data-nosnippet>445</a><span class="attr">#[cfg(all(feature = <span class="string">"lifecycle-services"</span>, not(feature = <span class="string">"alloc"</span>)))]
+<a href=#446 id=446 data-nosnippet>446</a></span><span class="macro">compile_error!</span>(<span class="string">"`lifecycle-services` allocates: add \"alloc\" to this crate's features"</span>);
+<a href=#447 id=447 data-nosnippet>447</a><span class="comment">// phase-359 W10 — the forwarder's WORKER is a platform task now, not a
+<a href=#448 id=448 data-nosnippet>448</a>// `std::thread`, and it signals a `NodeWake` rather than a `Condvar`. Two of
+<a href=#449 id=449 data-nosnippet>449</a>// the three requirements are therefore no longer `std`: it needs the heap for
+<a href=#450 id=450 data-nosnippet>450</a>// its context (`alloc`) and a linked platform for `nros_platform_task_*` /
+<a href=#451 id=451 data-nosnippet>451</a>// `nros_platform_wake_*` (`rmw-cffi`, the same proxy `node_wake` uses).
+<a href=#452 id=452 data-nosnippet>452</a>//
+<a href=#453 id=453 data-nosnippet>453</a>// `std` REMAINS required, for one reason with a known end: the wake state it
+<a href=#454 id=454 data-nosnippet>454</a>// forwards into is still `WakeCtx`, the condvar-carrying type gated on `std`.
+<a href=#455 id=455 data-nosnippet>455</a>// Deleting that type — the campaign's next W10 step, and the one this port
+<a href=#456 id=456 data-nosnippet>456</a>// unblocked — is what removes this line.
+<a href=#457 id=457 data-nosnippet>457</a></span><span class="attr">#[cfg(all(feature = <span class="string">"signal-fd-wake"</span>, not(feature = <span class="string">"alloc"</span>)))]
+<a href=#458 id=458 data-nosnippet>458</a></span><span class="macro">compile_error!</span>(<span class="string">"`signal-fd-wake` allocates: add \"alloc\" to this crate's features"</span>);
+<a href=#459 id=459 data-nosnippet>459</a><span class="attr">#[cfg(all(feature = <span class="string">"signal-fd-wake"</span>, not(feature = <span class="string">"rmw-cffi"</span>)))]
+<a href=#460 id=460 data-nosnippet>460</a></span><span class="macro">compile_error!</span>(
+<a href=#461 id=461 data-nosnippet>461</a>    <span class="string">"`signal-fd-wake` needs the platform task + wake ABI: add \"rmw-cffi\" to this crate's features"
+<a href=#462 id=462 data-nosnippet>462</a></span>);
+<a href=#463 id=463 data-nosnippet>463</a><span class="comment">// phase-359 W10 — this guard said `signal-fd-wake` "still reaches the std-gated
+<a href=#464 id=464 data-nosnippet>464</a>// `WakeCtx`: add \"std\" (phase-359 W10 removes this)". It did remove it: the
+<a href=#465 id=465 data-nosnippet>465</a>// wake context is `alloc`-gated, its worker is a platform task, and the only
+<a href=#466 id=466 data-nosnippet>466</a>// `std::` left in `WakeSignalFd` is a comment about what it stopped returning.
+<a href=#467 id=467 data-nosnippet>467</a>// What the feature actually needs is the allocator the context is built on.
+<a href=#468 id=468 data-nosnippet>468</a></span><span class="attr">#[cfg(all(feature = <span class="string">"signal-fd-wake"</span>, not(feature = <span class="string">"alloc"</span>)))]
+<a href=#469 id=469 data-nosnippet>469</a></span><span class="macro">compile_error!</span>(<span class="string">"`signal-fd-wake` builds on the `alloc`-gated wake context: add \"alloc\""</span>);
+<a href=#470 id=470 data-nosnippet>470</a><span class="comment">// issue 0687 — `env` used to be declared here, and to require `std` for the
+<a href=#471 id=471 data-nosnippet>471</a>// same reason every capability in this block does. It is gone: reading the
+<a href=#472 id=472 data-nosnippet>472</a>// process environment moved to the hosted edge (`nros::env`), so the guard has
+<a href=#473 id=473 data-nosnippet>473</a>// nothing left to guard. What replaced it is a VALUE — `ExecutorConfig::
+<a href=#474 id=474 data-nosnippet>474</a>// resolve_with` takes an `EnvRung` — which needs no capability at all.
 </span></code></pre></div></section></main></body></html>
