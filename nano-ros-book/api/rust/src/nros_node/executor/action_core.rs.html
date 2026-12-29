@@ -2027,9 +2027,15 @@
 <a href=#2027 id=2027 data-nosnippet>2027</a>        <span class="kw-2">&amp;</span><span class="self">self</span>.feedback_buffer
 <a href=#2028 id=2028 data-nosnippet>2028</a>    }
 <a href=#2029 id=2029 data-nosnippet>2029</a>
-<a href=#2030 id=2030 data-nosnippet>2030</a>    <span class="doccomment">/// Get the current goal counter (used to reconstruct the last goal ID).
-<a href=#2031 id=2031 data-nosnippet>2031</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>goal_counter(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; u64 {
-<a href=#2032 id=2032 data-nosnippet>2032</a>        <span class="self">self</span>.goal_counter
-<a href=#2033 id=2033 data-nosnippet>2033</a>    }
-<a href=#2034 id=2034 data-nosnippet>2034</a>}
+<a href=#2030 id=2030 data-nosnippet>2030</a>    <span class="doccomment">/// The feedback buffer, writable: a feedback message just received is
+<a href=#2031 id=2031 data-nosnippet>2031</a>    /// spliced in place in it (`action_frame::splice_feedback_in_place`).
+<a href=#2032 id=2032 data-nosnippet>2032</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>feedback_buffer_mut(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;mut </span>[u8] {
+<a href=#2033 id=2033 data-nosnippet>2033</a>        <span class="kw-2">&amp;mut </span><span class="self">self</span>.feedback_buffer
+<a href=#2034 id=2034 data-nosnippet>2034</a>    }
+<a href=#2035 id=2035 data-nosnippet>2035</a>
+<a href=#2036 id=2036 data-nosnippet>2036</a>    <span class="doccomment">/// Get the current goal counter (used to reconstruct the last goal ID).
+<a href=#2037 id=2037 data-nosnippet>2037</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>goal_counter(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; u64 {
+<a href=#2038 id=2038 data-nosnippet>2038</a>        <span class="self">self</span>.goal_counter
+<a href=#2039 id=2039 data-nosnippet>2039</a>    }
+<a href=#2040 id=2040 data-nosnippet>2040</a>}
 </code></pre></div></section></main></body></html>

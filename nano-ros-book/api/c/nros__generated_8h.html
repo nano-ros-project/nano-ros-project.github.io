@@ -317,6 +317,7 @@ Macros</h2></td></tr>
 <tr class="memitem:a08d38effe716d05cf261cb8894c798bf" id="r_a08d38effe716d05cf261cb8894c798bf"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08d38effe716d05cf261cb8894c798bf">RCLC_RET_BAD_SEQUENCE</a>&#160;&#160;&#160;-8</td></tr>
 <tr class="memitem:a056d3151c8d3b74dfbf67c118c542dd1" id="r_a056d3151c8d3b74dfbf67c118c542dd1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a056d3151c8d3b74dfbf67c118c542dd1">RCLC_RET_EXCEEDS_BOUND</a>&#160;&#160;&#160;-23</td></tr>
 <tr class="memitem:abe1513a1bc68c595e1ebf3fae5eb8a35" id="r_abe1513a1bc68c595e1ebf3fae5eb8a35"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe1513a1bc68c595e1ebf3fae5eb8a35">RCLC_RET_FULL</a>&#160;&#160;&#160;-6</td></tr>
+<tr class="memitem:a977cfe3b2eb548085c331434d0b6b487" id="r_a977cfe3b2eb548085c331434d0b6b487"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a977cfe3b2eb548085c331434d0b6b487">RCLC_RET_MESSAGE_TOO_LARGE</a>&#160;&#160;&#160;-24</td></tr>
 <tr class="memitem:a2feac51ac8580bfe96a9ca8e48798d96" id="r_a2feac51ac8580bfe96a9ca8e48798d96"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2feac51ac8580bfe96a9ca8e48798d96">RCLC_RET_NOT_ALLOWED</a>&#160;&#160;&#160;-12</td></tr>
 <tr class="memitem:aa551142a1fd9574b8f28536df178ae1b" id="r_aa551142a1fd9574b8f28536df178ae1b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa551142a1fd9574b8f28536df178ae1b">RCLC_RET_NOT_FOUND</a>&#160;&#160;&#160;-4</td></tr>
 <tr class="memitem:a5e6ef511dad5d0305163a1bfd57efc84" id="r_a5e6ef511dad5d0305163a1bfd57efc84"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e6ef511dad5d0305163a1bfd57efc84">RCLC_RET_PUBLISH_FAILED</a>&#160;&#160;&#160;-10</td></tr>
@@ -1856,6 +1857,21 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Resource limit reached (e.g., max handles) </p>
+
+</div>
+</div>
+<a id="a977cfe3b2eb548085c331434d0b6b487" name="a977cfe3b2eb548085c331434d0b6b487"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a977cfe3b2eb548085c331434d0b6b487">&#9670;&#160;</a></span>RCLC_RET_MESSAGE_TOO_LARGE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RCLC_RET_MESSAGE_TOO_LARGE&#160;&#160;&#160;-24</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>A received action reply or feedback message was larger than the copy the call takes it into, and was dropped whole, never cut short: the action client's poll takes feedback and results into fixed copies (1,024 B; 512 B for <span class="tt"><a class="el" href="#abbfdb8e5b613ec75656513386ecd8ddb">rclc_action_try_recv_feedback</a></span>). Each drop is also counted in the log. </p>
 
 </div>
 </div>
@@ -6212,6 +6228,7 @@ Safety</h1>
 </div><div class="memdoc">
 <p>Poll the action client for pending async replies (non-blocking).</p>
 <p><b>Note</b>: In the unified design (77.6+), <span class="tt"><a class="el" href="#a11cc40b84db365461334b8d7668cffce">rclc_executor_spin_some</a></span> already dispatches <span class="tt">action_client_raw_try_process</span> which invokes callbacks. This function is provided for manual polling outside the executor loop.</p>
+<p>Returns <span class="tt"><a class="el" href="#a94bb3f9182050c163281f5c1ebe647f4">RCL_RET_OK</a></span>, or <span class="tt"><a class="el" href="#a977cfe3b2eb548085c331434d0b6b487">RCLC_RET_MESSAGE_TOO_LARGE</a></span> when a feedback message or a result reply was larger than this call's 1,024-byte copy: that one is dropped whole (its callback does not run), counted in the log, and every other reply is still dispatched.</p>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Safety</h1>
 <p><span class="tt">client</span> must be a valid pointer. </p>
@@ -7108,7 +7125,7 @@ Returns</h1>
       </table>
 </div><div class="memdoc">
 <p>Try to receive feedback for an active goal (non-blocking).</p>
-<p>If feedback is available, invokes the feedback callback (if set). Returns <span class="tt"><a class="el" href="#a94bb3f9182050c163281f5c1ebe647f4">RCL_RET_OK</a></span> if feedback was received and dispatched, <span class="tt"><a class="el" href="#af49afc7a61fba7389d122554bfc5993d">RCL_RET_TIMEOUT</a></span> if no feedback is available. </p>
+<p>If feedback is available, invokes the feedback callback (if set). Returns <span class="tt"><a class="el" href="#a94bb3f9182050c163281f5c1ebe647f4">RCL_RET_OK</a></span> if feedback was received and dispatched, <span class="tt"><a class="el" href="#af49afc7a61fba7389d122554bfc5993d">RCL_RET_TIMEOUT</a></span> if no feedback is available, and <span class="tt"><a class="el" href="#a977cfe3b2eb548085c331434d0b6b487">RCLC_RET_MESSAGE_TOO_LARGE</a></span> if the feedback was larger than this call's 512-byte copy: it is dropped whole, the callback is not run, and the drop is counted in the log. </p>
 
 </div>
 </div>

@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-08fde25e.js";
+            window.path_to_searchindex_js = "searchindex-36983028.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a9a59051.js"></script>
@@ -28991,7 +28991,7 @@ Precedence, highest first: a command-line or build flag, <code>[image.&lt;id&gt;
 <tr><td><code>params_files</code>, <code>ros_args</code></td><td>Parameters and ROS arguments baked into the image for <code>rclcpp::init</code></td></tr>
 <tr><td><code>no_inventory</code></td><td><code>"&lt;reason&gt;"</code>: why this image declares nothing to derive its pool sizes from (no contract wiring, no parameters), so it keeps the configured defaults by design. Optional: such an image gets a note either way, and this line records the reason in its place. An empty reason is refused, and so is the line on an image whose declarations DO derive its sizes. It never excuses a declaration that fails to derive: under <code>NROS_PROBE_FAILURE=refuse</code> (every fixture lane), that stops the build. Never folded from <code>[image_defaults]</code></td></tr>
 <tr><td><code>stack_floor_image</code></td><td>The key its measured stack peak (an <code>[[observed]]</code> row) is filed under in <code>config/stack-floors.toml</code>, <code>&lt;template&gt;/&lt;lang&gt;/&lt;rmw&gt;@&lt;board&gt;</code>. <code>nros new</code> writes it; unset, the image is keyed <code>&lt;bringup&gt;@&lt;board&gt;</code></td></tr>
-<tr><td><code>stack_floor</code></td><td><code>"check"</code> (the default) or <code>"raise"</code>. The floor is a heuristic: the deepest call path a walk of the compiled code finds, plus a margin, usually well above the stack the image really uses (<a href="#a11-the-stack-is-below-the-images-floor">A11</a>). With <code>"raise"</code>, a FreeRTOS image whose floor is above the stack it states is built once more at the floor instead of failing. The raise never lowers a stack, is worked out again on every build and is never stored. The build prints the value it used</td></tr>
+<tr><td><code>stack_floor</code></td><td><code>"check"</code> (the default), <code>"raise"</code>, <code>"enforce"</code>, <code>"warn"</code>, or <code>{ mode = "warn", reason = "..." }</code>. The floor is a heuristic: the deepest call path a walk of the compiled code finds, plus a margin, usually well above the stack the image really uses (<a href="#a11-the-stack-is-below-the-images-floor">A11</a>). With <code>"raise"</code>, a FreeRTOS image whose floor is above the stack it states is built once more at the floor instead of failing. The raise never lowers a stack, is worked out again on every build and is never stored. The build prints the value it used. With <code>"enforce"</code>, a floor the build cannot work out (a missing tool, no allowance row for the image, a walk that cannot finish) fails the build and says why, where otherwise it is a loud warning. An image whose model supervises a deadline enforces without being asked; it may state <code>"warn"</code> only in the table form, with a reason that is not blank, which the build prints and records as an accepted assumption. Any other value is refused</td></tr>
 </tbody>
 </table>
 </div>
@@ -30272,7 +30272,8 @@ on the client). See the Doxygen for signatures.</p>
 <code>executor_8h.html</code>), listing its functions with their return codes. A call that can fail returns
 an <code>rcl_ret_t</code>; the codes, with the <code>RCLC_RET_*</code> ones nano-ros adds
 (<code>RCLC_RET_FULL</code> for a full static pool, <code>RCLC_RET_REENTRANT</code> for a blocking
-call made from inside a callback), are on the
+call made from inside a callback, <code>RCLC_RET_MESSAGE_TOO_LARGE</code> for an action
+reply too large for the poll’s copy), are on the
 <a href="api/c/error_codes.html">error codes</a> page.</p>
 <h2 id="where-it-differs-from-rclc"><a class="header" href="#where-it-differs-from-rclc">Where it differs from rclc</a></h2>
 <div class="table-wrapper">
@@ -35710,6 +35711,16 @@ rebuilds it once at the floor (<a href="#systemtoml-keys"><code>system.toml</cod
 <p>For an image nobody has measured, the floor is only printed, as a <code>WARNING</code>
 that names the same setting. Nothing is refused, and if the image overflows
 that setting is the first thing to try.</p>
+<p>An image can ask for more. With <code>stack_floor = "enforce"</code> under
+<code>[image.&lt;id&gt;]</code>, a floor the build cannot work out fails the build, naming
+why: a missing tool, no allowance row that calibrates the floor for this
+image, a walk that could not finish. An unmeasured floor above the stack is
+then an <code>ERROR</code>, not a <code>WARNING</code>. An image that supervises a deadline
+enforces its stack floor without being asked. Such an image may ship
+unchecked only by saying why,
+<code>stack_floor = { mode = "warn", reason = "..." }</code>, and the build prints that
+reason and records it in the stack check’s report
+(<a href="#systemtoml-keys"><code>system.toml</code> reference</a>).</p>
 <h3 id="a12-the-stack-check-finds-no-llc-for-the-toolchain"><a class="header" href="#a12-the-stack-check-finds-no-llc-for-the-toolchain">A12. The stack check finds no <code>llc</code> for the toolchain</a></h3>
 <pre><code class="language-text">nros-stack-floor: the bitcode was written by rustc 1.99.0, whose toolchain has no `llc`: run `rustup component add llvm-tools --toolchain 1.99.0`, or pass --llvm-bin
 </code></pre>
@@ -35721,8 +35732,9 @@ names, <code>rustup component add llvm-tools --toolchain 1.99.0</code> with the 
 it names, then <code>nros build</code> again.</p>
 <p>The same fix holds when the message says the only <code>llc</code> it found is of
 another LLVM version: the check never reads the code with a tool of the
-wrong version. For a measured image the missing tool fails the build; for an
-unmeasured one it is a <code>WARNING</code> and the build goes on.</p>
+wrong version. For a measured image, or one that enforces its stack floor,
+the missing tool fails the build; for any other unmeasured image it is a
+loud <code>STACK NOT CHECKED</code> warning and the build goes on.</p>
 <h2 id="b-binary-runs-but-no-output"><a class="header" href="#b-binary-runs-but-no-output">B. Binary runs but no output</a></h2>
 <h3 id="b1-rust-rmw-session-open-failed--transportconnectionfailed"><a class="header" href="#b1-rust-rmw-session-open-failed--transportconnectionfailed">B1. Rust: <code>RMW session open failed — Transport(ConnectionFailed)</code></a></h3>
 <pre><code class="language-text">[ERROR nros] RMW session open failed — Transport(ConnectionFailed)

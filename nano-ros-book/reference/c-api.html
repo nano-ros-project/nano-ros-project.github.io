@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-08fde25e.js";
+            window.path_to_searchindex_js = "../searchindex-36983028.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-a9a59051.js"></script>
@@ -251,7 +251,8 @@ on the client). See the Doxygen for signatures.</p>
 <code>executor_8h.html</code>), listing its functions with their return codes. A call that can fail returns
 an <code>rcl_ret_t</code>; the codes, with the <code>RCLC_RET_*</code> ones nano-ros adds
 (<code>RCLC_RET_FULL</code> for a full static pool, <code>RCLC_RET_REENTRANT</code> for a blocking
-call made from inside a callback), are on the
+call made from inside a callback, <code>RCLC_RET_MESSAGE_TOO_LARGE</code> for an action
+reply too large for the poll’s copy), are on the
 <a href="../api/c/error_codes.html">error codes</a> page.</p>
 <h2 id="where-it-differs-from-rclc"><a class="header" href="#where-it-differs-from-rclc">Where it differs from rclc</a></h2>
 <div class="table-wrapper">
