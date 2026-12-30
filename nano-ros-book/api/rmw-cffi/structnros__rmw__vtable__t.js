@@ -43,6 +43,7 @@ var structnros__rmw__vtable__t =
     [ "node_get_graph_guard_condition", "structnros__rmw__vtable__t.html#ad06f31fb7e0659ddcb4850eee846c8a0", null ],
     [ "ping_session", "structnros__rmw__vtable__t.html#a96bd0d70896b491d46965bb4b94b9fd7", null ],
     [ "process_raw_in_place", "structnros__rmw__vtable__t.html#a0c54142460f40c6f746245cd26b4842b", null ],
+    [ "process_raw_in_place_with_info", "structnros__rmw__vtable__t.html#acf1a5fd708906a30889b15faf94a38a5", null ],
     [ "publish", "structnros__rmw__vtable__t.html#ac3bd9eee861b6d0ef77d972b66e053f0", null ],
     [ "publish_loaned_message", "structnros__rmw__vtable__t.html#a67b62236df8d36cbeb4875c7541b78ab", null ],
     [ "publish_on_demand", "structnros__rmw__vtable__t.html#aaaa86063e21c8052ae00c14c970e700e", null ],
