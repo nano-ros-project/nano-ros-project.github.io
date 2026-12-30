@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d689b3e0.js";
+            window.path_to_searchindex_js = "searchindex-498fe288.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-57725ad4.js"></script>
@@ -12389,12 +12389,13 @@ logical change per commit.</li>
 <code>just qemu setup-qemu</code>; the store copy is fetched at the new version on the
 next <code>nros setup --tool qemu</code>.</p>
 <h2 id="scope"><a class="header" href="#scope">Scope</a></h2>
-<p>Only <code>qemu-system-arm</code> is unified. <code>qemu-system-riscv32</code> is
-Espressif’s fork (different upstream, different patches);
-<code>qemu-system-riscv64</code> and <code>qemu-system-aarch64</code> ship no patches
-today. Other arches stay on the system binary until they
-accumulate their own patches; the helper pattern is easy to copy
-when that happens.</p>
+<p>The store build carries <code>qemu-system-arm</code>, <code>qemu-system-riscv64</code> and
+<code>qemu-system-aarch64</code> (the last since -nros10, for the Zephyr
+<code>qemu_cortex_a53</code> rows), and the lookup takes the pinned copy of each
+and refuses one on <code>$PATH</code>. Only <code>qemu-system-arm</code> carries patches;
+the other two are the same fork commit, built unpatched.
+<code>qemu-system-riscv32</code> is Espressif’s fork (different upstream,
+different patches) and stays its own tool.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="freertos-lan9118-debugging"><a class="header" href="#freertos-lan9118-debugging">FreeRTOS LAN9118 Debugging</a></h1>
 <p>This page collects the low-level FreeRTOS + lwIP + QEMU LAN9118 notes
