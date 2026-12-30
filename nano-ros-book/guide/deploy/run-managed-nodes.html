@@ -36,7 +36,7 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-8e4ad1bc.js";
+            window.path_to_searchindex_js = "../../searchindex-b75a71ad.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../../toc-a9a59051.js"></script>
@@ -377,6 +377,17 @@ file.</p>
 
 </div>
 
+<h2 id="when-a-callback-fails"><a class="header" href="#when-a-callback-fails">When a callback fails</a></h2>
+<p>A callback that returns <code>FAILURE</code> leaves the node in the state it started
+from: a failed <code>configure</code> leaves it <code>unconfigured</code>.</p>
+<p>A callback that returns <code>ERROR</code> moves the node to <code>errorprocessing</code>, and its
+<code>on_error</code> callback runs at once, as in rclcpp. If <code>on_error</code> returns
+<code>SUCCESS</code>, the node returns to <code>unconfigured</code>. Any other answer moves it to
+<code>finalized</code>. The default <code>on_error</code> returns <code>SUCCESS</code>.</p>
+<p>Each transition publishes two events on <code>~/transition_event</code>: one into the
+transition state, such as <code>configuring</code>, and one out of it. An <code>ERROR</code>
+publishes a third, out of <code>errorprocessing</code>. As in ROS 2, each event carries
+its start and goal states and leaves the timestamp and transition empty.</p>
 <h2 id="what-a-managed-node-does-not-do-yet"><a class="header" href="#what-a-managed-node-does-not-do-yet">What a managed node does not do yet</a></h2>
 <p>There is no per-node <code>autostart</code>. Every managed node in an image boots to
 the image’s one value (above).</p>
