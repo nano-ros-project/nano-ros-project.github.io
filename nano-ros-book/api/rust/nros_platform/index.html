@@ -69,7 +69,9 @@ proc-macro (216.B.3) generates a <code>#[rtic::app]</code> module that calls
 storage.</dd><dt><a class="trait" href="trait.StartStopBoardEntry.html" title="trait nros_platform::StartStopBoardEntry">Start<wbr>Stop<wbr>Board<wbr>Entry</a></dt><dd>Board side of the start/stop entry shape. See the module docs.</dd></dl><h2 id="functions" class="section-header">Functions<a href="#functions" class="anchor">§</a></h2><dl class="item-table"><dt><a class="fn" href="fn.boot_sched_task_index.html" title="fn nros_platform::boot_sched_task_index">boot_<wbr>sched_<wbr>task_<wbr>index</a></dt><dd>Index of the sched task the BOOT task should run: the least urgent one.</dd><dt><a class="fn" href="fn.freertos_priority_for.html" title="fn nros_platform::freertos_priority_for">freertos_<wbr>priority_<wbr>for</a></dt><dd>FreeRTOS native priority (0..=<code>configMAX_PRIORITIES-1</code>, here 0–7)
 for a normalized 0–31 priority. Linear
 interpolation <code>(n*7 + 15) / 31</code> (round-to-nearest), so 0→0 (idle)
-and 31→7 (highest). Higher number = higher priority on FreeRTOS.</dd><dt><a class="fn" href="fn.posix_nice_for.html" title="fn nros_platform::posix_nice_for">posix_<wbr>nice_<wbr>for</a></dt><dd>POSIX <code>nice</code> value (<code>-20</code>..=<code>19</code>, <strong>lower = more CPU</strong>) for a
+and 31→7 (highest). Higher number = higher priority on FreeRTOS.</dd><dt><a class="fn" href="fn.gap_period_us.html" title="fn nros_platform::gap_period_us">gap_<wbr>period_<wbr>us</a></dt><dd>The period the gap judges a sched task’s loop against: its declared
+<code>spin_period_us</code>, or 10 ms (<code>NO_CADENCE_GAP_PERIOD_US</code>) when it declares
+none.</dd><dt><a class="fn" href="fn.posix_nice_for.html" title="fn nros_platform::posix_nice_for">posix_<wbr>nice_<wbr>for</a></dt><dd>POSIX <code>nice</code> value (<code>-20</code>..=<code>19</code>, <strong>lower = more CPU</strong>) for a
 normalized 0–31 priority. Best-effort: native preemption normally
 uses the default scheduler (strict ordering needs <code>SCHED_FIFO</code> +
 privileges), so this is an advisory niceness, linear over the scale

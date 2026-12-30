@@ -9,7 +9,8 @@ var searchData=
   ['destroy_5fservice_6',['destroy_service',['../structnros__rmw__vtable__t.html#ac23dbd832793d60fa8ebea4f2324a989',1,'nros_rmw_vtable_t']]],
   ['destroy_5fsession_7',['destroy_session',['../structnros__rmw__vtable__t.html#a63956517468a3558931631961bb9ae14',1,'nros_rmw_vtable_t']]],
   ['destroy_5fsubscription_8',['destroy_subscription',['../structnros__rmw__vtable__t.html#af1dde25911b1f1365301b21e7c4382c0',1,'nros_rmw_vtable_t']]],
-  ['drive_5fio_9',['drive_io',['../structnros__rmw__vtable__t.html#a9545c7d728ba7584b9bcef10828bf0bc',1,'nros_rmw_vtable_t']]],
-  ['dscp_10',['dscp',['../structrmw__network__flow__endpoint__t.html#a5a2dfae62593f04612a9af9b32cb710c',1,'rmw_network_flow_endpoint_t']]],
-  ['durability_11',['durability',['../structrmw__qos__profile__t.html#a809fec2fc1d038330d2d49a523dfc607',1,'rmw_qos_profile_t']]]
+  ['discard_5frequest_9',['discard_request',['../structnros__rmw__vtable__t.html#aba6713e6a9ac122a928f3dc3d6ae22fa',1,'nros_rmw_vtable_t']]],
+  ['drive_5fio_10',['drive_io',['../structnros__rmw__vtable__t.html#a9545c7d728ba7584b9bcef10828bf0bc',1,'nros_rmw_vtable_t']]],
+  ['dscp_11',['dscp',['../structrmw__network__flow__endpoint__t.html#a5a2dfae62593f04612a9af9b32cb710c',1,'rmw_network_flow_endpoint_t']]],
+  ['durability_12',['durability',['../structrmw__qos__profile__t.html#a809fec2fc1d038330d2d49a523dfc607',1,'rmw_qos_profile_t']]]
 ];

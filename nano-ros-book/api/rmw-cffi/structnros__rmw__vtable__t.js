@@ -21,6 +21,7 @@ var structnros__rmw__vtable__t =
     [ "destroy_service", "structnros__rmw__vtable__t.html#ac23dbd832793d60fa8ebea4f2324a989", null ],
     [ "destroy_session", "structnros__rmw__vtable__t.html#a63956517468a3558931631961bb9ae14", null ],
     [ "destroy_subscription", "structnros__rmw__vtable__t.html#af1dde25911b1f1365301b21e7c4382c0", null ],
+    [ "discard_request", "structnros__rmw__vtable__t.html#aba6713e6a9ac122a928f3dc3d6ae22fa", null ],
     [ "drive_io", "structnros__rmw__vtable__t.html#a9545c7d728ba7584b9bcef10828bf0bc", null ],
     [ "event_type_is_supported", "structnros__rmw__vtable__t.html#a72b2999108be435043e6e4bb0f6f215d", null ],
     [ "feature_supported", "structnros__rmw__vtable__t.html#a94e76ce9a1a20d0cf0a1331f9cab8e76", null ],

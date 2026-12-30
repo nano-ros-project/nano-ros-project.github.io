@@ -118,6 +118,7 @@ Data Fields</h2></td></tr>
 <tr class="memitem:ac23dbd832793d60fa8ebea4f2324a989" id="r_ac23dbd832793d60fa8ebea4f2324a989"><td class="memItemLeft" align="right" valign="top"><a class="el" href="rmw__ret_8h.html#a58f6b3792cb4f09b26362e504f4c7caa">rmw_ret_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac23dbd832793d60fa8ebea4f2324a989">destroy_service</a> )(<a class="el" href="structrmw__service__t.html">rmw_service_t</a> *server)</td></tr>
 <tr class="memitem:a63956517468a3558931631961bb9ae14" id="r_a63956517468a3558931631961bb9ae14"><td class="memItemLeft" align="right" valign="top"><a class="el" href="rmw__ret_8h.html#a58f6b3792cb4f09b26362e504f4c7caa">rmw_ret_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63956517468a3558931631961bb9ae14">destroy_session</a> )(<a class="el" href="structrmw__session__t.html">rmw_session_t</a> *session)</td></tr>
 <tr class="memitem:af1dde25911b1f1365301b21e7c4382c0" id="r_af1dde25911b1f1365301b21e7c4382c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="rmw__ret_8h.html#a58f6b3792cb4f09b26362e504f4c7caa">rmw_ret_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1dde25911b1f1365301b21e7c4382c0">destroy_subscription</a> )(<a class="el" href="structrmw__subscription__t.html">rmw_subscription_t</a> *subscription)</td></tr>
+<tr class="memitem:aba6713e6a9ac122a928f3dc3d6ae22fa" id="r_aba6713e6a9ac122a928f3dc3d6ae22fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="rmw__ret_8h.html#a58f6b3792cb4f09b26362e504f4c7caa">rmw_ret_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba6713e6a9ac122a928f3dc3d6ae22fa">discard_request</a> )(const <a class="el" href="structrmw__service__t.html">rmw_service_t</a> *server, int64_t seq)</td></tr>
 <tr class="memitem:a9545c7d728ba7584b9bcef10828bf0bc" id="r_a9545c7d728ba7584b9bcef10828bf0bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="rmw__ret_8h.html#a58f6b3792cb4f09b26362e504f4c7caa">rmw_ret_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9545c7d728ba7584b9bcef10828bf0bc">drive_io</a> )(<a class="el" href="structrmw__session__t.html">rmw_session_t</a> *session, int32_t timeout_ms)</td></tr>
 <tr class="memitem:a72b2999108be435043e6e4bb0f6f215d" id="r_a72b2999108be435043e6e4bb0f6f215d"><td class="memItemLeft" align="right" valign="top">bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72b2999108be435043e6e4bb0f6f215d">event_type_is_supported</a> )(<a class="el" href="rmw__event_8h.html#a8a03b6e76e7e3d65ea90edfaadc130e0">rmw_event_type_t</a> event_type)</td></tr>
 <tr class="memitem:a94e76ce9a1a20d0cf0a1331f9cab8e76" id="r_a94e76ce9a1a20d0cf0a1331f9cab8e76"><td class="memItemLeft" align="right" valign="top">bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94e76ce9a1a20d0cf0a1331f9cab8e76">feature_supported</a> )(<a class="el" href="rmw__entity_8h.html#a8b4589f865edafc62a79c379efd6a021">rmw_feature_t</a> feature)</td></tr>
@@ -512,6 +513,24 @@ Data Fields</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="aba6713e6a9ac122a928f3dc3d6ae22fa" name="aba6713e6a9ac122a928f3dc3d6ae22fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba6713e6a9ac122a928f3dc3d6ae22fa">&#9670;&#160;</a></span>discard_request</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="rmw__ret_8h.html#a58f6b3792cb4f09b26362e504f4c7caa">rmw_ret_t</a>(* nros_rmw_vtable_t::discard_request) (const <a class="el" href="structrmw__service__t.html">rmw_service_t</a> *server, int64_t seq)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Release what the backend holds for a request it handed out, WITHOUT answering it.</p>
+<p>Optional, appended. No upstream counterpart: upstream's server owes no reply, because its <span class="tt">rmw_take_request</span> keeps nothing per request. A backend here may hold a reply-correlation slot from <span class="tt"><a class="el" href="#a285cbb8334a37cbf9284efeb29dbf5aa">take_request</a></span> until <span class="tt"><a class="el" href="#a24009613fa1816fe82e153b5bc578e83">send_response</a></span> (a cloned query, a writer's sample identity), and a request the runtime takes and then never answers (it was malformed, the handler failed, the runtime refused it) would keep that slot for good. Once every slot is held, the server answers nothing.</p>
+<p><code class="param">seq</code> is a <span class="tt">*seq_out</span> that <span class="tt"><a class="el" href="#a285cbb8334a37cbf9284efeb29dbf5aa">take_request</a></span> (or <span class="tt"><a class="el" href="#a6bef9aa5bb684f77ab9716fbc276925a">take_request_with_info</a></span>) wrote and that has been neither answered with <span class="tt"><a class="el" href="#a24009613fa1816fe82e153b5bc578e83">send_response</a></span> nor discarded since. After <span class="tt"><a class="el" href="rmw__ret_8h.html#a4759ddbd6e81ed515349ff15085682cd">NROS_RMW_RET_OK</a></span> the backend holds nothing for it, and the client gets no reply. A <code class="param">seq</code> that names nothing held is <span class="tt"><a class="el" href="rmw__ret_8h.html#aac4477aa16aa70dd00886c79166b4f11">NROS_RMW_RET_INVALID_ARGUMENT</a></span>, as for <span class="tt"><a class="el" href="#a24009613fa1816fe82e153b5bc578e83">send_response</a></span>. A backend that holds nothing per taken request implements it as a no-op that answers OK.</p>
+<p>NULL slot: the backend cannot release a taken request except by answering it. The runtime then never discards, and a feature that depends on refusing a request without an answer is refused for this backend. </p>
 
 </div>
 </div>
