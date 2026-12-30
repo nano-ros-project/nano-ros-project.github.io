@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a91882ac.js";
+            window.path_to_searchindex_js = "../searchindex-8e4ad1bc.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-a9a59051.js"></script>
@@ -193,7 +193,7 @@ depends on, and <code>nros knob show &lt;knob&gt;</code> prints one entry.</p>
 <p>A knob has other spellings inside the build, such as an environment
 variable or a Kconfig symbol. Those carry the value between build
 layers. They are not places to set it, so this page does not list them.</p>
-<p>205 knobs in 31 groups.</p>
+<p>208 knobs in 31 groups.</p>
 <h2 id="action"><a class="header" href="#action"><code>action</code></a></h2>
 <p>Knobs for action servers and clients.</p>
 <div class="table-wrapper">
@@ -2020,6 +2020,7 @@ never calls is still monitored.</p>
 <tr><th>Knob</th><th>Scope</th><th>Default</th><th>What it is</th></tr>
 </thead>
 <tbody>
+<tr><td><a href="#paramscallback_batch"><code>params.callback_batch</code></a></td><td>image</td><td><code>4</code></td><td>Parameters an on-set callback sees at once</td></tr>
 <tr><td><a href="#paramsevents_depth"><code>params.events_depth</code></a></td><td>image</td><td><code>1</code></td><td>/parameter_events publisher history depth</td></tr>
 <tr><td><a href="#paramsmax_array_len"><code>params.max_array_len</code></a></td><td>image</td><td><code>-1</code></td><td>Array parameter capacity in elements (-1 = derive)</td></tr>
 <tr><td><a href="#paramsmax_byte_array_bytes"><code>params.max_byte_array_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Byte-array parameter capacity in bytes (-1 = derive)</td></tr>
@@ -2027,14 +2028,32 @@ never calls is still monitored.</p>
 <tr><td><a href="#paramsmax_description_bytes"><code>params.max_description_bytes</code></a></td><td>image</td><td><code>256</code></td><td>Parameter description capacity in bytes</td></tr>
 <tr><td><a href="#paramsmax_name_bytes"><code>params.max_name_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Longest parameter name in bytes (-1 = derive)</td></tr>
 <tr><td><a href="#paramsmax_parameters"><code>params.max_parameters</code></a></td><td>image</td><td><code>-1</code></td><td>Maximum declared parameters per image (-1 = derive)</td></tr>
+<tr><td><a href="#paramsmax_set_callbacks"><code>params.max_set_callbacks</code></a></td><td>image</td><td><code>8</code></td><td>Set-parameter callback slots per parameter store</td></tr>
 <tr><td><a href="#paramsmax_string_array_len"><code>params.max_string_array_len</code></a></td><td>image</td><td><code>-1</code></td><td>String-array parameter capacity in elements (-1 = derive)</td></tr>
 <tr><td><a href="#paramsmax_string_value_bytes"><code>params.max_string_value_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>String parameter capacity in bytes (-1 = derive)</td></tr>
+<tr><td><a href="#paramsreason_bytes"><code>params.reason_bytes</code></a></td><td>image</td><td><code>128</code></td><td>Set-parameter callback reason capacity</td></tr>
 <tr><td><a href="#paramsservice_inbox_bytes"><code>params.service_inbox_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Parameter/lifecycle service inbox slot size (bytes, -1 = derive)</td></tr>
 <tr><td><a href="#paramsservice_inbox_depth"><code>params.service_inbox_depth</code></a></td><td>image</td><td><code>1</code></td><td>Parameter/lifecycle service inbox ring depth</td></tr>
 <tr><td><a href="#paramsstore"><code>params.store</code></a></td><td>image</td><td><code>false</code></td><td>The image’s launch file seeds a parameter</td></tr>
 </tbody>
 </table>
 </div>
+<h3 id="paramscallback_batch"><a class="header" href="#paramscallback_batch"><code>params.callback_batch</code></a></h3>
+<p>Parameters an on-set callback sees at once</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.params] callback_batch</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] params.callback_batch</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> an integer from 1 to 64</li>
+<li><strong>Default:</strong> <code>4</code></li>
+</ul>
+<p>The most parameters one call of an on-set callback is handed: a plain set
+is one, a set_parameters_atomically batch is all of it. The C++ callback’s
+parameter span (and the container a callback written over
+std::vector<a href="rclcpp::Parameter">rclcpp::Parameter</a> keeps) is reserved to this many parameters at
+registration, so a dispatch never allocates. An atomic batch larger than this
+on a node with a callback registered is refused whole, and the reply’s reason
+names this knob.</p>
 <h3 id="paramsevents_depth"><a class="header" href="#paramsevents_depth"><code>params.events_depth</code></a></h3>
 <p>/parameter_events publisher history depth</p>
 <ul>
@@ -2151,6 +2170,20 @@ declared parameter plus one <code>use_sim_time</code> per node, which nano-ros
 declares on every node. An image whose contract declares no
 parameters (or declares them on only some nodes) falls through to the
 crate default of 32. Stating a number here WINS.</p>
+<h3 id="paramsmax_set_callbacks"><a class="header" href="#paramsmax_set_callbacks"><code>params.max_set_callbacks</code></a></h3>
+<p>Set-parameter callback slots per parameter store</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.params] max_set_callbacks</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] params.max_set_callbacks</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> an integer from 1 to 64</li>
+<li><strong>Default:</strong> <code>8</code></li>
+</ul>
+<p>How many set-parameter callbacks (rclcpp’s add_on_set_parameters_callback,
+the rclc and Rust hooks) one parameter store holds, across every node of the
+image. A registration past it is refused (a null handle and a log line), never
+an eviction. Read by nros-params build.rs; the C++ registry has the same
+number of slots.</p>
 <h3 id="paramsmax_string_array_len"><a class="header" href="#paramsmax_string_array_len"><code>params.max_string_array_len</code></a></h3>
 <p>String-array parameter capacity in elements (-1 = derive)</p>
 <ul>
@@ -2190,6 +2223,18 @@ a string the contract cannot say how long it may be – that is a fact
 about the board – so state a number here, and the build refuses,
 naming the parameter and this knob, if nothing does. Without a
 declaration the crate default of 256 stands.</p>
+<h3 id="paramsreason_bytes"><a class="header" href="#paramsreason_bytes"><code>params.reason_bytes</code></a></h3>
+<p>Set-parameter callback reason capacity</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.params] reason_bytes</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] params.reason_bytes</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> an integer from 0 to 255</li>
+<li><strong>Default:</strong> <code>128</code></li>
+</ul>
+<p>Bytes of the reason an on-set callback returns with a refusal, carried to the
+~/set_parameters (and atomic) reply. A longer reason is truncated and ends in
+“…”. 0 drops callback reasons, and the reply carries the store’s generic one.</p>
 <h3 id="paramsservice_inbox_bytes"><a class="header" href="#paramsservice_inbox_bytes"><code>params.service_inbox_bytes</code></a></h3>
 <p>Parameter/lifecycle service inbox slot size (bytes, -1 = derive)</p>
 <ul>

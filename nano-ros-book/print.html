@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a91882ac.js";
+            window.path_to_searchindex_js = "searchindex-8e4ad1bc.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a9a59051.js"></script>
@@ -24391,7 +24391,7 @@ depends on, and <code>nros knob show &lt;knob&gt;</code> prints one entry.</p>
 <p>A knob has other spellings inside the build, such as an environment
 variable or a Kconfig symbol. Those carry the value between build
 layers. They are not places to set it, so this page does not list them.</p>
-<p>205 knobs in 31 groups.</p>
+<p>208 knobs in 31 groups.</p>
 <h2 id="action"><a class="header" href="#action"><code>action</code></a></h2>
 <p>Knobs for action servers and clients.</p>
 <div class="table-wrapper">
@@ -26218,6 +26218,7 @@ never calls is still monitored.</p>
 <tr><th>Knob</th><th>Scope</th><th>Default</th><th>What it is</th></tr>
 </thead>
 <tbody>
+<tr><td><a href="#paramscallback_batch"><code>params.callback_batch</code></a></td><td>image</td><td><code>4</code></td><td>Parameters an on-set callback sees at once</td></tr>
 <tr><td><a href="#paramsevents_depth"><code>params.events_depth</code></a></td><td>image</td><td><code>1</code></td><td>/parameter_events publisher history depth</td></tr>
 <tr><td><a href="#paramsmax_array_len"><code>params.max_array_len</code></a></td><td>image</td><td><code>-1</code></td><td>Array parameter capacity in elements (-1 = derive)</td></tr>
 <tr><td><a href="#paramsmax_byte_array_bytes"><code>params.max_byte_array_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Byte-array parameter capacity in bytes (-1 = derive)</td></tr>
@@ -26225,14 +26226,32 @@ never calls is still monitored.</p>
 <tr><td><a href="#paramsmax_description_bytes"><code>params.max_description_bytes</code></a></td><td>image</td><td><code>256</code></td><td>Parameter description capacity in bytes</td></tr>
 <tr><td><a href="#paramsmax_name_bytes"><code>params.max_name_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Longest parameter name in bytes (-1 = derive)</td></tr>
 <tr><td><a href="#paramsmax_parameters"><code>params.max_parameters</code></a></td><td>image</td><td><code>-1</code></td><td>Maximum declared parameters per image (-1 = derive)</td></tr>
+<tr><td><a href="#paramsmax_set_callbacks"><code>params.max_set_callbacks</code></a></td><td>image</td><td><code>8</code></td><td>Set-parameter callback slots per parameter store</td></tr>
 <tr><td><a href="#paramsmax_string_array_len"><code>params.max_string_array_len</code></a></td><td>image</td><td><code>-1</code></td><td>String-array parameter capacity in elements (-1 = derive)</td></tr>
 <tr><td><a href="#paramsmax_string_value_bytes"><code>params.max_string_value_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>String parameter capacity in bytes (-1 = derive)</td></tr>
+<tr><td><a href="#paramsreason_bytes"><code>params.reason_bytes</code></a></td><td>image</td><td><code>128</code></td><td>Set-parameter callback reason capacity</td></tr>
 <tr><td><a href="#paramsservice_inbox_bytes"><code>params.service_inbox_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Parameter/lifecycle service inbox slot size (bytes, -1 = derive)</td></tr>
 <tr><td><a href="#paramsservice_inbox_depth"><code>params.service_inbox_depth</code></a></td><td>image</td><td><code>1</code></td><td>Parameter/lifecycle service inbox ring depth</td></tr>
 <tr><td><a href="#paramsstore"><code>params.store</code></a></td><td>image</td><td><code>false</code></td><td>The image’s launch file seeds a parameter</td></tr>
 </tbody>
 </table>
 </div>
+<h3 id="paramscallback_batch"><a class="header" href="#paramscallback_batch"><code>params.callback_batch</code></a></h3>
+<p>Parameters an on-set callback sees at once</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.params] callback_batch</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] params.callback_batch</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> an integer from 1 to 64</li>
+<li><strong>Default:</strong> <code>4</code></li>
+</ul>
+<p>The most parameters one call of an on-set callback is handed: a plain set
+is one, a set_parameters_atomically batch is all of it. The C++ callback’s
+parameter span (and the container a callback written over
+std::vector<a href="rclcpp::Parameter">rclcpp::Parameter</a> keeps) is reserved to this many parameters at
+registration, so a dispatch never allocates. An atomic batch larger than this
+on a node with a callback registered is refused whole, and the reply’s reason
+names this knob.</p>
 <h3 id="paramsevents_depth"><a class="header" href="#paramsevents_depth"><code>params.events_depth</code></a></h3>
 <p>/parameter_events publisher history depth</p>
 <ul>
@@ -26349,6 +26368,20 @@ declared parameter plus one <code>use_sim_time</code> per node, which nano-ros
 declares on every node. An image whose contract declares no
 parameters (or declares them on only some nodes) falls through to the
 crate default of 32. Stating a number here WINS.</p>
+<h3 id="paramsmax_set_callbacks"><a class="header" href="#paramsmax_set_callbacks"><code>params.max_set_callbacks</code></a></h3>
+<p>Set-parameter callback slots per parameter store</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.params] max_set_callbacks</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] params.max_set_callbacks</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> an integer from 1 to 64</li>
+<li><strong>Default:</strong> <code>8</code></li>
+</ul>
+<p>How many set-parameter callbacks (rclcpp’s add_on_set_parameters_callback,
+the rclc and Rust hooks) one parameter store holds, across every node of the
+image. A registration past it is refused (a null handle and a log line), never
+an eviction. Read by nros-params build.rs; the C++ registry has the same
+number of slots.</p>
 <h3 id="paramsmax_string_array_len"><a class="header" href="#paramsmax_string_array_len"><code>params.max_string_array_len</code></a></h3>
 <p>String-array parameter capacity in elements (-1 = derive)</p>
 <ul>
@@ -26388,6 +26421,18 @@ a string the contract cannot say how long it may be – that is a fact
 about the board – so state a number here, and the build refuses,
 naming the parameter and this knob, if nothing does. Without a
 declaration the crate default of 256 stands.</p>
+<h3 id="paramsreason_bytes"><a class="header" href="#paramsreason_bytes"><code>params.reason_bytes</code></a></h3>
+<p>Set-parameter callback reason capacity</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.params] reason_bytes</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] params.reason_bytes</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> an integer from 0 to 255</li>
+<li><strong>Default:</strong> <code>128</code></li>
+</ul>
+<p>Bytes of the reason an on-set callback returns with a refusal, carried to the
+~/set_parameters (and atomic) reply. A longer reason is truncated and ends in
+“…”. 0 drops callback reasons, and the reply carries the store’s generic one.</p>
 <h3 id="paramsservice_inbox_bytes"><a class="header" href="#paramsservice_inbox_bytes"><code>params.service_inbox_bytes</code></a></h3>
 <p>Parameter/lifecycle service inbox slot size (bytes, -1 = derive)</p>
 <ul>
@@ -34365,7 +34410,7 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_ACTION_INBOX_DEPTH</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:188</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::ACTION_INBOX</code>: ring depth of each action-family inbox; same <code>InboxStorage</code> element</td></tr>
 <tr><td><code>NROS_ARENA_EXHAUSTION_IS_FATAL</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:438</code></td><td><code>packages/core/nros-node</code></td><td><strong>not-a-size</strong>: a switch: on, an executor arena that cannot fit a registration halts through the platform’s fatal hook instead of returning BufferTooSmall; it changes no storage</td></tr>
 <tr><td><code>NROS_BOOT_REPORT</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:421</code></td><td><code>packages/core/nros-node</code></td><td><strong>pool</strong> <code>nros_node::boot_report::NROS_BOOT_REPORT</code>: a switch, not a count: on (the native_sim default, and wherever CONFIG_NROS_BOOT_REPORT=y) it links the one boot-record static, measured per image by <code>mem-report</code>; off, it links nothing</td></tr>
-<tr><td><code>NROS_CAPABILITY_PARAM_SERVICES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:359</code></td><td><code>packages/core/nros-params</code></td><td><strong>executor</strong>: a switch: the bringup declares <code>param_services</code> (Zephyr Kconfig); like <code>NROS_PARAMS_STORE</code> it makes the executor’s storage carve the parameter store; whether the six services’ sets and request/reply pair are carved too is the <code>param-services</code> cargo feature</td></tr>
+<tr><td><code>NROS_CAPABILITY_PARAM_SERVICES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:391</code></td><td><code>packages/core/nros-params</code></td><td><strong>executor</strong>: a switch: the bringup declares <code>param_services</code> (Zephyr Kconfig); like <code>NROS_PARAMS_STORE</code> it makes the executor’s storage carve the parameter store; whether the six services’ sets and request/reply pair are carved too is the <code>param-services</code> cargo feature</td></tr>
 <tr><td><code>NROS_CHIBIOS_HOST_CONFIG_DIR</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-board-build/src/chibios_sources.rs:71</code></td><td><code>packages/tooling/nros-board-build</code></td><td><strong>not-a-size</strong>: the host firmware’s ChibiOS config directory an image is built against: a path, no storage</td></tr>
 <tr><td><code>NROS_CHIBIOS_HOST_INCLUDE_DIRS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-board-build/src/chibios_sources.rs:74</code></td><td><code>packages/tooling/nros-board-build</code></td><td><strong>not-a-size</strong>: the host firmware’s ChibiOS include directories: paths, no storage</td></tr>
 <tr><td><code>NROS_CHIBIOS_HOST_SIZEOF_MUTEX</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-board-build/src/chibios_sources.rs:85</code></td><td><code>packages/tooling/nros-board-build</code></td><td><strong>not-a-size</strong>: the host kernel’s <code>sizeof(mutex_t)</code>, checked by a compile-time assert in the port; it sizes nothing</td></tr>
@@ -34413,18 +34458,21 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_NET_MAX_SOCKETS</code></td><td style="text-align: right">computed — see <code>packages/drivers/net/nros-smoltcp/build.rs:45</code></td><td><code>packages/drivers/net/nros-smoltcp</code></td><td>sizes <code>SOCKET_RX_BUFFERS</code> — not priceable at defaults (knob <code>NROS_NET_MAX_SOCKETS</code> has a computed default); sizes <code>SOCKET_TX_BUFFERS</code> — not priceable at defaults (knob <code>NROS_NET_MAX_SOCKETS</code> has a computed default); <strong>pool</strong> <code>nros_smoltcp::bridge::SOCKET_RX_BUFFERS</code>, <code>nros_smoltcp::bridge::SOCKET_TX_BUFFERS</code>, <code>nros_smoltcp::bridge::SOCKET_TABLE</code>: TCP socket count; the byte buffers carry <code>nros-pool:</code> formulas, the socket table’s element is a struct</td></tr>
 <tr><td><code>NROS_NET_MAX_UDP_SOCKETS</code></td><td style="text-align: right">computed — see <code>packages/drivers/net/nros-smoltcp/build.rs:51</code></td><td><code>packages/drivers/net/nros-smoltcp</code></td><td>sizes <code>UDP_SOCKET_RX_BUFFERS</code> — not priceable at defaults (knob <code>NROS_NET_MAX_UDP_SOCKETS</code> has a computed default); sizes <code>UDP_SOCKET_TX_BUFFERS</code> — not priceable at defaults (knob <code>NROS_NET_MAX_UDP_SOCKETS</code> has a computed default); <strong>pool</strong> <code>nros_smoltcp::bridge::UDP_SOCKET_RX_BUFFERS</code>, <code>nros_smoltcp::bridge::UDP_SOCKET_TX_BUFFERS</code>, <code>nros_smoltcp::bridge::UDP_SOCKET_TABLE</code>: UDP socket count; byte buffers formula-priced, the table’s element is a struct</td></tr>
 <tr><td><code>NROS_NET_SOCKET_TIMEOUT_MS</code></td><td style="text-align: right">computed — see <code>packages/drivers/net/nros-smoltcp/build.rs:60</code></td><td><code>packages/drivers/net/nros-smoltcp</code></td><td><strong>not-a-size</strong>: milliseconds</td></tr>
+<tr><td><code>NROS_PARAMS_CALLBACK_BATCH</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:210</code></td><td><code>packages/core/nros-params</code></td><td><strong>element</strong>: parameters one on-set callback call is handed: the C++ registry’s one shared span of that many <code>rclcpp::Parameter</code> (8,688 bytes each on x86_64 at the default bounds, a static taken only when a C++ callback is registered), plus a heap reservation of the same size per callback written over <code>std::vector</code>, taken at registration</td></tr>
 <tr><td><code>NROS_PARAMS_EVENTS_DEPTH</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:190</code></td><td><code>packages/core/nros-params</code></td><td><strong>not-a-size</strong>: a QoS history depth handed to the RMW when the <code>/parameter_events</code> publisher is created; what it costs is the backend’s (a reliable DDS writer’s history), not a nano-ros pool</td></tr>
-<tr><td><code>NROS_PARAMS_MAX_ARRAY_LEN</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:2068</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>element</strong>: bounds an array parameter value; paid by every <code>ParameterValue</code>, i.e. every slot</td></tr>
-<tr><td><code>NROS_PARAMS_MAX_BYTE_ARRAY_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:2095</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>element</strong>: bounds a byte-array parameter value; paid by every <code>ParameterValue</code>, i.e. every slot</td></tr>
+<tr><td><code>NROS_PARAMS_MAX_ARRAY_LEN</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:2090</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>element</strong>: bounds an array parameter value; paid by every <code>ParameterValue</code>, i.e. every slot</td></tr>
+<tr><td><code>NROS_PARAMS_MAX_BYTE_ARRAY_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:2117</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>element</strong>: bounds a byte-array parameter value; paid by every <code>ParameterValue</code>, i.e. every slot</td></tr>
 <tr><td><code>NROS_PARAMS_MAX_CONSTRAINTS_BYTES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:174</code></td><td><code>packages/core/nros-params</code></td><td><strong>element</strong>: bounds a parameter descriptor’s constraints text inside every <code>ParameterStorage</code> slot</td></tr>
 <tr><td><code>NROS_PARAMS_MAX_DESCRIPTION_BYTES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:148</code></td><td><code>packages/core/nros-params</code></td><td><strong>element</strong>: bounds a parameter descriptor’s description inside every <code>ParameterStorage</code> slot</td></tr>
 <tr><td><code>NROS_PARAMS_MAX_NAME_BYTES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:83</code></td><td><code>packages/core/nros-params</code></td><td><strong>element</strong>: bounds a parameter NAME inside every parameter-store slot (executor storage or heap, see <code>NROS_PARAMS_MAX_PARAMETERS</code>)</td></tr>
 <tr><td><code>NROS_PARAMS_MAX_PARAMETERS</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:75</code></td><td><code>packages/core/nros-params</code></td><td><strong>executor</strong>: slots of the parameter store. CARVED into the executor’s storage when the build implies a store (<code>NROS_PARAMS_STORE</code> / <code>NROS_CAPABILITY_PARAM_SERVICES</code> / a contract <code>params:</code>), so <code>mem-report</code>’s <code>[executor storage]</code> prices it; otherwise boxed on the heap once per executor that declares</td></tr>
-<tr><td><code>NROS_PARAMS_MAX_STRING_ARRAY_LEN</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:2241</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>element</strong>: bounds a string-array parameter value (elements; each a MAX_STRING_VALUE_LEN string); paid by every <code>ParameterValue</code>, i.e. every slot</td></tr>
-<tr><td><code>NROS_PARAMS_MAX_STRING_VALUE_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:2271</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>element</strong>: bounds a string parameter VALUE — <code>ParameterValue</code> is sized by its largest variant, so this is paid by every slot</td></tr>
+<tr><td><code>NROS_PARAMS_MAX_SET_CALLBACKS</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:203</code></td><td><code>packages/core/nros-params</code></td><td><strong>element</strong>: slots of the set-parameter callback table inside the parameter store (five words each; executor storage or heap, see <code>NROS_PARAMS_MAX_PARAMETERS</code>), and of the C++ registry’s static table (one callable, one container header and a few words each)</td></tr>
+<tr><td><code>NROS_PARAMS_MAX_STRING_ARRAY_LEN</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:2283</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>element</strong>: bounds a string-array parameter value (elements; each a MAX_STRING_VALUE_LEN string); paid by every <code>ParameterValue</code>, i.e. every slot</td></tr>
+<tr><td><code>NROS_PARAMS_MAX_STRING_VALUE_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:2313</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>element</strong>: bounds a string parameter VALUE — <code>ParameterValue</code> is sized by its largest variant, so this is paid by every slot</td></tr>
+<tr><td><code>NROS_PARAMS_REASON_BYTES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:211</code></td><td><code>packages/core/nros-params</code></td><td><strong>stack</strong>: the reason buffer a refusing on-set callback writes into, a local of the store’s hook dispatch, and the store’s copy of the last reason inside the parameter store</td></tr>
 <tr><td><code>NROS_PARAMS_SERVICE_INBOX_BYTES</code></td><td style="text-align: right">0</td><td><code>packages/rmw/xrce</code></td><td><strong>pool</strong> <code>nros_node::parameter_services::PARAM_INBOX</code>: slot bytes of the parameter-service inbox ring (<code>CallerInboxStorage</code> element)</td></tr>
 <tr><td><code>NROS_PARAMS_SERVICE_INBOX_DEPTH</code></td><td style="text-align: right">1</td><td><code>packages/core/nros-node</code></td><td><strong>pool</strong> <code>nros_node::parameter_services::PARAM_INBOX</code>: ring depth of the parameter-service inbox (<code>CallerInboxStorage</code> element)</td></tr>
-<tr><td><code>NROS_PARAMS_STORE</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:360</code></td><td><code>packages/core/nros-params</code></td><td><strong>executor</strong>: a switch: the image builds a parameter store, so the executor’s storage carves <code>NROS_PARAMS_MAX_PARAMETERS</code> slots of it; off, the store costs the backing nothing</td></tr>
+<tr><td><code>NROS_PARAMS_STORE</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:392</code></td><td><code>packages/core/nros-params</code></td><td><strong>executor</strong>: a switch: the image builds a parameter store, so the executor’s storage carves <code>NROS_PARAMS_MAX_PARAMETERS</code> slots of it; off, the store costs the backing nothing</td></tr>
 <tr><td><code>NROS_PUBSUB_MAX_PUBLISHER_BLOCKS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-build-helpers/src/cpp.rs:37</code></td><td><code>packages/tooling/nros-build-helpers</code></td><td><strong>pool</strong> <code>PUBLISHER_BLOCKS</code>: the C++ API’s shared publisher blocks (one C++ <code>Publisher&lt;M&gt;</code> each, independent of <code>M</code>); derived from entity.max_publishers and floored at 1; empty on the native host, where blocks come from the heap</td></tr>
 <tr><td><code>NROS_PUBSUB_QOS_DEPTH</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:1082</code></td><td><code>packages/core/nros-node</code></td><td><strong>executor</strong>: the per-subscription receive queue depth the arena budgets for; derived from the declared QoS where an image states one</td></tr>
 <tr><td><code>NROS_RMW_GRAPH_INTROSPECTION</code></td><td style="text-align: right">computed — see <code>packages/rmw/cffi/build.rs:93</code></td><td><code>packages/rmw/cffi</code></td><td><strong>not-a-size</strong>: a switch: off, the RMW adapter’s twelve graph slots are empty and the graph enumeration code leaves the image (flash, not RAM); it sizes no storage</td></tr>

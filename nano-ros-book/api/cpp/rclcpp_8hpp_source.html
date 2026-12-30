@@ -2109,449 +2109,458 @@ $(function(){initNavTree('rclcpp_8hpp_source.html','',''); });
 <div class="line"><a id="l02216" name="l02216"></a><span class="lineno"> 2216</span>}</div>
 </div>
 <div class="line"><a id="l02217" name="l02217"></a><span class="lineno"> 2217</span> </div>
-<div class="line"><a id="l02218" name="l02218"></a><span class="lineno"> 2218</span>} <span class="comment">// namespace rclcpp</span></div>
-<div class="line"><a id="l02219" name="l02219"></a><span class="lineno"> 2219</span> </div>
-<div class="line"><a id="l02220" name="l02220"></a><span class="lineno"> 2220</span><span class="comment">// --- the value-object parameter surface (hosted) ----------------------------</span></div>
-<div class="line"><a id="l02221" name="l02221"></a><span class="lineno"> 2221</span><span class="comment">//</span></div>
-<div class="line"><a id="l02222" name="l02222"></a><span class="lineno"> 2222</span><span class="comment">// Dispatchers from `ParameterValue` / `Parameter` onto the typed methods</span></div>
-<div class="line"><a id="l02223" name="l02223"></a><span class="lineno"> 2223</span><span class="comment">// above. No state: a `Parameter` read here is built from the store each time.</span></div>
-<div class="line"><a id="l02224" name="l02224"></a><span class="lineno"> 2224</span> </div>
-<div class="line"><a id="l02225" name="l02225"></a><span class="lineno"> 2225</span><span class="preprocessor">#ifdef NROS_CPP_STD </span><span class="comment">// hosted-family: parameter-interop</span></div>
-<div class="line"><a id="l02226" name="l02226"></a><span class="lineno"> 2226</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacerclcpp.html">rclcpp</a> {</div>
-<div class="line"><a id="l02227" name="l02227"></a><span class="lineno"> 2227</span><span class="keyword">namespace </span>detail {</div>
-<div class="line"><a id="l02228" name="l02228"></a><span class="lineno"> 2228</span> </div>
-<div class="line"><a id="l02229" name="l02229"></a><span class="lineno"> 2229</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l02230" name="l02230"></a><span class="lineno"> 2230</span><span class="keyword">inline</span> T node_declare_typed(Node&amp; n, <span class="keyword">const</span> <span class="keywordtype">char</span>* name, T v, <span class="keyword">const</span> ParameterDescriptor* d) {</div>
-<div class="line"><a id="l02231" name="l02231"></a><span class="lineno"> 2231</span>    <span class="keywordflow">return</span> d != <span class="keyword">nullptr</span> ? n.template declare_parameter&lt;T&gt;(name, v, *d)</div>
-<div class="line"><a id="l02232" name="l02232"></a><span class="lineno"> 2232</span>                        : n.template declare_parameter&lt;T&gt;(name, v);</div>
-<div class="line"><a id="l02233" name="l02233"></a><span class="lineno"> 2233</span>}</div>
-<div class="line"><a id="l02234" name="l02234"></a><span class="lineno"> 2234</span> </div>
-<div class="line"><a id="l02235" name="l02235"></a><span class="lineno"> 2235</span><span class="keyword">inline</span> ParameterValue node_declare_value(Node&amp; n, <span class="keyword">const</span> <span class="keywordtype">char</span>* name, <span class="keyword">const</span> ParameterValue&amp; v,</div>
-<div class="line"><a id="l02236" name="l02236"></a><span class="lineno"> 2236</span>                                         <span class="keyword">const</span> ParameterDescriptor* d) {</div>
-<div class="line"><a id="l02237" name="l02237"></a><span class="lineno"> 2237</span>    <span class="keywordflow">switch</span> (v.get_type()) {</div>
-<div class="line"><a id="l02238" name="l02238"></a><span class="lineno"> 2238</span>    <span class="keywordflow">case</span> PARAMETER_BOOL:</div>
-<div class="line"><a id="l02239" name="l02239"></a><span class="lineno"> 2239</span>        <span class="keywordflow">return</span> ParameterValue(node_declare_typed&lt;bool&gt;(n, name, v.as_bool(), d));</div>
-<div class="line"><a id="l02240" name="l02240"></a><span class="lineno"> 2240</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER:</div>
-<div class="line"><a id="l02241" name="l02241"></a><span class="lineno"> 2241</span>        <span class="keywordflow">return</span> ParameterValue(</div>
-<div class="line"><a id="l02242" name="l02242"></a><span class="lineno"> 2242</span>            <span class="keyword">static_cast&lt;</span><span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(node_declare_typed&lt;int64_t&gt;(n, name, v.as_int(), d)));</div>
-<div class="line"><a id="l02243" name="l02243"></a><span class="lineno"> 2243</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE:</div>
-<div class="line"><a id="l02244" name="l02244"></a><span class="lineno"> 2244</span>        <span class="keywordflow">return</span> ParameterValue(node_declare_typed&lt;double&gt;(n, name, v.as_double(), d));</div>
-<div class="line"><a id="l02245" name="l02245"></a><span class="lineno"> 2245</span>    <span class="keywordflow">case</span> PARAMETER_STRING:</div>
-<div class="line"><a id="l02246" name="l02246"></a><span class="lineno"> 2246</span>        <span class="keywordflow">return</span> ParameterValue(node_declare_typed&lt;::std::string&gt;(n, name, v.as_string(), d));</div>
-<div class="line"><a id="l02247" name="l02247"></a><span class="lineno"> 2247</span>    <span class="keywordflow">case</span> PARAMETER_BOOL_ARRAY:</div>
-<div class="line"><a id="l02248" name="l02248"></a><span class="lineno"> 2248</span>        <span class="keywordflow">return</span> ParameterValue(</div>
-<div class="line"><a id="l02249" name="l02249"></a><span class="lineno"> 2249</span>            node_declare_typed&lt;::std::vector&lt;bool&gt;&gt;(n, name, v.as_bool_array(), d));</div>
-<div class="line"><a id="l02250" name="l02250"></a><span class="lineno"> 2250</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER_ARRAY:</div>
-<div class="line"><a id="l02251" name="l02251"></a><span class="lineno"> 2251</span>        <span class="keywordflow">return</span> ParameterValue(</div>
-<div class="line"><a id="l02252" name="l02252"></a><span class="lineno"> 2252</span>            node_declare_typed&lt;::std::vector&lt;int64_t&gt;&gt;(n, name, v.as_integer_array(), d));</div>
-<div class="line"><a id="l02253" name="l02253"></a><span class="lineno"> 2253</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE_ARRAY:</div>
-<div class="line"><a id="l02254" name="l02254"></a><span class="lineno"> 2254</span>        <span class="keywordflow">return</span> ParameterValue(</div>
-<div class="line"><a id="l02255" name="l02255"></a><span class="lineno"> 2255</span>            node_declare_typed&lt;::std::vector&lt;double&gt;&gt;(n, name, v.as_double_array(), d));</div>
-<div class="line"><a id="l02256" name="l02256"></a><span class="lineno"> 2256</span>    <span class="keywordflow">case</span> PARAMETER_STRING_ARRAY:</div>
-<div class="line"><a id="l02257" name="l02257"></a><span class="lineno"> 2257</span>        <span class="keywordflow">return</span> ParameterValue(</div>
-<div class="line"><a id="l02258" name="l02258"></a><span class="lineno"> 2258</span>            node_declare_typed&lt;::std::vector&lt;::std::string&gt;&gt;(n, name, v.as_string_array(), d));</div>
-<div class="line"><a id="l02259" name="l02259"></a><span class="lineno"> 2259</span>    <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l02260" name="l02260"></a><span class="lineno"> 2260</span>        <span class="comment">// NOT_SET or a byte array: no store form.</span></div>
-<div class="line"><a id="l02261" name="l02261"></a><span class="lineno"> 2261</span>        <span class="keywordflow">return</span> ParameterValue();</div>
-<div class="line"><a id="l02262" name="l02262"></a><span class="lineno"> 2262</span>    }</div>
-<div class="line"><a id="l02263" name="l02263"></a><span class="lineno"> 2263</span>}</div>
-<div class="line"><a id="l02264" name="l02264"></a><span class="lineno"> 2264</span></div>
-<div class="line"><a id="l02268" name="l02268"></a><span class="lineno"> 2268</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> D&gt; <span class="keyword">inline</span> ParameterDescriptor descriptor_from_message(<span class="keyword">const</span> D&amp; m) {</div>
-<div class="line"><a id="l02269" name="l02269"></a><span class="lineno"> 2269</span>    ParameterDescriptor d = ::rclcpp::parameter_descriptor();</div>
-<div class="line"><a id="l02270" name="l02270"></a><span class="lineno"> 2270</span>    d.description = m.description.c_str();</div>
-<div class="line"><a id="l02271" name="l02271"></a><span class="lineno"> 2271</span>    d.additional_constraints = m.additional_constraints.c_str();</div>
-<div class="line"><a id="l02272" name="l02272"></a><span class="lineno"> 2272</span>    d.read_only = m.read_only;</div>
-<div class="line"><a id="l02273" name="l02273"></a><span class="lineno"> 2273</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; r : m.floating_point_range) {</div>
-<div class="line"><a id="l02274" name="l02274"></a><span class="lineno"> 2274</span>        d.has_range = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l02275" name="l02275"></a><span class="lineno"> 2275</span>        d.double_from = r.from_value;</div>
-<div class="line"><a id="l02276" name="l02276"></a><span class="lineno"> 2276</span>        d.double_to = r.to_value;</div>
-<div class="line"><a id="l02277" name="l02277"></a><span class="lineno"> 2277</span>        d.double_step = r.step;</div>
-<div class="line"><a id="l02278" name="l02278"></a><span class="lineno"> 2278</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02279" name="l02279"></a><span class="lineno"> 2279</span>    }</div>
-<div class="line"><a id="l02280" name="l02280"></a><span class="lineno"> 2280</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; r : m.integer_range) {</div>
-<div class="line"><a id="l02281" name="l02281"></a><span class="lineno"> 2281</span>        d.has_range = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l02282" name="l02282"></a><span class="lineno"> 2282</span>        d.integer_from = r.from_value;</div>
-<div class="line"><a id="l02283" name="l02283"></a><span class="lineno"> 2283</span>        d.integer_to = r.to_value;</div>
-<div class="line"><a id="l02284" name="l02284"></a><span class="lineno"> 2284</span>        d.integer_step = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(r.step);</div>
-<div class="line"><a id="l02285" name="l02285"></a><span class="lineno"> 2285</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02286" name="l02286"></a><span class="lineno"> 2286</span>    }</div>
-<div class="line"><a id="l02287" name="l02287"></a><span class="lineno"> 2287</span>    <span class="keywordflow">return</span> d;</div>
-<div class="line"><a id="l02288" name="l02288"></a><span class="lineno"> 2288</span>}</div>
-<div class="line"><a id="l02289" name="l02289"></a><span class="lineno"> 2289</span> </div>
-<div class="line"><a id="l02290" name="l02290"></a><span class="lineno"> 2290</span><span class="keyword">inline</span> Node::SetParametersOutcome node_set_outcome(Result r) {</div>
-<div class="line"><a id="l02291" name="l02291"></a><span class="lineno"> 2291</span>    Node::SetParametersOutcome o;</div>
-<div class="line"><a id="l02292" name="l02292"></a><span class="lineno"> 2292</span>    o.successful = r.ok();</div>
-<div class="line"><a id="l02293" name="l02293"></a><span class="lineno"> 2293</span>    <span class="keywordflow">if</span> (!o.successful) {</div>
-<div class="line"><a id="l02294" name="l02294"></a><span class="lineno"> 2294</span>        o.reason = <span class="stringliteral">&quot;set_parameter refused (nano-ros code &quot;</span> + ::std::to_string(r.raw()) + <span class="stringliteral">&quot;)&quot;</span>;</div>
-<div class="line"><a id="l02295" name="l02295"></a><span class="lineno"> 2295</span>    }</div>
-<div class="line"><a id="l02296" name="l02296"></a><span class="lineno"> 2296</span>    <span class="keywordflow">return</span> o;</div>
-<div class="line"><a id="l02297" name="l02297"></a><span class="lineno"> 2297</span>}</div>
-<div class="line"><a id="l02298" name="l02298"></a><span class="lineno"> 2298</span> </div>
-<div class="line"><a id="l02299" name="l02299"></a><span class="lineno"> 2299</span>} <span class="comment">// namespace detail</span></div>
-<div class="line"><a id="l02300" name="l02300"></a><span class="lineno"> 2300</span> </div>
-<div class="line"><a id="l02301" name="l02301"></a><span class="lineno"> 2301</span><span class="keyword">inline</span> ParameterValue Node::declare_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name,</div>
-<div class="line"><a id="l02302" name="l02302"></a><span class="lineno"> 2302</span>                                              <span class="keyword">const</span> ParameterValue&amp; default_value) {</div>
-<div class="line"><a id="l02303" name="l02303"></a><span class="lineno"> 2303</span>    return ::rclcpp::detail::node_declare_value(*<span class="keyword">this</span>, name, default_value, <span class="keyword">nullptr</span>);</div>
-<div class="line"><a id="l02304" name="l02304"></a><span class="lineno"> 2304</span>}</div>
-<div class="line"><a id="l02305" name="l02305"></a><span class="lineno"> 2305</span> </div>
-<div class="line"><a id="l02306" name="l02306"></a><span class="lineno"> 2306</span><span class="keyword">inline</span> ParameterValue Node::declare_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name, <span class="keyword">const</span> ParameterValue&amp; default_value,</div>
-<div class="line"><a id="l02307" name="l02307"></a><span class="lineno"> 2307</span>                                              <span class="keyword">const</span> ParameterDescriptor&amp; descriptor) {</div>
-<div class="line"><a id="l02308" name="l02308"></a><span class="lineno"> 2308</span>    return ::rclcpp::detail::node_declare_value(*<span class="keyword">this</span>, name, default_value, &amp;descriptor);</div>
+<div class="line"><a id="l02218" name="l02218"></a><span class="lineno"> 2218</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
+<div class="line"><a id="l02219" name="l02219"></a><span class="lineno"> 2219</span><span class="keyword">inline</span> node_interfaces::OnSetParametersCallbackHandle::SharedPtr</div>
+<div class="foldopen" id="foldopen02220" data-start="{" data-end="}">
+<div class="line"><a id="l02220" name="l02220"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Node.html#a15ce5742a6d501b926c0a3c832176cc1"> 2220</a></span><a class="code hl_function" href="classrclcpp_1_1Node.html#a2ff0c9d813a7f52c4b6634565460e820">Node::add_on_set_parameters_callback</a>(F&amp;&amp; callback) {</div>
+<div class="line"><a id="l02221" name="l02221"></a><span class="lineno"> 2221</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a> =</div>
+<div class="line"><a id="l02222" name="l02222"></a><span class="lineno"> 2222</span>        ::rclcpp::detail::register_on_set_callback(this-&gt;<a class="code hl_function" href="classrclcpp_1_1Node.html#a19ba125b19b8e366f3ff697884a03a25">ffi_handle</a>(), <span class="keyword">static_cast&lt;</span>F&amp;&amp;<span class="keyword">&gt;</span>(callback));</div>
+<div class="line"><a id="l02223" name="l02223"></a><span class="lineno"> 2223</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>) {</div>
+<div class="line"><a id="l02224" name="l02224"></a><span class="lineno"> 2224</span>        RCLCPP_WARN(this-&gt;<a class="code hl_function" href="classrclcpp_1_1Node.html#a3591e259369b9c4cf700d937db64b988">get_logger</a>(),</div>
+<div class="line"><a id="l02225" name="l02225"></a><span class="lineno"> 2225</span>                    <span class="stringliteral">&quot;add_on_set_parameters_callback refused: no set-parameter callback slot is &quot;</span></div>
+<div class="line"><a id="l02226" name="l02226"></a><span class="lineno"> 2226</span>                    <span class="stringliteral">&quot;free (NROS_PARAMS_MAX_SET_CALLBACKS = %u)&quot;</span>,</div>
+<div class="line"><a id="l02227" name="l02227"></a><span class="lineno"> 2227</span>                    <span class="keyword">static_cast&lt;</span><span class="keywordtype">unsigned</span><span class="keyword">&gt;</span>(NROS_CPP_PARAMS_MAX_SET_CALLBACKS));</div>
+<div class="line"><a id="l02228" name="l02228"></a><span class="lineno"> 2228</span>    }</div>
+<div class="line"><a id="l02229" name="l02229"></a><span class="lineno"> 2229</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>;</div>
+<div class="line"><a id="l02230" name="l02230"></a><span class="lineno"> 2230</span>}</div>
+</div>
+<div class="line"><a id="l02231" name="l02231"></a><span class="lineno"> 2231</span> </div>
+<div class="foldopen" id="foldopen02232" data-start="{" data-end="}">
+<div class="line"><a id="l02232" name="l02232"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Node.html#a63222000d6f60b656dacf7b4fd0c3b34"> 2232</a></span><span class="keyword">inline</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classrclcpp_1_1Node.html#a5049bf6671447b5345ed8da9ed4752b8">Node::remove_on_set_parameters_callback</a>(</div>
+<div class="line"><a id="l02233" name="l02233"></a><span class="lineno"> 2233</span>    <span class="keyword">const</span> node_interfaces::OnSetParametersCallbackHandle* <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>) {</div>
+<div class="line"><a id="l02234" name="l02234"></a><span class="lineno"> 2234</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l02235" name="l02235"></a><span class="lineno"> 2235</span>        <span class="keyword">const_cast&lt;</span>node_interfaces::OnSetParametersCallbackHandle*<span class="keyword">&gt;</span>(<a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>)-&gt;unregister();</div>
+<div class="line"><a id="l02236" name="l02236"></a><span class="lineno"> 2236</span>    }</div>
+<div class="line"><a id="l02237" name="l02237"></a><span class="lineno"> 2237</span>}</div>
+</div>
+<div class="line"><a id="l02238" name="l02238"></a><span class="lineno"> 2238</span> </div>
+<div class="line"><a id="l02239" name="l02239"></a><span class="lineno"> 2239</span>} <span class="comment">// namespace rclcpp</span></div>
+<div class="line"><a id="l02240" name="l02240"></a><span class="lineno"> 2240</span> </div>
+<div class="line"><a id="l02241" name="l02241"></a><span class="lineno"> 2241</span><span class="comment">// --- the value-object parameter surface (hosted) ----------------------------</span></div>
+<div class="line"><a id="l02242" name="l02242"></a><span class="lineno"> 2242</span><span class="comment">//</span></div>
+<div class="line"><a id="l02243" name="l02243"></a><span class="lineno"> 2243</span><span class="comment">// Dispatchers from `ParameterValue` / `Parameter` onto the typed methods</span></div>
+<div class="line"><a id="l02244" name="l02244"></a><span class="lineno"> 2244</span><span class="comment">// above. No state: a `Parameter` read here is built from the store each time.</span></div>
+<div class="line"><a id="l02245" name="l02245"></a><span class="lineno"> 2245</span> </div>
+<div class="line"><a id="l02246" name="l02246"></a><span class="lineno"> 2246</span><span class="preprocessor">#ifdef NROS_CPP_STD </span><span class="comment">// hosted-family: parameter-interop</span></div>
+<div class="line"><a id="l02247" name="l02247"></a><span class="lineno"> 2247</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacerclcpp.html">rclcpp</a> {</div>
+<div class="line"><a id="l02248" name="l02248"></a><span class="lineno"> 2248</span><span class="keyword">namespace </span>detail {</div>
+<div class="line"><a id="l02249" name="l02249"></a><span class="lineno"> 2249</span> </div>
+<div class="line"><a id="l02250" name="l02250"></a><span class="lineno"> 2250</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><a id="l02251" name="l02251"></a><span class="lineno"> 2251</span><span class="keyword">inline</span> T node_declare_typed(Node&amp; n, <span class="keyword">const</span> <span class="keywordtype">char</span>* name, T v, <span class="keyword">const</span> ParameterDescriptor* d) {</div>
+<div class="line"><a id="l02252" name="l02252"></a><span class="lineno"> 2252</span>    <span class="keywordflow">return</span> d != <span class="keyword">nullptr</span> ? n.template declare_parameter&lt;T&gt;(name, v, *d)</div>
+<div class="line"><a id="l02253" name="l02253"></a><span class="lineno"> 2253</span>                        : n.template declare_parameter&lt;T&gt;(name, v);</div>
+<div class="line"><a id="l02254" name="l02254"></a><span class="lineno"> 2254</span>}</div>
+<div class="line"><a id="l02255" name="l02255"></a><span class="lineno"> 2255</span> </div>
+<div class="line"><a id="l02256" name="l02256"></a><span class="lineno"> 2256</span><span class="keyword">inline</span> ParameterValue node_declare_value(Node&amp; n, <span class="keyword">const</span> <span class="keywordtype">char</span>* name, <span class="keyword">const</span> ParameterValue&amp; v,</div>
+<div class="line"><a id="l02257" name="l02257"></a><span class="lineno"> 2257</span>                                         <span class="keyword">const</span> ParameterDescriptor* d) {</div>
+<div class="line"><a id="l02258" name="l02258"></a><span class="lineno"> 2258</span>    <span class="keywordflow">switch</span> (v.get_type()) {</div>
+<div class="line"><a id="l02259" name="l02259"></a><span class="lineno"> 2259</span>    <span class="keywordflow">case</span> PARAMETER_BOOL:</div>
+<div class="line"><a id="l02260" name="l02260"></a><span class="lineno"> 2260</span>        <span class="keywordflow">return</span> ParameterValue(node_declare_typed&lt;bool&gt;(n, name, v.as_bool(), d));</div>
+<div class="line"><a id="l02261" name="l02261"></a><span class="lineno"> 2261</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER:</div>
+<div class="line"><a id="l02262" name="l02262"></a><span class="lineno"> 2262</span>        <span class="keywordflow">return</span> ParameterValue(</div>
+<div class="line"><a id="l02263" name="l02263"></a><span class="lineno"> 2263</span>            <span class="keyword">static_cast&lt;</span><span class="keywordtype">long</span> <span class="keywordtype">long</span><span class="keyword">&gt;</span>(node_declare_typed&lt;int64_t&gt;(n, name, v.as_int(), d)));</div>
+<div class="line"><a id="l02264" name="l02264"></a><span class="lineno"> 2264</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE:</div>
+<div class="line"><a id="l02265" name="l02265"></a><span class="lineno"> 2265</span>        <span class="keywordflow">return</span> ParameterValue(node_declare_typed&lt;double&gt;(n, name, v.as_double(), d));</div>
+<div class="line"><a id="l02266" name="l02266"></a><span class="lineno"> 2266</span>    <span class="keywordflow">case</span> PARAMETER_STRING:</div>
+<div class="line"><a id="l02267" name="l02267"></a><span class="lineno"> 2267</span>        <span class="keywordflow">return</span> ParameterValue(node_declare_typed&lt;::std::string&gt;(n, name, v.as_string(), d));</div>
+<div class="line"><a id="l02268" name="l02268"></a><span class="lineno"> 2268</span>    <span class="keywordflow">case</span> PARAMETER_BOOL_ARRAY:</div>
+<div class="line"><a id="l02269" name="l02269"></a><span class="lineno"> 2269</span>        <span class="keywordflow">return</span> ParameterValue(</div>
+<div class="line"><a id="l02270" name="l02270"></a><span class="lineno"> 2270</span>            node_declare_typed&lt;::std::vector&lt;bool&gt;&gt;(n, name, v.as_bool_array(), d));</div>
+<div class="line"><a id="l02271" name="l02271"></a><span class="lineno"> 2271</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER_ARRAY:</div>
+<div class="line"><a id="l02272" name="l02272"></a><span class="lineno"> 2272</span>        <span class="keywordflow">return</span> ParameterValue(</div>
+<div class="line"><a id="l02273" name="l02273"></a><span class="lineno"> 2273</span>            node_declare_typed&lt;::std::vector&lt;int64_t&gt;&gt;(n, name, v.as_integer_array(), d));</div>
+<div class="line"><a id="l02274" name="l02274"></a><span class="lineno"> 2274</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE_ARRAY:</div>
+<div class="line"><a id="l02275" name="l02275"></a><span class="lineno"> 2275</span>        <span class="keywordflow">return</span> ParameterValue(</div>
+<div class="line"><a id="l02276" name="l02276"></a><span class="lineno"> 2276</span>            node_declare_typed&lt;::std::vector&lt;double&gt;&gt;(n, name, v.as_double_array(), d));</div>
+<div class="line"><a id="l02277" name="l02277"></a><span class="lineno"> 2277</span>    <span class="keywordflow">case</span> PARAMETER_STRING_ARRAY:</div>
+<div class="line"><a id="l02278" name="l02278"></a><span class="lineno"> 2278</span>        <span class="keywordflow">return</span> ParameterValue(</div>
+<div class="line"><a id="l02279" name="l02279"></a><span class="lineno"> 2279</span>            node_declare_typed&lt;::std::vector&lt;::std::string&gt;&gt;(n, name, v.as_string_array(), d));</div>
+<div class="line"><a id="l02280" name="l02280"></a><span class="lineno"> 2280</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l02281" name="l02281"></a><span class="lineno"> 2281</span>        <span class="comment">// NOT_SET or a byte array: no store form.</span></div>
+<div class="line"><a id="l02282" name="l02282"></a><span class="lineno"> 2282</span>        <span class="keywordflow">return</span> ParameterValue();</div>
+<div class="line"><a id="l02283" name="l02283"></a><span class="lineno"> 2283</span>    }</div>
+<div class="line"><a id="l02284" name="l02284"></a><span class="lineno"> 2284</span>}</div>
+<div class="line"><a id="l02285" name="l02285"></a><span class="lineno"> 2285</span></div>
+<div class="line"><a id="l02289" name="l02289"></a><span class="lineno"> 2289</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> D&gt; <span class="keyword">inline</span> ParameterDescriptor descriptor_from_message(<span class="keyword">const</span> D&amp; m) {</div>
+<div class="line"><a id="l02290" name="l02290"></a><span class="lineno"> 2290</span>    ParameterDescriptor d = ::rclcpp::parameter_descriptor();</div>
+<div class="line"><a id="l02291" name="l02291"></a><span class="lineno"> 2291</span>    d.description = m.description.c_str();</div>
+<div class="line"><a id="l02292" name="l02292"></a><span class="lineno"> 2292</span>    d.additional_constraints = m.additional_constraints.c_str();</div>
+<div class="line"><a id="l02293" name="l02293"></a><span class="lineno"> 2293</span>    d.read_only = m.read_only;</div>
+<div class="line"><a id="l02294" name="l02294"></a><span class="lineno"> 2294</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; r : m.floating_point_range) {</div>
+<div class="line"><a id="l02295" name="l02295"></a><span class="lineno"> 2295</span>        d.has_range = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l02296" name="l02296"></a><span class="lineno"> 2296</span>        d.double_from = r.from_value;</div>
+<div class="line"><a id="l02297" name="l02297"></a><span class="lineno"> 2297</span>        d.double_to = r.to_value;</div>
+<div class="line"><a id="l02298" name="l02298"></a><span class="lineno"> 2298</span>        d.double_step = r.step;</div>
+<div class="line"><a id="l02299" name="l02299"></a><span class="lineno"> 2299</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02300" name="l02300"></a><span class="lineno"> 2300</span>    }</div>
+<div class="line"><a id="l02301" name="l02301"></a><span class="lineno"> 2301</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; r : m.integer_range) {</div>
+<div class="line"><a id="l02302" name="l02302"></a><span class="lineno"> 2302</span>        d.has_range = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l02303" name="l02303"></a><span class="lineno"> 2303</span>        d.integer_from = r.from_value;</div>
+<div class="line"><a id="l02304" name="l02304"></a><span class="lineno"> 2304</span>        d.integer_to = r.to_value;</div>
+<div class="line"><a id="l02305" name="l02305"></a><span class="lineno"> 2305</span>        d.integer_step = <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(r.step);</div>
+<div class="line"><a id="l02306" name="l02306"></a><span class="lineno"> 2306</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02307" name="l02307"></a><span class="lineno"> 2307</span>    }</div>
+<div class="line"><a id="l02308" name="l02308"></a><span class="lineno"> 2308</span>    <span class="keywordflow">return</span> d;</div>
 <div class="line"><a id="l02309" name="l02309"></a><span class="lineno"> 2309</span>}</div>
 <div class="line"><a id="l02310" name="l02310"></a><span class="lineno"> 2310</span> </div>
-<div class="line"><a id="l02311" name="l02311"></a><span class="lineno"> 2311</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> D, <span class="keyword">typename</span>&gt;</div>
-<div class="line"><a id="l02312" name="l02312"></a><span class="lineno"> 2312</span><span class="keyword">inline</span> ParameterValue Node::declare_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name, <span class="keyword">const</span> ParameterValue&amp; default_value,</div>
-<div class="line"><a id="l02313" name="l02313"></a><span class="lineno"> 2313</span>                                              <span class="keyword">const</span> D&amp; descriptor) {</div>
-<div class="line"><a id="l02314" name="l02314"></a><span class="lineno"> 2314</span>    <span class="keyword">const</span> ParameterDescriptor d = ::rclcpp::detail::descriptor_from_message(descriptor);</div>
-<div class="line"><a id="l02315" name="l02315"></a><span class="lineno"> 2315</span>    return ::rclcpp::detail::node_declare_value(*<span class="keyword">this</span>, name, default_value, &amp;d);</div>
-<div class="line"><a id="l02316" name="l02316"></a><span class="lineno"> 2316</span>}</div>
-<div class="line"><a id="l02317" name="l02317"></a><span class="lineno"> 2317</span> </div>
-<div class="line"><a id="l02318" name="l02318"></a><span class="lineno"> 2318</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> D, <span class="keyword">typename</span>&gt;</div>
-<div class="line"><a id="l02319" name="l02319"></a><span class="lineno"> 2319</span><span class="keyword">inline</span> T Node::declare_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name, T default_value, <span class="keyword">const</span> D&amp; descriptor) {</div>
-<div class="line"><a id="l02320" name="l02320"></a><span class="lineno"> 2320</span>    <span class="keyword">const</span> ParameterDescriptor d = ::rclcpp::detail::descriptor_from_message(descriptor);</div>
-<div class="line"><a id="l02321" name="l02321"></a><span class="lineno"> 2321</span>    <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> declare_parameter&lt;T&gt;(name, default_value, d);</div>
-<div class="line"><a id="l02322" name="l02322"></a><span class="lineno"> 2322</span>}</div>
-<div class="line"><a id="l02323" name="l02323"></a><span class="lineno"> 2323</span> </div>
-<div class="line"><a id="l02324" name="l02324"></a><span class="lineno"> 2324</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> Node::get_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name, Parameter&amp; out)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l02325" name="l02325"></a><span class="lineno"> 2325</span>    <span class="comment">// Each arm reads the typed value, then writes it into `out` in place: a</span></div>
-<div class="line"><a id="l02326" name="l02326"></a><span class="lineno"> 2326</span>    <span class="comment">// `ParameterValue` local copied into `out` would put the store&#39;s largest</span></div>
-<div class="line"><a id="l02327" name="l02327"></a><span class="lineno"> 2327</span>    <span class="comment">// slot on this frame (17 KiB measured on Cortex-M).</span></div>
-<div class="line"><a id="l02328" name="l02328"></a><span class="lineno"> 2328</span>    <span class="keyword">using </span>A = ::rclcpp::detail::ParameterAccess;</div>
-<div class="line"><a id="l02329" name="l02329"></a><span class="lineno"> 2329</span>    <span class="keywordflow">switch</span> (this-&gt;get_parameter_type(name)) {</div>
-<div class="line"><a id="l02330" name="l02330"></a><span class="lineno"> 2330</span>    <span class="keywordflow">case</span> PARAMETER_BOOL: {</div>
-<div class="line"><a id="l02331" name="l02331"></a><span class="lineno"> 2331</span>        <span class="keywordtype">bool</span> x = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l02332" name="l02332"></a><span class="lineno"> 2332</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;bool&gt;(name, x) &amp;&amp; A::assign(out, name, x);</div>
-<div class="line"><a id="l02333" name="l02333"></a><span class="lineno"> 2333</span>    }</div>
-<div class="line"><a id="l02334" name="l02334"></a><span class="lineno"> 2334</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER: {</div>
-<div class="line"><a id="l02335" name="l02335"></a><span class="lineno"> 2335</span>        int64_t x = 0;</div>
-<div class="line"><a id="l02336" name="l02336"></a><span class="lineno"> 2336</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;int64_t&gt;(name, x) &amp;&amp; A::assign(out, name, x);</div>
-<div class="line"><a id="l02337" name="l02337"></a><span class="lineno"> 2337</span>    }</div>
-<div class="line"><a id="l02338" name="l02338"></a><span class="lineno"> 2338</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE: {</div>
-<div class="line"><a id="l02339" name="l02339"></a><span class="lineno"> 2339</span>        <span class="keywordtype">double</span> x = 0.0;</div>
-<div class="line"><a id="l02340" name="l02340"></a><span class="lineno"> 2340</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;double&gt;(name, x) &amp;&amp; A::assign(out, name, x);</div>
-<div class="line"><a id="l02341" name="l02341"></a><span class="lineno"> 2341</span>    }</div>
-<div class="line"><a id="l02342" name="l02342"></a><span class="lineno"> 2342</span>    <span class="keywordflow">case</span> PARAMETER_STRING: {</div>
-<div class="line"><a id="l02343" name="l02343"></a><span class="lineno"> 2343</span>        ::std::string x;</div>
-<div class="line"><a id="l02344" name="l02344"></a><span class="lineno"> 2344</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::string&gt;(name, x) &amp;&amp; A::assign(out, name, x);</div>
-<div class="line"><a id="l02345" name="l02345"></a><span class="lineno"> 2345</span>    }</div>
-<div class="line"><a id="l02346" name="l02346"></a><span class="lineno"> 2346</span>    <span class="keywordflow">case</span> PARAMETER_BOOL_ARRAY: {</div>
-<div class="line"><a id="l02347" name="l02347"></a><span class="lineno"> 2347</span>        ::std::vector&lt;bool&gt; x;</div>
-<div class="line"><a id="l02348" name="l02348"></a><span class="lineno"> 2348</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::vector&lt;bool&gt;&gt;(name, x) &amp;&amp;</div>
-<div class="line"><a id="l02349" name="l02349"></a><span class="lineno"> 2349</span>               A::assign(out, name, x);</div>
-<div class="line"><a id="l02350" name="l02350"></a><span class="lineno"> 2350</span>    }</div>
-<div class="line"><a id="l02351" name="l02351"></a><span class="lineno"> 2351</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER_ARRAY: {</div>
-<div class="line"><a id="l02352" name="l02352"></a><span class="lineno"> 2352</span>        ::std::vector&lt;int64_t&gt; x;</div>
-<div class="line"><a id="l02353" name="l02353"></a><span class="lineno"> 2353</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::vector&lt;int64_t&gt;&gt;(name, x) &amp;&amp;</div>
-<div class="line"><a id="l02354" name="l02354"></a><span class="lineno"> 2354</span>               A::assign(out, name, x);</div>
-<div class="line"><a id="l02355" name="l02355"></a><span class="lineno"> 2355</span>    }</div>
-<div class="line"><a id="l02356" name="l02356"></a><span class="lineno"> 2356</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE_ARRAY: {</div>
-<div class="line"><a id="l02357" name="l02357"></a><span class="lineno"> 2357</span>        ::std::vector&lt;double&gt; x;</div>
-<div class="line"><a id="l02358" name="l02358"></a><span class="lineno"> 2358</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::vector&lt;double&gt;&gt;(name, x) &amp;&amp;</div>
-<div class="line"><a id="l02359" name="l02359"></a><span class="lineno"> 2359</span>               A::assign(out, name, x);</div>
-<div class="line"><a id="l02360" name="l02360"></a><span class="lineno"> 2360</span>    }</div>
-<div class="line"><a id="l02361" name="l02361"></a><span class="lineno"> 2361</span>    <span class="keywordflow">case</span> PARAMETER_STRING_ARRAY: {</div>
-<div class="line"><a id="l02362" name="l02362"></a><span class="lineno"> 2362</span>        ::std::vector&lt;::std::string&gt; x;</div>
-<div class="line"><a id="l02363" name="l02363"></a><span class="lineno"> 2363</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::vector&lt;::std::string&gt;&gt;(name, x) &amp;&amp;</div>
-<div class="line"><a id="l02364" name="l02364"></a><span class="lineno"> 2364</span>               A::assign(out, name, x);</div>
-<div class="line"><a id="l02365" name="l02365"></a><span class="lineno"> 2365</span>    }</div>
-<div class="line"><a id="l02366" name="l02366"></a><span class="lineno"> 2366</span>    <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l02367" name="l02367"></a><span class="lineno"> 2367</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l02368" name="l02368"></a><span class="lineno"> 2368</span>    }</div>
-<div class="line"><a id="l02369" name="l02369"></a><span class="lineno"> 2369</span>}</div>
-<div class="line"><a id="l02370" name="l02370"></a><span class="lineno"> 2370</span> </div>
-<div class="line"><a id="l02371" name="l02371"></a><span class="lineno"> 2371</span><span class="keyword">inline</span> Parameter Node::get_parameter(const ::std::string&amp; name)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l02372" name="l02372"></a><span class="lineno"> 2372</span>    Parameter p(name);</div>
-<div class="line"><a id="l02373" name="l02373"></a><span class="lineno"> 2373</span>    (void)this-&gt;get_parameter(name.c_str(), p);</div>
-<div class="line"><a id="l02374" name="l02374"></a><span class="lineno"> 2374</span>    <span class="keywordflow">return</span> p;</div>
-<div class="line"><a id="l02375" name="l02375"></a><span class="lineno"> 2375</span>}</div>
-<div class="line"><a id="l02376" name="l02376"></a><span class="lineno"> 2376</span> </div>
-<div class="line"><a id="l02377" name="l02377"></a><span class="lineno"> 2377</span>inline ::std::vector&lt;Parameter&gt;</div>
-<div class="line"><a id="l02378" name="l02378"></a><span class="lineno"> 2378</span>Node::get_parameters(const ::std::vector&lt;::std::string&gt;&amp; names)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l02379" name="l02379"></a><span class="lineno"> 2379</span>    ::std::vector&lt;Parameter&gt; out;</div>
-<div class="line"><a id="l02380" name="l02380"></a><span class="lineno"> 2380</span>    out.reserve(names.size());</div>
-<div class="line"><a id="l02381" name="l02381"></a><span class="lineno"> 2381</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; n : names) {</div>
-<div class="line"><a id="l02382" name="l02382"></a><span class="lineno"> 2382</span>        <span class="comment">// Filled in the vector&#39;s own element, never through a stack temporary.</span></div>
-<div class="line"><a id="l02383" name="l02383"></a><span class="lineno"> 2383</span>        out.emplace_back(n);</div>
-<div class="line"><a id="l02384" name="l02384"></a><span class="lineno"> 2384</span>        (void)this-&gt;get_parameter(n.c_str(), out.back());</div>
+<div class="line"><a id="l02311" name="l02311"></a><span class="lineno"> 2311</span><span class="keyword">inline</span> Node::SetParametersOutcome node_set_outcome(const ::nros_cpp_node_t* node, Result r) {</div>
+<div class="line"><a id="l02312" name="l02312"></a><span class="lineno"> 2312</span>    Node::SetParametersOutcome o;</div>
+<div class="line"><a id="l02313" name="l02313"></a><span class="lineno"> 2313</span>    o.successful = r.ok();</div>
+<div class="line"><a id="l02314" name="l02314"></a><span class="lineno"> 2314</span>    <span class="keywordflow">if</span> (!o.successful) {</div>
+<div class="line"><a id="l02315" name="l02315"></a><span class="lineno"> 2315</span>        <span class="comment">// An on-set callback&#39;s own reason, as upstream&#39;s result carries it.</span></div>
+<div class="line"><a id="l02316" name="l02316"></a><span class="lineno"> 2316</span>        <span class="keywordtype">char</span> reason[NROS_CPP_PARAMS_REASON_BYTES + 1];</div>
+<div class="line"><a id="l02317" name="l02317"></a><span class="lineno"> 2317</span>        reason[0] = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l02318" name="l02318"></a><span class="lineno"> 2318</span>        <span class="keywordflow">if</span> (r.raw() == NROS_CPP_RET_NOT_ALLOWED &amp;&amp;</div>
+<div class="line"><a id="l02319" name="l02319"></a><span class="lineno"> 2319</span>            nros_cpp_node_on_set_rejection_reason(node, reason, <span class="keyword">sizeof</span> reason) == NROS_CPP_RET_OK &amp;&amp;</div>
+<div class="line"><a id="l02320" name="l02320"></a><span class="lineno"> 2320</span>            reason[0] != <span class="charliteral">&#39;\0&#39;</span>) {</div>
+<div class="line"><a id="l02321" name="l02321"></a><span class="lineno"> 2321</span>            o.reason = reason;</div>
+<div class="line"><a id="l02322" name="l02322"></a><span class="lineno"> 2322</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l02323" name="l02323"></a><span class="lineno"> 2323</span>            o.reason = <span class="stringliteral">&quot;set_parameter refused (nano-ros code &quot;</span> + ::std::to_string(r.raw()) + <span class="stringliteral">&quot;)&quot;</span>;</div>
+<div class="line"><a id="l02324" name="l02324"></a><span class="lineno"> 2324</span>        }</div>
+<div class="line"><a id="l02325" name="l02325"></a><span class="lineno"> 2325</span>    }</div>
+<div class="line"><a id="l02326" name="l02326"></a><span class="lineno"> 2326</span>    <span class="keywordflow">return</span> o;</div>
+<div class="line"><a id="l02327" name="l02327"></a><span class="lineno"> 2327</span>}</div>
+<div class="line"><a id="l02328" name="l02328"></a><span class="lineno"> 2328</span> </div>
+<div class="line"><a id="l02329" name="l02329"></a><span class="lineno"> 2329</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l02330" name="l02330"></a><span class="lineno"> 2330</span> </div>
+<div class="line"><a id="l02331" name="l02331"></a><span class="lineno"> 2331</span><span class="keyword">inline</span> ParameterValue Node::declare_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name,</div>
+<div class="line"><a id="l02332" name="l02332"></a><span class="lineno"> 2332</span>                                              <span class="keyword">const</span> ParameterValue&amp; default_value) {</div>
+<div class="line"><a id="l02333" name="l02333"></a><span class="lineno"> 2333</span>    return ::rclcpp::detail::node_declare_value(*<span class="keyword">this</span>, name, default_value, <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l02334" name="l02334"></a><span class="lineno"> 2334</span>}</div>
+<div class="line"><a id="l02335" name="l02335"></a><span class="lineno"> 2335</span> </div>
+<div class="line"><a id="l02336" name="l02336"></a><span class="lineno"> 2336</span><span class="keyword">inline</span> ParameterValue Node::declare_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name, <span class="keyword">const</span> ParameterValue&amp; default_value,</div>
+<div class="line"><a id="l02337" name="l02337"></a><span class="lineno"> 2337</span>                                              <span class="keyword">const</span> ParameterDescriptor&amp; descriptor) {</div>
+<div class="line"><a id="l02338" name="l02338"></a><span class="lineno"> 2338</span>    return ::rclcpp::detail::node_declare_value(*<span class="keyword">this</span>, name, default_value, &amp;descriptor);</div>
+<div class="line"><a id="l02339" name="l02339"></a><span class="lineno"> 2339</span>}</div>
+<div class="line"><a id="l02340" name="l02340"></a><span class="lineno"> 2340</span> </div>
+<div class="line"><a id="l02341" name="l02341"></a><span class="lineno"> 2341</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> D, <span class="keyword">typename</span>&gt;</div>
+<div class="line"><a id="l02342" name="l02342"></a><span class="lineno"> 2342</span><span class="keyword">inline</span> ParameterValue Node::declare_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name, <span class="keyword">const</span> ParameterValue&amp; default_value,</div>
+<div class="line"><a id="l02343" name="l02343"></a><span class="lineno"> 2343</span>                                              <span class="keyword">const</span> D&amp; descriptor) {</div>
+<div class="line"><a id="l02344" name="l02344"></a><span class="lineno"> 2344</span>    <span class="keyword">const</span> ParameterDescriptor d = ::rclcpp::detail::descriptor_from_message(descriptor);</div>
+<div class="line"><a id="l02345" name="l02345"></a><span class="lineno"> 2345</span>    return ::rclcpp::detail::node_declare_value(*<span class="keyword">this</span>, name, default_value, &amp;d);</div>
+<div class="line"><a id="l02346" name="l02346"></a><span class="lineno"> 2346</span>}</div>
+<div class="line"><a id="l02347" name="l02347"></a><span class="lineno"> 2347</span> </div>
+<div class="line"><a id="l02348" name="l02348"></a><span class="lineno"> 2348</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, <span class="keyword">typename</span> D, <span class="keyword">typename</span>&gt;</div>
+<div class="line"><a id="l02349" name="l02349"></a><span class="lineno"> 2349</span><span class="keyword">inline</span> T Node::declare_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name, T default_value, <span class="keyword">const</span> D&amp; descriptor) {</div>
+<div class="line"><a id="l02350" name="l02350"></a><span class="lineno"> 2350</span>    <span class="keyword">const</span> ParameterDescriptor d = ::rclcpp::detail::descriptor_from_message(descriptor);</div>
+<div class="line"><a id="l02351" name="l02351"></a><span class="lineno"> 2351</span>    <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> declare_parameter&lt;T&gt;(name, default_value, d);</div>
+<div class="line"><a id="l02352" name="l02352"></a><span class="lineno"> 2352</span>}</div>
+<div class="line"><a id="l02353" name="l02353"></a><span class="lineno"> 2353</span> </div>
+<div class="line"><a id="l02354" name="l02354"></a><span class="lineno"> 2354</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> Node::get_parameter(<span class="keyword">const</span> <span class="keywordtype">char</span>* name, Parameter&amp; out)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l02355" name="l02355"></a><span class="lineno"> 2355</span>    <span class="comment">// Each arm reads the typed value, then writes it into `out` in place: a</span></div>
+<div class="line"><a id="l02356" name="l02356"></a><span class="lineno"> 2356</span>    <span class="comment">// `ParameterValue` local copied into `out` would put the store&#39;s largest</span></div>
+<div class="line"><a id="l02357" name="l02357"></a><span class="lineno"> 2357</span>    <span class="comment">// slot on this frame (17 KiB measured on Cortex-M).</span></div>
+<div class="line"><a id="l02358" name="l02358"></a><span class="lineno"> 2358</span>    <span class="keyword">using </span>A = ::rclcpp::detail::ParameterAccess;</div>
+<div class="line"><a id="l02359" name="l02359"></a><span class="lineno"> 2359</span>    <span class="keywordflow">switch</span> (this-&gt;get_parameter_type(name)) {</div>
+<div class="line"><a id="l02360" name="l02360"></a><span class="lineno"> 2360</span>    <span class="keywordflow">case</span> PARAMETER_BOOL: {</div>
+<div class="line"><a id="l02361" name="l02361"></a><span class="lineno"> 2361</span>        <span class="keywordtype">bool</span> x = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l02362" name="l02362"></a><span class="lineno"> 2362</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;bool&gt;(name, x) &amp;&amp; A::assign(out, name, x);</div>
+<div class="line"><a id="l02363" name="l02363"></a><span class="lineno"> 2363</span>    }</div>
+<div class="line"><a id="l02364" name="l02364"></a><span class="lineno"> 2364</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER: {</div>
+<div class="line"><a id="l02365" name="l02365"></a><span class="lineno"> 2365</span>        int64_t x = 0;</div>
+<div class="line"><a id="l02366" name="l02366"></a><span class="lineno"> 2366</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;int64_t&gt;(name, x) &amp;&amp; A::assign(out, name, x);</div>
+<div class="line"><a id="l02367" name="l02367"></a><span class="lineno"> 2367</span>    }</div>
+<div class="line"><a id="l02368" name="l02368"></a><span class="lineno"> 2368</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE: {</div>
+<div class="line"><a id="l02369" name="l02369"></a><span class="lineno"> 2369</span>        <span class="keywordtype">double</span> x = 0.0;</div>
+<div class="line"><a id="l02370" name="l02370"></a><span class="lineno"> 2370</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;double&gt;(name, x) &amp;&amp; A::assign(out, name, x);</div>
+<div class="line"><a id="l02371" name="l02371"></a><span class="lineno"> 2371</span>    }</div>
+<div class="line"><a id="l02372" name="l02372"></a><span class="lineno"> 2372</span>    <span class="keywordflow">case</span> PARAMETER_STRING: {</div>
+<div class="line"><a id="l02373" name="l02373"></a><span class="lineno"> 2373</span>        ::std::string x;</div>
+<div class="line"><a id="l02374" name="l02374"></a><span class="lineno"> 2374</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::string&gt;(name, x) &amp;&amp; A::assign(out, name, x);</div>
+<div class="line"><a id="l02375" name="l02375"></a><span class="lineno"> 2375</span>    }</div>
+<div class="line"><a id="l02376" name="l02376"></a><span class="lineno"> 2376</span>    <span class="keywordflow">case</span> PARAMETER_BOOL_ARRAY: {</div>
+<div class="line"><a id="l02377" name="l02377"></a><span class="lineno"> 2377</span>        ::std::vector&lt;bool&gt; x;</div>
+<div class="line"><a id="l02378" name="l02378"></a><span class="lineno"> 2378</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::vector&lt;bool&gt;&gt;(name, x) &amp;&amp;</div>
+<div class="line"><a id="l02379" name="l02379"></a><span class="lineno"> 2379</span>               A::assign(out, name, x);</div>
+<div class="line"><a id="l02380" name="l02380"></a><span class="lineno"> 2380</span>    }</div>
+<div class="line"><a id="l02381" name="l02381"></a><span class="lineno"> 2381</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER_ARRAY: {</div>
+<div class="line"><a id="l02382" name="l02382"></a><span class="lineno"> 2382</span>        ::std::vector&lt;int64_t&gt; x;</div>
+<div class="line"><a id="l02383" name="l02383"></a><span class="lineno"> 2383</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::vector&lt;int64_t&gt;&gt;(name, x) &amp;&amp;</div>
+<div class="line"><a id="l02384" name="l02384"></a><span class="lineno"> 2384</span>               A::assign(out, name, x);</div>
 <div class="line"><a id="l02385" name="l02385"></a><span class="lineno"> 2385</span>    }</div>
-<div class="line"><a id="l02386" name="l02386"></a><span class="lineno"> 2386</span>    <span class="keywordflow">return</span> out;</div>
-<div class="line"><a id="l02387" name="l02387"></a><span class="lineno"> 2387</span>}</div>
-<div class="line"><a id="l02388" name="l02388"></a><span class="lineno"> 2388</span> </div>
-<div class="line"><a id="l02389" name="l02389"></a><span class="lineno"> 2389</span><span class="keyword">inline</span> Node::SetParametersOutcome Node::set_parameter(<span class="keyword">const</span> Parameter&amp; p) {</div>
-<div class="line"><a id="l02390" name="l02390"></a><span class="lineno"> 2390</span>    <span class="keyword">const</span> <span class="keywordtype">char</span>* name = p.get_name().c_str();</div>
-<div class="line"><a id="l02391" name="l02391"></a><span class="lineno"> 2391</span>    <a class="code hl_typedef" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a> r(NROS_CPP_RET_UNSUPPORTED);</div>
-<div class="line"><a id="l02392" name="l02392"></a><span class="lineno"> 2392</span>    <span class="keywordflow">switch</span> (p.get_type()) {</div>
-<div class="line"><a id="l02393" name="l02393"></a><span class="lineno"> 2393</span>    <span class="keywordflow">case</span> PARAMETER_BOOL:</div>
-<div class="line"><a id="l02394" name="l02394"></a><span class="lineno"> 2394</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;bool&gt;(name, p.as_bool());</div>
-<div class="line"><a id="l02395" name="l02395"></a><span class="lineno"> 2395</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02396" name="l02396"></a><span class="lineno"> 2396</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER:</div>
-<div class="line"><a id="l02397" name="l02397"></a><span class="lineno"> 2397</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;int64_t&gt;(name, p.as_int());</div>
-<div class="line"><a id="l02398" name="l02398"></a><span class="lineno"> 2398</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02399" name="l02399"></a><span class="lineno"> 2399</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE:</div>
-<div class="line"><a id="l02400" name="l02400"></a><span class="lineno"> 2400</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;double&gt;(name, p.as_double());</div>
-<div class="line"><a id="l02401" name="l02401"></a><span class="lineno"> 2401</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02402" name="l02402"></a><span class="lineno"> 2402</span>    <span class="keywordflow">case</span> PARAMETER_STRING:</div>
-<div class="line"><a id="l02403" name="l02403"></a><span class="lineno"> 2403</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::string&gt;(name, p.as_string());</div>
-<div class="line"><a id="l02404" name="l02404"></a><span class="lineno"> 2404</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02405" name="l02405"></a><span class="lineno"> 2405</span>    <span class="keywordflow">case</span> PARAMETER_BOOL_ARRAY:</div>
-<div class="line"><a id="l02406" name="l02406"></a><span class="lineno"> 2406</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::vector&lt;bool&gt;&gt;(name, p.as_bool_array());</div>
-<div class="line"><a id="l02407" name="l02407"></a><span class="lineno"> 2407</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02408" name="l02408"></a><span class="lineno"> 2408</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER_ARRAY:</div>
-<div class="line"><a id="l02409" name="l02409"></a><span class="lineno"> 2409</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::vector&lt;int64_t&gt;&gt;(name, p.as_integer_array());</div>
-<div class="line"><a id="l02410" name="l02410"></a><span class="lineno"> 2410</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02411" name="l02411"></a><span class="lineno"> 2411</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE_ARRAY:</div>
-<div class="line"><a id="l02412" name="l02412"></a><span class="lineno"> 2412</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::vector&lt;double&gt;&gt;(name, p.as_double_array());</div>
-<div class="line"><a id="l02413" name="l02413"></a><span class="lineno"> 2413</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02414" name="l02414"></a><span class="lineno"> 2414</span>    <span class="keywordflow">case</span> PARAMETER_STRING_ARRAY:</div>
-<div class="line"><a id="l02415" name="l02415"></a><span class="lineno"> 2415</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::vector&lt;::std::string&gt;&gt;(name, p.as_string_array());</div>
-<div class="line"><a id="l02416" name="l02416"></a><span class="lineno"> 2416</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02417" name="l02417"></a><span class="lineno"> 2417</span>    <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l02418" name="l02418"></a><span class="lineno"> 2418</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l02419" name="l02419"></a><span class="lineno"> 2419</span>    }</div>
-<div class="line"><a id="l02420" name="l02420"></a><span class="lineno"> 2420</span>    return ::rclcpp::detail::node_set_outcome(r);</div>
-<div class="line"><a id="l02421" name="l02421"></a><span class="lineno"> 2421</span>}</div>
-<div class="line"><a id="l02422" name="l02422"></a><span class="lineno"> 2422</span> </div>
-<div class="line"><a id="l02423" name="l02423"></a><span class="lineno"> 2423</span>inline ::std::vector&lt;Node::SetParametersOutcome&gt;</div>
-<div class="line"><a id="l02424" name="l02424"></a><span class="lineno"> 2424</span>Node::set_parameters(const ::std::vector&lt;Parameter&gt;&amp; parameters) {</div>
-<div class="line"><a id="l02425" name="l02425"></a><span class="lineno"> 2425</span>    ::std::vector&lt;SetParametersOutcome&gt; out;</div>
-<div class="line"><a id="l02426" name="l02426"></a><span class="lineno"> 2426</span>    out.reserve(parameters.size());</div>
-<div class="line"><a id="l02427" name="l02427"></a><span class="lineno"> 2427</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; p : parameters) {</div>
-<div class="line"><a id="l02428" name="l02428"></a><span class="lineno"> 2428</span>        out.push_back(this-&gt;set_parameter(p));</div>
-<div class="line"><a id="l02429" name="l02429"></a><span class="lineno"> 2429</span>    }</div>
-<div class="line"><a id="l02430" name="l02430"></a><span class="lineno"> 2430</span>    <span class="keywordflow">return</span> out;</div>
-<div class="line"><a id="l02431" name="l02431"></a><span class="lineno"> 2431</span>}</div>
-<div class="line"><a id="l02432" name="l02432"></a><span class="lineno"> 2432</span> </div>
-<div class="line"><a id="l02433" name="l02433"></a><span class="lineno"> 2433</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> F&gt;</div>
-<div class="line"><a id="l02434" name="l02434"></a><span class="lineno"> 2434</span><span class="keyword">inline</span> node_interfaces::OnSetParametersCallbackHandle::SharedPtr</div>
-<div class="line"><a id="l02435" name="l02435"></a><span class="lineno"> 2435</span>Node::add_on_set_parameters_callback(F callback) {</div>
-<div class="line"><a id="l02436" name="l02436"></a><span class="lineno"> 2436</span>    <span class="keyword">using </span>Handle = node_interfaces::OnSetParametersCallbackHandle;</div>
-<div class="line"><a id="l02437" name="l02437"></a><span class="lineno"> 2437</span>    <span class="keyword">auto</span> <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a> = ::std::make_shared&lt;Handle&gt;();</div>
-<div class="line"><a id="l02438" name="l02438"></a><span class="lineno"> 2438</span>    <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>-&gt;callback = [callback](const ::std::vector&lt;Parameter&gt;&amp; params) <span class="keyword">mutable</span> -&gt; <span class="keywordtype">bool</span> {</div>
-<div class="line"><a id="l02439" name="l02439"></a><span class="lineno"> 2439</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">bool</span><span class="keyword">&gt;</span>(callback(params).successful);</div>
-<div class="line"><a id="l02440" name="l02440"></a><span class="lineno"> 2440</span>    };</div>
-<div class="line"><a id="l02441" name="l02441"></a><span class="lineno"> 2441</span>    <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>-&gt;node = this-&gt;ffi_handle();</div>
-<div class="line"><a id="l02442" name="l02442"></a><span class="lineno"> 2442</span>    <a class="code hl_typedef" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a> r = ::rclcpp::detail::node_param_add_on_set_callback(<a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>-&gt;node, &amp;Handle::trampoline,</div>
-<div class="line"><a id="l02443" name="l02443"></a><span class="lineno"> 2443</span>                                                                <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>.get(), &amp;<a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>-&gt;token);</div>
-<div class="line"><a id="l02444" name="l02444"></a><span class="lineno"> 2444</span>    <span class="keywordflow">if</span> (!r.ok()) {</div>
-<div class="line"><a id="l02445" name="l02445"></a><span class="lineno"> 2445</span>        <span class="keywordflow">return</span> <span class="keyword">nullptr</span>;</div>
-<div class="line"><a id="l02446" name="l02446"></a><span class="lineno"> 2446</span>    }</div>
-<div class="line"><a id="l02447" name="l02447"></a><span class="lineno"> 2447</span>    <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>-&gt;registered = <span class="keyword">true</span>;</div>
-<div class="line"><a id="l02448" name="l02448"></a><span class="lineno"> 2448</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>;</div>
-<div class="line"><a id="l02449" name="l02449"></a><span class="lineno"> 2449</span>}</div>
-<div class="line"><a id="l02450" name="l02450"></a><span class="lineno"> 2450</span> </div>
-<div class="line"><a id="l02451" name="l02451"></a><span class="lineno"> 2451</span><span class="keyword">inline</span> <span class="keywordtype">void</span> Node::remove_on_set_parameters_callback(</div>
-<div class="line"><a id="l02452" name="l02452"></a><span class="lineno"> 2452</span>    <span class="keyword">const</span> node_interfaces::OnSetParametersCallbackHandle* <a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>) {</div>
-<div class="line"><a id="l02453" name="l02453"></a><span class="lineno"> 2453</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a> != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l02454" name="l02454"></a><span class="lineno"> 2454</span>        <span class="keyword">const_cast&lt;</span>node_interfaces::OnSetParametersCallbackHandle*<span class="keyword">&gt;</span>(<a class="code hl_variable" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>)-&gt;unregister();</div>
-<div class="line"><a id="l02455" name="l02455"></a><span class="lineno"> 2455</span>    }</div>
-<div class="line"><a id="l02456" name="l02456"></a><span class="lineno"> 2456</span>}</div>
-<div class="line"><a id="l02457" name="l02457"></a><span class="lineno"> 2457</span> </div>
-<div class="line"><a id="l02458" name="l02458"></a><span class="lineno"> 2458</span><span class="keyword">namespace </span>node_interfaces {</div>
-<div class="line"><a id="l02459" name="l02459"></a><span class="lineno"> 2459</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> NodeParametersInterface::has_parameter(const ::std::string&amp; name)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l02460" name="l02460"></a><span class="lineno"> 2460</span>    <span class="keywordflow">return</span> node_ != <span class="keyword">nullptr</span> &amp;&amp; node_-&gt;has_parameter(name);</div>
+<div class="line"><a id="l02386" name="l02386"></a><span class="lineno"> 2386</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE_ARRAY: {</div>
+<div class="line"><a id="l02387" name="l02387"></a><span class="lineno"> 2387</span>        ::std::vector&lt;double&gt; x;</div>
+<div class="line"><a id="l02388" name="l02388"></a><span class="lineno"> 2388</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::vector&lt;double&gt;&gt;(name, x) &amp;&amp;</div>
+<div class="line"><a id="l02389" name="l02389"></a><span class="lineno"> 2389</span>               A::assign(out, name, x);</div>
+<div class="line"><a id="l02390" name="l02390"></a><span class="lineno"> 2390</span>    }</div>
+<div class="line"><a id="l02391" name="l02391"></a><span class="lineno"> 2391</span>    <span class="keywordflow">case</span> PARAMETER_STRING_ARRAY: {</div>
+<div class="line"><a id="l02392" name="l02392"></a><span class="lineno"> 2392</span>        ::std::vector&lt;::std::string&gt; x;</div>
+<div class="line"><a id="l02393" name="l02393"></a><span class="lineno"> 2393</span>        <span class="keywordflow">return</span> this-&gt;<span class="keyword">template</span> get_parameter&lt;::std::vector&lt;::std::string&gt;&gt;(name, x) &amp;&amp;</div>
+<div class="line"><a id="l02394" name="l02394"></a><span class="lineno"> 2394</span>               A::assign(out, name, x);</div>
+<div class="line"><a id="l02395" name="l02395"></a><span class="lineno"> 2395</span>    }</div>
+<div class="line"><a id="l02396" name="l02396"></a><span class="lineno"> 2396</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l02397" name="l02397"></a><span class="lineno"> 2397</span>        <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l02398" name="l02398"></a><span class="lineno"> 2398</span>    }</div>
+<div class="line"><a id="l02399" name="l02399"></a><span class="lineno"> 2399</span>}</div>
+<div class="line"><a id="l02400" name="l02400"></a><span class="lineno"> 2400</span> </div>
+<div class="line"><a id="l02401" name="l02401"></a><span class="lineno"> 2401</span><span class="keyword">inline</span> Parameter Node::get_parameter(const ::std::string&amp; name)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l02402" name="l02402"></a><span class="lineno"> 2402</span>    Parameter p(name);</div>
+<div class="line"><a id="l02403" name="l02403"></a><span class="lineno"> 2403</span>    (void)this-&gt;get_parameter(name.c_str(), p);</div>
+<div class="line"><a id="l02404" name="l02404"></a><span class="lineno"> 2404</span>    <span class="keywordflow">return</span> p;</div>
+<div class="line"><a id="l02405" name="l02405"></a><span class="lineno"> 2405</span>}</div>
+<div class="line"><a id="l02406" name="l02406"></a><span class="lineno"> 2406</span> </div>
+<div class="line"><a id="l02407" name="l02407"></a><span class="lineno"> 2407</span>inline ::std::vector&lt;Parameter&gt;</div>
+<div class="line"><a id="l02408" name="l02408"></a><span class="lineno"> 2408</span>Node::get_parameters(const ::std::vector&lt;::std::string&gt;&amp; names)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l02409" name="l02409"></a><span class="lineno"> 2409</span>    ::std::vector&lt;Parameter&gt; out;</div>
+<div class="line"><a id="l02410" name="l02410"></a><span class="lineno"> 2410</span>    out.reserve(names.size());</div>
+<div class="line"><a id="l02411" name="l02411"></a><span class="lineno"> 2411</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; n : names) {</div>
+<div class="line"><a id="l02412" name="l02412"></a><span class="lineno"> 2412</span>        <span class="comment">// Filled in the vector&#39;s own element, never through a stack temporary.</span></div>
+<div class="line"><a id="l02413" name="l02413"></a><span class="lineno"> 2413</span>        out.emplace_back(n);</div>
+<div class="line"><a id="l02414" name="l02414"></a><span class="lineno"> 2414</span>        (void)this-&gt;get_parameter(n.c_str(), out.back());</div>
+<div class="line"><a id="l02415" name="l02415"></a><span class="lineno"> 2415</span>    }</div>
+<div class="line"><a id="l02416" name="l02416"></a><span class="lineno"> 2416</span>    <span class="keywordflow">return</span> out;</div>
+<div class="line"><a id="l02417" name="l02417"></a><span class="lineno"> 2417</span>}</div>
+<div class="line"><a id="l02418" name="l02418"></a><span class="lineno"> 2418</span> </div>
+<div class="line"><a id="l02419" name="l02419"></a><span class="lineno"> 2419</span><span class="keyword">inline</span> Node::SetParametersOutcome Node::set_parameter(<span class="keyword">const</span> Parameter&amp; p) {</div>
+<div class="line"><a id="l02420" name="l02420"></a><span class="lineno"> 2420</span>    <span class="keyword">const</span> <span class="keywordtype">char</span>* name = p.get_name().c_str();</div>
+<div class="line"><a id="l02421" name="l02421"></a><span class="lineno"> 2421</span>    <a class="code hl_typedef" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a> r(NROS_CPP_RET_UNSUPPORTED);</div>
+<div class="line"><a id="l02422" name="l02422"></a><span class="lineno"> 2422</span>    <span class="keywordflow">switch</span> (p.get_type()) {</div>
+<div class="line"><a id="l02423" name="l02423"></a><span class="lineno"> 2423</span>    <span class="keywordflow">case</span> PARAMETER_BOOL:</div>
+<div class="line"><a id="l02424" name="l02424"></a><span class="lineno"> 2424</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;bool&gt;(name, p.as_bool());</div>
+<div class="line"><a id="l02425" name="l02425"></a><span class="lineno"> 2425</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02426" name="l02426"></a><span class="lineno"> 2426</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER:</div>
+<div class="line"><a id="l02427" name="l02427"></a><span class="lineno"> 2427</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;int64_t&gt;(name, p.as_int());</div>
+<div class="line"><a id="l02428" name="l02428"></a><span class="lineno"> 2428</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02429" name="l02429"></a><span class="lineno"> 2429</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE:</div>
+<div class="line"><a id="l02430" name="l02430"></a><span class="lineno"> 2430</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;double&gt;(name, p.as_double());</div>
+<div class="line"><a id="l02431" name="l02431"></a><span class="lineno"> 2431</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02432" name="l02432"></a><span class="lineno"> 2432</span>    <span class="keywordflow">case</span> PARAMETER_STRING:</div>
+<div class="line"><a id="l02433" name="l02433"></a><span class="lineno"> 2433</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::string&gt;(name, p.as_string());</div>
+<div class="line"><a id="l02434" name="l02434"></a><span class="lineno"> 2434</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02435" name="l02435"></a><span class="lineno"> 2435</span>    <span class="keywordflow">case</span> PARAMETER_BOOL_ARRAY:</div>
+<div class="line"><a id="l02436" name="l02436"></a><span class="lineno"> 2436</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::vector&lt;bool&gt;&gt;(name, p.as_bool_array());</div>
+<div class="line"><a id="l02437" name="l02437"></a><span class="lineno"> 2437</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02438" name="l02438"></a><span class="lineno"> 2438</span>    <span class="keywordflow">case</span> PARAMETER_INTEGER_ARRAY:</div>
+<div class="line"><a id="l02439" name="l02439"></a><span class="lineno"> 2439</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::vector&lt;int64_t&gt;&gt;(name, p.as_integer_array());</div>
+<div class="line"><a id="l02440" name="l02440"></a><span class="lineno"> 2440</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02441" name="l02441"></a><span class="lineno"> 2441</span>    <span class="keywordflow">case</span> PARAMETER_DOUBLE_ARRAY:</div>
+<div class="line"><a id="l02442" name="l02442"></a><span class="lineno"> 2442</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::vector&lt;double&gt;&gt;(name, p.as_double_array());</div>
+<div class="line"><a id="l02443" name="l02443"></a><span class="lineno"> 2443</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02444" name="l02444"></a><span class="lineno"> 2444</span>    <span class="keywordflow">case</span> PARAMETER_STRING_ARRAY:</div>
+<div class="line"><a id="l02445" name="l02445"></a><span class="lineno"> 2445</span>        r = this-&gt;<span class="keyword">template</span> set_parameter&lt;::std::vector&lt;::std::string&gt;&gt;(name, p.as_string_array());</div>
+<div class="line"><a id="l02446" name="l02446"></a><span class="lineno"> 2446</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02447" name="l02447"></a><span class="lineno"> 2447</span>    <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l02448" name="l02448"></a><span class="lineno"> 2448</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l02449" name="l02449"></a><span class="lineno"> 2449</span>    }</div>
+<div class="line"><a id="l02450" name="l02450"></a><span class="lineno"> 2450</span>    return ::rclcpp::detail::node_set_outcome(this-&gt;ffi_handle(), r);</div>
+<div class="line"><a id="l02451" name="l02451"></a><span class="lineno"> 2451</span>}</div>
+<div class="line"><a id="l02452" name="l02452"></a><span class="lineno"> 2452</span> </div>
+<div class="line"><a id="l02453" name="l02453"></a><span class="lineno"> 2453</span>inline ::std::vector&lt;Node::SetParametersOutcome&gt;</div>
+<div class="line"><a id="l02454" name="l02454"></a><span class="lineno"> 2454</span>Node::set_parameters(const ::std::vector&lt;Parameter&gt;&amp; parameters) {</div>
+<div class="line"><a id="l02455" name="l02455"></a><span class="lineno"> 2455</span>    ::std::vector&lt;SetParametersOutcome&gt; out;</div>
+<div class="line"><a id="l02456" name="l02456"></a><span class="lineno"> 2456</span>    out.reserve(parameters.size());</div>
+<div class="line"><a id="l02457" name="l02457"></a><span class="lineno"> 2457</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; p : parameters) {</div>
+<div class="line"><a id="l02458" name="l02458"></a><span class="lineno"> 2458</span>        out.push_back(this-&gt;set_parameter(p));</div>
+<div class="line"><a id="l02459" name="l02459"></a><span class="lineno"> 2459</span>    }</div>
+<div class="line"><a id="l02460" name="l02460"></a><span class="lineno"> 2460</span>    <span class="keywordflow">return</span> out;</div>
 <div class="line"><a id="l02461" name="l02461"></a><span class="lineno"> 2461</span>}</div>
-<div class="line"><a id="l02462" name="l02462"></a><span class="lineno"> 2462</span><span class="keyword">inline</span> ParameterValue NodeParametersInterface::declare_parameter(const ::std::string&amp; name,</div>
-<div class="line"><a id="l02463" name="l02463"></a><span class="lineno"> 2463</span>                                                                 <span class="keyword">const</span> ParameterValue&amp; v) {</div>
-<div class="line"><a id="l02464" name="l02464"></a><span class="lineno"> 2464</span>    <span class="keywordflow">if</span> (node_ == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l02465" name="l02465"></a><span class="lineno"> 2465</span>        <span class="keywordflow">return</span> ParameterValue();</div>
-<div class="line"><a id="l02466" name="l02466"></a><span class="lineno"> 2466</span>    }</div>
-<div class="line"><a id="l02467" name="l02467"></a><span class="lineno"> 2467</span>    <span class="keywordflow">return</span> node_-&gt;declare_parameter(name, v);</div>
-<div class="line"><a id="l02468" name="l02468"></a><span class="lineno"> 2468</span>}</div>
-<div class="line"><a id="l02469" name="l02469"></a><span class="lineno"> 2469</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> D&gt;</div>
-<div class="line"><a id="l02470" name="l02470"></a><span class="lineno"> 2470</span><span class="keyword">inline</span> ParameterValue NodeParametersInterface::declare_parameter(const ::std::string&amp; name,</div>
-<div class="line"><a id="l02471" name="l02471"></a><span class="lineno"> 2471</span>                                                                 <span class="keyword">const</span> ParameterValue&amp; v,</div>
-<div class="line"><a id="l02472" name="l02472"></a><span class="lineno"> 2472</span>                                                                 <span class="keyword">const</span> D&amp; descriptor) {</div>
-<div class="line"><a id="l02473" name="l02473"></a><span class="lineno"> 2473</span>    <span class="keywordflow">if</span> (node_ == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l02474" name="l02474"></a><span class="lineno"> 2474</span>        <span class="keywordflow">return</span> ParameterValue();</div>
-<div class="line"><a id="l02475" name="l02475"></a><span class="lineno"> 2475</span>    }</div>
-<div class="line"><a id="l02476" name="l02476"></a><span class="lineno"> 2476</span>    <span class="keywordflow">return</span> node_-&gt;declare_parameter(name, v, descriptor);</div>
-<div class="line"><a id="l02477" name="l02477"></a><span class="lineno"> 2477</span>}</div>
-<div class="line"><a id="l02478" name="l02478"></a><span class="lineno"> 2478</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> NodeParametersInterface::get_parameter(const ::std::string&amp; name,</div>
-<div class="line"><a id="l02479" name="l02479"></a><span class="lineno"> 2479</span>                                                   Parameter&amp; out)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l02480" name="l02480"></a><span class="lineno"> 2480</span>    <span class="keywordflow">return</span> node_ != <span class="keyword">nullptr</span> &amp;&amp; node_-&gt;get_parameter(name, out);</div>
-<div class="line"><a id="l02481" name="l02481"></a><span class="lineno"> 2481</span>}</div>
-<div class="line"><a id="l02482" name="l02482"></a><span class="lineno"> 2482</span><span class="keyword">inline</span> Parameter NodeParametersInterface::get_parameter(const ::std::string&amp; name)<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l02483" name="l02483"></a><span class="lineno"> 2483</span>    <span class="keywordflow">if</span> (node_ == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l02484" name="l02484"></a><span class="lineno"> 2484</span>        <span class="keywordflow">return</span> Parameter(name);</div>
-<div class="line"><a id="l02485" name="l02485"></a><span class="lineno"> 2485</span>    }</div>
-<div class="line"><a id="l02486" name="l02486"></a><span class="lineno"> 2486</span>    <span class="keywordflow">return</span> node_-&gt;get_parameter(name);</div>
-<div class="line"><a id="l02487" name="l02487"></a><span class="lineno"> 2487</span>}</div>
-<div class="line"><a id="l02488" name="l02488"></a><span class="lineno"> 2488</span><span class="keyword">inline</span> const ::std::map&lt;::std::string, ParameterValue&gt;&amp;</div>
-<div class="line"><a id="l02489" name="l02489"></a><span class="lineno"> 2489</span>NodeParametersInterface::get_parameter_overrides()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l02490" name="l02490"></a><span class="lineno"> 2490</span>    <span class="keyword">using </span>Map = ::std::map&lt;::std::string, ParameterValue&gt;;</div>
-<div class="line"><a id="l02491" name="l02491"></a><span class="lineno"> 2491</span>    <span class="comment">// One copy per node, keyed by its FFI handle, so every call (and every</span></div>
-<div class="line"><a id="l02492" name="l02492"></a><span class="lineno"> 2492</span>    <span class="comment">// view of the node) returns the same map. The executor dispatches on one</span></div>
-<div class="line"><a id="l02493" name="l02493"></a><span class="lineno"> 2493</span>    <span class="comment">// task, which is what makes a plain static safe here.</span></div>
-<div class="line"><a id="l02494" name="l02494"></a><span class="lineno"> 2494</span>    static ::std::map&lt;const void*, Map&gt; copies;</div>
-<div class="line"><a id="l02495" name="l02495"></a><span class="lineno"> 2495</span>    <span class="keyword">static</span> Map none;</div>
-<div class="line"><a id="l02496" name="l02496"></a><span class="lineno"> 2496</span>    <span class="keywordflow">if</span> (node_ == <span class="keyword">nullptr</span> || node_-&gt;ffi_handle() == <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l02497" name="l02497"></a><span class="lineno"> 2497</span>        <span class="keywordflow">return</span> none;</div>
-<div class="line"><a id="l02498" name="l02498"></a><span class="lineno"> 2498</span>    }</div>
-<div class="line"><a id="l02499" name="l02499"></a><span class="lineno"> 2499</span>    <span class="keyword">struct </span>Sink {</div>
-<div class="line"><a id="l02500" name="l02500"></a><span class="lineno"> 2500</span>        <span class="keyword">static</span> <span class="keywordtype">bool</span> add(<span class="keyword">const</span> ParameterWrite* write, <span class="keywordtype">void</span>* context) {</div>
-<div class="line"><a id="l02501" name="l02501"></a><span class="lineno"> 2501</span>            <span class="keywordflow">if</span> (write != <span class="keyword">nullptr</span> &amp;&amp; write-&gt;name != <span class="keyword">nullptr</span>) {</div>
-<div class="line"><a id="l02502" name="l02502"></a><span class="lineno"> 2502</span>                ::rclcpp::detail::ParameterAccess::value_from_write(</div>
-<div class="line"><a id="l02503" name="l02503"></a><span class="lineno"> 2503</span>                    *write, (*<span class="keyword">static_cast&lt;</span>Map*<span class="keyword">&gt;</span>(context))[write-&gt;name]);</div>
-<div class="line"><a id="l02504" name="l02504"></a><span class="lineno"> 2504</span>            }</div>
-<div class="line"><a id="l02505" name="l02505"></a><span class="lineno"> 2505</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l02506" name="l02506"></a><span class="lineno"> 2506</span>        }</div>
-<div class="line"><a id="l02507" name="l02507"></a><span class="lineno"> 2507</span>    };</div>
-<div class="line"><a id="l02508" name="l02508"></a><span class="lineno"> 2508</span>    Map now;</div>
-<div class="line"><a id="l02509" name="l02509"></a><span class="lineno"> 2509</span>    (void)::rclcpp::detail::node_param_list_overrides(node_-&gt;ffi_handle(), &amp;Sink::add, &amp;now,</div>
-<div class="line"><a id="l02510" name="l02510"></a><span class="lineno"> 2510</span>                                                      <span class="keyword">nullptr</span>);</div>
-<div class="line"><a id="l02511" name="l02511"></a><span class="lineno"> 2511</span>    Map&amp; kept = copies[node_-&gt;ffi_handle()];</div>
-<div class="line"><a id="l02512" name="l02512"></a><span class="lineno"> 2512</span>    <span class="keywordflow">if</span> (kept != now) {</div>
-<div class="line"><a id="l02513" name="l02513"></a><span class="lineno"> 2513</span>        kept = <span class="keyword">static_cast&lt;</span>Map&amp;&amp;<span class="keyword">&gt;</span>(now);</div>
-<div class="line"><a id="l02514" name="l02514"></a><span class="lineno"> 2514</span>    }</div>
-<div class="line"><a id="l02515" name="l02515"></a><span class="lineno"> 2515</span>    <span class="keywordflow">return</span> kept;</div>
-<div class="line"><a id="l02516" name="l02516"></a><span class="lineno"> 2516</span>}</div>
-<div class="line"><a id="l02517" name="l02517"></a><span class="lineno"> 2517</span>} <span class="comment">// namespace node_interfaces</span></div>
-<div class="line"><a id="l02518" name="l02518"></a><span class="lineno"> 2518</span> </div>
-<div class="line"><a id="l02519" name="l02519"></a><span class="lineno"> 2519</span>} <span class="comment">// namespace rclcpp</span></div>
-<div class="line"><a id="l02520" name="l02520"></a><span class="lineno"> 2520</span><span class="preprocessor">#endif </span><span class="comment">// NROS_CPP_STD</span></div>
-<div class="line"><a id="l02521" name="l02521"></a><span class="lineno"> 2521</span> </div>
-<div class="line"><a id="l02522" name="l02522"></a><span class="lineno"> 2522</span><span class="comment">// --- Rate / WallRate ----------------------------------------</span></div>
-<div class="line"><a id="l02523" name="l02523"></a><span class="lineno"> 2523</span><span class="comment">//</span></div>
-<div class="line"><a id="l02524" name="l02524"></a><span class="lineno"> 2524</span><span class="comment">// A FORWARDER onto `rclcpp::spin(remaining_ms, poll_ms)`, which budgets by wall</span></div>
-<div class="line"><a id="l02525" name="l02525"></a><span class="lineno"> 2525</span><span class="comment">// clock inside `nros_cpp_spin_for` — Rust-side, once.</span></div>
-<div class="line"><a id="l02526" name="l02526"></a><span class="lineno"> 2526</span><span class="comment">//</span></div>
-<div class="line"><a id="l02527" name="l02527"></a><span class="lineno"> 2527</span><span class="comment">// The obvious fifteen-line class with its own sleep loop is NOT admissible</span></div>
-<div class="line"><a id="l02528" name="l02528"></a><span class="lineno"> 2528</span><span class="comment">// here, and the distinction is the whole point of this item: a loop in the</span></div>
-<div class="line"><a id="l02529" name="l02529"></a><span class="lineno"> 2529</span><span class="comment">// wrapper that spins the executor is thin-wrapper violation class 2, and a wrapper</span></div>
-<div class="line"><a id="l02530" name="l02530"></a><span class="lineno"> 2530</span><span class="comment">// that BLOCKS without spinning is what the blocking-API rule forbids. Same capability, and</span></div>
-<div class="line"><a id="l02531" name="l02531"></a><span class="lineno"> 2531</span><span class="comment">// only one of the two shapes is allowed. So `sleep()` computes a deadline and</span></div>
-<div class="line"><a id="l02532" name="l02532"></a><span class="lineno"> 2532</span><span class="comment">// makes exactly one call into the entry point that already exists.</span></div>
-<div class="line"><a id="l02533" name="l02533"></a><span class="lineno"> 2533</span><span class="comment">//</span></div>
-<div class="line"><a id="l02534" name="l02534"></a><span class="lineno"> 2534</span><span class="comment">// ADOPT-BOUNDED, and the envelope is load-bearing enough that a ported loop</span></div>
-<div class="line"><a id="l02535" name="l02535"></a><span class="lineno"> 2535</span><span class="comment">// behaves DIFFERENTLY here even though it compiles unchanged:</span></div>
-<div class="line"><a id="l02536" name="l02536"></a><span class="lineno"> 2536</span><span class="comment">//</span></div>
-<div class="line"><a id="l02537" name="l02537"></a><span class="lineno"> 2537</span><span class="comment">//   * **Your callbacks RUN during the sleep.** `rclcpp::spin` drives the</span></div>
-<div class="line"><a id="l02538" name="l02538"></a><span class="lineno"> 2538</span><span class="comment">//     executor, so subscriptions and timers registered on the arena fire while</span></div>
-<div class="line"><a id="l02539" name="l02539"></a><span class="lineno"> 2539</span><span class="comment">//     `rate.sleep()` is blocked. Under a single-threaded rclcpp executor they</span></div>
-<div class="line"><a id="l02540" name="l02540"></a><span class="lineno"> 2540</span><span class="comment">//     do not — `Rate::sleep()` there is a pure `sleep_for`, and callbacks only</span></div>
-<div class="line"><a id="l02541" name="l02541"></a><span class="lineno"> 2541</span><span class="comment">//     run when you call `spin_some`. The nano-ros behaviour is the one a</span></div>
-<div class="line"><a id="l02542" name="l02542"></a><span class="lineno"> 2542</span><span class="comment">//     `while (ok()) { work(); rate.sleep(); }` loop usually WANTS (it is why</span></div>
-<div class="line"><a id="l02543" name="l02543"></a><span class="lineno"> 2543</span><span class="comment">//     that loop needs a second thread upstream), but it is not the same</span></div>
-<div class="line"><a id="l02544" name="l02544"></a><span class="lineno"> 2544</span><span class="comment">//     contract, and a callback that races your loop body is the way it shows.</span></div>
-<div class="line"><a id="l02545" name="l02545"></a><span class="lineno"> 2545</span><span class="comment">//     That includes a `rclcpp::Node`&#39;s OWN timers and</span></div>
-<div class="line"><a id="l02546" name="l02546"></a><span class="lineno"> 2546</span><span class="comment">//     subscriptions: they are executor entities now, so `rate.sleep()` runs</span></div>
-<div class="line"><a id="l02547" name="l02547"></a><span class="lineno"> 2547</span><span class="comment">//     them.</span></div>
-<div class="line"><a id="l02548" name="l02548"></a><span class="lineno"> 2548</span><span class="comment">//   * `Rate` and `WallRate` are the SAME clock. Upstream&#39;s `Rate` measures ROS</span></div>
-<div class="line"><a id="l02549" name="l02549"></a><span class="lineno"> 2549</span><span class="comment">//     time and `WallRate` steady time; both here read the monotonic</span></div>
-<div class="line"><a id="l02550" name="l02550"></a><span class="lineno"> 2550</span><span class="comment">//     `nros_cpp_time_ns()`, so a `Rate` does not slow down under a sim clock.</span></div>
-<div class="line"><a id="l02551" name="l02551"></a><span class="lineno"> 2551</span><span class="comment">//     `WallRate` is faithful; `Rate` is `WallRate` under a second name.</span></div>
-<div class="line"><a id="l02552" name="l02552"></a><span class="lineno"> 2552</span><span class="comment">//   * Resolution is ONE MILLISECOND — the FFI budget is `uint32_t` ms — and the</span></div>
-<div class="line"><a id="l02553" name="l02553"></a><span class="lineno"> 2553</span><span class="comment">//     remaining time is rounded UP, so a period below 1 ms cannot be met and a</span></div>
-<div class="line"><a id="l02554" name="l02554"></a><span class="lineno"> 2554</span><span class="comment">//     rate faster than 1 kHz is not expressible.</span></div>
-<div class="line"><a id="l02555" name="l02555"></a><span class="lineno"> 2555</span><span class="comment">//   * Before `rclcpp::init()` there is no executor to spin, so `sleep()` returns</span></div>
-<div class="line"><a id="l02556" name="l02556"></a><span class="lineno"> 2556</span><span class="comment">//     immediately rather than blocking. A rate loop that runs before init busy</span></div>
-<div class="line"><a id="l02557" name="l02557"></a><span class="lineno"> 2557</span><span class="comment">//     spins; upstream would have slept.</span></div>
-<div class="line"><a id="l02558" name="l02558"></a><span class="lineno"> 2558</span><span class="comment">//</span></div>
-<div class="line"><a id="l02559" name="l02559"></a><span class="lineno"> 2559</span><span class="comment">// Gated on `&lt;chrono&gt;` alone: the duration constructor and `period()` are spelled</span></div>
-<div class="line"><a id="l02560" name="l02560"></a><span class="lineno"> 2560</span><span class="comment">// in `std::chrono`, and everything else it touches is an integer.</span></div>
-<div class="line"><a id="l02561" name="l02561"></a><span class="lineno"> 2561</span><span class="comment">// `Rate` EXISTS ON EVERY TARGET.</span></div>
-<div class="line"><a id="l02562" name="l02562"></a><span class="lineno"> 2562</span><span class="comment">//</span></div>
-<div class="line"><a id="l02563" name="l02563"></a><span class="lineno"> 2563</span><span class="comment">// It used to sit inside `#ifdef NROS_CPP_HAS_STD_CHRONO`, which made the whole</span></div>
-<div class="line"><a id="l02564" name="l02564"></a><span class="lineno"> 2564</span><span class="comment">// type a property of the toolchain: a node written against `rclcpp::Rate`</span></div>
-<div class="line"><a id="l02565" name="l02565"></a><span class="lineno"> 2565</span><span class="comment">// compiled on a host and vanished on ThreadX. Measured, the gate was paying for</span></div>
-<div class="line"><a id="l02566" name="l02566"></a><span class="lineno"> 2566</span><span class="comment">// two members out of five — `Rate(double)`, `sleep()` and `reset()` are integer</span></div>
-<div class="line"><a id="l02567" name="l02567"></a><span class="lineno"> 2567</span><span class="comment">// arithmetic over `nros_cpp_time_ns()` and never needed `&lt;chrono&gt;` at all.</span></div>
-<div class="line"><a id="l02568" name="l02568"></a><span class="lineno"> 2568</span><span class="comment">//</span></div>
-<div class="line"><a id="l02569" name="l02569"></a><span class="lineno"> 2569</span><span class="comment">// The two that did are handled differently, and the difference is the rule</span></div>
-<div class="line"><a id="l02570" name="l02570"></a><span class="lineno"> 2570</span><span class="comment">// of one API everywhere. `period()` returns `rclcpp::Duration`, which is ours and</span></div>
-<div class="line"><a id="l02571" name="l02571"></a><span class="lineno"> 2571</span><span class="comment">// exists everywhere, so the type&#39;s SHAPE no longer follows a probe. The</span></div>
-<div class="line"><a id="l02572" name="l02572"></a><span class="lineno"> 2572</span><span class="comment">// `std::chrono` CONSTRUCTOR stays behind the capability macro, which is a gate</span></div>
-<div class="line"><a id="l02573" name="l02573"></a><span class="lineno"> 2573</span><span class="comment">// on a METHOD — permitted, since `sizeof(Rate)` is `int64_t` + `uint64_t` in</span></div>
-<div class="line"><a id="l02574" name="l02574"></a><span class="lineno"> 2574</span><span class="comment">// every configuration and two translation units cannot disagree about it.</span></div>
-<div class="line"><a id="l02575" name="l02575"></a><span class="lineno"> 2575</span><span class="comment">//</span></div>
-<div class="line"><a id="l02576" name="l02576"></a><span class="lineno"> 2576</span><span class="comment">// That constructor is the one thing here W8 still has to resolve: its parameter</span></div>
-<div class="line"><a id="l02577" name="l02577"></a><span class="lineno"> 2577</span><span class="comment">// names `std::chrono::duration`, and W8&#39;s acceptance is zero `NROS_CPP_HAS_*` in</span></div>
-<div class="line"><a id="l02578" name="l02578"></a><span class="lineno"> 2578</span><span class="comment">// the tree. Recorded rather than quietly left, because a gated method is exactly</span></div>
-<div class="line"><a id="l02579" name="l02579"></a><span class="lineno"> 2579</span><span class="comment">// the kind of residue that reads as finished work.</span></div>
-<div class="line"><a id="l02580" name="l02580"></a><span class="lineno"> 2580</span> </div>
-<div class="line"><a id="l02581" name="l02581"></a><span class="lineno"> 2581</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacerclcpp.html">rclcpp</a> {</div>
-<div class="line"><a id="l02582" name="l02582"></a><span class="lineno"> 2582</span></div>
-<div class="foldopen" id="foldopen02585" data-start="{" data-end="};">
-<div class="line"><a id="l02585" name="l02585"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html"> 2585</a></span><span class="keyword">class </span><a class="code hl_function" href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d">Rate</a> {</div>
-<div class="line"><a id="l02586" name="l02586"></a><span class="lineno"> 2586</span>  <span class="keyword">public</span>:</div>
-<div class="foldopen" id="foldopen02589" data-start="{" data-end="}">
-<div class="line"><a id="l02589" name="l02589"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d"> 2589</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d">Rate</a>(<span class="keywordtype">double</span> frequency_hz)</div>
-<div class="line"><a id="l02590" name="l02590"></a><span class="lineno"> 2590</span>        : period_ns_(frequency_hz &gt; 0.0 ? static_cast&lt;int64_t&gt;(1000000000.0 / frequency_hz) : 0) {</div>
-<div class="line"><a id="l02591" name="l02591"></a><span class="lineno"> 2591</span>        <a class="code hl_function" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">reset</a>();</div>
-<div class="line"><a id="l02592" name="l02592"></a><span class="lineno"> 2592</span>    }</div>
+<div class="line"><a id="l02462" name="l02462"></a><span class="lineno"> 2462</span> </div>
+<div class="line"><a id="l02463" name="l02463"></a><span class="lineno"> 2463</span><span class="keyword">namespace </span>node_interfaces {</div>
+<div class="line"><a id="l02464" name="l02464"></a><span class="lineno"> 2464</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> NodeParametersInterface::has_parameter(const ::std::string&amp; name)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l02465" name="l02465"></a><span class="lineno"> 2465</span>    <span class="keywordflow">return</span> node_ != <span class="keyword">nullptr</span> &amp;&amp; node_-&gt;has_parameter(name);</div>
+<div class="line"><a id="l02466" name="l02466"></a><span class="lineno"> 2466</span>}</div>
+<div class="line"><a id="l02467" name="l02467"></a><span class="lineno"> 2467</span><span class="keyword">inline</span> ParameterValue NodeParametersInterface::declare_parameter(const ::std::string&amp; name,</div>
+<div class="line"><a id="l02468" name="l02468"></a><span class="lineno"> 2468</span>                                                                 <span class="keyword">const</span> ParameterValue&amp; v) {</div>
+<div class="line"><a id="l02469" name="l02469"></a><span class="lineno"> 2469</span>    <span class="keywordflow">if</span> (node_ == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l02470" name="l02470"></a><span class="lineno"> 2470</span>        <span class="keywordflow">return</span> ParameterValue();</div>
+<div class="line"><a id="l02471" name="l02471"></a><span class="lineno"> 2471</span>    }</div>
+<div class="line"><a id="l02472" name="l02472"></a><span class="lineno"> 2472</span>    <span class="keywordflow">return</span> node_-&gt;declare_parameter(name, v);</div>
+<div class="line"><a id="l02473" name="l02473"></a><span class="lineno"> 2473</span>}</div>
+<div class="line"><a id="l02474" name="l02474"></a><span class="lineno"> 2474</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> D&gt;</div>
+<div class="line"><a id="l02475" name="l02475"></a><span class="lineno"> 2475</span><span class="keyword">inline</span> ParameterValue NodeParametersInterface::declare_parameter(const ::std::string&amp; name,</div>
+<div class="line"><a id="l02476" name="l02476"></a><span class="lineno"> 2476</span>                                                                 <span class="keyword">const</span> ParameterValue&amp; v,</div>
+<div class="line"><a id="l02477" name="l02477"></a><span class="lineno"> 2477</span>                                                                 <span class="keyword">const</span> D&amp; descriptor) {</div>
+<div class="line"><a id="l02478" name="l02478"></a><span class="lineno"> 2478</span>    <span class="keywordflow">if</span> (node_ == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l02479" name="l02479"></a><span class="lineno"> 2479</span>        <span class="keywordflow">return</span> ParameterValue();</div>
+<div class="line"><a id="l02480" name="l02480"></a><span class="lineno"> 2480</span>    }</div>
+<div class="line"><a id="l02481" name="l02481"></a><span class="lineno"> 2481</span>    <span class="keywordflow">return</span> node_-&gt;declare_parameter(name, v, descriptor);</div>
+<div class="line"><a id="l02482" name="l02482"></a><span class="lineno"> 2482</span>}</div>
+<div class="line"><a id="l02483" name="l02483"></a><span class="lineno"> 2483</span><span class="keyword">inline</span> <span class="keywordtype">bool</span> NodeParametersInterface::get_parameter(const ::std::string&amp; name,</div>
+<div class="line"><a id="l02484" name="l02484"></a><span class="lineno"> 2484</span>                                                   Parameter&amp; out)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l02485" name="l02485"></a><span class="lineno"> 2485</span>    <span class="keywordflow">return</span> node_ != <span class="keyword">nullptr</span> &amp;&amp; node_-&gt;get_parameter(name, out);</div>
+<div class="line"><a id="l02486" name="l02486"></a><span class="lineno"> 2486</span>}</div>
+<div class="line"><a id="l02487" name="l02487"></a><span class="lineno"> 2487</span><span class="keyword">inline</span> Parameter NodeParametersInterface::get_parameter(const ::std::string&amp; name)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l02488" name="l02488"></a><span class="lineno"> 2488</span>    <span class="keywordflow">if</span> (node_ == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l02489" name="l02489"></a><span class="lineno"> 2489</span>        <span class="keywordflow">return</span> Parameter(name);</div>
+<div class="line"><a id="l02490" name="l02490"></a><span class="lineno"> 2490</span>    }</div>
+<div class="line"><a id="l02491" name="l02491"></a><span class="lineno"> 2491</span>    <span class="keywordflow">return</span> node_-&gt;get_parameter(name);</div>
+<div class="line"><a id="l02492" name="l02492"></a><span class="lineno"> 2492</span>}</div>
+<div class="line"><a id="l02493" name="l02493"></a><span class="lineno"> 2493</span><span class="keyword">inline</span> const ::std::map&lt;::std::string, ParameterValue&gt;&amp;</div>
+<div class="line"><a id="l02494" name="l02494"></a><span class="lineno"> 2494</span>NodeParametersInterface::get_parameter_overrides()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l02495" name="l02495"></a><span class="lineno"> 2495</span>    <span class="keyword">using </span>Map = ::std::map&lt;::std::string, ParameterValue&gt;;</div>
+<div class="line"><a id="l02496" name="l02496"></a><span class="lineno"> 2496</span>    <span class="comment">// One copy per node, keyed by its FFI handle, so every call (and every</span></div>
+<div class="line"><a id="l02497" name="l02497"></a><span class="lineno"> 2497</span>    <span class="comment">// view of the node) returns the same map. The executor dispatches on one</span></div>
+<div class="line"><a id="l02498" name="l02498"></a><span class="lineno"> 2498</span>    <span class="comment">// task, which is what makes a plain static safe here.</span></div>
+<div class="line"><a id="l02499" name="l02499"></a><span class="lineno"> 2499</span>    static ::std::map&lt;const void*, Map&gt; copies;</div>
+<div class="line"><a id="l02500" name="l02500"></a><span class="lineno"> 2500</span>    <span class="keyword">static</span> Map none;</div>
+<div class="line"><a id="l02501" name="l02501"></a><span class="lineno"> 2501</span>    <span class="keywordflow">if</span> (node_ == <span class="keyword">nullptr</span> || node_-&gt;ffi_handle() == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l02502" name="l02502"></a><span class="lineno"> 2502</span>        <span class="keywordflow">return</span> none;</div>
+<div class="line"><a id="l02503" name="l02503"></a><span class="lineno"> 2503</span>    }</div>
+<div class="line"><a id="l02504" name="l02504"></a><span class="lineno"> 2504</span>    <span class="keyword">struct </span>Sink {</div>
+<div class="line"><a id="l02505" name="l02505"></a><span class="lineno"> 2505</span>        <span class="keyword">static</span> <span class="keywordtype">bool</span> add(<span class="keyword">const</span> ParameterWrite* write, <span class="keywordtype">void</span>* context) {</div>
+<div class="line"><a id="l02506" name="l02506"></a><span class="lineno"> 2506</span>            <span class="keywordflow">if</span> (write != <span class="keyword">nullptr</span> &amp;&amp; write-&gt;name != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l02507" name="l02507"></a><span class="lineno"> 2507</span>                ::rclcpp::detail::ParameterAccess::value_from_write(</div>
+<div class="line"><a id="l02508" name="l02508"></a><span class="lineno"> 2508</span>                    *write, (*<span class="keyword">static_cast&lt;</span>Map*<span class="keyword">&gt;</span>(context))[write-&gt;name]);</div>
+<div class="line"><a id="l02509" name="l02509"></a><span class="lineno"> 2509</span>            }</div>
+<div class="line"><a id="l02510" name="l02510"></a><span class="lineno"> 2510</span>            <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l02511" name="l02511"></a><span class="lineno"> 2511</span>        }</div>
+<div class="line"><a id="l02512" name="l02512"></a><span class="lineno"> 2512</span>    };</div>
+<div class="line"><a id="l02513" name="l02513"></a><span class="lineno"> 2513</span>    Map now;</div>
+<div class="line"><a id="l02514" name="l02514"></a><span class="lineno"> 2514</span>    (void)::rclcpp::detail::node_param_list_overrides(node_-&gt;ffi_handle(), &amp;Sink::add, &amp;now,</div>
+<div class="line"><a id="l02515" name="l02515"></a><span class="lineno"> 2515</span>                                                      <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l02516" name="l02516"></a><span class="lineno"> 2516</span>    Map&amp; kept = copies[node_-&gt;ffi_handle()];</div>
+<div class="line"><a id="l02517" name="l02517"></a><span class="lineno"> 2517</span>    <span class="keywordflow">if</span> (kept != now) {</div>
+<div class="line"><a id="l02518" name="l02518"></a><span class="lineno"> 2518</span>        kept = <span class="keyword">static_cast&lt;</span>Map&amp;&amp;<span class="keyword">&gt;</span>(now);</div>
+<div class="line"><a id="l02519" name="l02519"></a><span class="lineno"> 2519</span>    }</div>
+<div class="line"><a id="l02520" name="l02520"></a><span class="lineno"> 2520</span>    <span class="keywordflow">return</span> kept;</div>
+<div class="line"><a id="l02521" name="l02521"></a><span class="lineno"> 2521</span>}</div>
+<div class="line"><a id="l02522" name="l02522"></a><span class="lineno"> 2522</span>} <span class="comment">// namespace node_interfaces</span></div>
+<div class="line"><a id="l02523" name="l02523"></a><span class="lineno"> 2523</span> </div>
+<div class="line"><a id="l02524" name="l02524"></a><span class="lineno"> 2524</span>} <span class="comment">// namespace rclcpp</span></div>
+<div class="line"><a id="l02525" name="l02525"></a><span class="lineno"> 2525</span><span class="preprocessor">#endif </span><span class="comment">// NROS_CPP_STD</span></div>
+<div class="line"><a id="l02526" name="l02526"></a><span class="lineno"> 2526</span> </div>
+<div class="line"><a id="l02527" name="l02527"></a><span class="lineno"> 2527</span><span class="comment">// --- Rate / WallRate ----------------------------------------</span></div>
+<div class="line"><a id="l02528" name="l02528"></a><span class="lineno"> 2528</span><span class="comment">//</span></div>
+<div class="line"><a id="l02529" name="l02529"></a><span class="lineno"> 2529</span><span class="comment">// A FORWARDER onto `rclcpp::spin(remaining_ms, poll_ms)`, which budgets by wall</span></div>
+<div class="line"><a id="l02530" name="l02530"></a><span class="lineno"> 2530</span><span class="comment">// clock inside `nros_cpp_spin_for` — Rust-side, once.</span></div>
+<div class="line"><a id="l02531" name="l02531"></a><span class="lineno"> 2531</span><span class="comment">//</span></div>
+<div class="line"><a id="l02532" name="l02532"></a><span class="lineno"> 2532</span><span class="comment">// The obvious fifteen-line class with its own sleep loop is NOT admissible</span></div>
+<div class="line"><a id="l02533" name="l02533"></a><span class="lineno"> 2533</span><span class="comment">// here, and the distinction is the whole point of this item: a loop in the</span></div>
+<div class="line"><a id="l02534" name="l02534"></a><span class="lineno"> 2534</span><span class="comment">// wrapper that spins the executor is thin-wrapper violation class 2, and a wrapper</span></div>
+<div class="line"><a id="l02535" name="l02535"></a><span class="lineno"> 2535</span><span class="comment">// that BLOCKS without spinning is what the blocking-API rule forbids. Same capability, and</span></div>
+<div class="line"><a id="l02536" name="l02536"></a><span class="lineno"> 2536</span><span class="comment">// only one of the two shapes is allowed. So `sleep()` computes a deadline and</span></div>
+<div class="line"><a id="l02537" name="l02537"></a><span class="lineno"> 2537</span><span class="comment">// makes exactly one call into the entry point that already exists.</span></div>
+<div class="line"><a id="l02538" name="l02538"></a><span class="lineno"> 2538</span><span class="comment">//</span></div>
+<div class="line"><a id="l02539" name="l02539"></a><span class="lineno"> 2539</span><span class="comment">// ADOPT-BOUNDED, and the envelope is load-bearing enough that a ported loop</span></div>
+<div class="line"><a id="l02540" name="l02540"></a><span class="lineno"> 2540</span><span class="comment">// behaves DIFFERENTLY here even though it compiles unchanged:</span></div>
+<div class="line"><a id="l02541" name="l02541"></a><span class="lineno"> 2541</span><span class="comment">//</span></div>
+<div class="line"><a id="l02542" name="l02542"></a><span class="lineno"> 2542</span><span class="comment">//   * **Your callbacks RUN during the sleep.** `rclcpp::spin` drives the</span></div>
+<div class="line"><a id="l02543" name="l02543"></a><span class="lineno"> 2543</span><span class="comment">//     executor, so subscriptions and timers registered on the arena fire while</span></div>
+<div class="line"><a id="l02544" name="l02544"></a><span class="lineno"> 2544</span><span class="comment">//     `rate.sleep()` is blocked. Under a single-threaded rclcpp executor they</span></div>
+<div class="line"><a id="l02545" name="l02545"></a><span class="lineno"> 2545</span><span class="comment">//     do not — `Rate::sleep()` there is a pure `sleep_for`, and callbacks only</span></div>
+<div class="line"><a id="l02546" name="l02546"></a><span class="lineno"> 2546</span><span class="comment">//     run when you call `spin_some`. The nano-ros behaviour is the one a</span></div>
+<div class="line"><a id="l02547" name="l02547"></a><span class="lineno"> 2547</span><span class="comment">//     `while (ok()) { work(); rate.sleep(); }` loop usually WANTS (it is why</span></div>
+<div class="line"><a id="l02548" name="l02548"></a><span class="lineno"> 2548</span><span class="comment">//     that loop needs a second thread upstream), but it is not the same</span></div>
+<div class="line"><a id="l02549" name="l02549"></a><span class="lineno"> 2549</span><span class="comment">//     contract, and a callback that races your loop body is the way it shows.</span></div>
+<div class="line"><a id="l02550" name="l02550"></a><span class="lineno"> 2550</span><span class="comment">//     That includes a `rclcpp::Node`&#39;s OWN timers and</span></div>
+<div class="line"><a id="l02551" name="l02551"></a><span class="lineno"> 2551</span><span class="comment">//     subscriptions: they are executor entities now, so `rate.sleep()` runs</span></div>
+<div class="line"><a id="l02552" name="l02552"></a><span class="lineno"> 2552</span><span class="comment">//     them.</span></div>
+<div class="line"><a id="l02553" name="l02553"></a><span class="lineno"> 2553</span><span class="comment">//   * `Rate` and `WallRate` are the SAME clock. Upstream&#39;s `Rate` measures ROS</span></div>
+<div class="line"><a id="l02554" name="l02554"></a><span class="lineno"> 2554</span><span class="comment">//     time and `WallRate` steady time; both here read the monotonic</span></div>
+<div class="line"><a id="l02555" name="l02555"></a><span class="lineno"> 2555</span><span class="comment">//     `nros_cpp_time_ns()`, so a `Rate` does not slow down under a sim clock.</span></div>
+<div class="line"><a id="l02556" name="l02556"></a><span class="lineno"> 2556</span><span class="comment">//     `WallRate` is faithful; `Rate` is `WallRate` under a second name.</span></div>
+<div class="line"><a id="l02557" name="l02557"></a><span class="lineno"> 2557</span><span class="comment">//   * Resolution is ONE MILLISECOND — the FFI budget is `uint32_t` ms — and the</span></div>
+<div class="line"><a id="l02558" name="l02558"></a><span class="lineno"> 2558</span><span class="comment">//     remaining time is rounded UP, so a period below 1 ms cannot be met and a</span></div>
+<div class="line"><a id="l02559" name="l02559"></a><span class="lineno"> 2559</span><span class="comment">//     rate faster than 1 kHz is not expressible.</span></div>
+<div class="line"><a id="l02560" name="l02560"></a><span class="lineno"> 2560</span><span class="comment">//   * Before `rclcpp::init()` there is no executor to spin, so `sleep()` returns</span></div>
+<div class="line"><a id="l02561" name="l02561"></a><span class="lineno"> 2561</span><span class="comment">//     immediately rather than blocking. A rate loop that runs before init busy</span></div>
+<div class="line"><a id="l02562" name="l02562"></a><span class="lineno"> 2562</span><span class="comment">//     spins; upstream would have slept.</span></div>
+<div class="line"><a id="l02563" name="l02563"></a><span class="lineno"> 2563</span><span class="comment">//</span></div>
+<div class="line"><a id="l02564" name="l02564"></a><span class="lineno"> 2564</span><span class="comment">// Gated on `&lt;chrono&gt;` alone: the duration constructor and `period()` are spelled</span></div>
+<div class="line"><a id="l02565" name="l02565"></a><span class="lineno"> 2565</span><span class="comment">// in `std::chrono`, and everything else it touches is an integer.</span></div>
+<div class="line"><a id="l02566" name="l02566"></a><span class="lineno"> 2566</span><span class="comment">// `Rate` EXISTS ON EVERY TARGET.</span></div>
+<div class="line"><a id="l02567" name="l02567"></a><span class="lineno"> 2567</span><span class="comment">//</span></div>
+<div class="line"><a id="l02568" name="l02568"></a><span class="lineno"> 2568</span><span class="comment">// It used to sit inside `#ifdef NROS_CPP_HAS_STD_CHRONO`, which made the whole</span></div>
+<div class="line"><a id="l02569" name="l02569"></a><span class="lineno"> 2569</span><span class="comment">// type a property of the toolchain: a node written against `rclcpp::Rate`</span></div>
+<div class="line"><a id="l02570" name="l02570"></a><span class="lineno"> 2570</span><span class="comment">// compiled on a host and vanished on ThreadX. Measured, the gate was paying for</span></div>
+<div class="line"><a id="l02571" name="l02571"></a><span class="lineno"> 2571</span><span class="comment">// two members out of five — `Rate(double)`, `sleep()` and `reset()` are integer</span></div>
+<div class="line"><a id="l02572" name="l02572"></a><span class="lineno"> 2572</span><span class="comment">// arithmetic over `nros_cpp_time_ns()` and never needed `&lt;chrono&gt;` at all.</span></div>
+<div class="line"><a id="l02573" name="l02573"></a><span class="lineno"> 2573</span><span class="comment">//</span></div>
+<div class="line"><a id="l02574" name="l02574"></a><span class="lineno"> 2574</span><span class="comment">// The two that did are handled differently, and the difference is the rule</span></div>
+<div class="line"><a id="l02575" name="l02575"></a><span class="lineno"> 2575</span><span class="comment">// of one API everywhere. `period()` returns `rclcpp::Duration`, which is ours and</span></div>
+<div class="line"><a id="l02576" name="l02576"></a><span class="lineno"> 2576</span><span class="comment">// exists everywhere, so the type&#39;s SHAPE no longer follows a probe. The</span></div>
+<div class="line"><a id="l02577" name="l02577"></a><span class="lineno"> 2577</span><span class="comment">// `std::chrono` CONSTRUCTOR stays behind the capability macro, which is a gate</span></div>
+<div class="line"><a id="l02578" name="l02578"></a><span class="lineno"> 2578</span><span class="comment">// on a METHOD — permitted, since `sizeof(Rate)` is `int64_t` + `uint64_t` in</span></div>
+<div class="line"><a id="l02579" name="l02579"></a><span class="lineno"> 2579</span><span class="comment">// every configuration and two translation units cannot disagree about it.</span></div>
+<div class="line"><a id="l02580" name="l02580"></a><span class="lineno"> 2580</span><span class="comment">//</span></div>
+<div class="line"><a id="l02581" name="l02581"></a><span class="lineno"> 2581</span><span class="comment">// That constructor is the one thing here W8 still has to resolve: its parameter</span></div>
+<div class="line"><a id="l02582" name="l02582"></a><span class="lineno"> 2582</span><span class="comment">// names `std::chrono::duration`, and W8&#39;s acceptance is zero `NROS_CPP_HAS_*` in</span></div>
+<div class="line"><a id="l02583" name="l02583"></a><span class="lineno"> 2583</span><span class="comment">// the tree. Recorded rather than quietly left, because a gated method is exactly</span></div>
+<div class="line"><a id="l02584" name="l02584"></a><span class="lineno"> 2584</span><span class="comment">// the kind of residue that reads as finished work.</span></div>
+<div class="line"><a id="l02585" name="l02585"></a><span class="lineno"> 2585</span> </div>
+<div class="line"><a id="l02586" name="l02586"></a><span class="lineno"> 2586</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacerclcpp.html">rclcpp</a> {</div>
+<div class="line"><a id="l02587" name="l02587"></a><span class="lineno"> 2587</span></div>
+<div class="foldopen" id="foldopen02590" data-start="{" data-end="};">
+<div class="line"><a id="l02590" name="l02590"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html"> 2590</a></span><span class="keyword">class </span><a class="code hl_function" href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d">Rate</a> {</div>
+<div class="line"><a id="l02591" name="l02591"></a><span class="lineno"> 2591</span>  <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen02594" data-start="{" data-end="}">
+<div class="line"><a id="l02594" name="l02594"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d"> 2594</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d">Rate</a>(<span class="keywordtype">double</span> frequency_hz)</div>
+<div class="line"><a id="l02595" name="l02595"></a><span class="lineno"> 2595</span>        : period_ns_(frequency_hz &gt; 0.0 ? static_cast&lt;int64_t&gt;(1000000000.0 / frequency_hz) : 0) {</div>
+<div class="line"><a id="l02596" name="l02596"></a><span class="lineno"> 2596</span>        <a class="code hl_function" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">reset</a>();</div>
+<div class="line"><a id="l02597" name="l02597"></a><span class="lineno"> 2597</span>    }</div>
 </div>
-<div class="line"><a id="l02593" name="l02593"></a><span class="lineno"> 2593</span></div>
-<div class="foldopen" id="foldopen02596" data-start="{" data-end="}">
-<div class="line"><a id="l02596" name="l02596"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#a5673b46309d5c5c9d3cf0f8a3dd13331"> 2596</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a5673b46309d5c5c9d3cf0f8a3dd13331">Rate</a>(::rclcpp::Duration <a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>) : period_ns_(<a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>.nanoseconds()) {</div>
-<div class="line"><a id="l02597" name="l02597"></a><span class="lineno"> 2597</span>        <span class="keywordflow">if</span> (period_ns_ &lt; 0) period_ns_ = 0;</div>
-<div class="line"><a id="l02598" name="l02598"></a><span class="lineno"> 2598</span>        <a class="code hl_function" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">reset</a>();</div>
-<div class="line"><a id="l02599" name="l02599"></a><span class="lineno"> 2599</span>    }</div>
+<div class="line"><a id="l02598" name="l02598"></a><span class="lineno"> 2598</span></div>
+<div class="foldopen" id="foldopen02601" data-start="{" data-end="}">
+<div class="line"><a id="l02601" name="l02601"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#a5673b46309d5c5c9d3cf0f8a3dd13331"> 2601</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a5673b46309d5c5c9d3cf0f8a3dd13331">Rate</a>(::rclcpp::Duration <a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>) : period_ns_(<a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>.nanoseconds()) {</div>
+<div class="line"><a id="l02602" name="l02602"></a><span class="lineno"> 2602</span>        <span class="keywordflow">if</span> (period_ns_ &lt; 0) period_ns_ = 0;</div>
+<div class="line"><a id="l02603" name="l02603"></a><span class="lineno"> 2603</span>        <a class="code hl_function" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">reset</a>();</div>
+<div class="line"><a id="l02604" name="l02604"></a><span class="lineno"> 2604</span>    }</div>
 </div>
-<div class="line"><a id="l02600" name="l02600"></a><span class="lineno"> 2600</span> </div>
-<div class="line"><a id="l02601" name="l02601"></a><span class="lineno"> 2601</span><span class="preprocessor">#ifdef NROS_CPP_HAS_STD_CHRONO </span><span class="comment">// hosted-family: chrono-interop</span></div>
-<div class="line"><a id="l02607" name="l02607"></a><span class="lineno"> 2607</span>    template &lt;typename Rep, typename Period&gt;</div>
-<div class="line"><a id="l02608" name="l02608"></a><span class="lineno"> 2608</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d">Rate</a>(std::chrono::duration&lt;Rep, Period&gt; <a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>)</div>
-<div class="line"><a id="l02609" name="l02609"></a><span class="lineno"> 2609</span>        : period_ns_(std::chrono::duration_cast&lt;std::chrono::nanoseconds&gt;(<a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>).count()) {</div>
-<div class="line"><a id="l02610" name="l02610"></a><span class="lineno"> 2610</span>        <span class="keywordflow">if</span> (period_ns_ &lt; 0) period_ns_ = 0;</div>
-<div class="line"><a id="l02611" name="l02611"></a><span class="lineno"> 2611</span>        <a class="code hl_function" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">reset</a>();</div>
-<div class="line"><a id="l02612" name="l02612"></a><span class="lineno"> 2612</span>    }</div>
-<div class="line"><a id="l02613" name="l02613"></a><span class="lineno"> 2613</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l02614" name="l02614"></a><span class="lineno"> 2614</span></div>
-<div class="foldopen" id="foldopen02620" data-start="{" data-end="}">
-<div class="line"><a id="l02620" name="l02620"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#a3d22ad9860c1f19ec8648005a0ae11c7"> 2620</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a3d22ad9860c1f19ec8648005a0ae11c7">sleep</a>() {</div>
-<div class="line"><a id="l02621" name="l02621"></a><span class="lineno"> 2621</span>        <span class="keywordflow">if</span> (period_ns_ &lt;= 0) {</div>
-<div class="line"><a id="l02622" name="l02622"></a><span class="lineno"> 2622</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l02623" name="l02623"></a><span class="lineno"> 2623</span>        }</div>
-<div class="line"><a id="l02624" name="l02624"></a><span class="lineno"> 2624</span>        <span class="keyword">const</span> uint64_t now_ns = <a class="code hl_function" href="future_8hpp.html#abf4799c6d4d352c4d93e57fa83fdb902">nros_cpp_time_ns</a>();</div>
-<div class="line"><a id="l02625" name="l02625"></a><span class="lineno"> 2625</span>        <span class="keywordflow">if</span> (now_ns &gt;= next_tick_ns_) {</div>
-<div class="line"><a id="l02626" name="l02626"></a><span class="lineno"> 2626</span>            <span class="comment">// Overran. Re-anchor on now rather than firing a burst to catch up</span></div>
-<div class="line"><a id="l02627" name="l02627"></a><span class="lineno"> 2627</span>            <span class="comment">// — upstream&#39;s `Rate` contract, and the choice the retired</span></div>
-<div class="line"><a id="l02628" name="l02628"></a><span class="lineno"> 2628</span>            <span class="comment">// node-local `pump()` used to make for wall timers before they</span></div>
-<div class="line"><a id="l02629" name="l02629"></a><span class="lineno"> 2629</span>            <span class="comment">// became executor timers (which catch up instead; see the envelope</span></div>
-<div class="line"><a id="l02630" name="l02630"></a><span class="lineno"> 2630</span>            <span class="comment">// on `rclcpp::Timer`).</span></div>
-<div class="line"><a id="l02631" name="l02631"></a><span class="lineno"> 2631</span>            next_tick_ns_ = now_ns + <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(period_ns_);</div>
-<div class="line"><a id="l02632" name="l02632"></a><span class="lineno"> 2632</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
-<div class="line"><a id="l02633" name="l02633"></a><span class="lineno"> 2633</span>        }</div>
-<div class="line"><a id="l02634" name="l02634"></a><span class="lineno"> 2634</span>        <span class="keyword">const</span> uint64_t remaining_ns = next_tick_ns_ - now_ns;</div>
-<div class="line"><a id="l02635" name="l02635"></a><span class="lineno"> 2635</span>        <span class="comment">// Round UP: truncating a 0.4 ms remainder to 0 would turn `sleep()`</span></div>
-<div class="line"><a id="l02636" name="l02636"></a><span class="lineno"> 2636</span>        <span class="comment">// into a busy loop.</span></div>
-<div class="line"><a id="l02637" name="l02637"></a><span class="lineno"> 2637</span>        uint32_t remaining_ms = <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>((remaining_ns + 999999ull) / 1000000ull);</div>
-<div class="line"><a id="l02638" name="l02638"></a><span class="lineno"> 2638</span>        <span class="keywordflow">if</span> (remaining_ms == 0) remaining_ms = 1;</div>
-<div class="line"><a id="l02639" name="l02639"></a><span class="lineno"> 2639</span>        next_tick_ns_ += <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(period_ns_);</div>
-<div class="line"><a id="l02640" name="l02640"></a><span class="lineno"> 2640</span>        <span class="keyword">const</span> int32_t poll_ms = remaining_ms &lt; 10u ? static_cast&lt;int32_t&gt;(remaining_ms) : 10;</div>
-<div class="line"><a id="l02641" name="l02641"></a><span class="lineno"> 2641</span>        (void)<a class="code hl_function" href="namespacerclcpp.html#a9736aa0f1c5f703275aef78da9c0a041">::rclcpp::spin_in</a>(remaining_ms, poll_ms);</div>
-<div class="line"><a id="l02642" name="l02642"></a><span class="lineno"> 2642</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a id="l02643" name="l02643"></a><span class="lineno"> 2643</span>    }</div>
+<div class="line"><a id="l02605" name="l02605"></a><span class="lineno"> 2605</span> </div>
+<div class="line"><a id="l02606" name="l02606"></a><span class="lineno"> 2606</span><span class="preprocessor">#ifdef NROS_CPP_HAS_STD_CHRONO </span><span class="comment">// hosted-family: chrono-interop</span></div>
+<div class="line"><a id="l02612" name="l02612"></a><span class="lineno"> 2612</span>    template &lt;typename Rep, typename Period&gt;</div>
+<div class="line"><a id="l02613" name="l02613"></a><span class="lineno"> 2613</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d">Rate</a>(std::chrono::duration&lt;Rep, Period&gt; <a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>)</div>
+<div class="line"><a id="l02614" name="l02614"></a><span class="lineno"> 2614</span>        : period_ns_(std::chrono::duration_cast&lt;std::chrono::nanoseconds&gt;(<a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>).count()) {</div>
+<div class="line"><a id="l02615" name="l02615"></a><span class="lineno"> 2615</span>        <span class="keywordflow">if</span> (period_ns_ &lt; 0) period_ns_ = 0;</div>
+<div class="line"><a id="l02616" name="l02616"></a><span class="lineno"> 2616</span>        <a class="code hl_function" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">reset</a>();</div>
+<div class="line"><a id="l02617" name="l02617"></a><span class="lineno"> 2617</span>    }</div>
+<div class="line"><a id="l02618" name="l02618"></a><span class="lineno"> 2618</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l02619" name="l02619"></a><span class="lineno"> 2619</span></div>
+<div class="foldopen" id="foldopen02625" data-start="{" data-end="}">
+<div class="line"><a id="l02625" name="l02625"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#a3d22ad9860c1f19ec8648005a0ae11c7"> 2625</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a3d22ad9860c1f19ec8648005a0ae11c7">sleep</a>() {</div>
+<div class="line"><a id="l02626" name="l02626"></a><span class="lineno"> 2626</span>        <span class="keywordflow">if</span> (period_ns_ &lt;= 0) {</div>
+<div class="line"><a id="l02627" name="l02627"></a><span class="lineno"> 2627</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l02628" name="l02628"></a><span class="lineno"> 2628</span>        }</div>
+<div class="line"><a id="l02629" name="l02629"></a><span class="lineno"> 2629</span>        <span class="keyword">const</span> uint64_t now_ns = <a class="code hl_function" href="future_8hpp.html#abf4799c6d4d352c4d93e57fa83fdb902">nros_cpp_time_ns</a>();</div>
+<div class="line"><a id="l02630" name="l02630"></a><span class="lineno"> 2630</span>        <span class="keywordflow">if</span> (now_ns &gt;= next_tick_ns_) {</div>
+<div class="line"><a id="l02631" name="l02631"></a><span class="lineno"> 2631</span>            <span class="comment">// Overran. Re-anchor on now rather than firing a burst to catch up</span></div>
+<div class="line"><a id="l02632" name="l02632"></a><span class="lineno"> 2632</span>            <span class="comment">// — upstream&#39;s `Rate` contract, and the choice the retired</span></div>
+<div class="line"><a id="l02633" name="l02633"></a><span class="lineno"> 2633</span>            <span class="comment">// node-local `pump()` used to make for wall timers before they</span></div>
+<div class="line"><a id="l02634" name="l02634"></a><span class="lineno"> 2634</span>            <span class="comment">// became executor timers (which catch up instead; see the envelope</span></div>
+<div class="line"><a id="l02635" name="l02635"></a><span class="lineno"> 2635</span>            <span class="comment">// on `rclcpp::Timer`).</span></div>
+<div class="line"><a id="l02636" name="l02636"></a><span class="lineno"> 2636</span>            next_tick_ns_ = now_ns + <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(period_ns_);</div>
+<div class="line"><a id="l02637" name="l02637"></a><span class="lineno"> 2637</span>            <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
+<div class="line"><a id="l02638" name="l02638"></a><span class="lineno"> 2638</span>        }</div>
+<div class="line"><a id="l02639" name="l02639"></a><span class="lineno"> 2639</span>        <span class="keyword">const</span> uint64_t remaining_ns = next_tick_ns_ - now_ns;</div>
+<div class="line"><a id="l02640" name="l02640"></a><span class="lineno"> 2640</span>        <span class="comment">// Round UP: truncating a 0.4 ms remainder to 0 would turn `sleep()`</span></div>
+<div class="line"><a id="l02641" name="l02641"></a><span class="lineno"> 2641</span>        <span class="comment">// into a busy loop.</span></div>
+<div class="line"><a id="l02642" name="l02642"></a><span class="lineno"> 2642</span>        uint32_t remaining_ms = <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>((remaining_ns + 999999ull) / 1000000ull);</div>
+<div class="line"><a id="l02643" name="l02643"></a><span class="lineno"> 2643</span>        <span class="keywordflow">if</span> (remaining_ms == 0) remaining_ms = 1;</div>
+<div class="line"><a id="l02644" name="l02644"></a><span class="lineno"> 2644</span>        next_tick_ns_ += <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(period_ns_);</div>
+<div class="line"><a id="l02645" name="l02645"></a><span class="lineno"> 2645</span>        <span class="keyword">const</span> int32_t poll_ms = remaining_ms &lt; 10u ? static_cast&lt;int32_t&gt;(remaining_ms) : 10;</div>
+<div class="line"><a id="l02646" name="l02646"></a><span class="lineno"> 2646</span>        (void)<a class="code hl_function" href="namespacerclcpp.html#a9736aa0f1c5f703275aef78da9c0a041">::rclcpp::spin_in</a>(remaining_ms, poll_ms);</div>
+<div class="line"><a id="l02647" name="l02647"></a><span class="lineno"> 2647</span>        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a id="l02648" name="l02648"></a><span class="lineno"> 2648</span>    }</div>
 </div>
-<div class="line"><a id="l02644" name="l02644"></a><span class="lineno"> 2644</span></div>
-<div class="line"><a id="l02646" name="l02646"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d"> 2646</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">reset</a>() { next_tick_ns_ = <a class="code hl_function" href="future_8hpp.html#abf4799c6d4d352c4d93e57fa83fdb902">nros_cpp_time_ns</a>() + <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(period_ns_); }</div>
-<div class="line"><a id="l02647" name="l02647"></a><span class="lineno"> 2647</span></div>
-<div class="line"><a id="l02654" name="l02654"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce"> 2654</a></span>    ::rclcpp::Duration <a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>()<span class="keyword"> const </span>{ return ::rclcpp::Duration::from_nanoseconds(period_ns_); }</div>
-<div class="line"><a id="l02655" name="l02655"></a><span class="lineno"> 2655</span> </div>
-<div class="line"><a id="l02656" name="l02656"></a><span class="lineno"> 2656</span>  <span class="keyword">private</span>:</div>
-<div class="line"><a id="l02657" name="l02657"></a><span class="lineno"> 2657</span>    int64_t period_ns_;</div>
-<div class="line"><a id="l02658" name="l02658"></a><span class="lineno"> 2658</span>    uint64_t next_tick_ns_;</div>
-<div class="line"><a id="l02659" name="l02659"></a><span class="lineno"> 2659</span>};</div>
+<div class="line"><a id="l02649" name="l02649"></a><span class="lineno"> 2649</span></div>
+<div class="line"><a id="l02651" name="l02651"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d"> 2651</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">reset</a>() { next_tick_ns_ = <a class="code hl_function" href="future_8hpp.html#abf4799c6d4d352c4d93e57fa83fdb902">nros_cpp_time_ns</a>() + <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(period_ns_); }</div>
+<div class="line"><a id="l02652" name="l02652"></a><span class="lineno"> 2652</span></div>
+<div class="line"><a id="l02659" name="l02659"></a><span class="lineno"><a class="line" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce"> 2659</a></span>    ::rclcpp::Duration <a class="code hl_function" href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">period</a>()<span class="keyword"> const </span>{ return ::rclcpp::Duration::from_nanoseconds(period_ns_); }</div>
+<div class="line"><a id="l02660" name="l02660"></a><span class="lineno"> 2660</span> </div>
+<div class="line"><a id="l02661" name="l02661"></a><span class="lineno"> 2661</span>  <span class="keyword">private</span>:</div>
+<div class="line"><a id="l02662" name="l02662"></a><span class="lineno"> 2662</span>    int64_t period_ns_;</div>
+<div class="line"><a id="l02663" name="l02663"></a><span class="lineno"> 2663</span>    uint64_t next_tick_ns_;</div>
+<div class="line"><a id="l02664" name="l02664"></a><span class="lineno"> 2664</span>};</div>
 </div>
-<div class="line"><a id="l02660" name="l02660"></a><span class="lineno"> 2660</span></div>
-<div class="line"><a id="l02663" name="l02663"></a><span class="lineno"><a class="line" href="namespacerclcpp.html#a441d180167eeb89de5a61f3c6922f354"> 2663</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespacerclcpp.html#a441d180167eeb89de5a61f3c6922f354">WallRate</a> = <a class="code hl_class" href="classrclcpp_1_1Rate.html">Rate</a>;</div>
-<div class="line"><a id="l02664" name="l02664"></a><span class="lineno"> 2664</span> </div>
-<div class="line"><a id="l02665" name="l02665"></a><span class="lineno"> 2665</span>} <span class="comment">// namespace rclcpp</span></div>
-<div class="line"><a id="l02666" name="l02666"></a><span class="lineno"> 2666</span> </div>
-<div class="line"><a id="l02667" name="l02667"></a><span class="lineno"> 2667</span><span class="comment">// `rclcpp_action::create_client` / `create_server`, at upstream&#39;s</span></div>
-<div class="line"><a id="l02668" name="l02668"></a><span class="lineno"> 2668</span><span class="comment">// paths. Included LAST because they build on everything above</span></div>
-<div class="line"><a id="l02669" name="l02669"></a><span class="lineno"> 2669</span><span class="comment">// (`detail::require_created`); the umbrella reaches them as it reaches</span></div>
-<div class="line"><a id="l02670" name="l02670"></a><span class="lineno"> 2670</span><span class="comment">// `rclcpp_action::Client` / `Server`, so `#include &lt;rclcpp/rclcpp.hpp&gt;` alone</span></div>
-<div class="line"><a id="l02671" name="l02671"></a><span class="lineno"> 2671</span><span class="comment">// is enough for a ported action node, as upstream&#39;s transitive includes are.</span></div>
-<div class="line"><a id="l02672" name="l02672"></a><span class="lineno"> 2672</span><span class="preprocessor">#include &quot;rclcpp_action/create_client.hpp&quot;</span></div>
-<div class="line"><a id="l02673" name="l02673"></a><span class="lineno"> 2673</span><span class="preprocessor">#include &quot;rclcpp_action/create_server.hpp&quot;</span></div>
-<div class="line"><a id="l02674" name="l02674"></a><span class="lineno"> 2674</span><span class="comment">// `rclcpp::ParameterEventHandler`, at upstream&#39;s umbrella. LAST for</span></div>
-<div class="line"><a id="l02675" name="l02675"></a><span class="lineno"> 2675</span><span class="comment">// the same reason: it builds on `Node::create_subscription`.</span></div>
-<div class="line"><a id="l02676" name="l02676"></a><span class="lineno"> 2676</span><span class="preprocessor">#include &quot;rclcpp/parameter_event_handler.hpp&quot;</span></div>
-<div class="line"><a id="l02677" name="l02677"></a><span class="lineno"> 2677</span> </div>
-<div class="line"><a id="l02678" name="l02678"></a><span class="lineno"> 2678</span><span class="preprocessor">#endif </span><span class="comment">// NROS_RCLCPP_RCLCPP_HPP</span></div>
+<div class="line"><a id="l02665" name="l02665"></a><span class="lineno"> 2665</span></div>
+<div class="line"><a id="l02668" name="l02668"></a><span class="lineno"><a class="line" href="namespacerclcpp.html#a441d180167eeb89de5a61f3c6922f354"> 2668</a></span><span class="keyword">using </span><a class="code hl_typedef" href="namespacerclcpp.html#a441d180167eeb89de5a61f3c6922f354">WallRate</a> = <a class="code hl_class" href="classrclcpp_1_1Rate.html">Rate</a>;</div>
+<div class="line"><a id="l02669" name="l02669"></a><span class="lineno"> 2669</span> </div>
+<div class="line"><a id="l02670" name="l02670"></a><span class="lineno"> 2670</span>} <span class="comment">// namespace rclcpp</span></div>
+<div class="line"><a id="l02671" name="l02671"></a><span class="lineno"> 2671</span> </div>
+<div class="line"><a id="l02672" name="l02672"></a><span class="lineno"> 2672</span><span class="comment">// `rclcpp_action::create_client` / `create_server`, at upstream&#39;s</span></div>
+<div class="line"><a id="l02673" name="l02673"></a><span class="lineno"> 2673</span><span class="comment">// paths. Included LAST because they build on everything above</span></div>
+<div class="line"><a id="l02674" name="l02674"></a><span class="lineno"> 2674</span><span class="comment">// (`detail::require_created`); the umbrella reaches them as it reaches</span></div>
+<div class="line"><a id="l02675" name="l02675"></a><span class="lineno"> 2675</span><span class="comment">// `rclcpp_action::Client` / `Server`, so `#include &lt;rclcpp/rclcpp.hpp&gt;` alone</span></div>
+<div class="line"><a id="l02676" name="l02676"></a><span class="lineno"> 2676</span><span class="comment">// is enough for a ported action node, as upstream&#39;s transitive includes are.</span></div>
+<div class="line"><a id="l02677" name="l02677"></a><span class="lineno"> 2677</span><span class="preprocessor">#include &quot;rclcpp_action/create_client.hpp&quot;</span></div>
+<div class="line"><a id="l02678" name="l02678"></a><span class="lineno"> 2678</span><span class="preprocessor">#include &quot;rclcpp_action/create_server.hpp&quot;</span></div>
+<div class="line"><a id="l02679" name="l02679"></a><span class="lineno"> 2679</span><span class="comment">// `rclcpp::ParameterEventHandler`, at upstream&#39;s umbrella. LAST for</span></div>
+<div class="line"><a id="l02680" name="l02680"></a><span class="lineno"> 2680</span><span class="comment">// the same reason: it builds on `Node::create_subscription`.</span></div>
+<div class="line"><a id="l02681" name="l02681"></a><span class="lineno"> 2681</span><span class="preprocessor">#include &quot;rclcpp/parameter_event_handler.hpp&quot;</span></div>
+<div class="line"><a id="l02682" name="l02682"></a><span class="lineno"> 2682</span> </div>
+<div class="line"><a id="l02683" name="l02683"></a><span class="lineno"> 2683</span><span class="preprocessor">#endif </span><span class="comment">// NROS_RCLCPP_RCLCPP_HPP</span></div>
 <div class="ttc" id="aclassClient_html_a4391db551fd69c0578d4584494e56b7a"><div class="ttname"><a href="classClient.html#a4391db551fd69c0578d4584494e56b7a">Client::SharedPtr</a></div><div class="ttdeci">::rclcpp::ClientHandle&lt; S &gt; SharedPtr</div><div class="ttdef"><b>Definition</b> client.hpp:142</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Client_html"><div class="ttname"><a href="classrclcpp_1_1Client.html">rclcpp::Client</a></div><div class="ttdef"><b>Definition</b> node.hpp:197</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Client_html"><div class="ttname"><a href="classrclcpp_1_1Client.html">rclcpp::Client</a></div><div class="ttdef"><b>Definition</b> node.hpp:198</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Context_html"><div class="ttname"><a href="classrclcpp_1_1Context.html">rclcpp::Context</a></div><div class="ttdef"><b>Definition</b> rclcpp.hpp:250</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Context_html_a1b274e8c22d9f800a9a1527330f83f7f"><div class="ttname"><a href="classrclcpp_1_1Context.html#a1b274e8c22d9f800a9a1527330f83f7f">rclcpp::Context::Context</a></div><div class="ttdeci">Context()</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:253</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Context_html_a1e7ed9e874fcf82fdab9e9297fa9dd9f"><div class="ttname"><a href="classrclcpp_1_1Context.html#a1e7ed9e874fcf82fdab9e9297fa9dd9f">rclcpp::Context::Context</a></div><div class="ttdeci">Context(void *executor)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:254</div></div>
@@ -2567,48 +2576,49 @@ $(function(){initNavTree('rclcpp_8hpp_source.html','',''); });
 <div class="ttc" id="aclassrclcpp_1_1Executor_html_a182e5763012f71805157a8f91c02191f"><div class="ttname"><a href="classrclcpp_1_1Executor.html#a182e5763012f71805157a8f91c02191f">rclcpp::Executor::add_node</a></div><div class="ttdeci">void add_node(const NodePtr &amp;node, bool notify=true)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1233</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Executor_html_a8e3760b7ca29e312606df38ba82b7480"><div class="ttname"><a href="classrclcpp_1_1Executor.html#a8e3760b7ca29e312606df38ba82b7480">rclcpp::Executor::spin_until_future_complete</a></div><div class="ttdeci">FutureReturnCode spin_until_future_complete(Future &amp;&amp;future, int32_t timeout_ms=-1)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1227</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Future_html"><div class="ttname"><a href="classrclcpp_1_1Future.html">rclcpp::Future</a></div><div class="ttdef"><b>Definition</b> future.hpp:338</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html"><div class="ttname"><a href="classrclcpp_1_1Node.html">rclcpp::Node</a></div><div class="ttdef"><b>Definition</b> node.hpp:896</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a19ba125b19b8e366f3ff697884a03a25"><div class="ttname"><a href="classrclcpp_1_1Node.html#a19ba125b19b8e366f3ff697884a03a25">rclcpp::Node::ffi_handle</a></div><div class="ttdeci">const nros_cpp_node_t * ffi_handle() const</div><div class="ttdef"><b>Definition</b> node.hpp:1979</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html"><div class="ttname"><a href="classrclcpp_1_1Node.html">rclcpp::Node</a></div><div class="ttdef"><b>Definition</b> node.hpp:851</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a19ba125b19b8e366f3ff697884a03a25"><div class="ttname"><a href="classrclcpp_1_1Node.html#a19ba125b19b8e366f3ff697884a03a25">rclcpp::Node::ffi_handle</a></div><div class="ttdeci">const nros_cpp_node_t * ffi_handle() const</div><div class="ttdef"><b>Definition</b> node.hpp:1943</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a260afcadf88bf3aa8952f135e74568d2"><div class="ttname"><a href="classrclcpp_1_1Node.html#a260afcadf88bf3aa8952f135e74568d2">rclcpp::Node::get_parameter_types</a></div><div class="ttdeci">Result get_parameter_types(const char *const *names, ::size_t count, ParameterType *out) const</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2148</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a2ff0c9d813a7f52c4b6634565460e820"><div class="ttname"><a href="classrclcpp_1_1Node.html#a2ff0c9d813a7f52c4b6634565460e820">rclcpp::Node::add_on_set_parameters_callback</a></div><div class="ttdeci">Result add_on_set_parameters_callback(OnSetParametersCallbackType callback, void *context, OnSetParametersCallbackToken &amp;out_handle)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2207</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a3591e259369b9c4cf700d937db64b988"><div class="ttname"><a href="classrclcpp_1_1Node.html#a3591e259369b9c4cf700d937db64b988">rclcpp::Node::get_logger</a></div><div class="ttdeci">::rclcpp::Logger get_logger() const</div><div class="ttdef"><b>Definition</b> node.hpp:1899</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a415060d89ecfb08cd4a88b6ac4942e51"><div class="ttname"><a href="classrclcpp_1_1Node.html#a415060d89ecfb08cd4a88b6ac4942e51">rclcpp::Node::create_service</a></div><div class="ttdeci">::rclcpp::Owned&lt;::rclcpp::PollService&lt; S &gt; &gt; create_service(const char *name, const ::rclcpp::QoS &amp;qos=::rclcpp::QoS::services())</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a42aedbe2ff0f509ce9620cf8e8859019"><div class="ttname"><a href="classrclcpp_1_1Node.html#a42aedbe2ff0f509ce9620cf8e8859019">rclcpp::Node::get_parameter</a></div><div class="ttdeci">bool get_parameter(const char *name, T &amp;out) const</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2067</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a44f10cf4951ac908e373a613f2290923"><div class="ttname"><a href="classrclcpp_1_1Node.html#a44f10cf4951ac908e373a613f2290923">rclcpp::Node::create_subscription</a></div><div class="ttdeci">typename::rclcpp::Subscription&lt; M &gt;::SharedPtr create_subscription(const char *topic, const ::rclcpp::QoS &amp;qos, Cb cb)</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a4c610b86219c2a0fdeec24393b91d527"><div class="ttname"><a href="classrclcpp_1_1Node.html#a4c610b86219c2a0fdeec24393b91d527">rclcpp::Node::create_publisher</a></div><div class="ttdeci">typename::rclcpp::Publisher&lt; M &gt;::SharedPtr create_publisher(const char *topic, const ::rclcpp::QoS &amp;qos=::rclcpp::QoS::default_profile())</div><div class="ttdoc">create_publisher&lt;M&gt;(topic, qos) — available on every target.</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a4c7f6122da1d1e45ecadec093e68398e"><div class="ttname"><a href="classrclcpp_1_1Node.html#a4c7f6122da1d1e45ecadec093e68398e">rclcpp::Node::create_wall_timer</a></div><div class="ttdeci">::rclcpp::TimerHandle create_wall_timer(::rclcpp::Duration period, Cb cb, const ::rclcpp::CallbackGroup *group=nullptr, bool autostart=true)</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a4d9c0a3fec85ea773d33f3ffabd0b871"><div class="ttname"><a href="classrclcpp_1_1Node.html#a4d9c0a3fec85ea773d33f3ffabd0b871">rclcpp::Node::check_declared_param</a></div><div class="ttdeci">bool check_declared_param(const char *name, int passed_type)</div><div class="ttdef"><b>Definition</b> node.hpp:3001</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a4d9c0a3fec85ea773d33f3ffabd0b871"><div class="ttname"><a href="classrclcpp_1_1Node.html#a4d9c0a3fec85ea773d33f3ffabd0b871">rclcpp::Node::check_declared_param</a></div><div class="ttdeci">bool check_declared_param(const char *name, int passed_type)</div><div class="ttdef"><b>Definition</b> node.hpp:2965</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a4e2764cedefd6a59c7eb5b47ce2336c9"><div class="ttname"><a href="classrclcpp_1_1Node.html#a4e2764cedefd6a59c7eb5b47ce2336c9">rclcpp::Node::describe_parameter</a></div><div class="ttdeci">Result describe_parameter(const char *name, ParameterDescriptor &amp;out, char *text, ::size_t text_len) const</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2159</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a4eba6149cf31e7cfc8b6ac47d2eff174"><div class="ttname"><a href="classrclcpp_1_1Node.html#a4eba6149cf31e7cfc8b6ac47d2eff174">rclcpp::Node::declare_parameter</a></div><div class="ttdeci">T declare_parameter(const char *name, T default_value=T())</div><div class="ttdoc">rclcpp::Node::declare_parameter&lt;T&gt;(name, default).</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2038</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a5049bf6671447b5345ed8da9ed4752b8"><div class="ttname"><a href="classrclcpp_1_1Node.html#a5049bf6671447b5345ed8da9ed4752b8">rclcpp::Node::remove_on_set_parameters_callback</a></div><div class="ttdeci">Result remove_on_set_parameters_callback(OnSetParametersCallbackToken handle)</div><div class="ttdoc">rclcpp::Node::remove_on_set_parameters_callback(handle).</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2214</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a56d0ccdf3f376f051527108dbd76e8be"><div class="ttname"><a href="classrclcpp_1_1Node.html#a56d0ccdf3f376f051527108dbd76e8be">rclcpp::Node::get_parameter_or</a></div><div class="ttdeci">bool get_parameter_or(const char *name, T &amp;out, T fallback) const</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2128</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a5ae353feab9f8166beb2fbeb9a5348e0"><div class="ttname"><a href="classrclcpp_1_1Node.html#a5ae353feab9f8166beb2fbeb9a5348e0">rclcpp::Node::get_parameter_type</a></div><div class="ttdeci">ParameterType get_parameter_type(const char *name) const</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2140</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a5b13e7ab3feff4423763f7a1c3e27f4b"><div class="ttname"><a href="classrclcpp_1_1Node.html#a5b13e7ab3feff4423763f7a1c3e27f4b">rclcpp::Node::ok</a></div><div class="ttdeci">bool ok() const</div><div class="ttdef"><b>Definition</b> node.hpp:1036</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a5b13e7ab3feff4423763f7a1c3e27f4b"><div class="ttname"><a href="classrclcpp_1_1Node.html#a5b13e7ab3feff4423763f7a1c3e27f4b">rclcpp::Node::ok</a></div><div class="ttdeci">bool ok() const</div><div class="ttdef"><b>Definition</b> node.hpp:991</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a5f8e5be7c041dbee8dffd8b73aa8df12"><div class="ttname"><a href="classrclcpp_1_1Node.html#a5f8e5be7c041dbee8dffd8b73aa8df12">rclcpp::Node::has_parameter</a></div><div class="ttdeci">bool has_parameter(const char *name) const</div><div class="ttdoc">rclcpp::Node::has_parameter(name).</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2099</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a64d56273a2c7db9154ecf42d832aadef"><div class="ttname"><a href="classrclcpp_1_1Node.html#a64d56273a2c7db9154ecf42d832aadef">rclcpp::Node::executor_handle</a></div><div class="ttdeci">void * executor_handle() const</div><div class="ttdef"><b>Definition</b> node.hpp:2003</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a64d56273a2c7db9154ecf42d832aadef"><div class="ttname"><a href="classrclcpp_1_1Node.html#a64d56273a2c7db9154ecf42d832aadef">rclcpp::Node::executor_handle</a></div><div class="ttdeci">void * executor_handle() const</div><div class="ttdef"><b>Definition</b> node.hpp:1967</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a6599d25c2d82a239261f935775c60610"><div class="ttname"><a href="classrclcpp_1_1Node.html#a6599d25c2d82a239261f935775c60610">rclcpp::Node::list_parameters</a></div><div class="ttdeci">Result list_parameters(const char *prefix, char *out_names, ::size_t name_stride, ::size_t max_names, ::size_t &amp;count) const</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2197</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a6b86f6bbd391d9fdb876f544370a4656"><div class="ttname"><a href="classrclcpp_1_1Node.html#a6b86f6bbd391d9fdb876f544370a4656">rclcpp::Node::SharedPtr</a></div><div class="ttdeci">::rclcpp::Handle&lt; Node &gt; SharedPtr</div><div class="ttdef"><b>Definition</b> node.hpp:1118</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a76d771d9e46931bf201db8cdc2e639bd"><div class="ttname"><a href="classrclcpp_1_1Node.html#a76d771d9e46931bf201db8cdc2e639bd">rclcpp::Node::set_error</a></div><div class="ttdeci">void set_error(const char *what, int32_t code)</div><div class="ttdef"><b>Definition</b> node.hpp:3033</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a7f069977534b31020d7f16c5bfee83f6"><div class="ttname"><a href="classrclcpp_1_1Node.html#a7f069977534b31020d7f16c5bfee83f6">rclcpp::Node::get_name</a></div><div class="ttdeci">const char * get_name() const</div><div class="ttdoc">Get the node name.</div><div class="ttdef"><b>Definition</b> node.hpp:1843</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a6b86f6bbd391d9fdb876f544370a4656"><div class="ttname"><a href="classrclcpp_1_1Node.html#a6b86f6bbd391d9fdb876f544370a4656">rclcpp::Node::SharedPtr</a></div><div class="ttdeci">::rclcpp::Handle&lt; Node &gt; SharedPtr</div><div class="ttdef"><b>Definition</b> node.hpp:1073</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a76d771d9e46931bf201db8cdc2e639bd"><div class="ttname"><a href="classrclcpp_1_1Node.html#a76d771d9e46931bf201db8cdc2e639bd">rclcpp::Node::set_error</a></div><div class="ttdeci">void set_error(const char *what, int32_t code)</div><div class="ttdef"><b>Definition</b> node.hpp:2997</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a7f069977534b31020d7f16c5bfee83f6"><div class="ttname"><a href="classrclcpp_1_1Node.html#a7f069977534b31020d7f16c5bfee83f6">rclcpp::Node::get_name</a></div><div class="ttdeci">const char * get_name() const</div><div class="ttdoc">Get the node name.</div><div class="ttdef"><b>Definition</b> node.hpp:1807</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a8c019a07443207fa177ed8f070de676a"><div class="ttname"><a href="classrclcpp_1_1Node.html#a8c019a07443207fa177ed8f070de676a">rclcpp::Node::set_parameters_atomically</a></div><div class="ttdeci">Result set_parameters_atomically(const ParameterWrite *writes, ::size_t count)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2203</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a8f0f052e30206dc4e4798dac10361cc1"><div class="ttname"><a href="classrclcpp_1_1Node.html#a8f0f052e30206dc4e4798dac10361cc1">rclcpp::Node::create_client</a></div><div class="ttdeci">::rclcpp::Owned&lt;::rclcpp::PollClient&lt; S &gt; &gt; create_client(const char *name, const ::rclcpp::QoS &amp;qos=::rclcpp::QoS::services())</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_a8f62bac0b6a9d65ab99515633a31db15"><div class="ttname"><a href="classrclcpp_1_1Node.html#a8f62bac0b6a9d65ab99515633a31db15">rclcpp::Node::create_generic_subscription</a></div><div class="ttdeci">::rclcpp::SubscriptionHandle&lt;::rclcpp::GenericSubscription &gt; create_generic_subscription(const char *topic, const char *type, const char *type_hash, const ::rclcpp::QoS &amp;qos, Cb callback)</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_aa23fdfcdb770c8d95ce61fb4ea302409"><div class="ttname"><a href="classrclcpp_1_1Node.html#aa23fdfcdb770c8d95ce61fb4ea302409">rclcpp::Node::set_parameter</a></div><div class="ttdeci">Result set_parameter(const char *name, T value)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2091</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_aacd9b5700595aa718d01dc88b7e02088"><div class="ttname"><a href="classrclcpp_1_1Node.html#aacd9b5700595aa718d01dc88b7e02088">rclcpp::Node::get_clock</a></div><div class="ttdeci">Clock * get_clock()</div><div class="ttdef"><b>Definition</b> node.hpp:1951</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_aacd9b5700595aa718d01dc88b7e02088"><div class="ttname"><a href="classrclcpp_1_1Node.html#aacd9b5700595aa718d01dc88b7e02088">rclcpp::Node::get_clock</a></div><div class="ttdeci">Clock * get_clock()</div><div class="ttdef"><b>Definition</b> node.hpp:1915</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_ac8cefd97ff9c018132649923212a33ad"><div class="ttname"><a href="classrclcpp_1_1Node.html#ac8cefd97ff9c018132649923212a33ad">rclcpp::Node::undeclare_parameter</a></div><div class="ttdeci">Result undeclare_parameter(const char *name)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2136</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html_af6a251bd71a717292c078a406cce33d3"><div class="ttname"><a href="classrclcpp_1_1Node.html#af6a251bd71a717292c078a406cce33d3">rclcpp::Node::create_generic_publisher</a></div><div class="ttdeci">::rclcpp::Owned&lt;::rclcpp::GenericPublisher &gt; create_generic_publisher(const char *topic, const char *type, const char *type_hash, const ::rclcpp::QoS &amp;qos=::rclcpp::QoS::default_profile())</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1460</div></div>
 <div class="ttc" id="aclassrclcpp_1_1OnShutdownCallbackHandle_html"><div class="ttname"><a href="classrclcpp_1_1OnShutdownCallbackHandle.html">rclcpp::OnShutdownCallbackHandle</a></div><div class="ttdef"><b>Definition</b> executor.hpp:91</div></div>
-<div class="ttc" id="aclassrclcpp_1_1PollClient_html"><div class="ttname"><a href="classrclcpp_1_1PollClient.html">rclcpp::PollClient</a></div><div class="ttdef"><b>Definition</b> node.hpp:221</div></div>
-<div class="ttc" id="aclassrclcpp_1_1PollService_html"><div class="ttname"><a href="classrclcpp_1_1PollService.html">rclcpp::PollService</a></div><div class="ttdef"><b>Definition</b> node.hpp:217</div></div>
+<div class="ttc" id="aclassrclcpp_1_1PollClient_html"><div class="ttname"><a href="classrclcpp_1_1PollClient.html">rclcpp::PollClient</a></div><div class="ttdef"><b>Definition</b> node.hpp:222</div></div>
+<div class="ttc" id="aclassrclcpp_1_1PollService_html"><div class="ttname"><a href="classrclcpp_1_1PollService.html">rclcpp::PollService</a></div><div class="ttdef"><b>Definition</b> node.hpp:218</div></div>
 <div class="ttc" id="aclassrclcpp_1_1PreShutdownCallbackHandle_html"><div class="ttname"><a href="classrclcpp_1_1PreShutdownCallbackHandle.html">rclcpp::PreShutdownCallbackHandle</a></div><div class="ttdef"><b>Definition</b> executor.hpp:84</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Publisher_html"><div class="ttname"><a href="classrclcpp_1_1Publisher.html">rclcpp::Publisher</a></div><div class="ttdef"><b>Definition</b> publisher.hpp:205</div></div>
 <div class="ttc" id="aclassrclcpp_1_1Publisher_html_a66ef837716e50312b2b33f099d5ea87c"><div class="ttname"><a href="classrclcpp_1_1Publisher.html#a66ef837716e50312b2b33f099d5ea87c">rclcpp::Publisher::SharedPtr</a></div><div class="ttdeci">::rclcpp::SharedPublisher&lt; Publisher&lt; M &gt; &gt; SharedPtr</div><div class="ttdef"><b>Definition</b> publisher.hpp:222</div></div>
 <div class="ttc" id="aclassrclcpp_1_1QoS_html"><div class="ttname"><a href="classrclcpp_1_1QoS.html">rclcpp::QoS</a></div><div class="ttdef"><b>Definition</b> qos.hpp:484</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Rate_html"><div class="ttname"><a href="classrclcpp_1_1Rate.html">rclcpp::Rate</a></div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2585</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Rate_html_a3d22ad9860c1f19ec8648005a0ae11c7"><div class="ttname"><a href="classrclcpp_1_1Rate.html#a3d22ad9860c1f19ec8648005a0ae11c7">rclcpp::Rate::sleep</a></div><div class="ttdeci">bool sleep()</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2620</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Rate_html_a5673b46309d5c5c9d3cf0f8a3dd13331"><div class="ttname"><a href="classrclcpp_1_1Rate.html#a5673b46309d5c5c9d3cf0f8a3dd13331">rclcpp::Rate::Rate</a></div><div class="ttdeci">Rate(::rclcpp::Duration period)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2596</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Rate_html_a6cb9e902371b37e430084033a6ec132d"><div class="ttname"><a href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d">rclcpp::Rate::Rate</a></div><div class="ttdeci">Rate(double frequency_hz)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2589</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Rate_html_a9afedc73dd1189cb0073f35de1e5887d"><div class="ttname"><a href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">rclcpp::Rate::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">rclcpp::Rate::reset() — anchor the next tick one period from now.</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2646</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Rate_html_abb68f87a222b6222c3037fbe1e25a3ce"><div class="ttname"><a href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">rclcpp::Rate::period</a></div><div class="ttdeci">::rclcpp::Duration period() const</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2654</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Rate_html"><div class="ttname"><a href="classrclcpp_1_1Rate.html">rclcpp::Rate</a></div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2590</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Rate_html_a3d22ad9860c1f19ec8648005a0ae11c7"><div class="ttname"><a href="classrclcpp_1_1Rate.html#a3d22ad9860c1f19ec8648005a0ae11c7">rclcpp::Rate::sleep</a></div><div class="ttdeci">bool sleep()</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2625</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Rate_html_a5673b46309d5c5c9d3cf0f8a3dd13331"><div class="ttname"><a href="classrclcpp_1_1Rate.html#a5673b46309d5c5c9d3cf0f8a3dd13331">rclcpp::Rate::Rate</a></div><div class="ttdeci">Rate(::rclcpp::Duration period)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2601</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Rate_html_a6cb9e902371b37e430084033a6ec132d"><div class="ttname"><a href="classrclcpp_1_1Rate.html#a6cb9e902371b37e430084033a6ec132d">rclcpp::Rate::Rate</a></div><div class="ttdeci">Rate(double frequency_hz)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2594</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Rate_html_a9afedc73dd1189cb0073f35de1e5887d"><div class="ttname"><a href="classrclcpp_1_1Rate.html#a9afedc73dd1189cb0073f35de1e5887d">rclcpp::Rate::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">rclcpp::Rate::reset() — anchor the next tick one period from now.</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2651</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Rate_html_abb68f87a222b6222c3037fbe1e25a3ce"><div class="ttname"><a href="classrclcpp_1_1Rate.html#abb68f87a222b6222c3037fbe1e25a3ce">rclcpp::Rate::period</a></div><div class="ttdeci">::rclcpp::Duration period() const</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2659</div></div>
 <div class="ttc" id="aclassrclcpp_1_1ResultOf_3_01void_01_4_html_a17437580b4c4c99ad8cd144fad21ff5b"><div class="ttname"><a href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a17437580b4c4c99ad8cd144fad21ff5b">rclcpp::ResultOf&lt; void &gt;::raw</a></div><div class="ttdeci">int32_t raw() const</div><div class="ttdoc">Get the raw integer code (for FFI interop).</div><div class="ttdef"><b>Definition</b> result.hpp:240</div></div>
 <div class="ttc" id="aclassrclcpp_1_1ResultOf_3_01void_01_4_html_a422a5e6492996e4b51b5c2936cf7e68e"><div class="ttname"><a href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a422a5e6492996e4b51b5c2936cf7e68e">rclcpp::ResultOf&lt; void &gt;::ok</a></div><div class="ttdeci">bool ok() const</div><div class="ttdoc">Returns true if the operation succeeded.</div><div class="ttdef"><b>Definition</b> result.hpp:231</div></div>
 <div class="ttc" id="aclassrclcpp_1_1ResultOf_3_01void_01_4_html_a89b382566ead863bc392200908548a73"><div class="ttname"><a href="classrclcpp_1_1ResultOf_3_01void_01_4.html#a89b382566ead863bc392200908548a73">rclcpp::ResultOf&lt; void &gt;::success</a></div><div class="ttdeci">static constexpr ResultOf success()</div><div class="ttdoc">Named constructors.</div><div class="ttdef"><b>Definition</b> result.hpp:243</div></div>
@@ -2630,7 +2640,7 @@ $(function(){initNavTree('rclcpp_8hpp_source.html','',''); });
 <div class="ttc" id="aclassrclcpp_1_1executors_1_1SingleThreadedExecutor_html_adb281695d54c7f53bd11315f7a086343"><div class="ttname"><a href="classrclcpp_1_1executors_1_1SingleThreadedExecutor.html#adb281695d54c7f53bd11315f7a086343">rclcpp::executors::SingleThreadedExecutor::spin_all</a></div><div class="ttdeci">void spin_all(uint32_t max_duration_ms)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1290</div></div>
 <div class="ttc" id="aclassrclcpp_1_1executors_1_1SingleThreadedExecutor_html_ae3ea4849fefadbd2a5b39248808bd0c0"><div class="ttname"><a href="classrclcpp_1_1executors_1_1SingleThreadedExecutor.html#ae3ea4849fefadbd2a5b39248808bd0c0">rclcpp::executors::SingleThreadedExecutor::add_node</a></div><div class="ttdeci">void add_node(const ::rclcpp::Node::SharedPtr &amp;node, bool notify=true)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1266</div></div>
 <div class="ttc" id="aclassrclcpp_1_1executors_1_1SingleThreadedExecutor_html_af90cf043e7aa0faa869c8ccfa0dfbe4a"><div class="ttname"><a href="classrclcpp_1_1executors_1_1SingleThreadedExecutor.html#af90cf043e7aa0faa869c8ccfa0dfbe4a">rclcpp::executors::SingleThreadedExecutor::spin_node_some</a></div><div class="ttdeci">void spin_node_some(const ::rclcpp::Node::SharedPtr &amp;node)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1301</div></div>
-<div class="ttc" id="aclassrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle_html_a245593dd4e1928fdb12434b2433d1cc1"><div class="ttname"><a href="classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html#a245593dd4e1928fdb12434b2433d1cc1">rclcpp::node_interfaces::NodeInterfaceHandle::node</a></div><div class="ttdeci">Node * node() const</div><div class="ttdoc">The node this handle names (null for a default-constructed one).</div><div class="ttdef"><b>Definition</b> node.hpp:254</div></div>
+<div class="ttc" id="aclassrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle_html_a245593dd4e1928fdb12434b2433d1cc1"><div class="ttname"><a href="classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html#a245593dd4e1928fdb12434b2433d1cc1">rclcpp::node_interfaces::NodeInterfaceHandle::node</a></div><div class="ttdeci">Node * node() const</div><div class="ttdoc">The node this handle names (null for a default-constructed one).</div><div class="ttdef"><b>Definition</b> node.hpp:255</div></div>
 <div class="ttc" id="aclassrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle_html_a42fad2fd8dade205a3e5355975ed7b92"><div class="ttname"><a href="classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html#a42fad2fd8dade205a3e5355975ed7b92">rclcpp::node_interfaces::NodeInterfaceHandle::get_context</a></div><div class="ttdeci">Context get_context() const</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:373</div></div>
 <div class="ttc" id="afuture_8hpp_html"><div class="ttname"><a href="future_8hpp.html">future.hpp</a></div><div class="ttdoc">rclcpp::Future&lt;T&gt; — single-shot deferred result.</div></div>
 <div class="ttc" id="afuture_8hpp_html_a45b2b7085c06c18b90bbab273aee11b1"><div class="ttname"><a href="future_8hpp.html#a45b2b7085c06c18b90bbab273aee11b1">nros_cpp_ret_t</a></div><div class="ttdeci">int nros_cpp_ret_t</div><div class="ttdef"><b>Definition</b> future.hpp:26</div></div>
@@ -2640,39 +2650,39 @@ $(function(){initNavTree('rclcpp_8hpp_source.html','',''); });
 <div class="ttc" id="anamespacerclcpp_1_1contexts_html_a205eed15a563d818d22cdfa03bf7fb97"><div class="ttname"><a href="namespacerclcpp_1_1contexts.html#a205eed15a563d818d22cdfa03bf7fb97">rclcpp::contexts::get_global_default_context</a></div><div class="ttdeci">Context get_global_default_context()</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:344</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html"><div class="ttname"><a href="namespacerclcpp_1_1detail.html">rclcpp::detail</a></div><div class="ttdef"><b>Definition</b> rclcpp.hpp:473</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_a0285c27cc63286918e6920572076d631"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a0285c27cc63286918e6920572076d631">rclcpp::detail::check_node_on_executor</a></div><div class="ttdeci">void check_node_on_executor(const NodePtr &amp;node, void *executor, bool process)</div><div class="ttdoc">The add_node check, against one executor handle.</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1205</div></div>
-<div class="ttc" id="anamespacerclcpp_1_1detail_html_a3dfcb7edce764b440a68ba1fbc48a1c9"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a3dfcb7edce764b440a68ba1fbc48a1c9">rclcpp::detail::PARAM_VALUE_TYPE_MISMATCH_WHAT</a></div><div class="ttdeci">constexpr const char * PARAM_VALUE_TYPE_MISMATCH_WHAT</div><div class="ttdoc">The set_error text for a declaration whose value in effect has another type.</div><div class="ttdef"><b>Definition</b> node.hpp:705</div></div>
+<div class="ttc" id="anamespacerclcpp_1_1detail_html_a3dfcb7edce764b440a68ba1fbc48a1c9"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a3dfcb7edce764b440a68ba1fbc48a1c9">rclcpp::detail::PARAM_VALUE_TYPE_MISMATCH_WHAT</a></div><div class="ttdeci">constexpr const char * PARAM_VALUE_TYPE_MISMATCH_WHAT</div><div class="ttdoc">The set_error text for a declaration whose value in effect has another type.</div><div class="ttdef"><b>Definition</b> node.hpp:660</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_a3e4e37b68cb8ea4a7409ca297ac4fc9a"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a3e4e37b68cb8ea4a7409ca297ac4fc9a">rclcpp::detail::abort_failed_create</a></div><div class="ttdeci">void abort_failed_create(const char *verb, const char *name, int32_t code)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:533</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_a3fe670b1fefbd891190783e8581fb97ca8235b3794f49177238208e00814d8019"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a3fe670b1fefbd891190783e8581fb97ca8235b3794f49177238208e00814d8019">rclcpp::detail::SUB_SHAPE_NONE</a></div><div class="ttdeci">@ SUB_SHAPE_NONE</div><div class="ttdef"><b>Definition</b> subscription.hpp:776</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_a5500268c63cb40aa008814f53a1e3f87"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a5500268c63cb40aa008814f53a1e3f87">rclcpp::detail::require_created</a></div><div class="ttdeci">void require_created(::rclcpp::Result r, const char *verb, const char *name)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:548</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_a58393a04d098ffdca6c14b3e6a53655e"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a58393a04d098ffdca6c14b3e6a53655e">rclcpp::detail::report_param_value_type_mismatch</a></div><div class="ttdeci">void report_param_value_type_mismatch(const ::nros_cpp_node_t *h, const char *node, const char *param)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1998</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_a5f6d1fa6dc13f45937e13c56d62c44d6"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a5f6d1fa6dc13f45937e13c56d62c44d6">rclcpp::detail::register_timer_capturing</a></div><div class="ttdeci">TimerHandle register_timer_capturing(::rclcpp::Node &amp;node, rcl_clock_type_t clock_type, Duration period, Cb &amp;&amp;cb, const char *verb, const CallbackGroup *group=nullptr, bool autostart=true)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1797</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_a633cccb2b95edae425806a59107b1412"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a633cccb2b95edae425806a59107b1412">rclcpp::detail::is_ros_args_flag</a></div><div class="ttdeci">constexpr bool is_ros_args_flag(char const *s, int i=0)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:480</div></div>
-<div class="ttc" id="anamespacerclcpp_1_1detail_html_a68bc2c47008676a798d4ef47c57caa2a"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a68bc2c47008676a798d4ef47c57caa2a">rclcpp::detail::PARAM_STORE_FULL_WHAT</a></div><div class="ttdeci">constexpr const char * PARAM_STORE_FULL_WHAT</div><div class="ttdef"><b>Definition</b> node.hpp:696</div></div>
+<div class="ttc" id="anamespacerclcpp_1_1detail_html_a68bc2c47008676a798d4ef47c57caa2a"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a68bc2c47008676a798d4ef47c57caa2a">rclcpp::detail::PARAM_STORE_FULL_WHAT</a></div><div class="ttdeci">constexpr const char * PARAM_STORE_FULL_WHAT</div><div class="ttdef"><b>Definition</b> node.hpp:651</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_a6ab54dfc31c5358e5dec27ac485ebe32"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a6ab54dfc31c5358e5dec27ac485ebe32">rclcpp::detail::refuse_param_declare</a></div><div class="ttdeci">void refuse_param_declare(Node &amp;node, int32_t code)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1983</div></div>
-<div class="ttc" id="anamespacerclcpp_1_1detail_html_a6bd126659052483a1c61567de6f68013"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a6bd126659052483a1c61567de6f68013">rclcpp::detail::PARAM_VALUE_TYPE_MISMATCH</a></div><div class="ttdeci">constexpr int32_t PARAM_VALUE_TYPE_MISMATCH</div><div class="ttdef"><b>Definition</b> node.hpp:691</div></div>
-<div class="ttc" id="anamespacerclcpp_1_1detail_html_a765d3ddbb842bdea190c4941d79cc38f"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a765d3ddbb842bdea190c4941d79cc38f">rclcpp::detail::apply_ros_args</a></div><div class="ttdeci">int32_t apply_ros_args(void *executor, int argc, char const *const *argv)</div><div class="ttdef"><b>Definition</b> node.hpp:3632</div></div>
+<div class="ttc" id="anamespacerclcpp_1_1detail_html_a6bd126659052483a1c61567de6f68013"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a6bd126659052483a1c61567de6f68013">rclcpp::detail::PARAM_VALUE_TYPE_MISMATCH</a></div><div class="ttdeci">constexpr int32_t PARAM_VALUE_TYPE_MISMATCH</div><div class="ttdef"><b>Definition</b> node.hpp:646</div></div>
+<div class="ttc" id="anamespacerclcpp_1_1detail_html_a765d3ddbb842bdea190c4941d79cc38f"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a765d3ddbb842bdea190c4941d79cc38f">rclcpp::detail::apply_ros_args</a></div><div class="ttdeci">int32_t apply_ros_args(void *executor, int argc, char const *const *argv)</div><div class="ttdef"><b>Definition</b> node.hpp:3596</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_a9f02268296f2ddac019d012fef47fd1b"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#a9f02268296f2ddac019d012fef47fd1b">rclcpp::detail::as_node_ref</a></div><div class="ttdeci">inline ::rclcpp::Node &amp; as_node_ref(const ::rclcpp::Node::SharedPtr &amp;n)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1862</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_aad255090e43cb072f8989162cb9a0f9d"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#aad255090e43cb072f8989162cb9a0f9d">rclcpp::detail::register_subscription_capturing</a></div><div class="ttdeci">Result register_subscription_capturing(::rclcpp::Node &amp;node, const char *topic, const QoS &amp;qos, const Fn &amp;fn, size_t *out_handle_id, const SubscriptionOptions *options=nullptr)</div><div class="ttdef"><b>Definition</b> subscription.hpp:995</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_aada4e1c530ce9af2e0a04662bf72d087"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#aada4e1c530ce9af2e0a04662bf72d087">rclcpp::detail::register_subscription_capturing_message_info</a></div><div class="ttdeci">Result register_subscription_capturing_message_info(::rclcpp::Node &amp;node, const char *topic, const QoS &amp;qos, const Fn &amp;fn, size_t *out_handle_id, const SubscriptionOptions *options=nullptr)</div><div class="ttdef"><b>Definition</b> subscription.hpp:959</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_acf37556aab1a3ef4bffe0aca1d6097ed"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#acf37556aab1a3ef4bffe0aca1d6097ed">rclcpp::detail::create_subscription_dispatch</a></div><div class="ttdeci">Subscription&lt; M &gt;::SharedPtr create_subscription_dispatch(::rclcpp::Node &amp;node, const char *topic, const ::rclcpp::QoS &amp;qos, Cb cb, ::rclcpp::tr::false_type, const ::rclcpp::SubscriptionOptions *options=nullptr)</div><div class="ttdoc">The one-argument callback path (void(const M&amp;), or a hosted pointer shape).</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1395</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_ae0444046eeddd34a05e86c4871a32a50"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#ae0444046eeddd34a05e86c4871a32a50">rclcpp::detail::spin_executor_until_future_complete</a></div><div class="ttdeci">FutureReturnCode spin_executor_until_future_complete(void *executor, Future &amp;future, int32_t timeout_ms, bool process)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1183</div></div>
-<div class="ttc" id="anamespacerclcpp_1_1detail_html_ae220819b0b42ce67552e423f4e140034"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#ae220819b0b42ce67552e423f4e140034">rclcpp::detail::PARAM_DECLARE_REFUSED_WHAT</a></div><div class="ttdeci">constexpr const char * PARAM_DECLARE_REFUSED_WHAT</div><div class="ttdoc">The set_error text for any other refusal of a declaration.</div><div class="ttdef"><b>Definition</b> node.hpp:701</div></div>
+<div class="ttc" id="anamespacerclcpp_1_1detail_html_ae220819b0b42ce67552e423f4e140034"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#ae220819b0b42ce67552e423f4e140034">rclcpp::detail::PARAM_DECLARE_REFUSED_WHAT</a></div><div class="ttdeci">constexpr const char * PARAM_DECLARE_REFUSED_WHAT</div><div class="ttdoc">The set_error text for any other refusal of a declaration.</div><div class="ttdef"><b>Definition</b> node.hpp:656</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_af29574447987a74abd2e2c26bd58b8b4"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#af29574447987a74abd2e2c26bd58b8b4">rclcpp::detail::future_is_ready</a></div><div class="ttdeci">bool future_is_ready(F &amp;f)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1122</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1detail_html_afc5cbca583e3734a2470d94cab0c8bd7"><div class="ttname"><a href="namespacerclcpp_1_1detail.html#afc5cbca583e3734a2470d94cab0c8bd7">rclcpp::detail::argv_has_ros_args</a></div><div class="ttdeci">constexpr bool argv_has_ros_args(int argc, char const *const *argv, int i=0)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:487</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1executors_html"><div class="ttname"><a href="namespacerclcpp_1_1executors.html">rclcpp::executors</a></div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1239</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1executors_html_a1de095d21fb7e2f0ae712ac6fbc0db37"><div class="ttname"><a href="namespacerclcpp_1_1executors.html#a1de095d21fb7e2f0ae712ac6fbc0db37">rclcpp::executors::MultiThreadedExecutor</a></div><div class="ttdeci">MultiThreadedExecutorRefused&lt;&gt; MultiThreadedExecutor</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1343</div></div>
 <div class="ttc" id="anamespacerclcpp_1_1node__interfaces_html"><div class="ttname"><a href="namespacerclcpp_1_1node__interfaces.html">rclcpp::node_interfaces</a></div><div class="ttdef"><b>Definition</b> rclcpp.hpp:372</div></div>
-<div class="ttc" id="anamespacerclcpp_1_1node__interfaces_html_a0e653f4c0d050e95a0af2b07e0814b66"><div class="ttname"><a href="namespacerclcpp_1_1node__interfaces.html#a0e653f4c0d050e95a0af2b07e0814b66">rclcpp::node_interfaces::NodeBaseInterface</a></div><div class="ttdeci">NodeInterfaceHandle&lt; 0 &gt; NodeBaseInterface</div><div class="ttdef"><b>Definition</b> node.hpp:268</div></div>
+<div class="ttc" id="anamespacerclcpp_1_1node__interfaces_html_a0e653f4c0d050e95a0af2b07e0814b66"><div class="ttname"><a href="namespacerclcpp_1_1node__interfaces.html#a0e653f4c0d050e95a0af2b07e0814b66">rclcpp::node_interfaces::NodeBaseInterface</a></div><div class="ttdeci">NodeInterfaceHandle&lt; 0 &gt; NodeBaseInterface</div><div class="ttdef"><b>Definition</b> node.hpp:269</div></div>
 <div class="ttc" id="anamespacerclcpp_html"><div class="ttname"><a href="namespacerclcpp.html">rclcpp</a></div><div class="ttdef"><b>Definition</b> rclcpp.hpp:89</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a3a4801b4dea723641f43f2986c0f7c77"><div class="ttname"><a href="namespacerclcpp.html#a3a4801b4dea723641f43f2986c0f7c77">rclcpp::kTraceAppMarkerFirst</a></div><div class="ttdeci">constexpr uint32_t kTraceAppMarkerFirst</div><div class="ttdoc">First application trace marker id (see trace_marker).</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:132</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a3acf7dd453a4993813dab5b525701ee1"><div class="ttname"><a href="namespacerclcpp.html#a3acf7dd453a4993813dab5b525701ee1">rclcpp::set_timing_cycle_reader</a></div><div class="ttdeci">Result set_timing_cycle_reader(uint64_t(*reader)(void), uint64_t clock_hz, uint32_t bits)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:159</div></div>
-<div class="ttc" id="anamespacerclcpp_html_a441d180167eeb89de5a61f3c6922f354"><div class="ttname"><a href="namespacerclcpp.html#a441d180167eeb89de5a61f3c6922f354">rclcpp::WallRate</a></div><div class="ttdeci">Rate WallRate</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2663</div></div>
+<div class="ttc" id="anamespacerclcpp_html_a441d180167eeb89de5a61f3c6922f354"><div class="ttname"><a href="namespacerclcpp.html#a441d180167eeb89de5a61f3c6922f354">rclcpp::WallRate</a></div><div class="ttdeci">Rate WallRate</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:2668</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a461172a09c44bfcbc359f648b5bd454f"><div class="ttname"><a href="namespacerclcpp.html#a461172a09c44bfcbc359f648b5bd454f">rclcpp::ShutdownCallback</a></div><div class="ttdeci">void(*)(void *context) ShutdownCallback</div><div class="ttdef"><b>Definition</b> executor.hpp:47</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a4a13518e3996c984140b04b47320d567"><div class="ttname"><a href="namespacerclcpp.html#a4a13518e3996c984140b04b47320d567">rclcpp::print_timing_report</a></div><div class="ttdeci">Result print_timing_report()</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:168</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a4b07190250efea00b8c180f4b5fdb5b9"><div class="ttname"><a href="namespacerclcpp.html#a4b07190250efea00b8c180f4b5fdb5b9">rclcpp::spin</a></div><div class="ttdeci">void spin(const Node::SharedPtr &amp;node)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1061</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a526da19970501b4ad08e8a892c4d6ab7"><div class="ttname"><a href="namespacerclcpp.html#a526da19970501b4ad08e8a892c4d6ab7">rclcpp::spin_some</a></div><div class="ttdeci">void spin_some(const Node::SharedPtr &amp;node)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1074</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a5b0a9443eeabf068b8a534fa9d3d45db"><div class="ttname"><a href="namespacerclcpp.html#a5b0a9443eeabf068b8a534fa9d3d45db">rclcpp::create_timer</a></div><div class="ttdeci">inline ::rclcpp::TimerHandle create_timer(NodeT &amp;&amp;node, ::rclcpp::Clock *clock, ::rclcpp::Duration period, CallbackT &amp;&amp;callback, const ::rclcpp::CallbackGroup *group=nullptr, bool autostart=true)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1888</div></div>
-<div class="ttc" id="anamespacerclcpp_html_a6b2ef8580d599e07fb5da172b5395404"><div class="ttname"><a href="namespacerclcpp.html#a6b2ef8580d599e07fb5da172b5395404">rclcpp::init_in</a></div><div class="ttdeci">Result init_in(const char *locator=nullptr, uint8_t domain_id=0)</div><div class="ttdef"><b>Definition</b> node.hpp:3439</div></div>
+<div class="ttc" id="anamespacerclcpp_html_a6b2ef8580d599e07fb5da172b5395404"><div class="ttname"><a href="namespacerclcpp.html#a6b2ef8580d599e07fb5da172b5395404">rclcpp::init_in</a></div><div class="ttdeci">Result init_in(const char *locator=nullptr, uint8_t domain_id=0)</div><div class="ttdef"><b>Definition</b> node.hpp:3403</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a75bcac9fbdc5302df4a810b903dbf730"><div class="ttname"><a href="namespacerclcpp.html#a75bcac9fbdc5302df4a810b903dbf730">rclcpp::spin_once</a></div><div class="ttdeci">Result spin_once(int32_t timeout_ms=10)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:111</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a7b4ff5f1e516740d7e11ea97fe6f5532"><div class="ttname"><a href="namespacerclcpp.html#a7b4ff5f1e516740d7e11ea97fe6f5532">rclcpp::FutureReturnCode</a></div><div class="ttdeci">FutureReturnCode</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:644</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a7b4ff5f1e516740d7e11ea97fe6f5532a070a0fb40f6c308ab544b227660aadff"><div class="ttname"><a href="namespacerclcpp.html#a7b4ff5f1e516740d7e11ea97fe6f5532a070a0fb40f6c308ab544b227660aadff">rclcpp::FutureReturnCode::TIMEOUT</a></div><div class="ttdeci">@ TIMEOUT</div><div class="ttdoc">The deadline passed with the future still pending.</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:647</div></div>
@@ -2681,10 +2691,10 @@ $(function(){initNavTree('rclcpp_8hpp_source.html','',''); });
 <div class="ttc" id="anamespacerclcpp_html_a870e5fa30c910d10bca7e48b1a13c969"><div class="ttname"><a href="namespacerclcpp.html#a870e5fa30c910d10bca7e48b1a13c969">rclcpp::init</a></div><div class="ttdeci">void init()</div><div class="ttdoc">rclcpp::init() — the zero-argument form. ADOPT.</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:597</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a8b43eca8eea937421e61fae5b2bddaae"><div class="ttname"><a href="namespacerclcpp.html#a8b43eca8eea937421e61fae5b2bddaae">rclcpp::spin_until_future_complete</a></div><div class="ttdeci">FutureReturnCode spin_until_future_complete(const Node::SharedPtr &amp;node, Future &amp;&amp;future, int32_t timeout_ms=-1)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:1139</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a8f414fbca6e66a00beb3875e90e2e693"><div class="ttname"><a href="namespacerclcpp.html#a8f414fbca6e66a00beb3875e90e2e693">rclcpp::remove_on_shutdown_callback</a></div><div class="ttdeci">bool remove_on_shutdown_callback(OnShutdownCallbackHandle handle)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:233</div></div>
-<div class="ttc" id="anamespacerclcpp_html_a9000262eb453939d757aa6d8fbb125fe"><div class="ttname"><a href="namespacerclcpp.html#a9000262eb453939d757aa6d8fbb125fe">rclcpp::ok</a></div><div class="ttdeci">bool ok()</div><div class="ttdef"><b>Definition</b> node.hpp:3701</div></div>
+<div class="ttc" id="anamespacerclcpp_html_a9000262eb453939d757aa6d8fbb125fe"><div class="ttname"><a href="namespacerclcpp.html#a9000262eb453939d757aa6d8fbb125fe">rclcpp::ok</a></div><div class="ttdeci">bool ok()</div><div class="ttdef"><b>Definition</b> node.hpp:3665</div></div>
 <div class="ttc" id="anamespacerclcpp_html_a9736aa0f1c5f703275aef78da9c0a041"><div class="ttname"><a href="namespacerclcpp.html#a9736aa0f1c5f703275aef78da9c0a041">rclcpp::spin_in</a></div><div class="ttdeci">Result spin_in()</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:386</div></div>
 <div class="ttc" id="anamespacerclcpp_html_aa61a34e01b7ca2efc5766e636cc720a3"><div class="ttname"><a href="namespacerclcpp.html#aa61a34e01b7ca2efc5766e636cc720a3">rclcpp::trace_marker</a></div><div class="ttdeci">Result trace_marker(uint32_t id, uint32_t arg)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:146</div></div>
-<div class="ttc" id="anamespacerclcpp_html_ab0ba50ddd7810dbe61122337c43be577"><div class="ttname"><a href="namespacerclcpp.html#ab0ba50ddd7810dbe61122337c43be577">rclcpp::global_handle</a></div><div class="ttdeci">void * global_handle()</div><div class="ttdef"><b>Definition</b> node.hpp:3622</div></div>
+<div class="ttc" id="anamespacerclcpp_html_ab0ba50ddd7810dbe61122337c43be577"><div class="ttname"><a href="namespacerclcpp.html#ab0ba50ddd7810dbe61122337c43be577">rclcpp::global_handle</a></div><div class="ttdeci">void * global_handle()</div><div class="ttdef"><b>Definition</b> node.hpp:3586</div></div>
 <div class="ttc" id="anamespacerclcpp_html_ab1c0fed5d3c15aeb91284cccf804819e"><div class="ttname"><a href="namespacerclcpp.html#ab1c0fed5d3c15aeb91284cccf804819e">rclcpp::on_shutdown</a></div><div class="ttdeci">Result on_shutdown(ShutdownCallback callback, void *context=nullptr, OnShutdownCallbackHandle *out=nullptr)</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:211</div></div>
 <div class="ttc" id="anamespacerclcpp_html_ab3b8947089dd83bb225a9ab71cbaecb6"><div class="ttname"><a href="namespacerclcpp.html#ab3b8947089dd83bb225a9ab71cbaecb6">rclcpp::shutdown</a></div><div class="ttdeci">bool shutdown()</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:614</div></div>
 <div class="ttc" id="anamespacerclcpp_html_ac31e1791ea5d817b7833f743d87cf2a7"><div class="ttname"><a href="namespacerclcpp.html#ac31e1791ea5d817b7833f743d87cf2a7">rclcpp::kTraceAppMarkerLast</a></div><div class="ttdeci">constexpr uint32_t kTraceAppMarkerLast</div><div class="ttdef"><b>Definition</b> rclcpp.hpp:135</div></div>

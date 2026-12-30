@@ -1,5 +1,11 @@
 var NAVTREEINDEX5 =
 {
+"error_codes.html":[8],
+"error_codes.html":[11,7],
+"error_codes.html#autotoc_md32":[8,0],
+"error_codes.html#autotoc_md32":[11,7,0],
+"error_codes.html#autotoc_md33":[8,1],
+"error_codes.html#autotoc_md33":[11,7,1],
 "error_codes.html#autotoc_md34":[8,2],
 "error_codes.html#autotoc_md34":[11,7,2],
 "error_codes.html#autotoc_md35":[8,3],
@@ -243,11 +249,5 @@ var NAVTREEINDEX5 =
 "namespacerclcpp_1_1detail.html#a633cccb2b95edae425806a59107b1412":[13,0,0,1,53],
 "namespacerclcpp_1_1detail.html#a6556a96d60f74611db310d46cf6b9449":[13,0,0,1,63],
 "namespacerclcpp_1_1detail.html#a68bc2c47008676a798d4ef47c57caa2a":[13,0,0,1,92],
-"namespacerclcpp_1_1detail.html#a699547fdf7bdf765e4f63c562a04c73a":[13,0,0,1,85],
-"namespacerclcpp_1_1detail.html#a6ab54dfc31c5358e5dec27ac485ebe32":[13,0,0,1,72],
-"namespacerclcpp_1_1detail.html#a6bd126659052483a1c61567de6f68013":[13,0,0,1,93],
-"namespacerclcpp_1_1detail.html#a6e22f5246d87e06c5234360346af9edf":[13,0,0,1,60],
-"namespacerclcpp_1_1detail.html#a6e81ba1428029530529aeeae7006a0eb":[13,0,0,1,58],
-"namespacerclcpp_1_1detail.html#a7168949f15d3637c46a001ab402456e8":[13,0,0,1,33],
-"namespacerclcpp_1_1detail.html#a718c6175778eea2daff8eb4ad14af9b8":[13,0,0,1,88]
+"namespacerclcpp_1_1detail.html#a699547fdf7bdf765e4f63c562a04c73a":[13,0,0,1,85]
 };
