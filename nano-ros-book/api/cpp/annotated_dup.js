@@ -43,7 +43,12 @@ var annotated_dup =
         [ "SingleThreadedExecutor", "classrclcpp_1_1executors_1_1SingleThreadedExecutor.html", "classrclcpp_1_1executors_1_1SingleThreadedExecutor" ]
       ] ],
       [ "node_interfaces", "namespacerclcpp_1_1node__interfaces.html", [
-        [ "NodeInterfaceHandle", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle" ]
+        [ "detail", "namespacerclcpp_1_1node__interfaces_1_1detail.html", [
+          [ "services_slice_false", "structrclcpp_1_1node__interfaces_1_1detail_1_1services__slice__false.html", "structrclcpp_1_1node__interfaces_1_1detail_1_1services__slice__false" ]
+        ] ],
+        [ "NodeInterfaceHandle", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle" ],
+        [ "NodeServicesInterface", "classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html", "classrclcpp_1_1node__interfaces_1_1NodeServicesInterface" ],
+        [ "NodeTopicsInterface", "classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html", "classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface" ]
       ] ],
       [ "BestAvailableQoS", "classrclcpp_1_1BestAvailableQoS.html", "classrclcpp_1_1BestAvailableQoS" ],
       [ "Client", "classrclcpp_1_1Client.html", null ],
@@ -74,6 +79,7 @@ var annotated_dup =
       [ "QoS", "classrclcpp_1_1QoS.html", "classrclcpp_1_1QoS" ],
       [ "QoSInitialization", "structrclcpp_1_1QoSInitialization.html", "structrclcpp_1_1QoSInitialization" ],
       [ "Rate", "classrclcpp_1_1Rate.html", "classrclcpp_1_1Rate" ],
+      [ "ResolvedName", "classrclcpp_1_1ResolvedName.html", "classrclcpp_1_1ResolvedName" ],
       [ "ResultOf", "classrclcpp_1_1ResultOf.html", "classrclcpp_1_1ResultOf" ],
       [ "ResultOf&lt; void &gt;", "classrclcpp_1_1ResultOf_3_01void_01_4.html", "classrclcpp_1_1ResultOf_3_01void_01_4" ],
       [ "RosoutQoS", "classrclcpp_1_1RosoutQoS.html", "classrclcpp_1_1RosoutQoS" ],

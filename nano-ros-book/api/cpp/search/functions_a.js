@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['length_0',['length',['../structrclcpp_1_1FixedString.html#af5d400de6be51ebf4e7119d1f99f24f7',1,'rclcpp::FixedString::length()'],['../structrclcpp_1_1FixedSequence.html#ad67032794ef1948a58196ce056991f58',1,'rclcpp::FixedSequence::length()']]],
+  ['length_0',['length',['../classrclcpp_1_1ResolvedName.html#a1eb9f7319592dfa9ad6e3e9a4851739c',1,'rclcpp::ResolvedName::length()'],['../structrclcpp_1_1FixedString.html#af5d400de6be51ebf4e7119d1f99f24f7',1,'rclcpp::FixedString::length()'],['../structrclcpp_1_1FixedSequence.html#ad67032794ef1948a58196ce056991f58',1,'rclcpp::FixedSequence::length()']]],
   ['lifespan_1',['lifespan',['../classrclcpp_1_1QoS.html#a5ec9e34ff612afdf0c8e0ab1bd8bed73',1,'rclcpp::QoS::lifespan(const Duration &amp;d)'],['../classrclcpp_1_1QoS.html#a018f3472f0daab2dec6252ce51eee1bb',1,'rclcpp::QoS::lifespan() const']]],
   ['link_2',['link',['../structrclcpp_1_1detail_1_1PendingList.html#a773024351d62f7a4e2761466130baf8e',1,'rclcpp::detail::PendingList']]],
   ['linked_5fformat_3',['linked_format',['../namespacerclcpp.html#a0062f6ef78bf54294785ac6b44c0fd3f',1,'rclcpp']]],

@@ -303,6 +303,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6a9769f5276b61186b125a144f44c263"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>.  <br /></td></tr>
 <tr class="memitem:a484084ffebfe14a4d7c7bbf7f8f701f0" id="r_a484084ffebfe14a4d7c7bbf7f8f701f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a484084ffebfe14a4d7c7bbf7f8f701f0">get_node_names</a> (nros_cpp_node_visit_fn visit, void *ctx) const</td></tr>
 <tr class="memitem:acd55f2a70c3ed7ccae5524b5ff7fc486" id="r_acd55f2a70c3ed7ccae5524b5ff7fc486"><td class="memItemLeft" align="right" valign="top">const ::rclcpp::NodeOptions &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd55f2a70c3ed7ccae5524b5ff7fc486">get_node_options</a> () const</td></tr>
+<tr class="memitem:afaba786e4a7b66023a87cf8c0ac20f17" id="r_afaba786e4a7b66023a87cf8c0ac20f17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html#a5c7c70cfe639131f8fbb7c262521bfd6">::rclcpp::node_interfaces::NodeServicesInterface::SharedPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afaba786e4a7b66023a87cf8c0ac20f17">get_node_services_interface</a> ()</td></tr>
+<tr class="memdesc:afaba786e4a7b66023a87cf8c0ac20f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>; its members do not compile (REFUSE-LOUD).  <br /></td></tr>
+<tr class="memitem:a3ef091ca245087c52a03d7a692d09640" id="r_a3ef091ca245087c52a03d7a692d09640"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html#ade1fc9f39c81192a7c556bddc51b88ff">::rclcpp::node_interfaces::NodeTimersInterface::SharedPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ef091ca245087c52a03d7a692d09640">get_node_timers_interface</a> ()</td></tr>
+<tr class="memdesc:a3ef091ca245087c52a03d7a692d09640"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>; used by <span class="tt">rclcpp::create_timer(base, timers, ...)</span>.  <br /></td></tr>
+<tr class="memitem:ab83516ef94faada0620f934a11bee31e" id="r_ab83516ef94faada0620f934a11bee31e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html#a2023c165203083fdc325ccb1da4f21c0">::rclcpp::node_interfaces::NodeTopicsInterface::SharedPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab83516ef94faada0620f934a11bee31e">get_node_topics_interface</a> ()</td></tr>
+<tr class="memdesc:ab83516ef94faada0620f934a11bee31e"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>; also <span class="tt">resolve_topic_name</span>.  <br /></td></tr>
 <tr class="memitem:a4b3dae5cefd2d457f33e6d620f03a8d4" id="r_a4b3dae5cefd2d457f33e6d620f03a8d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html#ade1fc9f39c81192a7c556bddc51b88ff">::rclcpp::node_interfaces::NodeWaitablesInterface::SharedPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b3dae5cefd2d457f33e6d620f03a8d4">get_node_waitables_interface</a> ()</td></tr>
 <tr class="memdesc:a4b3dae5cefd2d457f33e6d620f03a8d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>.  <br /></td></tr>
 <tr class="memitem:a0b43a9fc4929843437b7fe3217aef50d" id="r_a0b43a9fc4929843437b7fe3217aef50d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -390,8 +396,8 @@ Friends</h2></td></tr>
 <div class="textblock"><p>The node — <span class="tt"><a class="el" href="classrclcpp_1_1Node.html">rclcpp::Node</a></span>, ONE TYPE. The primary interface for creating ROS entities: publishers, subscriptions, services, timers are all created through it, and it holds a reference to the parent executor session.</p>
 <p>Usage: </p><div class="fragment"><div class="line"><a class="code hl_class" href="classrclcpp_1_1Node.html">rclcpp::Node</a> node;</div>
 <div class="line"><a class="code hl_define" href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a>(<a class="code hl_function" href="#a528858ec0c7310ff22ed1b36be0cdb3b">rclcpp::Node::create</a>(node, <span class="stringliteral">&quot;my_node&quot;</span>));</div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html"><div class="ttname"><a href="classrclcpp_1_1Node.html">rclcpp::Node</a></div><div class="ttdef"><b>Definition</b> node.hpp:870</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a528858ec0c7310ff22ed1b36be0cdb3b"><div class="ttname"><a href="#a528858ec0c7310ff22ed1b36be0cdb3b">rclcpp::Node::create</a></div><div class="ttdeci">static Result create(Node &amp;out, const char *name, const char *ns=nullptr)</div><div class="ttdef"><b>Definition</b> node.hpp:1812</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html"><div class="ttname"><a href="classrclcpp_1_1Node.html">rclcpp::Node</a></div><div class="ttdef"><b>Definition</b> node.hpp:982</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a528858ec0c7310ff22ed1b36be0cdb3b"><div class="ttname"><a href="#a528858ec0c7310ff22ed1b36be0cdb3b">rclcpp::Node::create</a></div><div class="ttdeci">static Result create(Node &amp;out, const char *name, const char *ns=nullptr)</div><div class="ttdef"><b>Definition</b> node.hpp:1936</div></div>
 <div class="ttc" id="aresult_8hpp_html_ab0dbb059478c65b3d336203d4a0af440"><div class="ttname"><a href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a></div><div class="ttdeci">#define RCLCPP_TRY(expr)</div><div class="ttdef"><b>Definition</b> result.hpp:263</div></div>
 </div><!-- fragment --><p>Three shapes collapsed here: the freestanding out-ref node, the hosted <span class="tt">shared_ptr</span> node that used to be a separate <span class="tt"><a class="el" href="classrclcpp_1_1Node.html">rclcpp::Node</a></span> in <span class="tt">nros.hpp</span>, and the derivable component base, so there is exactly one set of entities, one arena registration path and one parameter facade.</p>
 <p>THE CLASS IS DEFINED HERE, in <span class="tt"><a class="el" href="namespacerclcpp.html">rclcpp</a>::</span> — <span class="tt"><a class="el" href="namespacerclcpp.html">rclcpp</a>::</span> is the HOME, not an alias onto <span class="tt">nros::</span>, and this is the tenth and last type of the flip (<span class="tt">nros::Node</span> was an alias for a while). It was held back for two reasons, both now gone: two landed reviews were stacked on this header, and <span class="tt">scripts/api-parity.py</span> rooted our NATIVE C++ surface at <span class="tt">{"nros"}</span> alone, so a class defined here re-bucketed ~60 members to <span class="tt">theirs-only</span> with no ledger row. The tool was the thing that had to change and did: <span class="tt">OUR_CPP_ROOTS</span> now names both halves of the vocabulary we ship.</p>
@@ -4412,6 +4418,87 @@ template&lt;typename S&gt; </div>
 </table>
 </div><div class="memdoc">
 <p><span class="tt"><a class="el" href="#acd55f2a70c3ed7ccae5524b5ff7fc486">rclcpp::Node::get_node_options()</a></span> &ndash; the options this node was constructed with (the default <span class="tt">NodeOptions{}</span> for a constructor that took none). Freestanding: the stored object is one <span class="tt">rcl_clock_type_t</span>. </p>
+
+</div>
+</div>
+<a id="afaba786e4a7b66023a87cf8c0ac20f17" name="afaba786e4a7b66023a87cf8c0ac20f17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afaba786e4a7b66023a87cf8c0ac20f17">&#9670;&#160;</a></span>get_node_services_interface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html#a5c7c70cfe639131f8fbb7c262521bfd6">::rclcpp::node_interfaces::NodeServicesInterface::SharedPtr</a> rclcpp::Node::get_node_services_interface </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>; its members do not compile (REFUSE-LOUD). </p>
+
+</div>
+</div>
+<a id="a3ef091ca245087c52a03d7a692d09640" name="a3ef091ca245087c52a03d7a692d09640"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ef091ca245087c52a03d7a692d09640">&#9670;&#160;</a></span>get_node_timers_interface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html#ade1fc9f39c81192a7c556bddc51b88ff">::rclcpp::node_interfaces::NodeTimersInterface::SharedPtr</a> rclcpp::Node::get_node_timers_interface </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>; used by <span class="tt">rclcpp::create_timer(base, timers, ...)</span>. </p>
+
+</div>
+</div>
+<a id="ab83516ef94faada0620f934a11bee31e" name="ab83516ef94faada0620f934a11bee31e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab83516ef94faada0620f934a11bee31e">&#9670;&#160;</a></span>get_node_topics_interface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html#a2023c165203083fdc325ccb1da4f21c0">::rclcpp::node_interfaces::NodeTopicsInterface::SharedPtr</a> rclcpp::Node::get_node_topics_interface </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>; also <span class="tt">resolve_topic_name</span>. </p>
 
 </div>
 </div>

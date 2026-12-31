@@ -25,6 +25,7 @@ var rclcpp_8hpp =
     [ "rclcpp::detail::check_node_on_executor", "namespacerclcpp_1_1detail.html#a0285c27cc63286918e6920572076d631", null ],
     [ "rclcpp::detail::create_subscription_dispatch", "namespacerclcpp_1_1detail.html#acf37556aab1a3ef4bffe0aca1d6097ed", null ],
     [ "rclcpp::detail::create_subscription_dispatch", "namespacerclcpp_1_1detail.html#a509fc1340cc2774d3431411d7ed00eb2", null ],
+    [ "rclcpp::create_timer", "namespacerclcpp.html#ae82b11e988500f92f37522f21806d00e", null ],
     [ "rclcpp::create_timer", "namespacerclcpp.html#a5b0a9443eeabf068b8a534fa9d3d45db", null ],
     [ "rclcpp::detail::future_is_ready", "namespacerclcpp_1_1detail.html#af29574447987a74abd2e2c26bd58b8b4", null ],
     [ "rclcpp::contexts::get_global_default_context", "namespacerclcpp_1_1contexts.html#a205eed15a563d818d22cdfa03bf7fb97", null ],

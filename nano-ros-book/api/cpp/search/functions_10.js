@@ -33,9 +33,11 @@ var searchData=
   ['resolve_5fgoal_30',['resolve_goal',['../structrclcpp_1_1detail_1_1PendingList.html#a353f00a5c707299e72528ce5e72c745f',1,'rclcpp::detail::PendingList']]],
   ['resolve_5fname_31',['resolve_name',['../structrclcpp_1_1NodeHandle.html#ac6a50170a1bc3c296fe1470b5adb32d7',1,'rclcpp::NodeHandle']]],
   ['resolve_5fnamespace_32',['resolve_namespace',['../structrclcpp_1_1NodeHandle.html#a360c2c6ba3b42d0ee2ce63f544534772',1,'rclcpp::NodeHandle']]],
-  ['resultof_33',['ResultOf',['../classrclcpp_1_1ResultOf_3_01void_01_4.html#a4751d94aa62e7509f4900f46d7a1fdf0',1,'rclcpp::ResultOf&lt; void &gt;::ResultOf()'],['../classrclcpp_1_1ResultOf_3_01void_01_4.html#ae2d73cda5c602bcde984affd7b153d69',1,'rclcpp::ResultOf&lt; void &gt;::ResultOf(ErrorCode code)'],['../classrclcpp_1_1ResultOf_3_01void_01_4.html#ace28b95e026fa5479d2817ead5f06907',1,'rclcpp::ResultOf&lt; void &gt;::ResultOf(int32_t raw)']]],
-  ['rmw_34',['rmw',['../classrclcpp_1_1NodeBuilder.html#ac673d25c340603f57d70ebc07c9f05cc',1,'rclcpp::NodeBuilder']]],
-  ['rmw_5fimplementation_5fidentifier_35',['rmw_implementation_identifier',['../classrclcpp_1_1Node.html#a741a738a6fbe53604e5c8eeaaebb0a8f',1,'rclcpp::Node']]],
-  ['rosout_36',['rosout',['../structrclcpp_1_1detail_1_1qos__table.html#a027c78f3bec885fa49a0de14deaa8ed5',1,'rclcpp::detail::qos_table']]],
-  ['rosoutqos_37',['RosoutQoS',['../classrclcpp_1_1RosoutQoS.html#adda42f101873431baec5fb268350b1fe',1,'rclcpp::RosoutQoS']]]
+  ['resolve_5ftopic_5fname_33',['resolve_topic_name',['../classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html#ab9f44524629165dec9e14c74924aa45b',1,'rclcpp::node_interfaces::NodeTopicsInterface::resolve_topic_name(const S &amp;name, bool only_expand=false) const'],['../classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html#a194cac466d829631039e5bcbfad6ace6',1,'rclcpp::node_interfaces::NodeTopicsInterface::resolve_topic_name(const char *name, bool only_expand=false) const'],['../classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html#a16c166c42ff3bce45dca6b0293ed44f8',1,'rclcpp::node_interfaces::NodeTopicsInterface::resolve_topic_name(const S &amp;name, bool only_expand) const']]],
+  ['resolvedname_34',['ResolvedName',['../classrclcpp_1_1ResolvedName.html#aee63a0595c70b0fe59ba80ba44f165a4',1,'rclcpp::ResolvedName']]],
+  ['resultof_35',['ResultOf',['../classrclcpp_1_1ResultOf_3_01void_01_4.html#a4751d94aa62e7509f4900f46d7a1fdf0',1,'rclcpp::ResultOf&lt; void &gt;::ResultOf()'],['../classrclcpp_1_1ResultOf_3_01void_01_4.html#ae2d73cda5c602bcde984affd7b153d69',1,'rclcpp::ResultOf&lt; void &gt;::ResultOf(ErrorCode code)'],['../classrclcpp_1_1ResultOf_3_01void_01_4.html#ace28b95e026fa5479d2817ead5f06907',1,'rclcpp::ResultOf&lt; void &gt;::ResultOf(int32_t raw)']]],
+  ['rmw_36',['rmw',['../classrclcpp_1_1NodeBuilder.html#ac673d25c340603f57d70ebc07c9f05cc',1,'rclcpp::NodeBuilder']]],
+  ['rmw_5fimplementation_5fidentifier_37',['rmw_implementation_identifier',['../classrclcpp_1_1Node.html#a741a738a6fbe53604e5c8eeaaebb0a8f',1,'rclcpp::Node']]],
+  ['rosout_38',['rosout',['../structrclcpp_1_1detail_1_1qos__table.html#a027c78f3bec885fa49a0de14deaa8ed5',1,'rclcpp::detail::qos_table']]],
+  ['rosoutqos_39',['RosoutQoS',['../classrclcpp_1_1RosoutQoS.html#adda42f101873431baec5fb268350b1fe',1,'rclcpp::RosoutQoS']]]
 ];

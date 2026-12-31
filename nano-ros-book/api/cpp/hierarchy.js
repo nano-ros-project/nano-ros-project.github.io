@@ -41,6 +41,12 @@ var hierarchy =
     [ "rclcpp::NodeBuilder", "classrclcpp_1_1NodeBuilder.html", null ],
     [ "rclcpp::NodeHandle", "structrclcpp_1_1NodeHandle.html", null ],
     [ "rclcpp::node_interfaces::NodeInterfaceHandle&lt; Tag &gt;", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html", null ],
+    [ "rclcpp::node_interfaces::NodeInterfaceHandle&lt; 5 &gt;", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html", [
+      [ "rclcpp::node_interfaces::NodeTopicsInterface", "classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html", null ]
+    ] ],
+    [ "rclcpp::node_interfaces::NodeInterfaceHandle&lt; 7 &gt;", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html", [
+      [ "rclcpp::node_interfaces::NodeServicesInterface", "classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html", null ]
+    ] ],
     [ "nros_cpp_qos_t", "structnros__cpp__qos__t.html", null ],
     [ "rclcpp::detail::nros_void_&lt;... &gt;", "structrclcpp_1_1detail_1_1nros__void__.html", null ],
     [ "rclcpp::detail::PendingLink", "structrclcpp_1_1detail_1_1PendingLink.html", null ],
@@ -70,6 +76,7 @@ var hierarchy =
     [ "rclcpp::QoSInitialization", "structrclcpp_1_1QoSInitialization.html", null ],
     [ "rclcpp::Rate", "classrclcpp_1_1Rate.html", null ],
     [ "rclcpp::detail::subscription_callback_adapter&lt; M, F, SUB_SHAPE_NONE &gt;::Refused", "structrclcpp_1_1detail_1_1subscription__callback__adapter_3_01M_00_01F_00_01SUB__SHAPE__NONE_01_4_1_1Refused.html", null ],
+    [ "rclcpp::ResolvedName", "classrclcpp_1_1ResolvedName.html", null ],
     [ "rclcpp::ResultOf&lt; T &gt;", "classrclcpp_1_1ResultOf.html", null ],
     [ "rclcpp::ResultOf&lt; void &gt;", "classrclcpp_1_1ResultOf_3_01void_01_4.html", null ],
     [ "rmw_qos_profile_s", "structrmw__qos__profile__s.html", null ],
@@ -79,6 +86,7 @@ var hierarchy =
     [ "rclcpp_action::ServerGoalHandle&lt; A &gt;", "classrclcpp__action_1_1ServerGoalHandle.html", null ],
     [ "rclcpp_action::detail::ServerUpstream&lt; A &gt;", "structrclcpp__action_1_1detail_1_1ServerUpstream.html", null ],
     [ "rclcpp::Service&lt; S &gt;", "classrclcpp_1_1Service.html", null ],
+    [ "rclcpp::node_interfaces::detail::services_slice_false&lt;... &gt;", "structrclcpp_1_1node__interfaces_1_1detail_1_1services__slice__false.html", null ],
     [ "rclcpp::ShutdownCallbackHandle", "classrclcpp_1_1ShutdownCallbackHandle.html", [
       [ "rclcpp::OnShutdownCallbackHandle", "classrclcpp_1_1OnShutdownCallbackHandle.html", null ],
       [ "rclcpp::PreShutdownCallbackHandle", "classrclcpp_1_1PreShutdownCallbackHandle.html", null ]
