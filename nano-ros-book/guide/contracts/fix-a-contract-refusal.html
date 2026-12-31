@@ -36,7 +36,7 @@
             const path_to_root = "../../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../../searchindex-e131be35.js";
+            window.path_to_searchindex_js = "../../searchindex-f55fe0fd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../../toc-a9a59051.js"></script>
@@ -299,8 +299,9 @@ than a plain <code>nros configure</code>, which only reports that the census is 
 If either reports that the bringup <code>declares no HOST image resolved from the same launch and arguments</code>, add one, such as
 <code>[image.linux] board = "linux"</code> with the same <code>launch</code> and <code>args</code>.</p>
 <p>A census goes stale when the code changes, and when the launch file changes
-which nodes run, their parameters or their remaps. A contract edit alone does
-not make it stale. <code>census missing: this image launches ...</code> means the census
+which nodes run, their parameters or their remaps. It also goes stale when you
+update nano-ros, because a newer <code>nros</code> may record more than an older one did.
+A contract edit alone does not make it stale. <code>census missing: this image launches ...</code> means the census
 never ran a node this image starts, so nothing was compared for it.</p>
 <h2 id="example"><a class="header" href="#example">Example</a></h2>
 <p>The C++ workspace in
