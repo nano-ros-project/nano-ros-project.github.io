@@ -310,211 +310,301 @@
 <a href=#310 id=310 data-nosnippet>310</a>    <span class="prelude-val">Ok</span>(())
 <a href=#311 id=311 data-nosnippet>311</a>}
 <a href=#312 id=312 data-nosnippet>312</a>
-<a href=#313 id=313 data-nosnippet>313</a><span class="attr">#[cfg(test)]
-<a href=#314 id=314 data-nosnippet>314</a></span><span class="kw">mod </span>tests {
-<a href=#315 id=315 data-nosnippet>315</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
-<a href=#316 id=316 data-nosnippet>316</a>
-<a href=#317 id=317 data-nosnippet>317</a>    <span class="doccomment">/// phase-474 I7 -- a coalesced report is the value form of one array
-<a href=#318 id=318 data-nosnippet>318</a>    /// holding each verdict's status in order, under XCDR1 and XCDR2.
-<a href=#319 id=319 data-nosnippet>319</a>    </span><span class="attr">#[test]
-<a href=#320 id=320 data-nosnippet>320</a>    </span><span class="kw">fn </span>a_coalesced_report_is_one_array_of_the_single_reports() {
-<a href=#321 id=321 data-nosnippet>321</a>        <span class="kw">use </span>nros_serdes::{CdrWriter, Serialize <span class="kw">as _</span>};
-<a href=#322 id=322 data-nosnippet>322</a>        <span class="kw">let </span>reports = [
-<a href=#323 id=323 data-nosnippet>323</a>            (
-<a href=#324 id=324 data-nosnippet>324</a>                RULE_MAX_LATENCY,
-<a href=#325 id=325 data-nosnippet>325</a>                <span class="string">"/mrm_handler/mrm_state"</span>,
-<a href=#326 id=326 data-nosnippet>326</a>                <span class="number">250u32</span>,
-<a href=#327 id=327 data-nosnippet>327</a>                <span class="number">206u32</span>,
-<a href=#328 id=328 data-nosnippet>328</a>                <span class="string">""</span>,
-<a href=#329 id=329 data-nosnippet>329</a>            ),
-<a href=#330 id=330 data-nosnippet>330</a>            (
-<a href=#331 id=331 data-nosnippet>331</a>                RULE_MAX_LATENCY,
-<a href=#332 id=332 data-nosnippet>332</a>                <span class="string">"/mrm_handler/takeover_request_state"</span>,
-<a href=#333 id=333 data-nosnippet>333</a>                <span class="number">250</span>,
-<a href=#334 id=334 data-nosnippet>334</a>                <span class="number">206</span>,
-<a href=#335 id=335 data-nosnippet>335</a>                <span class="string">""</span>,
-<a href=#336 id=336 data-nosnippet>336</a>            ),
-<a href=#337 id=337 data-nosnippet>337</a>            (RULE_HAZARD_LEVEL, <span class="string">"demo.launch.xml/scan_lost"</span>, <span class="number">1</span>, <span class="number">3</span>, <span class="string">"stop"</span>),
-<a href=#338 id=338 data-nosnippet>338</a>        ];
-<a href=#339 id=339 data-nosnippet>339</a>        <span class="kw">let </span><span class="kw-2">mut </span>value = DiagnosticArray::default();
-<a href=#340 id=340 data-nosnippet>340</a>        <span class="kw">for </span>(rule, fqn, m, d, l) <span class="kw">in </span>reports {
-<a href=#341 id=341 data-nosnippet>341</a>            <span class="kw">let </span>one = DiagnosticReporter::new(<span class="number">0</span>)
-<a href=#342 id=342 data-nosnippet>342</a>                .report_violation(<span class="number">0</span>, rule, fqn, m, d, l)
-<a href=#343 id=343 data-nosnippet>343</a>                .unwrap();
-<a href=#344 id=344 data-nosnippet>344</a>            <span class="kw">for </span>st <span class="kw">in </span>one.status.iter() {
-<a href=#345 id=345 data-nosnippet>345</a>                value.status.push(st.clone()).unwrap();
-<a href=#346 id=346 data-nosnippet>346</a>            }
-<a href=#347 id=347 data-nosnippet>347</a>        }
-<a href=#348 id=348 data-nosnippet>348</a>        <span class="kw">for </span>xcdr2 <span class="kw">in </span>[<span class="bool-val">false</span>, <span class="bool-val">true</span>] {
-<a href=#349 id=349 data-nosnippet>349</a>            <span class="kw">let </span><span class="kw-2">mut </span>a = [<span class="number">0u8</span>; <span class="number">1024</span>];
-<a href=#350 id=350 data-nosnippet>350</a>            <span class="kw">let </span><span class="kw-2">mut </span>b = [<span class="number">0u8</span>; <span class="number">1024</span>];
-<a href=#351 id=351 data-nosnippet>351</a>            <span class="kw">let </span><span class="kw-2">mut </span>wa = <span class="kw">if </span>xcdr2 {
-<a href=#352 id=352 data-nosnippet>352</a>                CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>a).unwrap()
-<a href=#353 id=353 data-nosnippet>353</a>            } <span class="kw">else </span>{
-<a href=#354 id=354 data-nosnippet>354</a>                CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>a).unwrap()
-<a href=#355 id=355 data-nosnippet>355</a>            };
-<a href=#356 id=356 data-nosnippet>356</a>            value.serialize(<span class="kw-2">&amp;mut </span>wa).unwrap();
-<a href=#357 id=357 data-nosnippet>357</a>            <span class="kw">let </span>la = wa.position();
-<a href=#358 id=358 data-nosnippet>358</a>            <span class="kw">let </span><span class="kw-2">mut </span>wb = <span class="kw">if </span>xcdr2 {
-<a href=#359 id=359 data-nosnippet>359</a>                CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>b).unwrap()
-<a href=#360 id=360 data-nosnippet>360</a>            } <span class="kw">else </span>{
-<a href=#361 id=361 data-nosnippet>361</a>                CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>b).unwrap()
-<a href=#362 id=362 data-nosnippet>362</a>            };
-<a href=#363 id=363 data-nosnippet>363</a>            write_violation_reports(<span class="kw-2">&amp;mut </span>wb, <span class="kw-2">&amp;</span>reports).unwrap();
-<a href=#364 id=364 data-nosnippet>364</a>            <span class="kw">let </span>lb = wb.position();
-<a href=#365 id=365 data-nosnippet>365</a>            <span class="macro">assert_eq!</span>(a[..la], b[..lb], <span class="string">"xcdr2={xcdr2}"</span>);
-<a href=#366 id=366 data-nosnippet>366</a>        }
-<a href=#367 id=367 data-nosnippet>367</a>        <span class="comment">// More than the type's four statuses is refused, not truncated.
-<a href=#368 id=368 data-nosnippet>368</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>c = [<span class="number">0u8</span>; <span class="number">2048</span>];
-<a href=#369 id=369 data-nosnippet>369</a>        <span class="kw">let </span><span class="kw-2">mut </span>wc = CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>c).unwrap();
-<a href=#370 id=370 data-nosnippet>370</a>        <span class="kw">let </span>five = [reports[<span class="number">0</span>]; <span class="number">5</span>];
-<a href=#371 id=371 data-nosnippet>371</a>        <span class="macro">assert!</span>(write_violation_reports(<span class="kw-2">&amp;mut </span>wc, <span class="kw-2">&amp;</span>five).is_err());
-<a href=#372 id=372 data-nosnippet>372</a>    }
-<a href=#373 id=373 data-nosnippet>373</a>
-<a href=#374 id=374 data-nosnippet>374</a>    <span class="doccomment">/// phase-474 I7 -- the streamed report is the value form's bytes, under
-<a href=#375 id=375 data-nosnippet>375</a>    /// XCDR1 and XCDR2, including a string past its field's capacity.
-<a href=#376 id=376 data-nosnippet>376</a>    </span><span class="attr">#[test]
-<a href=#377 id=377 data-nosnippet>377</a>    </span><span class="kw">fn </span>the_streamed_report_is_the_value_reports_bytes() {
-<a href=#378 id=378 data-nosnippet>378</a>        <span class="kw">use </span>nros_serdes::{CdrWriter, Serialize <span class="kw">as _</span>};
-<a href=#379 id=379 data-nosnippet>379</a>        <span class="kw">let </span>long = <span class="string">"/a/very/long/node/name/that/does/not/fit/in/ninety/six/bytes/of/hardware/id/at/all/really/truly/not/even/close"</span>;
-<a href=#380 id=380 data-nosnippet>380</a>        <span class="macro">assert!</span>(long.len() &gt; <span class="number">96</span>);
-<a href=#381 id=381 data-nosnippet>381</a>        <span class="kw">let </span>cases = [
-<a href=#382 id=382 data-nosnippet>382</a>            (RULE_SILENCE, <span class="string">"/n/in"</span>, <span class="number">0u32</span>, <span class="number">200u32</span>, <span class="string">""</span>),
-<a href=#383 id=383 data-nosnippet>383</a>            (RULE_MAX_LATENCY, <span class="string">"/mrm_handler/mrm_state"</span>, <span class="number">250</span>, <span class="number">206</span>, <span class="string">""</span>),
-<a href=#384 id=384 data-nosnippet>384</a>            (RULE_RATE_HIERARCHY, long, <span class="number">9_984</span>, <span class="number">10_000</span>, <span class="string">""</span>),
-<a href=#385 id=385 data-nosnippet>385</a>            (
-<a href=#386 id=386 data-nosnippet>386</a>                RULE_HAZARD_LEVEL,
-<a href=#387 id=387 data-nosnippet>387</a>                <span class="string">"demo.launch.xml/scan_lost"</span>,
-<a href=#388 id=388 data-nosnippet>388</a>                <span class="number">2</span>,
-<a href=#389 id=389 data-nosnippet>389</a>                <span class="number">3</span>,
-<a href=#390 id=390 data-nosnippet>390</a>                <span class="string">"estop"</span>,
-<a href=#391 id=391 data-nosnippet>391</a>            ),
-<a href=#392 id=392 data-nosnippet>392</a>        ];
-<a href=#393 id=393 data-nosnippet>393</a>        <span class="kw">for </span>xcdr2 <span class="kw">in </span>[<span class="bool-val">false</span>, <span class="bool-val">true</span>] {
-<a href=#394 id=394 data-nosnippet>394</a>            <span class="kw">for </span>(rule, fqn, m, d, l) <span class="kw">in </span>cases {
-<a href=#395 id=395 data-nosnippet>395</a>                <span class="kw">let </span><span class="kw-2">mut </span>a = [<span class="number">0u8</span>; <span class="number">512</span>];
-<a href=#396 id=396 data-nosnippet>396</a>                <span class="kw">let </span><span class="kw-2">mut </span>b = [<span class="number">0u8</span>; <span class="number">512</span>];
-<a href=#397 id=397 data-nosnippet>397</a>                <span class="kw">let </span><span class="kw-2">mut </span>wa = <span class="kw">if </span>xcdr2 {
-<a href=#398 id=398 data-nosnippet>398</a>                    CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>a).unwrap()
-<a href=#399 id=399 data-nosnippet>399</a>                } <span class="kw">else </span>{
-<a href=#400 id=400 data-nosnippet>400</a>                    CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>a).unwrap()
-<a href=#401 id=401 data-nosnippet>401</a>                };
-<a href=#402 id=402 data-nosnippet>402</a>                DiagnosticReporter::new(<span class="number">0</span>)
-<a href=#403 id=403 data-nosnippet>403</a>                    .report_violation(<span class="number">0</span>, rule, fqn, m, d, l)
-<a href=#404 id=404 data-nosnippet>404</a>                    .unwrap()
-<a href=#405 id=405 data-nosnippet>405</a>                    .serialize(<span class="kw-2">&amp;mut </span>wa)
-<a href=#406 id=406 data-nosnippet>406</a>                    .unwrap();
-<a href=#407 id=407 data-nosnippet>407</a>                <span class="kw">let </span>la = wa.position();
-<a href=#408 id=408 data-nosnippet>408</a>                <span class="kw">let </span><span class="kw-2">mut </span>wb = <span class="kw">if </span>xcdr2 {
-<a href=#409 id=409 data-nosnippet>409</a>                    CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>b).unwrap()
-<a href=#410 id=410 data-nosnippet>410</a>                } <span class="kw">else </span>{
-<a href=#411 id=411 data-nosnippet>411</a>                    CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>b).unwrap()
-<a href=#412 id=412 data-nosnippet>412</a>                };
-<a href=#413 id=413 data-nosnippet>413</a>                write_violation_report(<span class="kw-2">&amp;mut </span>wb, rule, fqn, m, d, l).unwrap();
-<a href=#414 id=414 data-nosnippet>414</a>                <span class="kw">let </span>lb = wb.position();
-<a href=#415 id=415 data-nosnippet>415</a>                <span class="macro">assert_eq!</span>(a[..la], b[..lb], <span class="string">"xcdr2={xcdr2} {rule} {fqn}"</span>);
-<a href=#416 id=416 data-nosnippet>416</a>            }
-<a href=#417 id=417 data-nosnippet>417</a>        }
-<a href=#418 id=418 data-nosnippet>418</a>    }
-<a href=#419 id=419 data-nosnippet>419</a>
-<a href=#420 id=420 data-nosnippet>420</a>    <span class="attr">#[test]
-<a href=#421 id=421 data-nosnippet>421</a>    </span><span class="kw">fn </span>a_violation_report_keeps_the_rule_and_classifies_its_side() {
-<a href=#422 id=422 data-nosnippet>422</a>        <span class="kw">let </span><span class="kw-2">mut </span>r = DiagnosticReporter::new(<span class="number">0</span>);
-<a href=#423 id=423 data-nosnippet>423</a>        <span class="kw">let </span>arr = r
-<a href=#424 id=424 data-nosnippet>424</a>            .report_violation(<span class="number">1</span>, RULE_SILENCE, <span class="string">"/n/in"</span>, <span class="number">0</span>, <span class="number">200</span>, <span class="string">""</span>)
-<a href=#425 id=425 data-nosnippet>425</a>            .expect(<span class="string">"first report always emits"</span>);
-<a href=#426 id=426 data-nosnippet>426</a>        <span class="kw">let </span>st = <span class="kw-2">&amp;</span>arr.status[<span class="number">0</span>];
-<a href=#427 id=427 data-nosnippet>427</a>        <span class="macro">assert_eq!</span>(st.name.as_str(), RULE_SILENCE);
-<a href=#428 id=428 data-nosnippet>428</a>        <span class="macro">assert_eq!</span>(st.hardware_id.as_str(), <span class="string">"/n/in"</span>);
-<a href=#429 id=429 data-nosnippet>429</a>        <span class="macro">assert_eq!</span>(st.message.as_str(), <span class="string">"measured 0 vs declared 200"</span>);
-<a href=#430 id=430 data-nosnippet>430</a>        <span class="macro">assert_eq!</span>(st.values[<span class="number">0</span>].value.as_str(), <span class="string">"assumption"</span>);
-<a href=#431 id=431 data-nosnippet>431</a>        <span class="macro">assert_eq!</span>(kind_for_rule(RULE_RATE_HIERARCHY), ContractKind::Guarantee);
-<a href=#432 id=432 data-nosnippet>432</a>        <span class="macro">assert_eq!</span>(
-<a href=#433 id=433 data-nosnippet>433</a>            kind_for_rule(<span class="string">"deadline-miss-runtime"</span>),
-<a href=#434 id=434 data-nosnippet>434</a>            ContractKind::Guarantee
-<a href=#435 id=435 data-nosnippet>435</a>        );
-<a href=#436 id=436 data-nosnippet>436</a>        <span class="macro">assert_eq!</span>(kind_for_rule(RULE_LATE_TAKE), ContractKind::Assumption);
-<a href=#437 id=437 data-nosnippet>437</a>    }
-<a href=#438 id=438 data-nosnippet>438</a>
-<a href=#439 id=439 data-nosnippet>439</a>    <span class="doccomment">/// phase-560 W8 -- a level report names its level in the message, and is
-<a href=#440 id=440 data-nosnippet>440</a>    /// this image's own behaviour (a guarantee).
-<a href=#441 id=441 data-nosnippet>441</a>    </span><span class="attr">#[test]
-<a href=#442 id=442 data-nosnippet>442</a>    </span><span class="kw">fn </span>a_level_report_names_its_level() {
-<a href=#443 id=443 data-nosnippet>443</a>        <span class="kw">let </span>arr = DiagnosticReporter::new(<span class="number">0</span>)
-<a href=#444 id=444 data-nosnippet>444</a>            .report_violation(
-<a href=#445 id=445 data-nosnippet>445</a>                <span class="number">1</span>,
-<a href=#446 id=446 data-nosnippet>446</a>                RULE_HAZARD_LEVEL,
-<a href=#447 id=447 data-nosnippet>447</a>                <span class="string">"demo.launch.xml/scan_lost"</span>,
-<a href=#448 id=448 data-nosnippet>448</a>                <span class="number">1</span>,
-<a href=#449 id=449 data-nosnippet>449</a>                <span class="number">3</span>,
-<a href=#450 id=450 data-nosnippet>450</a>                <span class="string">"stop"</span>,
-<a href=#451 id=451 data-nosnippet>451</a>            )
-<a href=#452 id=452 data-nosnippet>452</a>            .unwrap();
-<a href=#453 id=453 data-nosnippet>453</a>        <span class="kw">let </span>st = <span class="kw-2">&amp;</span>arr.status[<span class="number">0</span>];
-<a href=#454 id=454 data-nosnippet>454</a>        <span class="macro">assert_eq!</span>(st.name.as_str(), RULE_HAZARD_LEVEL);
-<a href=#455 id=455 data-nosnippet>455</a>        <span class="macro">assert_eq!</span>(st.hardware_id.as_str(), <span class="string">"demo.launch.xml/scan_lost"</span>);
-<a href=#456 id=456 data-nosnippet>456</a>        <span class="macro">assert_eq!</span>(
-<a href=#457 id=457 data-nosnippet>457</a>            st.message.as_str(),
-<a href=#458 id=458 data-nosnippet>458</a>            <span class="string">"level 'stop', index 1 of a 3-level ladder"
-<a href=#459 id=459 data-nosnippet>459</a>        </span>);
-<a href=#460 id=460 data-nosnippet>460</a>        <span class="macro">assert_eq!</span>(st.values[<span class="number">0</span>].value.as_str(), <span class="string">"guarantee"</span>);
-<a href=#461 id=461 data-nosnippet>461</a>        <span class="macro">assert_eq!</span>(kind_for_rule(RULE_HAZARD_LEVEL), ContractKind::Guarantee);
-<a href=#462 id=462 data-nosnippet>462</a>    }
-<a href=#463 id=463 data-nosnippet>463</a>
-<a href=#464 id=464 data-nosnippet>464</a>    <span class="attr">#[test]
-<a href=#465 id=465 data-nosnippet>465</a>    </span><span class="kw">fn </span>report_carries_rule_vocabulary_and_kind() {
-<a href=#466 id=466 data-nosnippet>466</a>        <span class="kw">let </span><span class="kw-2">mut </span>r = DiagnosticReporter::new(<span class="number">0</span>);
-<a href=#467 id=467 data-nosnippet>467</a>        <span class="kw">let </span>arr = r
-<a href=#468 id=468 data-nosnippet>468</a>            .report(
-<a href=#469 id=469 data-nosnippet>469</a>                <span class="number">1</span>,
-<a href=#470 id=470 data-nosnippet>470</a>                RULE_RATE_HIERARCHY,
-<a href=#471 id=471 data-nosnippet>471</a>                Severity::Error,
-<a href=#472 id=472 data-nosnippet>472</a>                ContractKind::Guarantee,
-<a href=#473 id=473 data-nosnippet>473</a>                <span class="string">"/ctrl/control_node/cmd"</span>,
-<a href=#474 id=474 data-nosnippet>474</a>                <span class="string">"measured 1.0 Hz &lt; declared min_rate_hz (100)"</span>,
-<a href=#475 id=475 data-nosnippet>475</a>            )
-<a href=#476 id=476 data-nosnippet>476</a>            .expect(<span class="string">"first report always emits"</span>);
-<a href=#477 id=477 data-nosnippet>477</a>        <span class="kw">let </span>st = <span class="kw-2">&amp;</span>arr.status[<span class="number">0</span>];
-<a href=#478 id=478 data-nosnippet>478</a>        <span class="macro">assert_eq!</span>(st.name.as_str(), <span class="string">"rate-hierarchy-runtime"</span>);
-<a href=#479 id=479 data-nosnippet>479</a>        <span class="macro">assert_eq!</span>(st.hardware_id.as_str(), <span class="string">"/ctrl/control_node/cmd"</span>);
-<a href=#480 id=480 data-nosnippet>480</a>        <span class="macro">assert_eq!</span>(st.level, <span class="number">2</span>, <span class="string">"ERROR level"</span>);
-<a href=#481 id=481 data-nosnippet>481</a>        <span class="macro">assert_eq!</span>(st.values[<span class="number">0</span>].key.as_str(), <span class="string">"kind"</span>);
-<a href=#482 id=482 data-nosnippet>482</a>        <span class="macro">assert_eq!</span>(st.values[<span class="number">0</span>].value.as_str(), <span class="string">"guarantee"</span>);
-<a href=#483 id=483 data-nosnippet>483</a>    }
-<a href=#484 id=484 data-nosnippet>484</a>
-<a href=#485 id=485 data-nosnippet>485</a>    <span class="attr">#[test]
-<a href=#486 id=486 data-nosnippet>486</a>    </span><span class="kw">fn </span>rate_limit_suppresses_then_allows() {
-<a href=#487 id=487 data-nosnippet>487</a>        <span class="kw">let </span><span class="kw-2">mut </span>r = DiagnosticReporter::new(<span class="number">1_000_000</span>);
-<a href=#488 id=488 data-nosnippet>488</a>        <span class="macro">assert!</span>(r
-<a href=#489 id=489 data-nosnippet>489</a>            .report(
-<a href=#490 id=490 data-nosnippet>490</a>                <span class="number">10</span>,
-<a href=#491 id=491 data-nosnippet>491</a>                RULE_LATE_TAKE,
-<a href=#492 id=492 data-nosnippet>492</a>                Severity::Warn,
-<a href=#493 id=493 data-nosnippet>493</a>                ContractKind::Assumption,
-<a href=#494 id=494 data-nosnippet>494</a>                <span class="string">"/a"</span>,
-<a href=#495 id=495 data-nosnippet>495</a>                <span class="string">"m"
-<a href=#496 id=496 data-nosnippet>496</a>            </span>)
-<a href=#497 id=497 data-nosnippet>497</a>            .is_some());
-<a href=#498 id=498 data-nosnippet>498</a>        <span class="macro">assert!</span>(r
-<a href=#499 id=499 data-nosnippet>499</a>            .report(
-<a href=#500 id=500 data-nosnippet>500</a>                <span class="number">500_000</span>,
-<a href=#501 id=501 data-nosnippet>501</a>                RULE_LATE_TAKE,
-<a href=#502 id=502 data-nosnippet>502</a>                Severity::Warn,
-<a href=#503 id=503 data-nosnippet>503</a>                ContractKind::Assumption,
-<a href=#504 id=504 data-nosnippet>504</a>                <span class="string">"/a"</span>,
-<a href=#505 id=505 data-nosnippet>505</a>                <span class="string">"m"
-<a href=#506 id=506 data-nosnippet>506</a>            </span>)
-<a href=#507 id=507 data-nosnippet>507</a>            .is_none());
-<a href=#508 id=508 data-nosnippet>508</a>        <span class="macro">assert!</span>(r
-<a href=#509 id=509 data-nosnippet>509</a>            .report(
-<a href=#510 id=510 data-nosnippet>510</a>                <span class="number">1_100_000</span>,
-<a href=#511 id=511 data-nosnippet>511</a>                RULE_LATE_TAKE,
-<a href=#512 id=512 data-nosnippet>512</a>                Severity::Warn,
-<a href=#513 id=513 data-nosnippet>513</a>                ContractKind::Assumption,
-<a href=#514 id=514 data-nosnippet>514</a>                <span class="string">"/a"</span>,
-<a href=#515 id=515 data-nosnippet>515</a>                <span class="string">"m"
-<a href=#516 id=516 data-nosnippet>516</a>            </span>)
-<a href=#517 id=517 data-nosnippet>517</a>            .is_some());
-<a href=#518 id=518 data-nosnippet>518</a>    }
-<a href=#519 id=519 data-nosnippet>519</a>}
+<a href=#313 id=313 data-nosnippet>313</a><span class="comment">// GitHub #8079.
+<a href=#314 id=314 data-nosnippet>314</a></span><span class="doccomment">/// One coverage report: a `DiagnosticArray` with one WARN status saying a
+<a href=#315 id=315 data-nosnippet>315</a>/// contract bound is unverified on this target -- reported once, judged
+<a href=#316 id=316 data-nosnippet>316</a>/// never, so it is a status and never a violation. The status is named
+<a href=#317 id=317 data-nosnippet>317</a>/// `unverified`, its message is `unverified: &lt;reason&gt;`, its hardware id is
+<a href=#318 id=318 data-nosnippet>318</a>/// the endpoint `fqn`, and its values are `bound` (the contract key) and
+<a href=#319 id=319 data-nosnippet>319</a>/// `reason` (a stable code, e.g. `release-unknown`).
+<a href=#320 id=320 data-nosnippet>320</a></span><span class="kw">pub fn </span>write_unverified_report(
+<a href=#321 id=321 data-nosnippet>321</a>    w: <span class="kw-2">&amp;mut </span>nros_serdes::CdrWriter&lt;<span class="lifetime">'_</span>&gt;,
+<a href=#322 id=322 data-nosnippet>322</a>    fqn: <span class="kw-2">&amp;</span>str,
+<a href=#323 id=323 data-nosnippet>323</a>    bound: <span class="kw-2">&amp;</span>str,
+<a href=#324 id=324 data-nosnippet>324</a>    reason: <span class="kw-2">&amp;</span>str,
+<a href=#325 id=325 data-nosnippet>325</a>) -&gt; <span class="prelude-ty">Result</span>&lt;(), nros_serdes::SerError&gt; {
+<a href=#326 id=326 data-nosnippet>326</a>    <span class="kw">use </span>nros_serdes::Serialize <span class="kw">as _</span>;
+<a href=#327 id=327 data-nosnippet>327</a>    <span class="kw">let </span><span class="kw-2">mut </span>message = heapless::String::&lt;<span class="number">128</span>&gt;::new();
+<a href=#328 id=328 data-nosnippet>328</a>    <span class="kw">if </span>core::fmt::Write::write_fmt(<span class="kw-2">&amp;mut </span>message, <span class="macro">format_args!</span>(<span class="string">"unverified: {reason}"</span>)).is_err() {
+<a href=#329 id=329 data-nosnippet>329</a>        message.clear();
+<a href=#330 id=330 data-nosnippet>330</a>    }
+<a href=#331 id=331 data-nosnippet>331</a>    <span class="kw">let </span>array = w.begin_dheader()<span class="question-mark">?</span>;
+<a href=#332 id=332 data-nosnippet>332</a>    nros_std_msgs::msg::Header::default().serialize(w)<span class="question-mark">?</span>;
+<a href=#333 id=333 data-nosnippet>333</a>    w.write_u32(<span class="number">1</span>)<span class="question-mark">?</span>;
+<a href=#334 id=334 data-nosnippet>334</a>    <span class="kw">let </span>status = w.begin_dheader()<span class="question-mark">?</span>;
+<a href=#335 id=335 data-nosnippet>335</a>    w.write_u8(Severity::Warn.level())<span class="question-mark">?</span>;
+<a href=#336 id=336 data-nosnippet>336</a>    w.write_string(<span class="string">"unverified"</span>)<span class="question-mark">?</span>;
+<a href=#337 id=337 data-nosnippet>337</a>    w.write_string(<span class="kw-2">&amp;</span>message)<span class="question-mark">?</span>;
+<a href=#338 id=338 data-nosnippet>338</a>    w.write_string(<span class="kw">if </span>fqn.len() &lt;= <span class="number">96 </span>{ fqn } <span class="kw">else </span>{ <span class="string">"" </span>})<span class="question-mark">?</span>;
+<a href=#339 id=339 data-nosnippet>339</a>    w.write_u32(<span class="number">2</span>)<span class="question-mark">?</span>;
+<a href=#340 id=340 data-nosnippet>340</a>    <span class="kw">for </span>(k, v) <span class="kw">in </span>[(<span class="string">"bound"</span>, bound), (<span class="string">"reason"</span>, reason)] {
+<a href=#341 id=341 data-nosnippet>341</a>        <span class="kw">let </span>kv = w.begin_dheader()<span class="question-mark">?</span>;
+<a href=#342 id=342 data-nosnippet>342</a>        w.write_string(k)<span class="question-mark">?</span>;
+<a href=#343 id=343 data-nosnippet>343</a>        w.write_string(<span class="kw">if </span>v.len() &lt;= <span class="number">64 </span>{ v } <span class="kw">else </span>{ <span class="string">"" </span>})<span class="question-mark">?</span>;
+<a href=#344 id=344 data-nosnippet>344</a>        w.end_dheader(kv)<span class="question-mark">?</span>;
+<a href=#345 id=345 data-nosnippet>345</a>    }
+<a href=#346 id=346 data-nosnippet>346</a>    w.end_dheader(status)<span class="question-mark">?</span>;
+<a href=#347 id=347 data-nosnippet>347</a>    w.end_dheader(array)<span class="question-mark">?</span>;
+<a href=#348 id=348 data-nosnippet>348</a>    <span class="prelude-val">Ok</span>(())
+<a href=#349 id=349 data-nosnippet>349</a>}
+<a href=#350 id=350 data-nosnippet>350</a>
+<a href=#351 id=351 data-nosnippet>351</a><span class="attr">#[cfg(test)]
+<a href=#352 id=352 data-nosnippet>352</a></span><span class="kw">mod </span>tests {
+<a href=#353 id=353 data-nosnippet>353</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#354 id=354 data-nosnippet>354</a>
+<a href=#355 id=355 data-nosnippet>355</a>    <span class="doccomment">/// phase-474 I7 -- a coalesced report is the value form of one array
+<a href=#356 id=356 data-nosnippet>356</a>    /// holding each verdict's status in order, under XCDR1 and XCDR2.
+<a href=#357 id=357 data-nosnippet>357</a>    </span><span class="attr">#[test]
+<a href=#358 id=358 data-nosnippet>358</a>    </span><span class="kw">fn </span>a_coalesced_report_is_one_array_of_the_single_reports() {
+<a href=#359 id=359 data-nosnippet>359</a>        <span class="kw">use </span>nros_serdes::{CdrWriter, Serialize <span class="kw">as _</span>};
+<a href=#360 id=360 data-nosnippet>360</a>        <span class="kw">let </span>reports = [
+<a href=#361 id=361 data-nosnippet>361</a>            (
+<a href=#362 id=362 data-nosnippet>362</a>                RULE_MAX_LATENCY,
+<a href=#363 id=363 data-nosnippet>363</a>                <span class="string">"/mrm_handler/mrm_state"</span>,
+<a href=#364 id=364 data-nosnippet>364</a>                <span class="number">250u32</span>,
+<a href=#365 id=365 data-nosnippet>365</a>                <span class="number">206u32</span>,
+<a href=#366 id=366 data-nosnippet>366</a>                <span class="string">""</span>,
+<a href=#367 id=367 data-nosnippet>367</a>            ),
+<a href=#368 id=368 data-nosnippet>368</a>            (
+<a href=#369 id=369 data-nosnippet>369</a>                RULE_MAX_LATENCY,
+<a href=#370 id=370 data-nosnippet>370</a>                <span class="string">"/mrm_handler/takeover_request_state"</span>,
+<a href=#371 id=371 data-nosnippet>371</a>                <span class="number">250</span>,
+<a href=#372 id=372 data-nosnippet>372</a>                <span class="number">206</span>,
+<a href=#373 id=373 data-nosnippet>373</a>                <span class="string">""</span>,
+<a href=#374 id=374 data-nosnippet>374</a>            ),
+<a href=#375 id=375 data-nosnippet>375</a>            (RULE_HAZARD_LEVEL, <span class="string">"demo.launch.xml/scan_lost"</span>, <span class="number">1</span>, <span class="number">3</span>, <span class="string">"stop"</span>),
+<a href=#376 id=376 data-nosnippet>376</a>        ];
+<a href=#377 id=377 data-nosnippet>377</a>        <span class="kw">let </span><span class="kw-2">mut </span>value = DiagnosticArray::default();
+<a href=#378 id=378 data-nosnippet>378</a>        <span class="kw">for </span>(rule, fqn, m, d, l) <span class="kw">in </span>reports {
+<a href=#379 id=379 data-nosnippet>379</a>            <span class="kw">let </span>one = DiagnosticReporter::new(<span class="number">0</span>)
+<a href=#380 id=380 data-nosnippet>380</a>                .report_violation(<span class="number">0</span>, rule, fqn, m, d, l)
+<a href=#381 id=381 data-nosnippet>381</a>                .unwrap();
+<a href=#382 id=382 data-nosnippet>382</a>            <span class="kw">for </span>st <span class="kw">in </span>one.status.iter() {
+<a href=#383 id=383 data-nosnippet>383</a>                value.status.push(st.clone()).unwrap();
+<a href=#384 id=384 data-nosnippet>384</a>            }
+<a href=#385 id=385 data-nosnippet>385</a>        }
+<a href=#386 id=386 data-nosnippet>386</a>        <span class="kw">for </span>xcdr2 <span class="kw">in </span>[<span class="bool-val">false</span>, <span class="bool-val">true</span>] {
+<a href=#387 id=387 data-nosnippet>387</a>            <span class="kw">let </span><span class="kw-2">mut </span>a = [<span class="number">0u8</span>; <span class="number">1024</span>];
+<a href=#388 id=388 data-nosnippet>388</a>            <span class="kw">let </span><span class="kw-2">mut </span>b = [<span class="number">0u8</span>; <span class="number">1024</span>];
+<a href=#389 id=389 data-nosnippet>389</a>            <span class="kw">let </span><span class="kw-2">mut </span>wa = <span class="kw">if </span>xcdr2 {
+<a href=#390 id=390 data-nosnippet>390</a>                CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>a).unwrap()
+<a href=#391 id=391 data-nosnippet>391</a>            } <span class="kw">else </span>{
+<a href=#392 id=392 data-nosnippet>392</a>                CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>a).unwrap()
+<a href=#393 id=393 data-nosnippet>393</a>            };
+<a href=#394 id=394 data-nosnippet>394</a>            value.serialize(<span class="kw-2">&amp;mut </span>wa).unwrap();
+<a href=#395 id=395 data-nosnippet>395</a>            <span class="kw">let </span>la = wa.position();
+<a href=#396 id=396 data-nosnippet>396</a>            <span class="kw">let </span><span class="kw-2">mut </span>wb = <span class="kw">if </span>xcdr2 {
+<a href=#397 id=397 data-nosnippet>397</a>                CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>b).unwrap()
+<a href=#398 id=398 data-nosnippet>398</a>            } <span class="kw">else </span>{
+<a href=#399 id=399 data-nosnippet>399</a>                CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>b).unwrap()
+<a href=#400 id=400 data-nosnippet>400</a>            };
+<a href=#401 id=401 data-nosnippet>401</a>            write_violation_reports(<span class="kw-2">&amp;mut </span>wb, <span class="kw-2">&amp;</span>reports).unwrap();
+<a href=#402 id=402 data-nosnippet>402</a>            <span class="kw">let </span>lb = wb.position();
+<a href=#403 id=403 data-nosnippet>403</a>            <span class="macro">assert_eq!</span>(a[..la], b[..lb], <span class="string">"xcdr2={xcdr2}"</span>);
+<a href=#404 id=404 data-nosnippet>404</a>        }
+<a href=#405 id=405 data-nosnippet>405</a>        <span class="comment">// More than the type's four statuses is refused, not truncated.
+<a href=#406 id=406 data-nosnippet>406</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>c = [<span class="number">0u8</span>; <span class="number">2048</span>];
+<a href=#407 id=407 data-nosnippet>407</a>        <span class="kw">let </span><span class="kw-2">mut </span>wc = CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>c).unwrap();
+<a href=#408 id=408 data-nosnippet>408</a>        <span class="kw">let </span>five = [reports[<span class="number">0</span>]; <span class="number">5</span>];
+<a href=#409 id=409 data-nosnippet>409</a>        <span class="macro">assert!</span>(write_violation_reports(<span class="kw-2">&amp;mut </span>wc, <span class="kw-2">&amp;</span>five).is_err());
+<a href=#410 id=410 data-nosnippet>410</a>    }
+<a href=#411 id=411 data-nosnippet>411</a>
+<a href=#412 id=412 data-nosnippet>412</a>    <span class="doccomment">/// phase-474 I7 -- the streamed report is the value form's bytes, under
+<a href=#413 id=413 data-nosnippet>413</a>    /// XCDR1 and XCDR2, including a string past its field's capacity.
+<a href=#414 id=414 data-nosnippet>414</a>    </span><span class="attr">#[test]
+<a href=#415 id=415 data-nosnippet>415</a>    </span><span class="kw">fn </span>the_streamed_report_is_the_value_reports_bytes() {
+<a href=#416 id=416 data-nosnippet>416</a>        <span class="kw">use </span>nros_serdes::{CdrWriter, Serialize <span class="kw">as _</span>};
+<a href=#417 id=417 data-nosnippet>417</a>        <span class="kw">let </span>long = <span class="string">"/a/very/long/node/name/that/does/not/fit/in/ninety/six/bytes/of/hardware/id/at/all/really/truly/not/even/close"</span>;
+<a href=#418 id=418 data-nosnippet>418</a>        <span class="macro">assert!</span>(long.len() &gt; <span class="number">96</span>);
+<a href=#419 id=419 data-nosnippet>419</a>        <span class="kw">let </span>cases = [
+<a href=#420 id=420 data-nosnippet>420</a>            (RULE_SILENCE, <span class="string">"/n/in"</span>, <span class="number">0u32</span>, <span class="number">200u32</span>, <span class="string">""</span>),
+<a href=#421 id=421 data-nosnippet>421</a>            (RULE_MAX_LATENCY, <span class="string">"/mrm_handler/mrm_state"</span>, <span class="number">250</span>, <span class="number">206</span>, <span class="string">""</span>),
+<a href=#422 id=422 data-nosnippet>422</a>            (RULE_RATE_HIERARCHY, long, <span class="number">9_984</span>, <span class="number">10_000</span>, <span class="string">""</span>),
+<a href=#423 id=423 data-nosnippet>423</a>            (
+<a href=#424 id=424 data-nosnippet>424</a>                RULE_HAZARD_LEVEL,
+<a href=#425 id=425 data-nosnippet>425</a>                <span class="string">"demo.launch.xml/scan_lost"</span>,
+<a href=#426 id=426 data-nosnippet>426</a>                <span class="number">2</span>,
+<a href=#427 id=427 data-nosnippet>427</a>                <span class="number">3</span>,
+<a href=#428 id=428 data-nosnippet>428</a>                <span class="string">"estop"</span>,
+<a href=#429 id=429 data-nosnippet>429</a>            ),
+<a href=#430 id=430 data-nosnippet>430</a>        ];
+<a href=#431 id=431 data-nosnippet>431</a>        <span class="kw">for </span>xcdr2 <span class="kw">in </span>[<span class="bool-val">false</span>, <span class="bool-val">true</span>] {
+<a href=#432 id=432 data-nosnippet>432</a>            <span class="kw">for </span>(rule, fqn, m, d, l) <span class="kw">in </span>cases {
+<a href=#433 id=433 data-nosnippet>433</a>                <span class="kw">let </span><span class="kw-2">mut </span>a = [<span class="number">0u8</span>; <span class="number">512</span>];
+<a href=#434 id=434 data-nosnippet>434</a>                <span class="kw">let </span><span class="kw-2">mut </span>b = [<span class="number">0u8</span>; <span class="number">512</span>];
+<a href=#435 id=435 data-nosnippet>435</a>                <span class="kw">let </span><span class="kw-2">mut </span>wa = <span class="kw">if </span>xcdr2 {
+<a href=#436 id=436 data-nosnippet>436</a>                    CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>a).unwrap()
+<a href=#437 id=437 data-nosnippet>437</a>                } <span class="kw">else </span>{
+<a href=#438 id=438 data-nosnippet>438</a>                    CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>a).unwrap()
+<a href=#439 id=439 data-nosnippet>439</a>                };
+<a href=#440 id=440 data-nosnippet>440</a>                DiagnosticReporter::new(<span class="number">0</span>)
+<a href=#441 id=441 data-nosnippet>441</a>                    .report_violation(<span class="number">0</span>, rule, fqn, m, d, l)
+<a href=#442 id=442 data-nosnippet>442</a>                    .unwrap()
+<a href=#443 id=443 data-nosnippet>443</a>                    .serialize(<span class="kw-2">&amp;mut </span>wa)
+<a href=#444 id=444 data-nosnippet>444</a>                    .unwrap();
+<a href=#445 id=445 data-nosnippet>445</a>                <span class="kw">let </span>la = wa.position();
+<a href=#446 id=446 data-nosnippet>446</a>                <span class="kw">let </span><span class="kw-2">mut </span>wb = <span class="kw">if </span>xcdr2 {
+<a href=#447 id=447 data-nosnippet>447</a>                    CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>b).unwrap()
+<a href=#448 id=448 data-nosnippet>448</a>                } <span class="kw">else </span>{
+<a href=#449 id=449 data-nosnippet>449</a>                    CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>b).unwrap()
+<a href=#450 id=450 data-nosnippet>450</a>                };
+<a href=#451 id=451 data-nosnippet>451</a>                write_violation_report(<span class="kw-2">&amp;mut </span>wb, rule, fqn, m, d, l).unwrap();
+<a href=#452 id=452 data-nosnippet>452</a>                <span class="kw">let </span>lb = wb.position();
+<a href=#453 id=453 data-nosnippet>453</a>                <span class="macro">assert_eq!</span>(a[..la], b[..lb], <span class="string">"xcdr2={xcdr2} {rule} {fqn}"</span>);
+<a href=#454 id=454 data-nosnippet>454</a>            }
+<a href=#455 id=455 data-nosnippet>455</a>        }
+<a href=#456 id=456 data-nosnippet>456</a>    }
+<a href=#457 id=457 data-nosnippet>457</a>
+<a href=#458 id=458 data-nosnippet>458</a>    <span class="comment">// GitHub #8079.
+<a href=#459 id=459 data-nosnippet>459</a>    </span><span class="doccomment">/// A coverage report is one WARN status, byte-identical to the value
+<a href=#460 id=460 data-nosnippet>460</a>    /// form: named `unverified`, the endpoint as hardware id, the bound and
+<a href=#461 id=461 data-nosnippet>461</a>    /// the reason as values.
+<a href=#462 id=462 data-nosnippet>462</a>    </span><span class="attr">#[test]
+<a href=#463 id=463 data-nosnippet>463</a>    </span><span class="kw">fn </span>an_unverified_report_is_one_warn_status() {
+<a href=#464 id=464 data-nosnippet>464</a>        <span class="kw">use </span>nros_serdes::{CdrWriter, Serialize <span class="kw">as _</span>};
+<a href=#465 id=465 data-nosnippet>465</a>        <span class="kw">let </span><span class="kw-2">mut </span>status = DiagnosticStatus {
+<a href=#466 id=466 data-nosnippet>466</a>            level: Severity::Warn.level(),
+<a href=#467 id=467 data-nosnippet>467</a>            ..Default::default()
+<a href=#468 id=468 data-nosnippet>468</a>        };
+<a href=#469 id=469 data-nosnippet>469</a>        <span class="kw">let _ </span>= status.name.push_str(<span class="string">"unverified"</span>);
+<a href=#470 id=470 data-nosnippet>470</a>        <span class="kw">let _ </span>= status.message.push_str(<span class="string">"unverified: release-unknown"</span>);
+<a href=#471 id=471 data-nosnippet>471</a>        <span class="kw">let _ </span>= status.hardware_id.push_str(<span class="string">"/tp/handler/out"</span>);
+<a href=#472 id=472 data-nosnippet>472</a>        <span class="kw">for </span>(k, v) <span class="kw">in </span>[
+<a href=#473 id=473 data-nosnippet>473</a>            (<span class="string">"bound"</span>, <span class="string">"max_latency.supervise"</span>),
+<a href=#474 id=474 data-nosnippet>474</a>            (<span class="string">"reason"</span>, <span class="string">"release-unknown"</span>),
+<a href=#475 id=475 data-nosnippet>475</a>        ] {
+<a href=#476 id=476 data-nosnippet>476</a>            <span class="kw">let </span><span class="kw-2">mut </span>kv = KeyValue::default();
+<a href=#477 id=477 data-nosnippet>477</a>            <span class="kw">let _ </span>= kv.key.push_str(k);
+<a href=#478 id=478 data-nosnippet>478</a>            <span class="kw">let _ </span>= kv.value.push_str(v);
+<a href=#479 id=479 data-nosnippet>479</a>            <span class="kw">let _ </span>= status.values.push(kv);
+<a href=#480 id=480 data-nosnippet>480</a>        }
+<a href=#481 id=481 data-nosnippet>481</a>        <span class="kw">let </span><span class="kw-2">mut </span>arr = DiagnosticArray::default();
+<a href=#482 id=482 data-nosnippet>482</a>        <span class="kw">let _ </span>= arr.status.push(status);
+<a href=#483 id=483 data-nosnippet>483</a>        <span class="kw">for </span>xcdr2 <span class="kw">in </span>[<span class="bool-val">false</span>, <span class="bool-val">true</span>] {
+<a href=#484 id=484 data-nosnippet>484</a>            <span class="kw">let </span>(<span class="kw-2">mut </span>a, <span class="kw-2">mut </span>b) = ([<span class="number">0u8</span>; <span class="number">512</span>], [<span class="number">0u8</span>; <span class="number">512</span>]);
+<a href=#485 id=485 data-nosnippet>485</a>            <span class="kw">let </span><span class="kw-2">mut </span>wa = <span class="kw">if </span>xcdr2 {
+<a href=#486 id=486 data-nosnippet>486</a>                CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>a).unwrap()
+<a href=#487 id=487 data-nosnippet>487</a>            } <span class="kw">else </span>{
+<a href=#488 id=488 data-nosnippet>488</a>                CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>a).unwrap()
+<a href=#489 id=489 data-nosnippet>489</a>            };
+<a href=#490 id=490 data-nosnippet>490</a>            arr.serialize(<span class="kw-2">&amp;mut </span>wa).unwrap();
+<a href=#491 id=491 data-nosnippet>491</a>            <span class="kw">let </span>la = wa.position();
+<a href=#492 id=492 data-nosnippet>492</a>            <span class="kw">let </span><span class="kw-2">mut </span>wb = <span class="kw">if </span>xcdr2 {
+<a href=#493 id=493 data-nosnippet>493</a>                CdrWriter::new_with_header_xcdr2(<span class="kw-2">&amp;mut </span>b).unwrap()
+<a href=#494 id=494 data-nosnippet>494</a>            } <span class="kw">else </span>{
+<a href=#495 id=495 data-nosnippet>495</a>                CdrWriter::new_with_header(<span class="kw-2">&amp;mut </span>b).unwrap()
+<a href=#496 id=496 data-nosnippet>496</a>            };
+<a href=#497 id=497 data-nosnippet>497</a>            write_unverified_report(
+<a href=#498 id=498 data-nosnippet>498</a>                <span class="kw-2">&amp;mut </span>wb,
+<a href=#499 id=499 data-nosnippet>499</a>                <span class="string">"/tp/handler/out"</span>,
+<a href=#500 id=500 data-nosnippet>500</a>                <span class="string">"max_latency.supervise"</span>,
+<a href=#501 id=501 data-nosnippet>501</a>                <span class="string">"release-unknown"</span>,
+<a href=#502 id=502 data-nosnippet>502</a>            )
+<a href=#503 id=503 data-nosnippet>503</a>            .unwrap();
+<a href=#504 id=504 data-nosnippet>504</a>            <span class="kw">let </span>lb = wb.position();
+<a href=#505 id=505 data-nosnippet>505</a>            <span class="macro">assert_eq!</span>(a[..la], b[..lb], <span class="string">"xcdr2={xcdr2}"</span>);
+<a href=#506 id=506 data-nosnippet>506</a>        }
+<a href=#507 id=507 data-nosnippet>507</a>        <span class="macro">assert_eq!</span>(Severity::Warn.level(), <span class="number">1</span>, <span class="string">"WARN, never ERROR"</span>);
+<a href=#508 id=508 data-nosnippet>508</a>    }
+<a href=#509 id=509 data-nosnippet>509</a>
+<a href=#510 id=510 data-nosnippet>510</a>    <span class="attr">#[test]
+<a href=#511 id=511 data-nosnippet>511</a>    </span><span class="kw">fn </span>a_violation_report_keeps_the_rule_and_classifies_its_side() {
+<a href=#512 id=512 data-nosnippet>512</a>        <span class="kw">let </span><span class="kw-2">mut </span>r = DiagnosticReporter::new(<span class="number">0</span>);
+<a href=#513 id=513 data-nosnippet>513</a>        <span class="kw">let </span>arr = r
+<a href=#514 id=514 data-nosnippet>514</a>            .report_violation(<span class="number">1</span>, RULE_SILENCE, <span class="string">"/n/in"</span>, <span class="number">0</span>, <span class="number">200</span>, <span class="string">""</span>)
+<a href=#515 id=515 data-nosnippet>515</a>            .expect(<span class="string">"first report always emits"</span>);
+<a href=#516 id=516 data-nosnippet>516</a>        <span class="kw">let </span>st = <span class="kw-2">&amp;</span>arr.status[<span class="number">0</span>];
+<a href=#517 id=517 data-nosnippet>517</a>        <span class="macro">assert_eq!</span>(st.name.as_str(), RULE_SILENCE);
+<a href=#518 id=518 data-nosnippet>518</a>        <span class="macro">assert_eq!</span>(st.hardware_id.as_str(), <span class="string">"/n/in"</span>);
+<a href=#519 id=519 data-nosnippet>519</a>        <span class="macro">assert_eq!</span>(st.message.as_str(), <span class="string">"measured 0 vs declared 200"</span>);
+<a href=#520 id=520 data-nosnippet>520</a>        <span class="macro">assert_eq!</span>(st.values[<span class="number">0</span>].value.as_str(), <span class="string">"assumption"</span>);
+<a href=#521 id=521 data-nosnippet>521</a>        <span class="macro">assert_eq!</span>(kind_for_rule(RULE_RATE_HIERARCHY), ContractKind::Guarantee);
+<a href=#522 id=522 data-nosnippet>522</a>        <span class="macro">assert_eq!</span>(
+<a href=#523 id=523 data-nosnippet>523</a>            kind_for_rule(<span class="string">"deadline-miss-runtime"</span>),
+<a href=#524 id=524 data-nosnippet>524</a>            ContractKind::Guarantee
+<a href=#525 id=525 data-nosnippet>525</a>        );
+<a href=#526 id=526 data-nosnippet>526</a>        <span class="macro">assert_eq!</span>(kind_for_rule(RULE_LATE_TAKE), ContractKind::Assumption);
+<a href=#527 id=527 data-nosnippet>527</a>    }
+<a href=#528 id=528 data-nosnippet>528</a>
+<a href=#529 id=529 data-nosnippet>529</a>    <span class="doccomment">/// phase-560 W8 -- a level report names its level in the message, and is
+<a href=#530 id=530 data-nosnippet>530</a>    /// this image's own behaviour (a guarantee).
+<a href=#531 id=531 data-nosnippet>531</a>    </span><span class="attr">#[test]
+<a href=#532 id=532 data-nosnippet>532</a>    </span><span class="kw">fn </span>a_level_report_names_its_level() {
+<a href=#533 id=533 data-nosnippet>533</a>        <span class="kw">let </span>arr = DiagnosticReporter::new(<span class="number">0</span>)
+<a href=#534 id=534 data-nosnippet>534</a>            .report_violation(
+<a href=#535 id=535 data-nosnippet>535</a>                <span class="number">1</span>,
+<a href=#536 id=536 data-nosnippet>536</a>                RULE_HAZARD_LEVEL,
+<a href=#537 id=537 data-nosnippet>537</a>                <span class="string">"demo.launch.xml/scan_lost"</span>,
+<a href=#538 id=538 data-nosnippet>538</a>                <span class="number">1</span>,
+<a href=#539 id=539 data-nosnippet>539</a>                <span class="number">3</span>,
+<a href=#540 id=540 data-nosnippet>540</a>                <span class="string">"stop"</span>,
+<a href=#541 id=541 data-nosnippet>541</a>            )
+<a href=#542 id=542 data-nosnippet>542</a>            .unwrap();
+<a href=#543 id=543 data-nosnippet>543</a>        <span class="kw">let </span>st = <span class="kw-2">&amp;</span>arr.status[<span class="number">0</span>];
+<a href=#544 id=544 data-nosnippet>544</a>        <span class="macro">assert_eq!</span>(st.name.as_str(), RULE_HAZARD_LEVEL);
+<a href=#545 id=545 data-nosnippet>545</a>        <span class="macro">assert_eq!</span>(st.hardware_id.as_str(), <span class="string">"demo.launch.xml/scan_lost"</span>);
+<a href=#546 id=546 data-nosnippet>546</a>        <span class="macro">assert_eq!</span>(
+<a href=#547 id=547 data-nosnippet>547</a>            st.message.as_str(),
+<a href=#548 id=548 data-nosnippet>548</a>            <span class="string">"level 'stop', index 1 of a 3-level ladder"
+<a href=#549 id=549 data-nosnippet>549</a>        </span>);
+<a href=#550 id=550 data-nosnippet>550</a>        <span class="macro">assert_eq!</span>(st.values[<span class="number">0</span>].value.as_str(), <span class="string">"guarantee"</span>);
+<a href=#551 id=551 data-nosnippet>551</a>        <span class="macro">assert_eq!</span>(kind_for_rule(RULE_HAZARD_LEVEL), ContractKind::Guarantee);
+<a href=#552 id=552 data-nosnippet>552</a>    }
+<a href=#553 id=553 data-nosnippet>553</a>
+<a href=#554 id=554 data-nosnippet>554</a>    <span class="attr">#[test]
+<a href=#555 id=555 data-nosnippet>555</a>    </span><span class="kw">fn </span>report_carries_rule_vocabulary_and_kind() {
+<a href=#556 id=556 data-nosnippet>556</a>        <span class="kw">let </span><span class="kw-2">mut </span>r = DiagnosticReporter::new(<span class="number">0</span>);
+<a href=#557 id=557 data-nosnippet>557</a>        <span class="kw">let </span>arr = r
+<a href=#558 id=558 data-nosnippet>558</a>            .report(
+<a href=#559 id=559 data-nosnippet>559</a>                <span class="number">1</span>,
+<a href=#560 id=560 data-nosnippet>560</a>                RULE_RATE_HIERARCHY,
+<a href=#561 id=561 data-nosnippet>561</a>                Severity::Error,
+<a href=#562 id=562 data-nosnippet>562</a>                ContractKind::Guarantee,
+<a href=#563 id=563 data-nosnippet>563</a>                <span class="string">"/ctrl/control_node/cmd"</span>,
+<a href=#564 id=564 data-nosnippet>564</a>                <span class="string">"measured 1.0 Hz &lt; declared min_rate_hz (100)"</span>,
+<a href=#565 id=565 data-nosnippet>565</a>            )
+<a href=#566 id=566 data-nosnippet>566</a>            .expect(<span class="string">"first report always emits"</span>);
+<a href=#567 id=567 data-nosnippet>567</a>        <span class="kw">let </span>st = <span class="kw-2">&amp;</span>arr.status[<span class="number">0</span>];
+<a href=#568 id=568 data-nosnippet>568</a>        <span class="macro">assert_eq!</span>(st.name.as_str(), <span class="string">"rate-hierarchy-runtime"</span>);
+<a href=#569 id=569 data-nosnippet>569</a>        <span class="macro">assert_eq!</span>(st.hardware_id.as_str(), <span class="string">"/ctrl/control_node/cmd"</span>);
+<a href=#570 id=570 data-nosnippet>570</a>        <span class="macro">assert_eq!</span>(st.level, <span class="number">2</span>, <span class="string">"ERROR level"</span>);
+<a href=#571 id=571 data-nosnippet>571</a>        <span class="macro">assert_eq!</span>(st.values[<span class="number">0</span>].key.as_str(), <span class="string">"kind"</span>);
+<a href=#572 id=572 data-nosnippet>572</a>        <span class="macro">assert_eq!</span>(st.values[<span class="number">0</span>].value.as_str(), <span class="string">"guarantee"</span>);
+<a href=#573 id=573 data-nosnippet>573</a>    }
+<a href=#574 id=574 data-nosnippet>574</a>
+<a href=#575 id=575 data-nosnippet>575</a>    <span class="attr">#[test]
+<a href=#576 id=576 data-nosnippet>576</a>    </span><span class="kw">fn </span>rate_limit_suppresses_then_allows() {
+<a href=#577 id=577 data-nosnippet>577</a>        <span class="kw">let </span><span class="kw-2">mut </span>r = DiagnosticReporter::new(<span class="number">1_000_000</span>);
+<a href=#578 id=578 data-nosnippet>578</a>        <span class="macro">assert!</span>(r
+<a href=#579 id=579 data-nosnippet>579</a>            .report(
+<a href=#580 id=580 data-nosnippet>580</a>                <span class="number">10</span>,
+<a href=#581 id=581 data-nosnippet>581</a>                RULE_LATE_TAKE,
+<a href=#582 id=582 data-nosnippet>582</a>                Severity::Warn,
+<a href=#583 id=583 data-nosnippet>583</a>                ContractKind::Assumption,
+<a href=#584 id=584 data-nosnippet>584</a>                <span class="string">"/a"</span>,
+<a href=#585 id=585 data-nosnippet>585</a>                <span class="string">"m"
+<a href=#586 id=586 data-nosnippet>586</a>            </span>)
+<a href=#587 id=587 data-nosnippet>587</a>            .is_some());
+<a href=#588 id=588 data-nosnippet>588</a>        <span class="macro">assert!</span>(r
+<a href=#589 id=589 data-nosnippet>589</a>            .report(
+<a href=#590 id=590 data-nosnippet>590</a>                <span class="number">500_000</span>,
+<a href=#591 id=591 data-nosnippet>591</a>                RULE_LATE_TAKE,
+<a href=#592 id=592 data-nosnippet>592</a>                Severity::Warn,
+<a href=#593 id=593 data-nosnippet>593</a>                ContractKind::Assumption,
+<a href=#594 id=594 data-nosnippet>594</a>                <span class="string">"/a"</span>,
+<a href=#595 id=595 data-nosnippet>595</a>                <span class="string">"m"
+<a href=#596 id=596 data-nosnippet>596</a>            </span>)
+<a href=#597 id=597 data-nosnippet>597</a>            .is_none());
+<a href=#598 id=598 data-nosnippet>598</a>        <span class="macro">assert!</span>(r
+<a href=#599 id=599 data-nosnippet>599</a>            .report(
+<a href=#600 id=600 data-nosnippet>600</a>                <span class="number">1_100_000</span>,
+<a href=#601 id=601 data-nosnippet>601</a>                RULE_LATE_TAKE,
+<a href=#602 id=602 data-nosnippet>602</a>                Severity::Warn,
+<a href=#603 id=603 data-nosnippet>603</a>                ContractKind::Assumption,
+<a href=#604 id=604 data-nosnippet>604</a>                <span class="string">"/a"</span>,
+<a href=#605 id=605 data-nosnippet>605</a>                <span class="string">"m"
+<a href=#606 id=606 data-nosnippet>606</a>            </span>)
+<a href=#607 id=607 data-nosnippet>607</a>            .is_some());
+<a href=#608 id=608 data-nosnippet>608</a>    }
+<a href=#609 id=609 data-nosnippet>609</a>}
 </code></pre></div></section></main></body></html>
