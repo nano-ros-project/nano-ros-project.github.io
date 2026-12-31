@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-df210f17.js";
+            window.path_to_searchindex_js = "../searchindex-3a8c0215.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-a9a59051.js"></script>
@@ -193,7 +193,7 @@ depends on, and <code>nros knob show &lt;knob&gt;</code> prints one entry.</p>
 <p>A knob has other spellings inside the build, such as an environment
 variable or a Kconfig symbol. Those carry the value between build
 layers. They are not places to set it, so this page does not list them.</p>
-<p>208 knobs in 31 groups.</p>
+<p>210 knobs in 31 groups.</p>
 <h2 id="action"><a class="header" href="#action"><code>action</code></a></h2>
 <p>Knobs for action servers and clients.</p>
 <div class="table-wrapper">
@@ -332,6 +332,7 @@ those. Ask the tool, which reads it from the ELF’s own symbol size:</p>
 <tbody>
 <tr><td><a href="#capabilitylifecycle"><code>capability.lifecycle</code></a></td><td>image</td><td><code>false</code></td><td>The image’s bringup declares the lifecycle capability</td></tr>
 <tr><td><a href="#capabilityparam_services"><code>capability.param_services</code></a></td><td>image</td><td><code>false</code></td><td>The image’s bringup declares the param_services capability</td></tr>
+<tr><td><a href="#capabilityparameter_client"><code>capability.parameter_client</code></a></td><td>image</td><td><code>false</code></td><td>The image’s bringup declares the parameter_client capability</td></tr>
 <tr><td><a href="#capabilityrosout"><code>capability.rosout</code></a></td><td>image</td><td><code>false</code></td><td>The image’s bringup declares the rosout capability</td></tr>
 <tr><td><a href="#capabilitysim_time"><code>capability.sim_time</code></a></td><td>image</td><td><code>false</code></td><td>The image’s bringup declares the sim_time capability</td></tr>
 </tbody>
@@ -360,6 +361,19 @@ west application states it as the image’s override, a system.toml image
 renders it from the declaration. Do not set it by hand: the declaration
 is the source. It exists so Kconfig defaults that depend on what the
 image DECLARES – today only memory.heap_bytes – can say so.</p>
+<h3 id="capabilityparameter_client"><a class="header" href="#capabilityparameter_client"><code>capability.parameter_client</code></a></h3>
+<p>The image’s bringup declares the parameter_client capability</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.capability] parameter_client</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> true or false</li>
+<li><strong>Default:</strong> <code>false</code></li>
+</ul>
+<p>Set by <code>nros build</code> from the bringup’s <code>[system] features</code>. See
+capability.param_services. A hand-written application’s module reads it
+to choose the <code>param-client</code> cargo feature: rclcpp’s
+AsyncParametersClient and SyncParametersClient, six service clients per
+remote node.</p>
 <h3 id="capabilityrosout"><a class="header" href="#capabilityrosout"><code>capability.rosout</code></a></h3>
 <p>The image’s bringup declares the rosout capability</p>
 <ul>
@@ -2021,6 +2035,7 @@ never calls is still monitored.</p>
 </thead>
 <tbody>
 <tr><td><a href="#paramscallback_batch"><code>params.callback_batch</code></a></td><td>image</td><td><code>4</code></td><td>Parameters an on-set callback sees at once</td></tr>
+<tr><td><a href="#paramsclient_reply_bytes"><code>params.client_reply_bytes</code></a></td><td>image</td><td><code>4096</code></td><td>Parameter client reply buffer (bytes)</td></tr>
 <tr><td><a href="#paramsevents_depth"><code>params.events_depth</code></a></td><td>image</td><td><code>1</code></td><td>/parameter_events publisher history depth</td></tr>
 <tr><td><a href="#paramsmax_array_len"><code>params.max_array_len</code></a></td><td>image</td><td><code>-1</code></td><td>Array parameter capacity in elements (-1 = derive)</td></tr>
 <tr><td><a href="#paramsmax_byte_array_bytes"><code>params.max_byte_array_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Byte-array parameter capacity in bytes (-1 = derive)</td></tr>
@@ -2054,6 +2069,27 @@ std::vector<a href="rclcpp::Parameter">rclcpp::Parameter</a> keeps) is reserved 
 registration, so a dispatch never allocates. An atomic batch larger than this
 on a node with a callback registered is refused whole, and the reply’s reason
 names this knob.</p>
+<h3 id="paramsclient_reply_bytes"><a class="header" href="#paramsclient_reply_bytes"><code>params.client_reply_bytes</code></a></h3>
+<p>Parameter client reply buffer (bytes)</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.params] client_reply_bytes</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> an integer</li>
+<li><strong>Default:</strong> <code>4096</code></li>
+</ul>
+<p>Bytes one parameter client holds for the reply of a call to another
+node’s parameter services (get, set, list, describe, get_types). The
+six services of one client share this one buffer.</p>
+<p>A reply larger than this is REFUSED, with a log line naming this knob
+and the size the reply needed. It is never truncated.</p>
+<p>4096 by default. The largest reply measured from a stock ROS 2 Humble
+node was 1,212 bytes: describe_parameters over all 15 parameters of
+image_tools’ cam2image. Measured as the CDR size of each reply,
+encapsulation header included, serialized with rclpy. The same node’s
+get_parameters reply was 896 bytes; demo_nodes_cpp’s talker and
+turtlesim stayed under 1,000 bytes for every service. Raise it for a
+node with many parameters or long string and array values.
+Maps to <code>params.client_reply_bytes</code>.</p>
 <h3 id="paramsevents_depth"><a class="header" href="#paramsevents_depth"><code>params.events_depth</code></a></h3>
 <p>/parameter_events publisher history depth</p>
 <ul>
