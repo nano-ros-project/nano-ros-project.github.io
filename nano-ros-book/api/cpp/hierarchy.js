@@ -10,8 +10,10 @@ var hierarchy =
     [ "rclcpp::Context", "classrclcpp_1_1Context.html", null ],
     [ "rclcpp::Executor", "classrclcpp_1_1Executor.html", null ],
     [ "rclcpp::tr::false_type", null, [
+      [ "rclcpp::detail::is_fixed_sequence< FixedSequence< T, N > >", "structrclcpp_1_1detail_1_1is__fixed__sequence_3_01FixedSequence_3_01T_00_01N_01_4_01_4.html", null ],
       [ "rclcpp::detail::sub_callable_with< F, Arg, decltype((void) sub_declval< F & >()(sub_declval< Arg >()))>", "structrclcpp_1_1detail_1_1sub__callable__with_3_01F_00_01Arg_00_01decltype_07_07void_08_01sub__ddebf991dd8e3504c04aa1651c592c013.html", null ],
       [ "rclcpp::detail::sub_callable_with2< F, A, B, decltype((void) sub_declval< F & >()(sub_declval< A >(), sub_declval< B >()))>", "structrclcpp_1_1detail_1_1sub__callable__with2_3_01F_00_01A_00_01B_00_01decltype_07_07void_08_01d416e8f4c01b3c0eb12f1fca91ea3437.html", null ],
+      [ "rclcpp::detail::is_fixed_sequence< T >", "structrclcpp_1_1detail_1_1is__fixed__sequence.html", null ],
       [ "rclcpp::detail::sub_callable_with< F, Arg, typename >", "structrclcpp_1_1detail_1_1sub__callable__with.html", null ],
       [ "rclcpp::detail::sub_callable_with2< F, A, B, typename >", "structrclcpp_1_1detail_1_1sub__callable__with2.html", null ]
     ] ],
@@ -111,6 +113,7 @@ var hierarchy =
       [ "rclcpp::TimerHandle", "classrclcpp_1_1TimerHandle.html", null ]
     ] ],
     [ "rclcpp::tr::true_type", null, [
+      [ "rclcpp::detail::is_fixed_sequence< FixedSequence< T, N > >", "structrclcpp_1_1detail_1_1is__fixed__sequence_3_01FixedSequence_3_01T_00_01N_01_4_01_4.html", null ],
       [ "rclcpp::detail::sub_callable_with2< F, A, B, decltype((void) sub_declval< F & >()(sub_declval< A >(), sub_declval< B >()))>", "structrclcpp_1_1detail_1_1sub__callable__with2_3_01F_00_01A_00_01B_00_01decltype_07_07void_08_01d416e8f4c01b3c0eb12f1fca91ea3437.html", null ],
       [ "rclcpp::detail::sub_callable_with< F, Arg, decltype((void) sub_declval< F & >()(sub_declval< Arg >()))>", "structrclcpp_1_1detail_1_1sub__callable__with_3_01F_00_01Arg_00_01decltype_07_07void_08_01sub__ddebf991dd8e3504c04aa1651c592c013.html", null ]
     ] ]

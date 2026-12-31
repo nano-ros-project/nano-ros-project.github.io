@@ -1,7 +1,11 @@
 <map id="include/rclcpp/fixed_sequence.hpp" name="include/rclcpp/fixed_sequence.hpp">
-<area shape="rect" id="Node000001" title="rclcpp::FixedSequence&lt;T,N&gt; — fixed&#45;capacity sequence container." alt="" coords="12,5,158,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,75,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,49,57,86,52,83,71,52"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="99,98,165,126"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="99,48,120,84,114,84,96,53"/>
+<area shape="rect" id="Node000001" title="rclcpp::FixedSequence&lt;T,N&gt; — fixed&#45;capacity sequence container." alt="" coords="127,5,273,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,75,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,53,78,101,75,96,161,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="99,106,165,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,49,153,96,149,92,182,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="189,98,350,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="218,48,247,86,241,86,215,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="374,106,541,134"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="262,48,408,100,403,102,261,53"/>
 </map>

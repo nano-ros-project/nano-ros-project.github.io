@@ -97,17 +97,18 @@ $(function(){initNavTree('structrclcpp_1_1FixedString.html','','structrclcpp_1_1
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:adde065b24e8fbf69640ade85c5f8c45a" id="r_adde065b24e8fbf69640ade85c5f8c45a"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adde065b24e8fbf69640ade85c5f8c45a">begin</a> () const</td></tr>
 <tr class="memitem:a1406a6cfc16710cb92448c18b07e0179" id="r_a1406a6cfc16710cb92448c18b07e0179"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1406a6cfc16710cb92448c18b07e0179">c_str</a> () const</td></tr>
 <tr class="memdesc:a1406a6cfc16710cb92448c18b07e0179"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a pointer to the null-terminated string.  <br /></td></tr>
 <tr class="memitem:a87ae9f9e9917dc5ba3fe6668794ecbaf" id="r_a87ae9f9e9917dc5ba3fe6668794ecbaf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87ae9f9e9917dc5ba3fe6668794ecbaf">empty</a> () const</td></tr>
 <tr class="memdesc:a87ae9f9e9917dc5ba3fe6668794ecbaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the string holds no characters. Ungated.  <br /></td></tr>
+<tr class="memitem:a8af2366b0f94ff859c32ee3587492ee6" id="r_a8af2366b0f94ff859c32ee3587492ee6"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8af2366b0f94ff859c32ee3587492ee6">end</a> () const</td></tr>
 <tr class="memitem:a39cb4f1b5cdb0786c019838d0b5351af" id="r_a39cb4f1b5cdb0786c019838d0b5351af"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39cb4f1b5cdb0786c019838d0b5351af">FixedString</a> ()</td></tr>
 <tr class="memdesc:a39cb4f1b5cdb0786c019838d0b5351af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor — empty string.  <br /></td></tr>
 <tr class="memitem:af5d400de6be51ebf4e7119d1f99f24f7" id="r_af5d400de6be51ebf4e7119d1f99f24f7"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af5d400de6be51ebf4e7119d1f99f24f7">length</a> () const</td></tr>
 <tr class="memdesc:af5d400de6be51ebf4e7119d1f99f24f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the length of the string (up to N-1).  <br /></td></tr>
 <tr class="memitem:ab83d723b01edb1c0238b36686835d2dc" id="r_ab83d723b01edb1c0238b36686835d2dc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab83d723b01edb1c0238b36686835d2dc">operator!=</a> (const char *s) const</td></tr>
 <tr class="memitem:aba4a2c9e86ae08572aa8286f63a8f89d" id="r_aba4a2c9e86ae08572aa8286f63a8f89d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a39cb4f1b5cdb0786c019838d0b5351af">FixedString</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba4a2c9e86ae08572aa8286f63a8f89d">operator=</a> (const char *s)</td></tr>
-<tr class="memdesc:aba4a2c9e86ae08572aa8286f63a8f89d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assign from a C string. Truncates if longer than capacity.  <br /></td></tr>
 <tr class="memitem:a41e04a847f3e3021c264c967bf453485" id="r_a41e04a847f3e3021c264c967bf453485"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41e04a847f3e3021c264c967bf453485">operator==</a> (const char *s) const</td></tr>
 <tr class="memdesc:a41e04a847f3e3021c264c967bf453485"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compare with a C string.  <br /></td></tr>
 <tr class="memitem:abfa260d68c364e38fdd0914a531ef6f0" id="r_abfa260d68c364e38fdd0914a531ef6f0"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfa260d68c364e38fdd0914a531ef6f0">size</a> () const</td></tr>
@@ -128,9 +129,9 @@ struct rclcpp::FixedString&lt; N &gt;</div><p>Fixed-capacity null-terminated str
 <p>Usage: </p><div class="fragment"><div class="line"><a class="code hl_struct" href="structrclcpp_1_1FixedString.html">rclcpp::FixedString&lt;256&gt;</a> name;</div>
 <div class="line">name = <span class="stringliteral">&quot;hello world&quot;</span>;</div>
 <div class="line">printf(<span class="stringliteral">&quot;%s (len=%zu)\n&quot;</span>, name.<a class="code hl_function" href="#a1406a6cfc16710cb92448c18b07e0179">c_str</a>(), name.<a class="code hl_function" href="#af5d400de6be51ebf4e7119d1f99f24f7">length</a>());</div>
-<div class="ttc" id="astructrclcpp_1_1FixedString_html"><div class="ttname"><a href="structrclcpp_1_1FixedString.html">rclcpp::FixedString</a></div><div class="ttdef"><b>Definition</b> fixed_string.hpp:39</div></div>
-<div class="ttc" id="astructrclcpp_1_1FixedString_html_a1406a6cfc16710cb92448c18b07e0179"><div class="ttname"><a href="#a1406a6cfc16710cb92448c18b07e0179">rclcpp::FixedString::c_str</a></div><div class="ttdeci">const char * c_str() const</div><div class="ttdoc">Get a pointer to the null-terminated string.</div><div class="ttdef"><b>Definition</b> fixed_string.hpp:60</div></div>
-<div class="ttc" id="astructrclcpp_1_1FixedString_html_af5d400de6be51ebf4e7119d1f99f24f7"><div class="ttname"><a href="#af5d400de6be51ebf4e7119d1f99f24f7">rclcpp::FixedString::length</a></div><div class="ttdeci">size_t length() const</div><div class="ttdoc">Get the length of the string (up to N-1).</div><div class="ttdef"><b>Definition</b> fixed_string.hpp:63</div></div>
+<div class="ttc" id="astructrclcpp_1_1FixedString_html"><div class="ttname"><a href="structrclcpp_1_1FixedString.html">rclcpp::FixedString</a></div><div class="ttdef"><b>Definition</b> fixed_string.hpp:41</div></div>
+<div class="ttc" id="astructrclcpp_1_1FixedString_html_a1406a6cfc16710cb92448c18b07e0179"><div class="ttname"><a href="#a1406a6cfc16710cb92448c18b07e0179">rclcpp::FixedString::c_str</a></div><div class="ttdeci">const char * c_str() const</div><div class="ttdoc">Get a pointer to the null-terminated string.</div><div class="ttdef"><b>Definition</b> fixed_string.hpp:68</div></div>
+<div class="ttc" id="astructrclcpp_1_1FixedString_html_af5d400de6be51ebf4e7119d1f99f24f7"><div class="ttname"><a href="#af5d400de6be51ebf4e7119d1f99f24f7">rclcpp::FixedString::length</a></div><div class="ttdeci">size_t length() const</div><div class="ttdoc">Get the length of the string (up to N-1).</div><div class="ttdef"><b>Definition</b> fixed_string.hpp:71</div></div>
 </div><!-- fragment --> </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a39cb4f1b5cdb0786c019838d0b5351af" name="a39cb4f1b5cdb0786c019838d0b5351af"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a39cb4f1b5cdb0786c019838d0b5351af">&#9670;&#160;</a></span>FixedString()</h2>
@@ -162,6 +163,34 @@ template&lt;size_t N&gt; </div>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="adde065b24e8fbf69640ade85c5f8c45a" name="adde065b24e8fbf69640ade85c5f8c45a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adde065b24e8fbf69640ade85c5f8c45a">&#9670;&#160;</a></span>begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * <a class="el" href="structrclcpp_1_1FixedString.html">rclcpp::FixedString</a>&lt; N &gt;::begin </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt">std::string::begin()</span> / <span class="tt"><a class="el" href="#a8af2366b0f94ff859c32ee3587492ee6">end()</a></span>: the characters, so a string field is a range (<span class="tt">std::find</span>, <span class="tt">std::string(msg.data.begin(), msg.data.end())</span>). </p>
+
+</div>
+</div>
 <a id="a1406a6cfc16710cb92448c18b07e0179" name="a1406a6cfc16710cb92448c18b07e0179"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1406a6cfc16710cb92448c18b07e0179">&#9670;&#160;</a></span>c_str()</h2>
 
@@ -249,6 +278,33 @@ template&lt;size_t N&gt; </div>
 
 </div>
 </div>
+<a id="a8af2366b0f94ff859c32ee3587492ee6" name="a8af2366b0f94ff859c32ee3587492ee6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8af2366b0f94ff859c32ee3587492ee6">&#9670;&#160;</a></span>end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * <a class="el" href="structrclcpp_1_1FixedString.html">rclcpp::FixedString</a>&lt; N &gt;::end </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="af5d400de6be51ebf4e7119d1f99f24f7" name="af5d400de6be51ebf4e7119d1f99f24f7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af5d400de6be51ebf4e7119d1f99f24f7">&#9670;&#160;</a></span>length()</h2>
 
@@ -329,8 +385,7 @@ template&lt;size_t N&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Assign from a C string. Truncates if longer than capacity. </p>
+<p>Assign from a C string. A longer string keeps its first <span class="tt">N - 1</span> characters, and the rest are REPORTED, never dropped silently: stock ROS's field is a <span class="tt">std::string</span>, so ported code never checks. </p>
 
 </div>
 </div>

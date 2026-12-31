@@ -109,6 +109,8 @@ Public Types</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:afbb4b6b45713ff10a7b331110948f655" id="r_afbb4b6b45713ff10a7b331110948f655"><td class="memTemplParams" colspan="2">template&lt;typename It, typename = detail::fs_iterator_t&lt;It, T&gt;&gt; </td></tr>
+<tr class="memitem:afbb4b6b45713ff10a7b331110948f655 template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbb4b6b45713ff10a7b331110948f655">assign</a> (It first, It last)</td></tr>
 <tr class="memitem:a900424314b53c1499a4b68a4afa92c51" id="r_a900424314b53c1499a4b68a4afa92c51"><td class="memItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a900424314b53c1499a4b68a4afa92c51">at</a> (size_t i)</td></tr>
 <tr class="memitem:a5a853bed768e1648ceb5995901049f59" id="r_a5a853bed768e1648ceb5995901049f59"><td class="memItemLeft" align="right" valign="top">const T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a853bed768e1648ceb5995901049f59">at</a> (size_t i) const</td></tr>
 <tr class="memitem:a962fed5429a3786f484803dd7905ff37" id="r_a962fed5429a3786f484803dd7905ff37"><td class="memItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a962fed5429a3786f484803dd7905ff37">back</a> ()</td></tr>
@@ -125,17 +127,28 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1bb1955e4009da159b76374e87e79ce8" id="r_a1bb1955e4009da159b76374e87e79ce8"><td class="memItemLeft" align="right" valign="top">const T *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bb1955e4009da159b76374e87e79ce8">end</a> () const</td></tr>
 <tr class="memitem:a092fdcaf0ea3ed5495b9726f618e7fb0" id="r_a092fdcaf0ea3ed5495b9726f618e7fb0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a092fdcaf0ea3ed5495b9726f618e7fb0">FixedSequence</a> ()</td></tr>
 <tr class="memdesc:a092fdcaf0ea3ed5495b9726f618e7fb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor — empty sequence.  <br /></td></tr>
+<tr class="memitem:a71a1708511757b0b2d2403f75e742a87" id="r_a71a1708511757b0b2d2403f75e742a87"><td class="memTemplParams" colspan="2">template&lt;typename R, typename = detail::fs_range_t&lt;R, T&gt;, typename = typename ::rclcpp::tr::enable_if&lt;                  !::rclcpp::tr::is_same&lt;R, FixedSequence&gt;::value&gt;::type&gt; </td></tr>
+<tr class="memitem:a71a1708511757b0b2d2403f75e742a87 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71a1708511757b0b2d2403f75e742a87">FixedSequence</a> (const R &amp;r)</td></tr>
+<tr class="memitem:a790a05a8c8e2be324c02ff17821852e6" id="r_a790a05a8c8e2be324c02ff17821852e6"><td class="memTemplParams" colspan="2">template&lt;typename It, typename = detail::fs_iterator_t&lt;It, T&gt;&gt; </td></tr>
+<tr class="memitem:a790a05a8c8e2be324c02ff17821852e6 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a790a05a8c8e2be324c02ff17821852e6">FixedSequence</a> (It first, It last)</td></tr>
+<tr class="memdesc:a790a05a8c8e2be324c02ff17821852e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">From an iterator range.  <br /></td></tr>
 <tr class="memitem:a2fbbbd18799d651983a21edb2a377b91" id="r_a2fbbbd18799d651983a21edb2a377b91"><td class="memItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fbbbd18799d651983a21edb2a377b91">front</a> ()</td></tr>
 <tr class="memitem:aaae1991977cfd1f317ec9a57e301cdbf" id="r_aaae1991977cfd1f317ec9a57e301cdbf"><td class="memItemLeft" align="right" valign="top">const T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaae1991977cfd1f317ec9a57e301cdbf">front</a> () const</td></tr>
+<tr class="memitem:a9c6e807288261a9a09fbeef70d88ded7" id="r_a9c6e807288261a9a09fbeef70d88ded7"><td class="memItemLeft" align="right" valign="top">T *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c6e807288261a9a09fbeef70d88ded7">insert</a> (const T *pos, const T &amp;value)</td></tr>
+<tr class="memitem:a972857b0bb956a9a74d6d5ba92a0328c" id="r_a972857b0bb956a9a74d6d5ba92a0328c"><td class="memTemplParams" colspan="2">template&lt;typename It, typename = detail::fs_iterator_t&lt;It, T&gt;&gt; </td></tr>
+<tr class="memitem:a972857b0bb956a9a74d6d5ba92a0328c template"><td class="memItemLeft" align="right" valign="top">T *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a972857b0bb956a9a74d6d5ba92a0328c">insert</a> (const T *pos, It first, It last)</td></tr>
 <tr class="memitem:ad67032794ef1948a58196ce056991f58" id="r_ad67032794ef1948a58196ce056991f58"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad67032794ef1948a58196ce056991f58">length</a> () const</td></tr>
 <tr class="memdesc:ad67032794ef1948a58196ce056991f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current number of elements.  <br /></td></tr>
+<tr class="memitem:a4cfbf4b601296e07e9db86d1596acc43" id="r_a4cfbf4b601296e07e9db86d1596acc43"><td class="memTemplParams" colspan="2">template&lt;typename C, typename = decltype(C(detail::fs_declval&lt;const T*&gt;(), detail::fs_declval&lt;const T*&gt;())), typename = typename ::rclcpp::tr::enable_if&lt;!detail::is_fixed_sequence&lt;C&gt;::value&gt;::type&gt; </td></tr>
+<tr class="memitem:a4cfbf4b601296e07e9db86d1596acc43 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4cfbf4b601296e07e9db86d1596acc43">operator C</a> () const</td></tr>
+<tr class="memitem:a91ddc3dc6d6634d8098055615e46eea0" id="r_a91ddc3dc6d6634d8098055615e46eea0"><td class="memTemplParams" colspan="2">template&lt;typename R, typename = detail::fs_range_t&lt;R, T&gt;, typename = typename ::rclcpp::tr::enable_if&lt;                  !::rclcpp::tr::is_same&lt;R, FixedSequence&gt;::value&gt;::type&gt; </td></tr>
+<tr class="memitem:a91ddc3dc6d6634d8098055615e46eea0 template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a092fdcaf0ea3ed5495b9726f618e7fb0">FixedSequence</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91ddc3dc6d6634d8098055615e46eea0">operator=</a> (const R &amp;r)</td></tr>
+<tr class="memdesc:a91ddc3dc6d6634d8098055615e46eea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assign from any range (<span class="tt">seq = std::vector&lt;T&gt;{...}</span>).  <br /></td></tr>
 <tr class="memitem:a91e43d0b9c48674fc515c44fcce1728f" id="r_a91e43d0b9c48674fc515c44fcce1728f"><td class="memItemLeft" align="right" valign="top">T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91e43d0b9c48674fc515c44fcce1728f">operator[]</a> (size_t i)</td></tr>
 <tr class="memdesc:a91e43d0b9c48674fc515c44fcce1728f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Access element by index (no bounds check).  <br /></td></tr>
 <tr class="memitem:ab828d2fd409e4be22350c5ba77b0f651" id="r_ab828d2fd409e4be22350c5ba77b0f651"><td class="memItemLeft" align="right" valign="top">const T &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab828d2fd409e4be22350c5ba77b0f651">operator[]</a> (size_t i) const</td></tr>
 <tr class="memitem:ac4724606943436fd103633f047ca1ccb" id="r_ac4724606943436fd103633f047ca1ccb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4724606943436fd103633f047ca1ccb">push_back</a> (const T &amp;val)</td></tr>
-<tr class="memdesc:ac4724606943436fd103633f047ca1ccb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append an element. Returns false if the sequence is full.  <br /></td></tr>
 <tr class="memitem:a8ed117800c8acf00f140b436b1031b83" id="r_a8ed117800c8acf00f140b436b1031b83"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ed117800c8acf00f140b436b1031b83">push_back</a> (T &amp;&amp;val)</td></tr>
-<tr class="memdesc:a8ed117800c8acf00f140b436b1031b83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append by move (<span class="tt"><a class="el" href="#ac4724606943436fd103633f047ca1ccb" title="Append an element. Returns false if the sequence is full.">push_back</a>(T&amp;&amp;)</span>); refused past the capacity as above.  <br /></td></tr>
 <tr class="memitem:a7edc5cfcc187e8732aaaf798e10daa49" id="r_a7edc5cfcc187e8732aaaf798e10daa49"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7edc5cfcc187e8732aaaf798e10daa49">reserve</a> (size_t n) const</td></tr>
 <tr class="memitem:a077507a2219456fc2df44ebf5043904a" id="r_a077507a2219456fc2df44ebf5043904a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a077507a2219456fc2df44ebf5043904a">resize</a> (size_t n)</td></tr>
 <tr class="memitem:a03fce5d32e8a8f57d4d9a2d31950b77e" id="r_a03fce5d32e8a8f57d4d9a2d31950b77e"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03fce5d32e8a8f57d4d9a2d31950b77e">size</a> () const</td></tr>
@@ -162,9 +175,9 @@ struct rclcpp::FixedSequence&lt; T, N &gt;</div><p>Fixed-capacity sequence conta
 <div class="line"><span class="keywordflow">for</span> (uint32_t i = 0; i &lt; values.<a class="code hl_function" href="#ad67032794ef1948a58196ce056991f58">length</a>(); ++i) {</div>
 <div class="line">    printf(<span class="stringliteral">&quot;values[%u] = %d\n&quot;</span>, i, values[i]);</div>
 <div class="line">}</div>
-<div class="ttc" id="astructrclcpp_1_1FixedSequence_html"><div class="ttname"><a href="structrclcpp_1_1FixedSequence.html">rclcpp::FixedSequence</a></div><div class="ttdef"><b>Definition</b> fixed_sequence.hpp:36</div></div>
-<div class="ttc" id="astructrclcpp_1_1FixedSequence_html_ac4724606943436fd103633f047ca1ccb"><div class="ttname"><a href="#ac4724606943436fd103633f047ca1ccb">rclcpp::FixedSequence::push_back</a></div><div class="ttdeci">bool push_back(const T &amp;val)</div><div class="ttdoc">Append an element. Returns false if the sequence is full.</div><div class="ttdef"><b>Definition</b> fixed_sequence.hpp:56</div></div>
-<div class="ttc" id="astructrclcpp_1_1FixedSequence_html_ad67032794ef1948a58196ce056991f58"><div class="ttname"><a href="#ad67032794ef1948a58196ce056991f58">rclcpp::FixedSequence::length</a></div><div class="ttdeci">uint32_t length() const</div><div class="ttdoc">Current number of elements.</div><div class="ttdef"><b>Definition</b> fixed_sequence.hpp:73</div></div>
+<div class="ttc" id="astructrclcpp_1_1FixedSequence_html"><div class="ttname"><a href="structrclcpp_1_1FixedSequence.html">rclcpp::FixedSequence</a></div><div class="ttdef"><b>Definition</b> fixed_sequence.hpp:58</div></div>
+<div class="ttc" id="astructrclcpp_1_1FixedSequence_html_ac4724606943436fd103633f047ca1ccb"><div class="ttname"><a href="#ac4724606943436fd103633f047ca1ccb">rclcpp::FixedSequence::push_back</a></div><div class="ttdeci">bool push_back(const T &amp;val)</div><div class="ttdef"><b>Definition</b> fixed_sequence.hpp:168</div></div>
+<div class="ttc" id="astructrclcpp_1_1FixedSequence_html_ad67032794ef1948a58196ce056991f58"><div class="ttname"><a href="#ad67032794ef1948a58196ce056991f58">rclcpp::FixedSequence::length</a></div><div class="ttdeci">uint32_t length() const</div><div class="ttdoc">Current number of elements.</div><div class="ttdef"><b>Definition</b> fixed_sequence.hpp:194</div></div>
 </div><!-- fragment --> </div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
 <a id="a9523a5bcd748d0d4f69e7431e585ee50" name="a9523a5bcd748d0d4f69e7431e585ee50"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9523a5bcd748d0d4f69e7431e585ee50">&#9670;&#160;</a></span>const_iterator</h2>
@@ -313,7 +326,7 @@ template&lt;typename T, size_t N&gt; </div>
 </div>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a092fdcaf0ea3ed5495b9726f618e7fb0" name="a092fdcaf0ea3ed5495b9726f618e7fb0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a092fdcaf0ea3ed5495b9726f618e7fb0">&#9670;&#160;</a></span>FixedSequence()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a092fdcaf0ea3ed5495b9726f618e7fb0">&#9670;&#160;</a></span>FixedSequence() <span class="overload">[1/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -341,7 +354,106 @@ template&lt;typename T, size_t N&gt; </div>
 
 </div>
 </div>
+<a id="a71a1708511757b0b2d2403f75e742a87" name="a71a1708511757b0b2d2403f75e742a87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71a1708511757b0b2d2403f75e742a87">&#9670;&#160;</a></span>FixedSequence() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t N&gt; </div>
+<div class="memtemplate">
+template&lt;typename R, typename = detail::fs_range_t&lt;R, T&gt;, typename = typename ::rclcpp::tr::enable_if&lt;                  !::rclcpp::tr::is_same&lt;R, FixedSequence&gt;::value&gt;::type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structrclcpp_1_1FixedSequence.html">rclcpp::FixedSequence</a>&lt; T, N &gt;::FixedSequence </td>
+          <td>(</td>
+          <td class="paramtype">const R &amp;</td>          <td class="paramname"><span class="paramname"><em>r</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>From any range whose elements convert to <span class="tt">T</span> (<span class="tt">std::vector&lt;T&gt;</span>, a sequence of another capacity). </p>
+
+</div>
+</div>
+<a id="a790a05a8c8e2be324c02ff17821852e6" name="a790a05a8c8e2be324c02ff17821852e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a790a05a8c8e2be324c02ff17821852e6">&#9670;&#160;</a></span>FixedSequence() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t N&gt; </div>
+<div class="memtemplate">
+template&lt;typename It, typename = detail::fs_iterator_t&lt;It, T&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structrclcpp_1_1FixedSequence.html">rclcpp::FixedSequence</a>&lt; T, N &gt;::FixedSequence </td>
+          <td>(</td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>last</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>From an iterator range. </p>
+
+</div>
+</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="afbb4b6b45713ff10a7b331110948f655" name="afbb4b6b45713ff10a7b331110948f655"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbb4b6b45713ff10a7b331110948f655">&#9670;&#160;</a></span>assign()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t N&gt; </div>
+<div class="memtemplate">
+template&lt;typename It, typename = detail::fs_iterator_t&lt;It, T&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="structrclcpp_1_1FixedSequence.html">rclcpp::FixedSequence</a>&lt; T, N &gt;::assign </td>
+          <td>(</td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>last</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt">std::vector::assign(first, last)</span>; <span class="tt">false</span> when the range holds more than <span class="tt">N</span> (the first <span class="tt">N</span> are kept, and the overflow is reported). </p>
+
+</div>
+</div>
 <a id="a900424314b53c1499a4b68a4afa92c51" name="a900424314b53c1499a4b68a4afa92c51"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a900424314b53c1499a4b68a4afa92c51">&#9670;&#160;</a></span>at() <span class="overload">[1/2]</span></h2>
 
@@ -590,7 +702,7 @@ template&lt;typename... Args&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><span class="tt">std::vector::emplace_back(args...)</span>: constructs the new last element from <span class="tt">args</span> and returns a reference to it, as upstream does from C++17. Past the capacity there is no element to return: upstream's bounded vector throws <span class="tt">std::length_error</span>, and with no exceptions here the call traps, as <span class="tt"><a class="el" href="#a900424314b53c1499a4b68a4afa92c51">at()</a></span> does. A caller that must not stop checks <span class="tt"><a class="el" href="#a03fce5d32e8a8f57d4d9a2d31950b77e">size()</a> &lt; <a class="el" href="#a234f66fad767199b38f423ca8f6de52c" title="Maximum capacity.">max_size()</a></span> first, or uses <span class="tt"><a class="el" href="#ac4724606943436fd103633f047ca1ccb" title="Append an element. Returns false if the sequence is full.">push_back</a></span>, which answers <span class="tt">false</span> instead. </p>
+<p><span class="tt">std::vector::emplace_back(args...)</span>: constructs the new last element from <span class="tt">args</span> and returns a reference to it, as upstream does from C++17. Past the capacity there is no element to return: upstream's bounded vector throws <span class="tt">std::length_error</span>, and with no exceptions here the call traps, as <span class="tt"><a class="el" href="#a900424314b53c1499a4b68a4afa92c51">at()</a></span> does. A caller that must not stop checks <span class="tt"><a class="el" href="#a03fce5d32e8a8f57d4d9a2d31950b77e">size()</a> &lt; <a class="el" href="#a234f66fad767199b38f423ca8f6de52c" title="Maximum capacity.">max_size()</a></span> first, or uses <span class="tt"><a class="el" href="#ac4724606943436fd103633f047ca1ccb">push_back</a></span>, which answers <span class="tt">false</span> instead. </p>
 
 </div>
 </div>
@@ -732,6 +844,77 @@ template&lt;typename T, size_t N&gt; </div>
 
 </div>
 </div>
+<a id="a9c6e807288261a9a09fbeef70d88ded7" name="a9c6e807288261a9a09fbeef70d88ded7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c6e807288261a9a09fbeef70d88ded7">&#9670;&#160;</a></span>insert() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t N&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T * <a class="el" href="structrclcpp_1_1FixedSequence.html">rclcpp::FixedSequence</a>&lt; T, N &gt;::insert </td>
+          <td>(</td>
+          <td class="paramtype">const T *</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt">std::vector::insert(pos, value)</span>; past the capacity nothing is inserted, the overflow is reported, and <span class="tt">pos</span> is returned. </p>
+
+</div>
+</div>
+<a id="a972857b0bb956a9a74d6d5ba92a0328c" name="a972857b0bb956a9a74d6d5ba92a0328c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a972857b0bb956a9a74d6d5ba92a0328c">&#9670;&#160;</a></span>insert() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t N&gt; </div>
+<div class="memtemplate">
+template&lt;typename It, typename = detail::fs_iterator_t&lt;It, T&gt;&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T * <a class="el" href="structrclcpp_1_1FixedSequence.html">rclcpp::FixedSequence</a>&lt; T, N &gt;::insert </td>
+          <td>(</td>
+          <td class="paramtype">const T *</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">It</td>          <td class="paramname"><span class="paramname"><em>last</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt">std::vector::insert(pos, first, last)</span>: the elements go in before <span class="tt">pos</span>, as many as fit; the rest are reported. Returns the position of the first inserted element. </p>
+
+</div>
+</div>
 <a id="ad67032794ef1948a58196ce056991f58" name="ad67032794ef1948a58196ce056991f58"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad67032794ef1948a58196ce056991f58">&#9670;&#160;</a></span>length()</h2>
 
@@ -787,6 +970,67 @@ template&lt;typename T, size_t N&gt; </div>
 </div><div class="memdoc">
 
 <p>Maximum capacity. </p>
+
+</div>
+</div>
+<a id="a4cfbf4b601296e07e9db86d1596acc43" name="a4cfbf4b601296e07e9db86d1596acc43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cfbf4b601296e07e9db86d1596acc43">&#9670;&#160;</a></span>operator C()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t N&gt; </div>
+<div class="memtemplate">
+template&lt;typename C, typename = decltype(C(detail::fs_declval&lt;const T*&gt;(), detail::fs_declval&lt;const T*&gt;())), typename = typename ::rclcpp::tr::enable_if&lt;!detail::is_fixed_sequence&lt;C&gt;::value&gt;::type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structrclcpp_1_1FixedSequence.html">rclcpp::FixedSequence</a>&lt; T, N &gt;::operator C </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Converts to any container built from an iterator pair, which is how <span class="tt">std::vector&lt;T&gt; v = msg.items;</span> and <span class="tt">vectors.push_back(msg.items)</span> compile without this header naming <span class="tt">std::vector</span>. Not to another <span class="tt"><a class="el" href="structrclcpp_1_1FixedSequence.html">FixedSequence</a></span>, which its range constructor builds. </p>
+
+</div>
+</div>
+<a id="a91ddc3dc6d6634d8098055615e46eea0" name="a91ddc3dc6d6634d8098055615e46eea0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91ddc3dc6d6634d8098055615e46eea0">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, size_t N&gt; </div>
+<div class="memtemplate">
+template&lt;typename R, typename = detail::fs_range_t&lt;R, T&gt;, typename = typename ::rclcpp::tr::enable_if&lt;                  !::rclcpp::tr::is_same&lt;R, FixedSequence&gt;::value&gt;::type&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a092fdcaf0ea3ed5495b9726f618e7fb0">FixedSequence</a> &amp; <a class="el" href="structrclcpp_1_1FixedSequence.html">rclcpp::FixedSequence</a>&lt; T, N &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const R &amp;</td>          <td class="paramname"><span class="paramname"><em>r</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Assign from any range (<span class="tt">seq = std::vector&lt;T&gt;{...}</span>). </p>
 
 </div>
 </div>
@@ -870,8 +1114,7 @@ template&lt;typename T, size_t N&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Append an element. Returns false if the sequence is full. </p>
+<p>Append an element. Past the capacity it is not appended, the overflow is reported, and the answer is <span class="tt">false</span> (stock ROS's vector grows, so ported code never checks). </p>
 
 </div>
 </div>
@@ -899,8 +1142,7 @@ template&lt;typename T, size_t N&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Append by move (<span class="tt"><a class="el" href="#ac4724606943436fd103633f047ca1ccb" title="Append an element. Returns false if the sequence is full.">push_back</a>(T&amp;&amp;)</span>); refused past the capacity as above. </p>
+<p>Append by move (<span class="tt"><a class="el" href="#ac4724606943436fd103633f047ca1ccb">push_back</a>(T&amp;&amp;)</span>); refused and reported past the capacity as above. </p>
 
 </div>
 </div>
@@ -956,7 +1198,7 @@ template&lt;typename T, size_t N&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Upstream's bounded-sequence <span class="tt">resize(n)</span> (Nav2 writes <span class="tt">descriptor.floating_point_range.resize(1)</span>). New elements are value-initialized. A length past the capacity is refused: the sequence is unchanged and the answer is <span class="tt">false</span>, where rosidl's <span class="tt">BoundedVector</span> throws <span class="tt">std::length_error</span>. </p>
+<p>Upstream's bounded-sequence <span class="tt">resize(n)</span> (Nav2 writes <span class="tt">descriptor.floating_point_range.resize(1)</span>). New elements are value-initialized. A length past the capacity is refused and reported: the sequence is unchanged and the answer is <span class="tt">false</span>, where rosidl's <span class="tt">BoundedVector</span> throws <span class="tt">std::length_error</span>. </p>
 
 </div>
 </div>

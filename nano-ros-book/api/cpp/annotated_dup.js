@@ -4,6 +4,8 @@ var annotated_dup =
       [ "detail", "namespacerclcpp_1_1detail.html", [
         [ "action_endpoint_hashes_of", "structrclcpp_1_1detail_1_1action__endpoint__hashes__of.html", "structrclcpp_1_1detail_1_1action__endpoint__hashes__of" ],
         [ "action_endpoint_hashes_of&lt; A, typename nros_void_&lt; decltype(A::SEND_GOAL_SERVICE_HASH)&gt;::type &gt;", "structrclcpp_1_1detail_1_1action__endpoint__hashes__of_3_01A_00_01typename_01nros__void___3_01de80dd3603a92ede3e0ca149f1617b9138.html", "structrclcpp_1_1detail_1_1action__endpoint__hashes__of_3_01A_00_01typename_01nros__void___3_01de80dd3603a92ede3e0ca149f1617b9138" ],
+        [ "is_fixed_sequence", "structrclcpp_1_1detail_1_1is__fixed__sequence.html", null ],
+        [ "is_fixed_sequence&lt; FixedSequence&lt; T, N &gt; &gt;", "structrclcpp_1_1detail_1_1is__fixed__sequence_3_01FixedSequence_3_01T_00_01N_01_4_01_4.html", null ],
         [ "is_qos_arg", "classrclcpp_1_1detail_1_1is__qos__arg.html", "classrclcpp_1_1detail_1_1is__qos__arg" ],
         [ "nros_void_", "structrclcpp_1_1detail_1_1nros__void__.html", "structrclcpp_1_1detail_1_1nros__void__" ],
         [ "PendingLink", "structrclcpp_1_1detail_1_1PendingLink.html", "structrclcpp_1_1detail_1_1PendingLink" ],

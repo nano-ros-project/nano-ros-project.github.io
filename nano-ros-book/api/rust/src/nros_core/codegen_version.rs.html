@@ -366,28 +366,34 @@
 <a href=#366 id=366 data-nosnippet>366</a>/// to 24 calls `nros_cpp_publish_raw`, which stays, so it still links and
 <a href=#367 id=367 data-nosnippet>367</a>/// runs; it only keeps staging on its own stack.
 <a href=#368 id=368 data-nosnippet>368</a>///
-<a href=#369 id=369 data-nosnippet>369</a>/// The range `[NROS_CODEGEN_VERSION_MIN, NROS_CODEGEN_VERSION]` is expressed to
-<a href=#370 id=370 data-nosnippet>370</a>/// C and C++ as a SET OF DEFINED SYMBOLS rather than as a comparison — see
-<a href=#371 id=371 data-nosnippet>371</a>/// `nros-build-helpers`' codegen-version anchor — so there is no range check on
-<a href=#372 id=372 data-nosnippet>372</a>/// that side that could itself be wrong.
-<a href=#373 id=373 data-nosnippet>373</a></span><span class="kw">pub const </span>NROS_CODEGEN_VERSION_MIN: u32 = CODEGEN_RANGE.<span class="number">0</span>;
-<a href=#374 id=374 data-nosnippet>374</a>
-<a href=#375 id=375 data-nosnippet>375</a><span class="doccomment">/// Does `emitted` fall in the range this runtime accepts?
-<a href=#376 id=376 data-nosnippet>376</a>///
-<a href=#377 id=377 data-nosnippet>377</a>/// The ONE comparison. The CLI reaches it through `abi_guard`, which does not
-<a href=#378 id=378 data-nosnippet>378</a>/// re-spell the bounds; the runtime's Rust call site,
-<a href=#379 id=379 data-nosnippet>379</a>/// ~~`nros_node::codegen_version_check`~~, is gone.
-<a href=#380 id=380 data-nosnippet>380</a></span><span class="attr">#[must_use]
-<a href=#381 id=381 data-nosnippet>381</a></span><span class="kw">pub const fn </span>accepts(emitted: u32) -&gt; bool {
-<a href=#382 id=382 data-nosnippet>382</a>    emitted &gt;= NROS_CODEGEN_VERSION_MIN &amp;&amp; emitted &lt;= NROS_CODEGEN_VERSION
-<a href=#383 id=383 data-nosnippet>383</a>}
-<a href=#384 id=384 data-nosnippet>384</a>
-<a href=#385 id=385 data-nosnippet>385</a><span class="comment">// The accepted range must be non-empty, checked at COMPILE time because it is a
-<a href=#386 id=386 data-nosnippet>386</a>// property of two constants. A runtime test would be the wrong tool — and
-<a href=#387 id=387 data-nosnippet>387</a>// clippy says so (`assertions_on_constants`) in every crate that `include!`s
-<a href=#388 id=388 data-nosnippet>388</a>// this file, which is how it was found.
-<a href=#389 id=389 data-nosnippet>389</a></span><span class="kw">const _</span>: () = <span class="macro">assert!</span>(
-<a href=#390 id=390 data-nosnippet>390</a>    NROS_CODEGEN_VERSION_MIN &lt;= NROS_CODEGEN_VERSION,
-<a href=#391 id=391 data-nosnippet>391</a>    <span class="string">"the accepted codegen range is empty: nothing could ever be compatible"
-<a href=#392 id=392 data-nosnippet>392</a></span>);
+<a href=#369 id=369 data-nosnippet>369</a>/// 26, MIN unchanged: the C++ containers generated message fields are made
+<a href=#370 id=370 data-nosnippet>370</a>/// of (`rclcpp::FixedSequence`, `FixedString`, `HeapSequence`) convert to and
+<a href=#371 id=371 data-nosnippet>371</a>/// from `std::vector` and iterator ranges, and a bounded one handed more than
+<a href=#372 id=372 data-nosnippet>372</a>/// it holds reports the overflow. The additions are members only; no member a
+<a href=#373 id=373 data-nosnippet>373</a>/// tree from 18 to 25 uses changed, so it still compiles and runs.
+<a href=#374 id=374 data-nosnippet>374</a>///
+<a href=#375 id=375 data-nosnippet>375</a>/// The range `[NROS_CODEGEN_VERSION_MIN, NROS_CODEGEN_VERSION]` is expressed to
+<a href=#376 id=376 data-nosnippet>376</a>/// C and C++ as a SET OF DEFINED SYMBOLS rather than as a comparison — see
+<a href=#377 id=377 data-nosnippet>377</a>/// `nros-build-helpers`' codegen-version anchor — so there is no range check on
+<a href=#378 id=378 data-nosnippet>378</a>/// that side that could itself be wrong.
+<a href=#379 id=379 data-nosnippet>379</a></span><span class="kw">pub const </span>NROS_CODEGEN_VERSION_MIN: u32 = CODEGEN_RANGE.<span class="number">0</span>;
+<a href=#380 id=380 data-nosnippet>380</a>
+<a href=#381 id=381 data-nosnippet>381</a><span class="doccomment">/// Does `emitted` fall in the range this runtime accepts?
+<a href=#382 id=382 data-nosnippet>382</a>///
+<a href=#383 id=383 data-nosnippet>383</a>/// The ONE comparison. The CLI reaches it through `abi_guard`, which does not
+<a href=#384 id=384 data-nosnippet>384</a>/// re-spell the bounds; the runtime's Rust call site,
+<a href=#385 id=385 data-nosnippet>385</a>/// ~~`nros_node::codegen_version_check`~~, is gone.
+<a href=#386 id=386 data-nosnippet>386</a></span><span class="attr">#[must_use]
+<a href=#387 id=387 data-nosnippet>387</a></span><span class="kw">pub const fn </span>accepts(emitted: u32) -&gt; bool {
+<a href=#388 id=388 data-nosnippet>388</a>    emitted &gt;= NROS_CODEGEN_VERSION_MIN &amp;&amp; emitted &lt;= NROS_CODEGEN_VERSION
+<a href=#389 id=389 data-nosnippet>389</a>}
+<a href=#390 id=390 data-nosnippet>390</a>
+<a href=#391 id=391 data-nosnippet>391</a><span class="comment">// The accepted range must be non-empty, checked at COMPILE time because it is a
+<a href=#392 id=392 data-nosnippet>392</a>// property of two constants. A runtime test would be the wrong tool — and
+<a href=#393 id=393 data-nosnippet>393</a>// clippy says so (`assertions_on_constants`) in every crate that `include!`s
+<a href=#394 id=394 data-nosnippet>394</a>// this file, which is how it was found.
+<a href=#395 id=395 data-nosnippet>395</a></span><span class="kw">const _</span>: () = <span class="macro">assert!</span>(
+<a href=#396 id=396 data-nosnippet>396</a>    NROS_CODEGEN_VERSION_MIN &lt;= NROS_CODEGEN_VERSION,
+<a href=#397 id=397 data-nosnippet>397</a>    <span class="string">"the accepted codegen range is empty: nothing could ever be compatible"
+<a href=#398 id=398 data-nosnippet>398</a></span>);
 </code></pre></div></section></main></body></html>
