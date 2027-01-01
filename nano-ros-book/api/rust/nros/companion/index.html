@@ -25,8 +25,16 @@ generated from a contract that protects a topic asserts it at compile time.</dd>
 as itself.</dd><dt><a class="fn" href="fn.create_publisher.html" title="fn nros::companion::create_publisher">create_<wbr>publisher</a></dt><dd>Create the backend publisher for <code>topic</code> on <code>session</code>: THE one place a
 publisher of any language surface (the Rust executor, C and C++) is opened,
 so a topic the companion table names also goes out as E2E companion frames
-whichever surface created it.</dd><dt><a class="fn" href="fn.set_companion_lookup.html" title="fn nros::companion::set_companion_lookup">set_<wbr>companion_<wbr>lookup</a></dt><dd>Set a companion lookup, asked after the table
+whichever surface created it.</dd><dt><a class="fn" href="fn.polling_topic.html" title="fn nros::companion::polling_topic">polling_<wbr>topic</a></dt><dd><code>topic</code> as a POLLING subscription opens it. A topic the
+table does not name is returned unchanged. One it names is moved onto its
+companion topic, typed as the companion message, exactly as the executor’s
+registration does it, so the backend unwraps and verifies each frame on
+every take: a plain take is handed verified payloads, a validated take the
+verdict with them, and every frame that is not valid is reported to the
+fault sink. A polling handle is a PLAIN subscription in NROS-0067’s sense
+(<code>admit_plain_subscription</code>): a sample judged bad is withheld from it.</dd><dt><a class="fn" href="fn.set_companion_lookup.html" title="fn nros::companion::set_companion_lookup">set_<wbr>companion_<wbr>lookup</a></dt><dd>Set a companion lookup, asked after the table
 (<a href="fn.set_companion_table.html" title="fn nros::companion::set_companion_table"><code>set_companion_table</code></a>) for a topic the table does not name. The same
 rule applies: set it before creating any subscription.</dd><dt><a class="fn" href="fn.set_companion_table.html" title="fn nros::companion::set_companion_table">set_<wbr>companion_<wbr>table</a></dt><dd>Set the companion table. Subscriptions created before this call are not
 affected, so call it before creating any.</dd></dl><h2 id="types" class="section-header">Type Aliases<a href="#types" class="anchor">§</a></h2><dl class="item-table"><dt><a class="type" href="type.CompanionLookup.html" title="type nros::companion::CompanionLookup">Companion<wbr>Lookup</a></dt><dd>A companion table held elsewhere, asked by topic: what a C or C++ image
-registers, over its own static array, so no row is copied.</dd></dl></section></div></main></body></html>
+registers, over its own static array, so no row is copied.</dd><dt><a class="type" href="type.CompanionName.html" title="type nros::companion::CompanionName">Companion<wbr>Name</a></dt><dd>The storage a companion topic’s name is written into
+(<a href="fn.polling_topic.html" title="fn nros::companion::polling_topic"><code>polling_topic</code></a>): <code>/si/e2e</code> and the resolved topic.</dd></dl></section></div></main></body></html>
