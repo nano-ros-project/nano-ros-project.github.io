@@ -4,6 +4,7 @@ var node_8hpp =
     [ "rclcpp::NodeBuilder", "classrclcpp_1_1NodeBuilder.html", "classrclcpp_1_1NodeBuilder" ],
     [ "rclcpp::NodeHandle", "structrclcpp_1_1NodeHandle.html", "structrclcpp_1_1NodeHandle" ],
     [ "rclcpp::node_interfaces::NodeInterfaceHandle&lt; Tag &gt;", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle" ],
+    [ "rclcpp::node_interfaces::NodeParametersInterface", "classrclcpp_1_1node__interfaces_1_1NodeParametersInterface.html", "classrclcpp_1_1node__interfaces_1_1NodeParametersInterface" ],
     [ "rclcpp::node_interfaces::NodeServicesInterface", "classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html", "classrclcpp_1_1node__interfaces_1_1NodeServicesInterface" ],
     [ "rclcpp::node_interfaces::NodeTopicsInterface", "classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html", "classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface" ],
     [ "rclcpp::NodeWithTimers&lt; MaxTimers &gt;", "classrclcpp_1_1NodeWithTimers.html", "classrclcpp_1_1NodeWithTimers" ],

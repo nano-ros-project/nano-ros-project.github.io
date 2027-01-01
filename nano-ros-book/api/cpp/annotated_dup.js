@@ -47,6 +47,7 @@ var annotated_dup =
           [ "services_slice_false", "structrclcpp_1_1node__interfaces_1_1detail_1_1services__slice__false.html", "structrclcpp_1_1node__interfaces_1_1detail_1_1services__slice__false" ]
         ] ],
         [ "NodeInterfaceHandle", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle" ],
+        [ "NodeParametersInterface", "classrclcpp_1_1node__interfaces_1_1NodeParametersInterface.html", "classrclcpp_1_1node__interfaces_1_1NodeParametersInterface" ],
         [ "NodeServicesInterface", "classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html", "classrclcpp_1_1node__interfaces_1_1NodeServicesInterface" ],
         [ "NodeTopicsInterface", "classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html", "classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface" ]
       ] ],

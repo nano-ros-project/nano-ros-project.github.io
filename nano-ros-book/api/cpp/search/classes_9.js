@@ -12,9 +12,10 @@ var searchData=
   ['nodeinterfacehandle_3c_205_20_3e_9',['NodeInterfaceHandle&lt; 5 &gt;',['../classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html',1,'rclcpp::node_interfaces']]],
   ['nodeinterfacehandle_3c_206_20_3e_10',['NodeInterfaceHandle&lt; 6 &gt;',['../classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html',1,'rclcpp::node_interfaces']]],
   ['nodeinterfacehandle_3c_207_20_3e_11',['NodeInterfaceHandle&lt; 7 &gt;',['../classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html',1,'rclcpp::node_interfaces']]],
-  ['nodeservicesinterface_12',['NodeServicesInterface',['../classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html',1,'rclcpp::node_interfaces']]],
-  ['nodetopicsinterface_13',['NodeTopicsInterface',['../classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html',1,'rclcpp::node_interfaces']]],
-  ['nodewithtimers_14',['NodeWithTimers',['../classrclcpp_1_1NodeWithTimers.html',1,'rclcpp']]],
-  ['nros_5fcpp_5fqos_5ft_15',['nros_cpp_qos_t',['../structnros__cpp__qos__t.html',1,'']]],
-  ['nros_5fvoid_5f_16',['nros_void_',['../structrclcpp_1_1detail_1_1nros__void__.html',1,'rclcpp::detail']]]
+  ['nodeparametersinterface_12',['NodeParametersInterface',['../classrclcpp_1_1node__interfaces_1_1NodeParametersInterface.html',1,'rclcpp::node_interfaces']]],
+  ['nodeservicesinterface_13',['NodeServicesInterface',['../classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html',1,'rclcpp::node_interfaces']]],
+  ['nodetopicsinterface_14',['NodeTopicsInterface',['../classrclcpp_1_1node__interfaces_1_1NodeTopicsInterface.html',1,'rclcpp::node_interfaces']]],
+  ['nodewithtimers_15',['NodeWithTimers',['../classrclcpp_1_1NodeWithTimers.html',1,'rclcpp']]],
+  ['nros_5fcpp_5fqos_5ft_16',['nros_cpp_qos_t',['../structnros__cpp__qos__t.html',1,'']]],
+  ['nros_5fvoid_5f_17',['nros_void_',['../structrclcpp_1_1detail_1_1nros__void__.html',1,'rclcpp::detail']]]
 ];

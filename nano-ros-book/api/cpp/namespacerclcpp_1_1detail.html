@@ -181,6 +181,8 @@ Functions</h2></td></tr>
 <tr class="memdesc:a93bd20a970dd04015065344686b52993"><td class="mdescLeft">&#160;</td><td class="mdescRight">The contract spelling of a durability ordinal, for the report above.  <br /></td></tr>
 <tr class="memitem:a15d99fd4c737e11b09f3ecf74803ba49" id="r_a15d99fd4c737e11b09f3ecf74803ba49"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15d99fd4c737e11b09f3ecf74803ba49">declared_reliability_spelling</a> (int ordinal)</td></tr>
 <tr class="memdesc:a15d99fd4c737e11b09f3ecf74803ba49"><td class="mdescLeft">&#160;</td><td class="mdescRight">The contract spelling of a reliability ordinal, for the report above.  <br /></td></tr>
+<tr class="memitem:a3b1182ec0a79cff49a98fe59e41bfaf6" id="r_a3b1182ec0a79cff49a98fe59e41bfaf6"><td class="memTemplParams" colspan="2">template&lt;typename D&gt; </td></tr>
+<tr class="memitem:a3b1182ec0a79cff49a98fe59e41bfaf6 template"><td class="memItemLeft" align="right" valign="top">ParameterDescriptor&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b1182ec0a79cff49a98fe59e41bfaf6">descriptor_from_message</a> (const D &amp;m)</td></tr>
 <tr class="memitem:aa2d19fb856855e7f4cbcccd8f6fd7eab" id="r_aa2d19fb856855e7f4cbcccd8f6fd7eab"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2d19fb856855e7f4cbcccd8f6fd7eab">finish_declared_callback_groups</a> (<a class="el" href="classrclcpp_1_1Node.html">::rclcpp::Node</a> &amp;node, const DeclaredCallbackGroups &amp;groups)</td></tr>
 <tr class="memitem:a7077cb0505d1afae557c6cbc327d5f97" id="r_a7077cb0505d1afae557c6cbc327d5f97"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a7077cb0505d1afae557c6cbc327d5f97 template"><td class="memItemLeft" align="right" valign="top">T &amp;&amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7077cb0505d1afae557c6cbc327d5f97">fs_declval</a> () noexcept</td></tr>
@@ -221,6 +223,8 @@ Functions</h2></td></tr>
 <tr class="memitem:a49a242d5ca340da146996e176eb230c0" id="r_a49a242d5ca340da146996e176eb230c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49a242d5ca340da146996e176eb230c0">report_declared_policy_mismatch</a> (const char *node_name, const char *topic, const char *policy, const char *declared, const char *passed)</td></tr>
 <tr class="memitem:a58393a04d098ffdca6c14b3e6a53655e" id="r_a58393a04d098ffdca6c14b3e6a53655e"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a58393a04d098ffdca6c14b3e6a53655e template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58393a04d098ffdca6c14b3e6a53655e">report_param_value_type_mismatch</a> (const ::nros_cpp_node_t *h, const char *node, const char *param)</td></tr>
+<tr class="memdesc:a58393a04d098ffdca6c14b3e6a53655e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The same, for the type <span class="tt">T</span> a typed declaration names.  <br /></td></tr>
+<tr class="memitem:a77698da76d3cdb4aecac2874ec90f008" id="r_a77698da76d3cdb4aecac2874ec90f008"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77698da76d3cdb4aecac2874ec90f008">report_param_value_type_mismatch</a> (const ::nros_cpp_node_t *h, const char *node, const char *param, int declared)</td></tr>
 <tr class="memitem:a5500268c63cb40aa008814f53a1e3f87" id="r_a5500268c63cb40aa008814f53a1e3f87"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5500268c63cb40aa008814f53a1e3f87">require_created</a> (<a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">::rclcpp::Result</a> r, const char *verb, const char *name)</td></tr>
 <tr class="memitem:a8ac966036fca78ff4057981774b4c3fa" id="r_a8ac966036fca78ff4057981774b4c3fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ac966036fca78ff4057981774b4c3fa">say_subscription_count_unknown_once</a> ()</td></tr>
 <tr class="memitem:ae0444046eeddd34a05e86c4871a32a50" id="r_ae0444046eeddd34a05e86c4871a32a50"><td class="memTemplParams" colspan="2">template&lt;typename <a class="el" href="classrclcpp_1_1Future.html">Future</a>&gt; </td></tr>
@@ -800,6 +804,34 @@ template&lt;typename M, typename Cb&gt; </div>
 </div><div class="memdoc">
 
 <p>The contract spelling of a reliability ordinal, for the report above. </p>
+
+</div>
+</div>
+<a id="a3b1182ec0a79cff49a98fe59e41bfaf6" name="a3b1182ec0a79cff49a98fe59e41bfaf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b1182ec0a79cff49a98fe59e41bfaf6">&#9670;&#160;</a></span>descriptor_from_message()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename D&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ParameterDescriptor rclcpp::detail::descriptor_from_message </td>
+          <td>(</td>
+          <td class="paramtype">const D &amp;</td>          <td class="paramname"><span class="paramname"><em>m</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt">rcl_interfaces::msg::ParameterDescriptor</span> lowered to the borrowed-text descriptor. The pointers borrow <span class="tt">m</span>'s strings, so the result must not outlive <span class="tt">m</span>; one range of each kind is read, as upstream permits at most one. </p>
 
 </div>
 </div>
@@ -1828,7 +1860,7 @@ template&lt;typename Cb&gt; </div>
 </div>
 </div>
 <a id="a58393a04d098ffdca6c14b3e6a53655e" name="a58393a04d098ffdca6c14b3e6a53655e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a58393a04d098ffdca6c14b3e6a53655e">&#9670;&#160;</a></span>report_param_value_type_mismatch()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a58393a04d098ffdca6c14b3e6a53655e">&#9670;&#160;</a></span>report_param_value_type_mismatch() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1852,6 +1884,47 @@ template&lt;typename T&gt; </div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>param</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The same, for the type <span class="tt">T</span> a typed declaration names. </p>
+
+</div>
+</div>
+<a id="a77698da76d3cdb4aecac2874ec90f008" name="a77698da76d3cdb4aecac2874ec90f008"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77698da76d3cdb4aecac2874ec90f008">&#9670;&#160;</a></span>report_param_value_type_mismatch() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rclcpp::detail::report_param_value_type_mismatch </td>
+          <td>(</td>
+          <td class="paramtype">const ::nros_cpp_node_t *</td>          <td class="paramname"><span class="paramname"><em>h</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>node</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>param</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>declared</em></span>&#160;)</td>
         </tr>
       </table>
   </td>

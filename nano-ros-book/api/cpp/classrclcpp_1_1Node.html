@@ -271,6 +271,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4798161d50f7f9fd4072c34ca8b0f7ee" id="r_a4798161d50f7f9fd4072c34ca8b0f7ee"><td class="memTemplParams" colspan="2">template&lt;class C, void(C::*)() Method&gt; </td></tr>
 <tr class="memitem:a4798161d50f7f9fd4072c34ca8b0f7ee template"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4798161d50f7f9fd4072c34ca8b0f7ee">create_wall_timer</a> (<a class="el" href="classTimer.html">Timer</a> &amp;out, uint64_t period_ms, C *self)</td></tr>
 <tr class="memitem:a85a2b5d551f3e60ecb640b0f2aa542d9" id="r_a85a2b5d551f3e60ecb640b0f2aa542d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85a2b5d551f3e60ecb640b0f2aa542d9">create_wall_timer</a> (<a class="el" href="classTimer.html">Timer</a> &amp;out, uint64_t period_ms, nros_cpp_timer_callback_t callback, void *context=nullptr)</td></tr>
+<tr class="memitem:afb2a33afef5015fcc0f1aa83a92ddbc3" id="r_afb2a33afef5015fcc0f1aa83a92ddbc3"><td class="memItemLeft" align="right" valign="top">ParameterValue&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb2a33afef5015fcc0f1aa83a92ddbc3">declare_parameter</a> (const char *name, const ParameterValue &amp;default_value)</td></tr>
+<tr class="memitem:a1b9de768787b83c6f547ae7356f62d32" id="r_a1b9de768787b83c6f547ae7356f62d32"><td class="memTemplParams" colspan="2">template&lt;typename D, typename = decltype(&amp;D::floating_point_range)&gt; </td></tr>
+<tr class="memitem:a1b9de768787b83c6f547ae7356f62d32 template"><td class="memItemLeft" align="right" valign="top">ParameterValue&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b9de768787b83c6f547ae7356f62d32">declare_parameter</a> (const char *name, const ParameterValue &amp;default_value, const D &amp;descriptor)</td></tr>
+<tr class="memitem:ab3be3e41ed879eb56c1a98ef8a4b8630" id="r_ab3be3e41ed879eb56c1a98ef8a4b8630"><td class="memItemLeft" align="right" valign="top">ParameterValue&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3be3e41ed879eb56c1a98ef8a4b8630">declare_parameter</a> (const char *name, const ParameterValue &amp;default_value, const ParameterDescriptor &amp;descriptor)</td></tr>
+<tr class="memdesc:ab3be3e41ed879eb56c1a98ef8a4b8630"><td class="mdescLeft">&#160;</td><td class="mdescRight">The same with nano-ros's borrowed-text descriptor.  <br /></td></tr>
+<tr class="memitem:a0b358dbd8a082206e2e8463f32d2fa63" id="r_a0b358dbd8a082206e2e8463f32d2fa63"><td class="memTemplParams" colspan="2">template&lt;typename T, typename D, typename = decltype(&amp;D::floating_point_range)&gt; </td></tr>
+<tr class="memitem:a0b358dbd8a082206e2e8463f32d2fa63 template"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b358dbd8a082206e2e8463f32d2fa63">declare_parameter</a> (const char *name, T default_value, const D &amp;descriptor)</td></tr>
+<tr class="memdesc:a0b358dbd8a082206e2e8463f32d2fa63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Typed declare with upstream's descriptor message.  <br /></td></tr>
 <tr class="memitem:a5ff78cdebe2ceaba0f18cc1a2c535525" id="r_a5ff78cdebe2ceaba0f18cc1a2c535525"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a5ff78cdebe2ceaba0f18cc1a2c535525 template"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ff78cdebe2ceaba0f18cc1a2c535525">declare_parameter</a> (const char *name, T default_value, const ParameterDescriptor &amp;descriptor)</td></tr>
 <tr class="memitem:a4eba6149cf31e7cfc8b6ac47d2eff174" id="r_a4eba6149cf31e7cfc8b6ac47d2eff174"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -303,6 +311,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a6a9769f5276b61186b125a144f44c263"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>.  <br /></td></tr>
 <tr class="memitem:a484084ffebfe14a4d7c7bbf7f8f701f0" id="r_a484084ffebfe14a4d7c7bbf7f8f701f0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a484084ffebfe14a4d7c7bbf7f8f701f0">get_node_names</a> (nros_cpp_node_visit_fn visit, void *ctx) const</td></tr>
 <tr class="memitem:acd55f2a70c3ed7ccae5524b5ff7fc486" id="r_acd55f2a70c3ed7ccae5524b5ff7fc486"><td class="memItemLeft" align="right" valign="top">const ::rclcpp::NodeOptions &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd55f2a70c3ed7ccae5524b5ff7fc486">get_node_options</a> () const</td></tr>
+<tr class="memitem:a4701566365ab98be1e181b2e24781155" id="r_a4701566365ab98be1e181b2e24781155"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeParametersInterface.html#aef67faaacf01909e89ae5b27aede7e1a">node_interfaces::NodeParametersInterface::SharedPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4701566365ab98be1e181b2e24781155">get_node_parameters_interface</a> ()</td></tr>
 <tr class="memitem:afaba786e4a7b66023a87cf8c0ac20f17" id="r_afaba786e4a7b66023a87cf8c0ac20f17"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html#a5c7c70cfe639131f8fbb7c262521bfd6">::rclcpp::node_interfaces::NodeServicesInterface::SharedPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afaba786e4a7b66023a87cf8c0ac20f17">get_node_services_interface</a> ()</td></tr>
 <tr class="memdesc:afaba786e4a7b66023a87cf8c0ac20f17"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>; its members do not compile (REFUSE-LOUD).  <br /></td></tr>
 <tr class="memitem:a3ef091ca245087c52a03d7a692d09640" id="r_a3ef091ca245087c52a03d7a692d09640"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html#ade1fc9f39c81192a7c556bddc51b88ff">::rclcpp::node_interfaces::NodeTimersInterface::SharedPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ef091ca245087c52a03d7a692d09640">get_node_timers_interface</a> ()</td></tr>
@@ -311,9 +320,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab83516ef94faada0620f934a11bee31e"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>; also <span class="tt">resolve_topic_name</span>.  <br /></td></tr>
 <tr class="memitem:a4b3dae5cefd2d457f33e6d620f03a8d4" id="r_a4b3dae5cefd2d457f33e6d620f03a8d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html#ade1fc9f39c81192a7c556bddc51b88ff">::rclcpp::node_interfaces::NodeWaitablesInterface::SharedPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b3dae5cefd2d457f33e6d620f03a8d4">get_node_waitables_interface</a> ()</td></tr>
 <tr class="memdesc:a4b3dae5cefd2d457f33e6d620f03a8d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">See <span class="tt"><a class="el" href="#ac33a6d2e6f6ae156575b28d8053f2765">get_node_base_interface</a></span>.  <br /></td></tr>
+<tr class="memitem:ae6ac74d4f2d6b660110cdff9b7bdec09" id="r_ae6ac74d4f2d6b660110cdff9b7bdec09"><td class="memItemLeft" align="right" valign="top">Parameter&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6ac74d4f2d6b660110cdff9b7bdec09">get_parameter</a> (const char *name) const</td></tr>
 <tr class="memitem:a0b43a9fc4929843437b7fe3217aef50d" id="r_a0b43a9fc4929843437b7fe3217aef50d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a0b43a9fc4929843437b7fe3217aef50d template"><td class="memItemLeft" align="right" valign="top">T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b43a9fc4929843437b7fe3217aef50d">get_parameter</a> (const char *name) const</td></tr>
 <tr class="memdesc:a0b43a9fc4929843437b7fe3217aef50d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value-returning read; <span class="tt">T()</span> when the name is undeclared.  <br /></td></tr>
+<tr class="memitem:ac855e8f7c965efb377e4040c00a04125" id="r_ac855e8f7c965efb377e4040c00a04125"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac855e8f7c965efb377e4040c00a04125">get_parameter</a> (const char *name, Parameter &amp;out) const</td></tr>
+<tr class="memdesc:ac855e8f7c965efb377e4040c00a04125"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">get_parameter(name, out)</span> — <span class="tt">false</span> when the name is not declared.  <br /></td></tr>
 <tr class="memitem:a42aedbe2ff0f509ce9620cf8e8859019" id="r_a42aedbe2ff0f509ce9620cf8e8859019"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:a42aedbe2ff0f509ce9620cf8e8859019 template"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42aedbe2ff0f509ce9620cf8e8859019">get_parameter</a> (const char *name, T &amp;out) const</td></tr>
 <tr class="memitem:a56d0ccdf3f376f051527108dbd76e8be" id="r_a56d0ccdf3f376f051527108dbd76e8be"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
@@ -396,8 +408,8 @@ Friends</h2></td></tr>
 <div class="textblock"><p>The node — <span class="tt"><a class="el" href="classrclcpp_1_1Node.html">rclcpp::Node</a></span>, ONE TYPE. The primary interface for creating ROS entities: publishers, subscriptions, services, timers are all created through it, and it holds a reference to the parent executor session.</p>
 <p>Usage: </p><div class="fragment"><div class="line"><a class="code hl_class" href="classrclcpp_1_1Node.html">rclcpp::Node</a> node;</div>
 <div class="line"><a class="code hl_define" href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a>(<a class="code hl_function" href="#a528858ec0c7310ff22ed1b36be0cdb3b">rclcpp::Node::create</a>(node, <span class="stringliteral">&quot;my_node&quot;</span>));</div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html"><div class="ttname"><a href="classrclcpp_1_1Node.html">rclcpp::Node</a></div><div class="ttdef"><b>Definition</b> node.hpp:982</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a528858ec0c7310ff22ed1b36be0cdb3b"><div class="ttname"><a href="#a528858ec0c7310ff22ed1b36be0cdb3b">rclcpp::Node::create</a></div><div class="ttdeci">static Result create(Node &amp;out, const char *name, const char *ns=nullptr)</div><div class="ttdef"><b>Definition</b> node.hpp:1936</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html"><div class="ttname"><a href="classrclcpp_1_1Node.html">rclcpp::Node</a></div><div class="ttdef"><b>Definition</b> node.hpp:991</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a528858ec0c7310ff22ed1b36be0cdb3b"><div class="ttname"><a href="#a528858ec0c7310ff22ed1b36be0cdb3b">rclcpp::Node::create</a></div><div class="ttdeci">static Result create(Node &amp;out, const char *name, const char *ns=nullptr)</div><div class="ttdef"><b>Definition</b> node.hpp:1953</div></div>
 <div class="ttc" id="aresult_8hpp_html_ab0dbb059478c65b3d336203d4a0af440"><div class="ttname"><a href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a></div><div class="ttdeci">#define RCLCPP_TRY(expr)</div><div class="ttdef"><b>Definition</b> result.hpp:263</div></div>
 </div><!-- fragment --><p>Three shapes collapsed here: the freestanding out-ref node, the hosted <span class="tt">shared_ptr</span> node that used to be a separate <span class="tt"><a class="el" href="classrclcpp_1_1Node.html">rclcpp::Node</a></span> in <span class="tt">nros.hpp</span>, and the derivable component base, so there is exactly one set of entities, one arena registration path and one parameter facade.</p>
 <p>THE CLASS IS DEFINED HERE, in <span class="tt"><a class="el" href="namespacerclcpp.html">rclcpp</a>::</span> — <span class="tt"><a class="el" href="namespacerclcpp.html">rclcpp</a>::</span> is the HOME, not an alias onto <span class="tt">nros::</span>, and this is the tenth and last type of the flip (<span class="tt">nros::Node</span> was an alias for a while). It was held back for two reasons, both now gone: two landed reviews were stacked on this header, and <span class="tt">scripts/api-parity.py</span> rooted our NATIVE C++ surface at <span class="tt">{"nros"}</span> alone, so a class defined here re-bucketed ~60 members to <span class="tt">theirs-only</span> with no ledger row. The tool was the thing that had to change and did: <span class="tt">OUR_CPP_ROOTS</span> now names both halves of the vocabulary we ship.</p>
@@ -3782,8 +3794,149 @@ template&lt;class C, void(C::*)() Method&gt; </div>
 
 </div>
 </div>
+<a id="afb2a33afef5015fcc0f1aa83a92ddbc3" name="afb2a33afef5015fcc0f1aa83a92ddbc3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb2a33afef5015fcc0f1aa83a92ddbc3">&#9670;&#160;</a></span>declare_parameter() <span class="overload">[1/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ParameterValue rclcpp::Node::declare_parameter </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ParameterValue &amp;</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt">declare_parameter(name, ParameterValue)</span> — returns the value in effect (an override's, if one applies). A byte array, or a <span class="tt">PARAMETER_NOT_SET</span> value, has no store form: nothing is declared and the answer is <span class="tt">PARAMETER_NOT_SET</span>. </p>
+
+</div>
+</div>
+<a id="a1b9de768787b83c6f547ae7356f62d32" name="a1b9de768787b83c6f547ae7356f62d32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b9de768787b83c6f547ae7356f62d32">&#9670;&#160;</a></span>declare_parameter() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename D, typename&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ParameterValue rclcpp::Node::declare_parameter </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ParameterValue &amp;</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const D &amp;</td>          <td class="paramname"><span class="paramname"><em>descriptor</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The same with upstream's descriptor MESSAGE (<span class="tt">rcl_interfaces::msg::ParameterDescriptor</span>, generated in the user's build, so this is a template over its shape). Its strings are borrowed for the call; one range of each kind is read. </p>
+
+</div>
+</div>
+<a id="ab3be3e41ed879eb56c1a98ef8a4b8630" name="ab3be3e41ed879eb56c1a98ef8a4b8630"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3be3e41ed879eb56c1a98ef8a4b8630">&#9670;&#160;</a></span>declare_parameter() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ParameterValue rclcpp::Node::declare_parameter </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ParameterValue &amp;</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ParameterDescriptor &amp;</td>          <td class="paramname"><span class="paramname"><em>descriptor</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The same with nano-ros's borrowed-text descriptor. </p>
+
+</div>
+</div>
+<a id="a0b358dbd8a082206e2e8463f32d2fa63" name="a0b358dbd8a082206e2e8463f32d2fa63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b358dbd8a082206e2e8463f32d2fa63">&#9670;&#160;</a></span>declare_parameter() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename D, typename&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T rclcpp::Node::declare_parameter </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>default_value</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const D &amp;</td>          <td class="paramname"><span class="paramname"><em>descriptor</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Typed declare with upstream's descriptor message. </p>
+
+</div>
+</div>
 <a id="a5ff78cdebe2ceaba0f18cc1a2c535525" name="a5ff78cdebe2ceaba0f18cc1a2c535525"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5ff78cdebe2ceaba0f18cc1a2c535525">&#9670;&#160;</a></span>declare_parameter() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ff78cdebe2ceaba0f18cc1a2c535525">&#9670;&#160;</a></span>declare_parameter() <span class="overload">[5/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3821,7 +3974,7 @@ template&lt;typename T&gt; </div>
 </div>
 </div>
 <a id="a4eba6149cf31e7cfc8b6ac47d2eff174" name="a4eba6149cf31e7cfc8b6ac47d2eff174"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4eba6149cf31e7cfc8b6ac47d2eff174">&#9670;&#160;</a></span>declare_parameter() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eba6149cf31e7cfc8b6ac47d2eff174">&#9670;&#160;</a></span>declare_parameter() <span class="overload">[6/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -4421,6 +4574,32 @@ template&lt;typename S&gt; </div>
 
 </div>
 </div>
+<a id="a4701566365ab98be1e181b2e24781155" name="a4701566365ab98be1e181b2e24781155"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4701566365ab98be1e181b2e24781155">&#9670;&#160;</a></span>get_node_parameters_interface()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeParametersInterface.html#aef67faaacf01909e89ae5b27aede7e1a">node_interfaces::NodeParametersInterface::SharedPtr</a> rclcpp::Node::get_node_parameters_interface </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt"><a class="el" href="#a4701566365ab98be1e181b2e24781155">get_node_parameters_interface()</a></span> — a view of this node; see <span class="tt"><a class="el" href="classrclcpp_1_1node__interfaces_1_1NodeParametersInterface.html">rclcpp::node_interfaces::NodeParametersInterface</a></span>. </p>
+
+</div>
+</div>
 <a id="afaba786e4a7b66023a87cf8c0ac20f17" name="afaba786e4a7b66023a87cf8c0ac20f17"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afaba786e4a7b66023a87cf8c0ac20f17">&#9670;&#160;</a></span>get_node_services_interface()</h2>
 
@@ -4529,8 +4708,34 @@ template&lt;typename S&gt; </div>
 
 </div>
 </div>
+<a id="ae6ac74d4f2d6b660110cdff9b7bdec09" name="ae6ac74d4f2d6b660110cdff9b7bdec09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6ac74d4f2d6b660110cdff9b7bdec09">&#9670;&#160;</a></span>get_parameter() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Parameter rclcpp::Node::get_parameter </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><span class="tt">get_parameter(name)</span> — the parameter as a <span class="tt">Parameter</span>; <span class="tt">PARAMETER_NOT_SET</span> when the name is not declared (upstream throws). </p>
+
+</div>
+</div>
 <a id="a0b43a9fc4929843437b7fe3217aef50d" name="a0b43a9fc4929843437b7fe3217aef50d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0b43a9fc4929843437b7fe3217aef50d">&#9670;&#160;</a></span>get_parameter() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b43a9fc4929843437b7fe3217aef50d">&#9670;&#160;</a></span>get_parameter() <span class="overload">[2/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -4558,8 +4763,39 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="ac855e8f7c965efb377e4040c00a04125" name="ac855e8f7c965efb377e4040c00a04125"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac855e8f7c965efb377e4040c00a04125">&#9670;&#160;</a></span>get_parameter() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rclcpp::Node::get_parameter </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Parameter &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><span class="tt">get_parameter(name, out)</span> — <span class="tt">false</span> when the name is not declared. </p>
+
+</div>
+</div>
 <a id="a42aedbe2ff0f509ce9620cf8e8859019" name="a42aedbe2ff0f509ce9620cf8e8859019"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a42aedbe2ff0f509ce9620cf8e8859019">&#9670;&#160;</a></span>get_parameter() <span class="overload">[2/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a42aedbe2ff0f509ce9620cf8e8859019">&#9670;&#160;</a></span>get_parameter() <span class="overload">[4/4]</span></h2>
 
 <div class="memitem">
 <div class="memproto">

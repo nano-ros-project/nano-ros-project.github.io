@@ -47,6 +47,7 @@ var hierarchy =
     [ "rclcpp::node_interfaces::NodeInterfaceHandle&lt; 7 &gt;", "classrclcpp_1_1node__interfaces_1_1NodeInterfaceHandle.html", [
       [ "rclcpp::node_interfaces::NodeServicesInterface", "classrclcpp_1_1node__interfaces_1_1NodeServicesInterface.html", null ]
     ] ],
+    [ "rclcpp::node_interfaces::NodeParametersInterface", "classrclcpp_1_1node__interfaces_1_1NodeParametersInterface.html", null ],
     [ "nros_cpp_qos_t", "structnros__cpp__qos__t.html", null ],
     [ "rclcpp::detail::nros_void_&lt;... &gt;", "structrclcpp_1_1detail_1_1nros__void__.html", null ],
     [ "rclcpp::detail::PendingLink", "structrclcpp_1_1detail_1_1PendingLink.html", null ],
