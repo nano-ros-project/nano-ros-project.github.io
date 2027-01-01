@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-498fe288.js";
+            window.path_to_searchindex_js = "searchindex-26bc75d8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-57725ad4.js"></script>
@@ -6471,7 +6471,7 @@ callback client and C++ <code>PollClient::take_response</code> header from issue
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="the-cyclonedds-fork-what-it-carries-and-why"><a class="header" href="#the-cyclonedds-fork-what-it-carries-and-why">The cyclonedds fork: what it carries, and why</a></h1>
 <p>nano-ros builds Cyclone DDS from a fork
-(<a href="https://github.com/NEWSLabNTU/cyclonedds">NEWSLabNTU/cyclonedds</a>, branch
+(<a href="https://github.com/nano-ros-project/cyclonedds">nano-ros-project/cyclonedds</a>, branch
 <code>nano-ros</code>) rather than from the ROS package. This page records exactly what
 that fork adds, so the delta is a deliberate, reviewable thing rather than an
 accumulation nobody can enumerate.</p>
@@ -12333,8 +12333,8 @@ system QEMU, those tests fall back to <code>[SKIPPED]</code>.</p>
 <p>Both problems disappear once tests use the patched build.</p>
 <h2 id="where-it-comes-from"><a class="header" href="#where-it-comes-from">Where it comes from</a></h2>
 <p>The patches live on a branch of our QEMU fork,
-<code>NEWSLabNTU/qemu</code> <code>nano-ros-v11.0.0-patches</code>, and
-<a href="https://github.com/NEWSLabNTU/nano-ros-sdk">nano-ros-sdk</a> publishes it as a
+<code>nano-ros-project/qemu</code> <code>nano-ros-v11.0.0-patches</code>, and
+<a href="https://github.com/nano-ros-project/nano-ros-sdk">nano-ros-sdk</a> publishes it as a
 prebuilt dist. <code>nros-sdk-index.toml</code> pins it as one row, <code>[tool.qemu]</code>
 (<code>version = "11.0.0-nros8"</code> at the time of writing — read the index, not this
 line), with a <code>[tool.qemu.source]</code> recipe for a host that has no prebuilt.
