@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2e5e0d6b.js";
+            window.path_to_searchindex_js = "searchindex-62835fc4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a9a59051.js"></script>
@@ -20357,7 +20357,8 @@ configures in one CMake run, so it is the workspace root. Use
 <h2 id="see-also-30"><a class="header" href="#see-also-30">See also</a></h2>
 <ul>
 <li><a href="#rclcpp-compatibility">rclcpp compatibility</a>:
-every upstream spelling and what it maps to, and the measured ports.</li>
+each upstream spelling’s mapping, the measured ports, and
+<a href="#templates-that-deduce-a-stdvector">templates deducing <code>std::vector</code></a>.</li>
 <li><a href="#how-nano-ros-differs-from-ros-2-and-micro-ros">How nano-ros differs from ROS 2</a>.</li>
 <li><a href="#which-cmake-spelling-one-table">Message generation</a>:
 the CMake spellings for message bindings.</li>
@@ -31040,6 +31041,38 @@ generated for the image. The per-parameter handle is
 <code>ParameterEventHandler::ParameterCallbackHandle</code> names the same type). A
 freestanding build refuses the handler at compile time; there, subscribe to
 <code>/parameter_events</code> with <code>create_subscription</code> yourself.</p>
+<h2 id="templates-that-deduce-a-stdvector"><a class="header" href="#templates-that-deduce-a-stdvector">Templates that deduce a <code>std::vector</code></a></h2>
+<p>A message’s sequence field is an <code>rclcpp::FixedSequence&lt;T, N&gt;</code> (or
+<code>rclcpp::HeapSequence&lt;T&gt;</code>), not a <code>std::vector&lt;T&gt;</code>. It converts to and from a
+vector wherever your code names one. A template that deduces <code>T</code> from
+<code>const std::vector&lt;T&gt; &amp;</code> is the exception: C++ never deduces through a
+conversion, so a call such as <code>SplineInterpolationPoints2d(path.points)</code> fails
+with “no matching function”. The field cannot become a vector: the runtime
+reads its layout, <code>{ uint32_t size; T data[N]; }</code>, which is the same on every
+target.</p>
+<p>Add one overload beside each such template, and every call site then compiles
+unchanged:</p>
+<pre><code class="language-cpp">#include &lt;rclcpp/sequence_traits.hpp&gt;
+
+// upstream, unchanged:
+template &lt;typename T&gt;
+explicit SplineInterpolationPoints2d(const std::vector&lt;T&gt; &amp; points) { /* body */ }
+
+// added: a message sequence
+template &lt;typename S, rclcpp::if_sequence&lt;S&gt; = 0&gt;
+explicit SplineInterpolationPoints2d(const S &amp; points) { /* the same body */ }
+</code></pre>
+<ul>
+<li><strong>The body only reads the points</strong> (<code>size()</code>, <code>empty()</code>, <code>[]</code>, <code>at()</code>,
+<code>front()</code>, <code>back()</code>, a range-for): repeat it. Nothing is copied or allocated.</li>
+<li><strong>The body needs a real vector</strong> (it keeps, changes or passes on the vector):
+forward a copy, which allocates on each call:
+<code>f(std::vector&lt;rclcpp::sequence_value_t&lt;S&gt;&gt;(points.begin(), points.end()))</code>.</li>
+<li><strong>The upstream definition lives in a <code>.cpp</code></strong> with explicit instantiations:
+define the overload in the header.</li>
+</ul>
+<p>A <code>std::vector</code> argument still picks the upstream template, because
+<code>rclcpp::if_sequence</code> matches only a nano-ros sequence.</p>
 <h2 id="design-background-52"><a class="header" href="#design-background-52">Design background</a></h2>
 <ul>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0089-ros2-api-adoption-and-the-compile-or-conform-rule.md">RFC-0089: ROS 2 API adoption, and the compile-or-conform rule</a> — upstream’s namespaces and names, the <code>_in</code> rule, the hosted surface</li>
