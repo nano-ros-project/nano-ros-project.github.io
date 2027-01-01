@@ -26,4 +26,10 @@
 <a href=#26 id=26 data-nosnippet>26</a><span class="doccomment">/// The message type every companion topic carries, as a stock ROS 2 peer
 <a href=#27 id=27 data-nosnippet>27</a>/// names it: `std_msgs/msg/UInt8MultiArray`.
 <a href=#28 id=28 data-nosnippet>28</a></span><span class="kw">pub const </span>TYPE_NAME: <span class="kw-2">&amp;</span>str = <span class="string">"std_msgs::msg::dds_::UInt8MultiArray_"</span>;
+<a href=#29 id=29 data-nosnippet>29</a>
+<a href=#30 id=30 data-nosnippet>30</a><span class="doccomment">/// Bytes of the original topic a receiver keeps for its reports; a longer
+<a href=#31 id=31 data-nosnippet>31</a>/// topic is cut. Here, beside the layout, so the build can refuse a topic a
+<a href=#32 id=32 data-nosnippet>32</a>/// report could never name in full.
+<a href=#33 id=33 data-nosnippet>33</a></span><span class="comment">// GitHub #7776.
+<a href=#34 id=34 data-nosnippet>34</a></span><span class="kw">pub const </span>REPORT_TOPIC_BYTES: usize = <span class="number">128</span>;
 </code></pre></div></section></main></body></html>

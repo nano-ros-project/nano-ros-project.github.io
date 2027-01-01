@@ -36,6 +36,8 @@ var annotated_dup =
     [ "rclc_count_status_t", "structrclc__count__status__t.html", "structrclc__count__status__t" ],
     [ "rclc_e2e_companion_fault_t", "structrclc__e2e__companion__fault__t.html", "structrclc__e2e__companion__fault__t" ],
     [ "rclc_e2e_companion_topic_t", "structrclc__e2e__companion__topic__t.html", "structrclc__e2e__companion__topic__t" ],
+    [ "rclc_e2e_verdict_path_t", "structrclc__e2e__verdict__path__t.html", "structrclc__e2e__verdict__path__t" ],
+    [ "rclc_e2e_verdict_t", "structrclc__e2e__verdict__t.html", "structrclc__e2e__verdict__t" ],
     [ "rclc_endpoint_info_t", "structrclc__endpoint__info__t.html", "structrclc__endpoint__info__t" ],
     [ "rclc_executor_t", "structrclc__executor__t.html", "structrclc__executor__t" ],
     [ "rclc_executor_trigger_handle_t", "structrclc__executor__trigger__handle__t.html", "structrclc__executor__trigger__handle__t" ],

@@ -26,7 +26,7 @@
 <a href=#26 id=26 data-nosnippet>26</a>// is reported to, so an application reaches it beside the table.
 <a href=#27 id=27 data-nosnippet>27</a></span><span class="attr">#[cfg(feature = <span class="string">"safety-e2e"</span>)]
 <a href=#28 id=28 data-nosnippet>28</a></span><span class="kw">pub use </span>nros_rmw::companion::{
-<a href=#29 id=29 data-nosnippet>29</a>    CompanionFault, FaultHook, FrameFault, Judged, Verdict, set_fault_hook,
+<a href=#29 id=29 data-nosnippet>29</a>    CompanionFault, FaultHook, FaultHookClaimed, FrameFault, Judged, Verdict, set_fault_hook,
 <a href=#30 id=30 data-nosnippet>30</a>};
 <a href=#31 id=31 data-nosnippet>31</a>
 <a href=#32 id=32 data-nosnippet>32</a><span class="doccomment">/// One topic received as companion frames.
@@ -213,34 +213,99 @@
 <a href=#213 id=213 data-nosnippet>213</a>    }
 <a href=#214 id=214 data-nosnippet>214</a>}
 <a href=#215 id=215 data-nosnippet>215</a>
-<a href=#216 id=216 data-nosnippet>216</a><span class="doccomment">/// `topic` as a publisher creates it: marked to also send companion frames
-<a href=#217 id=217 data-nosnippet>217</a>/// when the table names its resolved topic (with `safety-e2e`), refused
-<a href=#218 id=218 data-nosnippet>218</a>/// without `safety-e2e`, unchanged otherwise. The backend sends every sample
-<a href=#219 id=219 data-nosnippet>219</a>/// on the topic as itself and, as a frame, on its companion topic.
-<a href=#220 id=220 data-nosnippet>220</a></span><span class="comment">// GitHub #7382.
-<a href=#221 id=221 data-nosnippet>221</a></span><span class="attr">#[allow(dead_code)] </span><span class="comment">// as `resolved_topic`
-<a href=#222 id=222 data-nosnippet>222</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>publisher_topic(
-<a href=#223 id=223 data-nosnippet>223</a>    topic: nros_rmw::TopicInfo&lt;<span class="lifetime">'_</span>&gt;,
-<a href=#224 id=224 data-nosnippet>224</a>) -&gt; <span class="prelude-ty">Result</span>&lt;nros_rmw::TopicInfo&lt;<span class="lifetime">'_</span>&gt;, <span class="kw">crate</span>::executor::NodeError&gt; {
-<a href=#225 id=225 data-nosnippet>225</a>    <span class="kw">match </span>companion_data_id(<span class="kw-2">&amp;</span>resolved_topic(topic.namespace, topic.name)) {
-<a href=#226 id=226 data-nosnippet>226</a>        <span class="prelude-val">None </span>=&gt; <span class="prelude-val">Ok</span>(topic),
-<a href=#227 id=227 data-nosnippet>227</a>        <span class="attr">#[cfg(feature = <span class="string">"safety-e2e"</span>)]
-<a href=#228 id=228 data-nosnippet>228</a>        </span><span class="prelude-val">Some</span>(data_id) =&gt; <span class="prelude-val">Ok</span>(topic.with_companion_data_id(data_id)),
-<a href=#229 id=229 data-nosnippet>229</a>        <span class="comment">// Without `safety-e2e` the frames cannot be sent; publishing the topic
-<a href=#230 id=230 data-nosnippet>230</a>        // alone would leave every protected receiver without one.
-<a href=#231 id=231 data-nosnippet>231</a>        </span><span class="attr">#[cfg(not(feature = <span class="string">"safety-e2e"</span>))]
-<a href=#232 id=232 data-nosnippet>232</a>        </span><span class="prelude-val">Some</span>(<span class="kw">_</span>) =&gt; <span class="prelude-val">Err</span>(<span class="kw">crate</span>::executor::NodeError::Transport(
-<a href=#233 id=233 data-nosnippet>233</a>            nros_rmw::TransportError::Unsupported,
-<a href=#234 id=234 data-nosnippet>234</a>        )),
+<a href=#216 id=216 data-nosnippet>216</a><span class="doccomment">/// The Data ID a publisher on `ns`/`name` sends companion frames with: the
+<a href=#217 id=217 data-nosnippet>217</a>/// table's row for its resolved topic, `Ok(None)` when the table does not name
+<a href=#218 id=218 data-nosnippet>218</a>/// it, and `Err(())` when it does and this build has no `safety-e2e` (the
+<a href=#219 id=219 data-nosnippet>219</a>/// frames cannot be sent, and publishing the topic alone would leave every
+<a href=#220 id=220 data-nosnippet>220</a>/// protected receiver without one).
+<a href=#221 id=221 data-nosnippet>221</a>///
+<a href=#222 id=222 data-nosnippet>222</a>/// Out of line on purpose: it holds the resolved topic's 256 B buffer and
+<a href=#223 id=223 data-nosnippet>223</a>/// calls nothing that reaches a backend, so that buffer stays out of the
+<a href=#224 id=224 data-nosnippet>224</a>/// executor's call cycles and out of [`create_publisher`]'s frame.
+<a href=#225 id=225 data-nosnippet>225</a></span><span class="comment">// GitHub #7382, #8214.
+<a href=#226 id=226 data-nosnippet>226</a></span><span class="attr">#[allow(dead_code)] </span><span class="comment">// as `resolved_topic`
+<a href=#227 id=227 data-nosnippet>227</a></span><span class="attr">#[inline(never)]
+<a href=#228 id=228 data-nosnippet>228</a></span><span class="kw">fn </span>publisher_data_id(ns: <span class="kw-2">&amp;</span>str, name: <span class="kw-2">&amp;</span>str) -&gt; <span class="prelude-ty">Result</span>&lt;<span class="prelude-ty">Option</span>&lt;u16&gt;, ()&gt; {
+<a href=#229 id=229 data-nosnippet>229</a>    <span class="kw">match </span>companion_data_id(<span class="kw-2">&amp;</span>resolved_topic(ns, name)) {
+<a href=#230 id=230 data-nosnippet>230</a>        <span class="prelude-val">None </span>=&gt; <span class="prelude-val">Ok</span>(<span class="prelude-val">None</span>),
+<a href=#231 id=231 data-nosnippet>231</a>        <span class="attr">#[cfg(feature = <span class="string">"safety-e2e"</span>)]
+<a href=#232 id=232 data-nosnippet>232</a>        </span><span class="prelude-val">Some</span>(data_id) =&gt; <span class="prelude-val">Ok</span>(<span class="prelude-val">Some</span>(data_id)),
+<a href=#233 id=233 data-nosnippet>233</a>        <span class="attr">#[cfg(not(feature = <span class="string">"safety-e2e"</span>))]
+<a href=#234 id=234 data-nosnippet>234</a>        </span><span class="prelude-val">Some</span>(<span class="kw">_</span>) =&gt; <span class="prelude-val">Err</span>(()),
 <a href=#235 id=235 data-nosnippet>235</a>    }
 <a href=#236 id=236 data-nosnippet>236</a>}
 <a href=#237 id=237 data-nosnippet>237</a>
-<a href=#238 id=238 data-nosnippet>238</a><span class="doccomment">/// The companion message type every companion topic carries.
-<a href=#239 id=239 data-nosnippet>239</a></span><span class="kw">pub const </span>COMPANION_TYPE_NAME: <span class="kw-2">&amp;</span>str = nros_rmw::companion_layout::TYPE_NAME;
-<a href=#240 id=240 data-nosnippet>240</a>
-<a href=#241 id=241 data-nosnippet>241</a><span class="doccomment">/// The type hash a companion subscription is created with: Humble's
-<a href=#242 id=242 data-nosnippet>242</a>/// placeholder. The ROS edition is the backend's build choice, so a backend
-<a href=#243 id=243 data-nosnippet>243</a>/// that keys on the hash states its edition's own
-<a href=#244 id=244 data-nosnippet>244</a>/// ([`nros_rmw::type_hash::edition_hash`]).
-<a href=#245 id=245 data-nosnippet>245</a></span><span class="kw">pub const </span>COMPANION_TYPE_HASH: <span class="kw-2">&amp;</span>str = nros_rmw::type_hash::PLACEHOLDER;
+<a href=#238 id=238 data-nosnippet>238</a><span class="doccomment">/// Why [`create_publisher`] opened no publisher.
+<a href=#239 id=239 data-nosnippet>239</a></span><span class="attr">#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+<a href=#240 id=240 data-nosnippet>240</a></span><span class="kw">pub enum </span>PublisherOpenError&lt;E&gt; {
+<a href=#241 id=241 data-nosnippet>241</a>    <span class="doccomment">/// The companion table names the topic and this build cannot send
+<a href=#242 id=242 data-nosnippet>242</a>    /// companion frames (no `safety-e2e`): refused rather than opened on the
+<a href=#243 id=243 data-nosnippet>243</a>    /// topic alone, which would leave every protected receiver without one.
+<a href=#244 id=244 data-nosnippet>244</a>    </span>CompanionUnsupported,
+<a href=#245 id=245 data-nosnippet>245</a>    <span class="doccomment">/// The backend refused the publisher.
+<a href=#246 id=246 data-nosnippet>246</a>    </span>Backend(E),
+<a href=#247 id=247 data-nosnippet>247</a>}
+<a href=#248 id=248 data-nosnippet>248</a>
+<a href=#249 id=249 data-nosnippet>249</a><span class="kw">impl </span>PublisherOpenError&lt;nros_rmw::TransportError&gt; {
+<a href=#250 id=250 data-nosnippet>250</a>    <span class="doccomment">/// The transport error a caller reports: `Unsupported` for a companion
+<a href=#251 id=251 data-nosnippet>251</a>    /// topic this build cannot serve, else the backend's.
+<a href=#252 id=252 data-nosnippet>252</a>    </span><span class="attr">#[must_use]
+<a href=#253 id=253 data-nosnippet>253</a>    </span><span class="kw">pub fn </span>transport(<span class="self">self</span>) -&gt; nros_rmw::TransportError {
+<a href=#254 id=254 data-nosnippet>254</a>        <span class="kw">match </span><span class="self">self </span>{
+<a href=#255 id=255 data-nosnippet>255</a>            <span class="self">Self</span>::CompanionUnsupported =&gt; nros_rmw::TransportError::Unsupported,
+<a href=#256 id=256 data-nosnippet>256</a>            <span class="self">Self</span>::Backend(e) =&gt; e,
+<a href=#257 id=257 data-nosnippet>257</a>        }
+<a href=#258 id=258 data-nosnippet>258</a>    }
+<a href=#259 id=259 data-nosnippet>259</a>}
+<a href=#260 id=260 data-nosnippet>260</a>
+<a href=#261 id=261 data-nosnippet>261</a><span class="doccomment">/// Create the backend publisher for `topic` on `session`: THE one place a
+<a href=#262 id=262 data-nosnippet>262</a>/// publisher of any language surface (the Rust executor, C and C++) is opened,
+<a href=#263 id=263 data-nosnippet>263</a>/// so a topic the companion table names also goes out as E2E companion frames
+<a href=#264 id=264 data-nosnippet>264</a>/// whichever surface created it.
+<a href=#265 id=265 data-nosnippet>265</a>///
+<a href=#266 id=266 data-nosnippet>266</a>/// # Errors
+<a href=#267 id=267 data-nosnippet>267</a>///
+<a href=#268 id=268 data-nosnippet>268</a>/// [`PublisherOpenError::CompanionUnsupported`] for a companion topic without
+<a href=#269 id=269 data-nosnippet>269</a>/// `safety-e2e`; [`PublisherOpenError::Backend`] for the backend's refusal.
+<a href=#270 id=270 data-nosnippet>270</a></span><span class="comment">// GitHub #8214 -- the C and C++ publishers called the session directly and
+<a href=#271 id=271 data-nosnippet>271</a>// never asked the table, so their `e2e: required` subscribers starved.
+<a href=#272 id=272 data-nosnippet>272</a>//
+<a href=#273 id=273 data-nosnippet>273</a>// Over the image's one concrete session, not generic over `Session`: a
+<a href=#274 id=274 data-nosnippet>274</a>// generic function is instantiated again in every crate that calls it, and
+<a href=#275 id=275 data-nosnippet>275</a>// nros-node, nros-c and nros-cpp each calling it put two copies of its
+<a href=#276 id=276 data-nosnippet>276</a>// 832 B frame in the C talker's largest call cycle, which the FreeRTOS
+<a href=#277 id=277 data-nosnippet>277</a>// stack-floor walk counts function by function.
+<a href=#278 id=278 data-nosnippet>278</a></span><span class="attr">#[cfg(any(has_rmw, test))]
+<a href=#279 id=279 data-nosnippet>279</a></span><span class="kw">pub fn </span>create_publisher(
+<a href=#280 id=280 data-nosnippet>280</a>    session: <span class="kw-2">&amp;mut </span><span class="kw">crate</span>::session::ConcreteSession,
+<a href=#281 id=281 data-nosnippet>281</a>    topic: <span class="kw-2">&amp;</span>nros_rmw::TopicInfo&lt;<span class="lifetime">'_</span>&gt;,
+<a href=#282 id=282 data-nosnippet>282</a>    qos: nros_rmw::QoSProfile,
+<a href=#283 id=283 data-nosnippet>283</a>) -&gt; <span class="prelude-ty">Result</span>&lt;
+<a href=#284 id=284 data-nosnippet>284</a>    <span class="kw">crate</span>::session::RmwPublisher,
+<a href=#285 id=285 data-nosnippet>285</a>    PublisherOpenError&lt;&lt;<span class="kw">crate</span>::session::ConcreteSession <span class="kw">as </span>nros_rmw::Session&gt;::Error&gt;,
+<a href=#286 id=286 data-nosnippet>286</a>&gt; {
+<a href=#287 id=287 data-nosnippet>287</a>    <span class="kw">use </span>nros_rmw::Session <span class="kw">as _</span>;
+<a href=#288 id=288 data-nosnippet>288</a>    <span class="kw">let </span>opened = <span class="kw">match </span>publisher_data_id(topic.namespace, topic.name) {
+<a href=#289 id=289 data-nosnippet>289</a>        <span class="prelude-val">Err</span>(()) =&gt; <span class="kw">return </span><span class="prelude-val">Err</span>(PublisherOpenError::CompanionUnsupported),
+<a href=#290 id=290 data-nosnippet>290</a>        <span class="prelude-val">Ok</span>(<span class="prelude-val">None</span>) =&gt; session.create_publisher(topic, qos),
+<a href=#291 id=291 data-nosnippet>291</a>        <span class="comment">// The topic also goes out as companion frames: the backend sends
+<a href=#292 id=292 data-nosnippet>292</a>        // every sample as itself and, as a frame, on its companion topic.
+<a href=#293 id=293 data-nosnippet>293</a>        </span><span class="attr">#[cfg(feature = <span class="string">"safety-e2e"</span>)]
+<a href=#294 id=294 data-nosnippet>294</a>        </span><span class="prelude-val">Ok</span>(<span class="prelude-val">Some</span>(data_id)) =&gt; {
+<a href=#295 id=295 data-nosnippet>295</a>            session.create_publisher(<span class="kw-2">&amp;</span>topic.clone().with_companion_data_id(data_id), qos)
+<a href=#296 id=296 data-nosnippet>296</a>        }
+<a href=#297 id=297 data-nosnippet>297</a>        <span class="attr">#[cfg(not(feature = <span class="string">"safety-e2e"</span>))]
+<a href=#298 id=298 data-nosnippet>298</a>        </span><span class="prelude-val">Ok</span>(<span class="prelude-val">Some</span>(<span class="kw">_</span>)) =&gt; <span class="kw">return </span><span class="prelude-val">Err</span>(PublisherOpenError::CompanionUnsupported),
+<a href=#299 id=299 data-nosnippet>299</a>    };
+<a href=#300 id=300 data-nosnippet>300</a>    opened.map_err(PublisherOpenError::Backend)
+<a href=#301 id=301 data-nosnippet>301</a>}
+<a href=#302 id=302 data-nosnippet>302</a>
+<a href=#303 id=303 data-nosnippet>303</a><span class="doccomment">/// The companion message type every companion topic carries.
+<a href=#304 id=304 data-nosnippet>304</a></span><span class="kw">pub const </span>COMPANION_TYPE_NAME: <span class="kw-2">&amp;</span>str = nros_rmw::companion_layout::TYPE_NAME;
+<a href=#305 id=305 data-nosnippet>305</a>
+<a href=#306 id=306 data-nosnippet>306</a><span class="doccomment">/// The type hash a companion subscription is created with: Humble's
+<a href=#307 id=307 data-nosnippet>307</a>/// placeholder. The ROS edition is the backend's build choice, so a backend
+<a href=#308 id=308 data-nosnippet>308</a>/// that keys on the hash states its edition's own
+<a href=#309 id=309 data-nosnippet>309</a>/// ([`nros_rmw::type_hash::edition_hash`]).
+<a href=#310 id=310 data-nosnippet>310</a></span><span class="kw">pub const </span>COMPANION_TYPE_HASH: <span class="kw-2">&amp;</span>str = nros_rmw::type_hash::PLACEHOLDER;
 </code></pre></div></section></main></body></html>

@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-285ecc59.js";
+            window.path_to_searchindex_js = "../searchindex-f1f529e2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-a9a59051.js"></script>
@@ -1680,7 +1680,7 @@ subscription is created is the other answer:</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>// register, before creating the subscription
-nros::companion::set_fault_hook(Some(sink));
+nros::companion::set_fault_hook(Some(sink)).expect("no E2E verdict path owns the hook");
 <span class="boring">}</span></code></pre>
 <p>If the component does not need to know about refusals, accept the plain form
 for this image in <code>system.toml</code>:</p>

@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['handle_0',['Why this exists, and why it takes two strings rather than a handle',['../nros__generated_8h.html#autotoc_md207',1,'']]],
-  ['handling_20errors_1',['Pattern: Handling Errors',['../error_codes.html#autotoc_md455',1,'']]],
-  ['header_20organisation_2',['Header Organisation',['../index.html#autotoc_md426',1,'']]],
-  ['here_20rather_20than_20discovered_3',['A WEAKER QUESTION THAN UPSTREAM&apos;S, stated here rather than discovered',['../nros__generated_8h.html#autotoc_md264',1,'']]],
-  ['how_20this_20differs_20from_20rcl_4',['Overflow, and how this differs from rcl',['../timer_8h.html#autotoc_md422',1,'']]]
+  ['handle_0',['Why this exists, and why it takes two strings rather than a handle',['../nros__generated_8h.html#autotoc_md210',1,'']]],
+  ['handling_20errors_1',['Pattern: Handling Errors',['../error_codes.html#autotoc_md458',1,'']]],
+  ['header_20organisation_2',['Header Organisation',['../index.html#autotoc_md429',1,'']]],
+  ['here_20rather_20than_20discovered_3',['A WEAKER QUESTION THAN UPSTREAM&apos;S, stated here rather than discovered',['../nros__generated_8h.html#autotoc_md267',1,'']]],
+  ['how_20this_20differs_20from_20rcl_4',['Overflow, and how this differs from rcl',['../timer_8h.html#autotoc_md425',1,'']]]
 ];
