@@ -8,5 +8,7 @@ var searchData=
   ['feedback_5fmessage_5fsize_5',['feedback_message_size',['../structrclc__action__type__t.html#afa0ad9885e255b58ff7650a861774207',1,'rclc_action_type_t']]],
   ['feedback_5fserialize_6',['feedback_serialize',['../structrclc__action__type__t.html#af27cdb6cb4fd4dcb02de24eafbe637ee',1,'rclc_action_type_t']]],
   ['feedback_5fserialized_5fsize_5fmax_7',['feedback_serialized_size_max',['../structrclc__action__type__t.html#a1d9fb6a74ceeea8f9c72e9945aad66f4',1,'rclc_action_type_t']]],
-  ['file_8',['file',['../structrcl__error__state__t.html#a290d60784d23721907c981ea75771b5d',1,'rcl_error_state_t']]]
+  ['file_8',['file',['../structrcl__error__state__t.html#a290d60784d23721907c981ea75771b5d',1,'rcl_error_state_t']]],
+  ['followed_5fstate_9',['followed_state',['../structrclc__lifecycle__node__t.html#a7dbefea7f35c649b78b1e64bbac64cf4',1,'rclc_lifecycle_node_t']]],
+  ['fun_5fptrs_10',['fun_ptrs',['../structrclc__lifecycle__callback__map__t.html#a095769c64c32f7d919fd2dd564db5e4c',1,'rclc_lifecycle_callback_map_t']]]
 ];

@@ -9,6 +9,6 @@ var searchData=
   ['why_20it_20is_20not_20upstream_20s_6',['Shape, and why it is not upstream&apos;s',['../nros__generated_8h.html#autotoc_md260',1,'']]],
   ['why_20it_20takes_20two_20strings_20rather_20than_20a_20handle_7',['Why this exists, and why it takes two strings rather than a handle',['../nros__generated_8h.html#autotoc_md210',1,'']]],
   ['why_20this_20exists_20and_20why_20it_20takes_20two_20strings_20rather_20than_20a_20handle_8',['Why this exists, and why it takes two strings rather than a handle',['../nros__generated_8h.html#autotoc_md210',1,'']]],
-  ['write_20a_20publisher_9',['4. Write a Publisher',['../getting_started.html#autotoc_md436',1,'']]],
+  ['write_20a_20publisher_9',['4. Write a Publisher',['../getting_started.html#autotoc_md448',1,'']]],
   ['writes_10',['Why &lt;span class=&quot;tt&quot;&gt;const&lt;/span&gt; on a function that writes',['../nros__generated_8h.html#autotoc_md418',1,'']]]
 ];

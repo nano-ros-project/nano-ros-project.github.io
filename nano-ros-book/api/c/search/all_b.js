@@ -9,10 +9,12 @@ var searchData=
   ['feedback_5fmessage_5fsize_6',['feedback_message_size',['../structrclc__action__type__t.html#afa0ad9885e255b58ff7650a861774207',1,'rclc_action_type_t']]],
   ['feedback_5fserialize_7',['feedback_serialize',['../structrclc__action__type__t.html#af27cdb6cb4fd4dcb02de24eafbe637ee',1,'rclc_action_type_t']]],
   ['feedback_5fserialized_5fsize_5fmax_8',['feedback_serialized_size_max',['../structrclc__action__type__t.html#a1d9fb6a74ceeea8f9c72e9945aad66f4',1,'rclc_action_type_t']]],
-  ['ffi_20callback_20crashes_9',['FFI Callback Crashes',['../troubleshooting.html#autotoc_md452',1,'']]],
+  ['ffi_20callback_20crashes_9',['FFI Callback Crashes',['../troubleshooting.html#autotoc_md464',1,'']]],
   ['file_10',['file',['../structrcl__error__state__t.html#a290d60784d23721907c981ea75771b5d',1,'rcl_error_state_t']]],
-  ['from_11',['Which clock &quot;now&quot; is read from',['../nros__generated_8h.html#autotoc_md421',1,'']]],
-  ['from_20rcl_12',['Overflow, and how this differs from rcl',['../timer_8h.html#autotoc_md425',1,'']]],
-  ['from_20rcl_20deliberate_13',['Divergence from rcl, deliberate',['../timer_8h.html#autotoc_md426',1,'']]],
-  ['function_20that_20writes_14',['Why &lt;span class=&quot;tt&quot;&gt;const&lt;/span&gt; on a function that writes',['../nros__generated_8h.html#autotoc_md418',1,'']]]
+  ['followed_5fstate_11',['followed_state',['../structrclc__lifecycle__node__t.html#a7dbefea7f35c649b78b1e64bbac64cf4',1,'rclc_lifecycle_node_t']]],
+  ['from_12',['Which clock &quot;now&quot; is read from',['../nros__generated_8h.html#autotoc_md421',1,'']]],
+  ['from_20rcl_13',['Overflow, and how this differs from rcl',['../timer_8h.html#autotoc_md437',1,'']]],
+  ['from_20rcl_20deliberate_14',['Divergence from rcl, deliberate',['../timer_8h.html#autotoc_md438',1,'']]],
+  ['fun_5fptrs_15',['fun_ptrs',['../structrclc__lifecycle__callback__map__t.html#a095769c64c32f7d919fd2dd564db5e4c',1,'rclc_lifecycle_callback_map_t']]],
+  ['function_20that_20writes_16',['Why &lt;span class=&quot;tt&quot;&gt;const&lt;/span&gt; on a function that writes',['../nros__generated_8h.html#autotoc_md418',1,'']]]
 ];

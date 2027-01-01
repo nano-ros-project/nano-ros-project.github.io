@@ -11,6 +11,6 @@ var searchData=
   ['why_20this_20exists_20and_20why_20it_20takes_20two_20strings_20rather_20than_20a_20handle_8',['Why this exists, and why it takes two strings rather than a handle',['../nros__generated_8h.html#autotoc_md210',1,'']]],
   ['withheld_9',['withheld',['../structrclc__e2e__companion__fault__t.html#a7ec7d6977edbced068af4d29fea439d1',1,'rclc_e2e_companion_fault_t']]],
   ['write_10',['write',['../structnros__transport__ops__t.html#ae809a35d2f99f641e3af90ba848745f2',1,'nros_transport_ops_t']]],
-  ['write_20a_20publisher_11',['4. Write a Publisher',['../getting_started.html#autotoc_md436',1,'']]],
+  ['write_20a_20publisher_11',['4. Write a Publisher',['../getting_started.html#autotoc_md448',1,'']]],
   ['writes_12',['Why &lt;span class=&quot;tt&quot;&gt;const&lt;/span&gt; on a function that writes',['../nros__generated_8h.html#autotoc_md418',1,'']]]
 ];

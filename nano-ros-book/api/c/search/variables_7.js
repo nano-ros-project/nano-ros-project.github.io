@@ -18,5 +18,6 @@ var searchData=
   ['goal_5frequests_15',['goal_requests',['../structrclc__action__server__rclc__state__t.html#a1b4db74e0e1ee6fc55dc6566153d910e',1,'rclc_action_server_rclc_state_t']]],
   ['goal_5fresponse_5fcallback_16',['goal_response_callback',['../structrcl__action__client__t.html#aa4dfe40b7527c078243aa4f4c484607f',1,'rcl_action_client_t']]],
   ['goal_5fserialize_17',['goal_serialize',['../structrclc__action__type__t.html#afc827178d4b7a60d8e81ecd2efeb6e5e',1,'rclc_action_type_t']]],
-  ['goal_5fserialized_5fsize_5fmax_18',['goal_serialized_size_max',['../structrclc__action__type__t.html#a725f86af1e2480f6b59d9b441681aab2',1,'rclc_action_type_t']]]
+  ['goal_5fserialized_5fsize_5fmax_18',['goal_serialized_size_max',['../structrclc__action__type__t.html#a725f86af1e2480f6b59d9b441681aab2',1,'rclc_action_type_t']]],
+  ['goal_5fstates_19',['goal_states',['../structrclc__lifecycle__callback__map__t.html#ae52f5d55a1a5725fa6da2ba5a972b13b',1,'rclc_lifecycle_callback_map_t']]]
 ];

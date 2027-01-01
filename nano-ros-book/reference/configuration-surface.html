@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-f1f529e2.js";
+            window.path_to_searchindex_js = "../searchindex-2e5e0d6b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-a9a59051.js"></script>
@@ -193,7 +193,7 @@ depends on, and <code>nros knob show &lt;knob&gt;</code> prints one entry.</p>
 <p>A knob has other spellings inside the build, such as an environment
 variable or a Kconfig symbol. Those carry the value between build
 layers. They are not places to set it, so this page does not list them.</p>
-<p>211 knobs in 31 groups.</p>
+<p>212 knobs in 31 groups.</p>
 <h2 id="action"><a class="header" href="#action"><code>action</code></a></h2>
 <p>Knobs for action servers and clients.</p>
 <div class="table-wrapper">
@@ -2046,6 +2046,7 @@ never calls is still monitored.</p>
 <tr><td><a href="#paramsmax_set_callbacks"><code>params.max_set_callbacks</code></a></td><td>image</td><td><code>8</code></td><td>Set-parameter callback slots per parameter store</td></tr>
 <tr><td><a href="#paramsmax_string_array_len"><code>params.max_string_array_len</code></a></td><td>image</td><td><code>-1</code></td><td>String-array parameter capacity in elements (-1 = derive)</td></tr>
 <tr><td><a href="#paramsmax_string_value_bytes"><code>params.max_string_value_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>String parameter capacity in bytes (-1 = derive)</td></tr>
+<tr><td><a href="#paramspreset_extra"><code>params.preset_extra</code></a></td><td>image</td><td><code>4</code></td><td>Parameters a pre-set callback may add</td></tr>
 <tr><td><a href="#paramsreason_bytes"><code>params.reason_bytes</code></a></td><td>image</td><td><code>128</code></td><td>Set-parameter callback reason capacity</td></tr>
 <tr><td><a href="#paramsservice_inbox_bytes"><code>params.service_inbox_bytes</code></a></td><td>image</td><td><code>-1</code></td><td>Parameter/lifecycle service inbox slot size (bytes, -1 = derive)</td></tr>
 <tr><td><a href="#paramsservice_inbox_depth"><code>params.service_inbox_depth</code></a></td><td>image</td><td><code>1</code></td><td>Parameter/lifecycle service inbox ring depth</td></tr>
@@ -2259,6 +2260,19 @@ a string the contract cannot say how long it may be – that is a fact
 about the board – so state a number here, and the build refuses,
 naming the parameter and this knob, if nothing does. Without a
 declaration the crate default of 256 stands.</p>
+<h3 id="paramspreset_extra"><a class="header" href="#paramspreset_extra"><code>params.preset_extra</code></a></h3>
+<p>Parameters a pre-set callback may add</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.params] preset_extra</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] params.preset_extra</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Values:</strong> an integer from 0 to 64</li>
+<li><strong>Default:</strong> <code>4</code></li>
+</ul>
+<p>How many parameters a pre-set callback (rclcpp’s
+add_pre_set_parameters_callback) may add to the batch it is handed. The C++
+edit list holds <code>params.callback_batch</code> plus this many parameters,
+reserved once; an addition past it refuses the whole set with a reason.</p>
 <h3 id="paramsreason_bytes"><a class="header" href="#paramsreason_bytes"><code>params.reason_bytes</code></a></h3>
 <p>Set-parameter callback reason capacity</p>
 <ul>

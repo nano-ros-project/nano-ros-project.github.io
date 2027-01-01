@@ -112,6 +112,10 @@ Public Types</h2></td></tr>
 <tr class="memitem:a2df8cb5fb826a05ecdff4fe1184508f4" id="r_a2df8cb5fb826a05ecdff4fe1184508f4"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2df8cb5fb826a05ecdff4fe1184508f4">ConstWeakPtr</a> = ::rclcpp::Handle&lt;const <a class="el" href="#ac3f6ffd81dd0eb4fd16ac1b0c2cc181d">Node</a>&gt;</td></tr>
 <tr class="memdesc:a2df8cb5fb826a05ecdff4fe1184508f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Const spelling of <span class="tt"><a class="el" href="#a3fd3e53f87bcc308185287e2a2a1496b">WeakPtr</a></span>.  <br /></td></tr>
 <tr class="memitem:aeefbec124c2c0d72c04f83b59b8c14f9" id="r_aeefbec124c2c0d72c04f83b59b8c14f9"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeefbec124c2c0d72c04f83b59b8c14f9">OnSetParametersCallbackHandle</a> = node_interfaces::OnSetParametersCallbackHandle</td></tr>
+<tr class="memitem:aa1959f630489c846e58a73ccf7c97270" id="r_aa1959f630489c846e58a73ccf7c97270"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1959f630489c846e58a73ccf7c97270">PostSetParametersCallbackHandle</a> = node_interfaces::OnSetParametersCallbackHandle</td></tr>
+<tr class="memdesc:aa1959f630489c846e58a73ccf7c97270"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upstream's <span class="tt"><a class="el" href="#aa1959f630489c846e58a73ccf7c97270" title="Upstream&#39;s rclcpp::Node::PostSetParametersCallbackHandle.">rclcpp::Node::PostSetParametersCallbackHandle</a></span>.  <br /></td></tr>
+<tr class="memitem:a9f6c0b9cf8706a936ee23206b1433556" id="r_a9f6c0b9cf8706a936ee23206b1433556"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f6c0b9cf8706a936ee23206b1433556">PreSetParametersCallbackHandle</a> = node_interfaces::OnSetParametersCallbackHandle</td></tr>
+<tr class="memdesc:a9f6c0b9cf8706a936ee23206b1433556"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upstream's <span class="tt"><a class="el" href="#a9f6c0b9cf8706a936ee23206b1433556" title="Upstream&#39;s rclcpp::Node::PreSetParametersCallbackHandle.">rclcpp::Node::PreSetParametersCallbackHandle</a></span>.  <br /></td></tr>
 <tr class="memitem:a6b86f6bbd391d9fdb876f544370a4656" id="r_a6b86f6bbd391d9fdb876f544370a4656"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b86f6bbd391d9fdb876f544370a4656">SharedPtr</a> = ::rclcpp::Handle&lt;<a class="el" href="#ac3f6ffd81dd0eb4fd16ac1b0c2cc181d">Node</a>&gt;</td></tr>
 <tr class="memitem:a3fd3e53f87bcc308185287e2a2a1496b" id="r_a3fd3e53f87bcc308185287e2a2a1496b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3fd3e53f87bcc308185287e2a2a1496b">WeakPtr</a> = ::rclcpp::Handle&lt;<a class="el" href="#ac3f6ffd81dd0eb4fd16ac1b0c2cc181d">Node</a>&gt;</td></tr>
 </table><table class="memberdecls">
@@ -120,6 +124,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a15ce5742a6d501b926c0a3c832176cc1" id="r_a15ce5742a6d501b926c0a3c832176cc1"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
 <tr class="memitem:a15ce5742a6d501b926c0a3c832176cc1 template"><td class="memItemLeft" align="right" valign="top">node_interfaces::OnSetParametersCallbackHandle::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15ce5742a6d501b926c0a3c832176cc1">add_on_set_parameters_callback</a> (F &amp;&amp;callback)</td></tr>
 <tr class="memitem:a2ff0c9d813a7f52c4b6634565460e820" id="r_a2ff0c9d813a7f52c4b6634565460e820"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ff0c9d813a7f52c4b6634565460e820">add_on_set_parameters_callback</a> (OnSetParametersCallbackType callback, void *context, OnSetParametersCallbackToken &amp;out_handle)</td></tr>
+<tr class="memitem:aae14433613a0ffc3721ad806f501937f" id="r_aae14433613a0ffc3721ad806f501937f"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
+<tr class="memitem:aae14433613a0ffc3721ad806f501937f template"><td class="memItemLeft" align="right" valign="top">node_interfaces::OnSetParametersCallbackHandle::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae14433613a0ffc3721ad806f501937f">add_post_set_parameters_callback</a> (F &amp;&amp;callback)</td></tr>
+<tr class="memitem:a6859dee8f32e71ecdaf3a18e4059837e" id="r_a6859dee8f32e71ecdaf3a18e4059837e"><td class="memTemplParams" colspan="2">template&lt;typename F&gt; </td></tr>
+<tr class="memitem:a6859dee8f32e71ecdaf3a18e4059837e template"><td class="memItemLeft" align="right" valign="top">node_interfaces::OnSetParametersCallbackHandle::SharedPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6859dee8f32e71ecdaf3a18e4059837e">add_pre_set_parameters_callback</a> (F &amp;&amp;callback)</td></tr>
 <tr class="memitem:a0c8f0c360e80fb49a9eebf6c560345c4" id="r_a0c8f0c360e80fb49a9eebf6c560345c4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c8f0c360e80fb49a9eebf6c560345c4">check_declared_depth</a> (const char *type_name, const char *topic, const <a class="el" href="classrclcpp_1_1QoS.html">::rclcpp::QoS</a> &amp;qos)</td></tr>
 <tr class="memitem:a4d9c0a3fec85ea773d33f3ffabd0b871" id="r_a4d9c0a3fec85ea773d33f3ffabd0b871"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d9c0a3fec85ea773d33f3ffabd0b871">check_declared_param</a> (const char *name, int passed_type)</td></tr>
 <tr class="memitem:a99f3ecbeb9b02dbb675797e20ff1949a" id="r_a99f3ecbeb9b02dbb675797e20ff1949a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99f3ecbeb9b02dbb675797e20ff1949a">check_declared_qos</a> (const char *type_name, const char *topic, const <a class="el" href="classrclcpp_1_1QoS.html">::rclcpp::QoS</a> &amp;qos)</td></tr>
@@ -369,6 +377,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a63222000d6f60b656dacf7b4fd0c3b34"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">remove_on_set_parameters_callback(handle)</span> — unregister early.  <br /></td></tr>
 <tr class="memitem:a5049bf6671447b5345ed8da9ed4752b8" id="r_a5049bf6671447b5345ed8da9ed4752b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacerclcpp.html#aef2a2a291a5f86b76210832a8a9dc16a">Result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5049bf6671447b5345ed8da9ed4752b8">remove_on_set_parameters_callback</a> (OnSetParametersCallbackToken <a class="el" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>)</td></tr>
 <tr class="memdesc:a5049bf6671447b5345ed8da9ed4752b8"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">rclcpp::Node::remove_on_set_parameters_callback(handle)</span>.  <br /></td></tr>
+<tr class="memitem:a225b54d1f18f6d69685990d5f4d7260a" id="r_a225b54d1f18f6d69685990d5f4d7260a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a225b54d1f18f6d69685990d5f4d7260a">remove_post_set_parameters_callback</a> (const node_interfaces::OnSetParametersCallbackHandle *<a class="el" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>)</td></tr>
+<tr class="memdesc:a225b54d1f18f6d69685990d5f4d7260a"><td class="mdescLeft">&#160;</td><td class="mdescRight">(Jazzy) <span class="tt">remove_post_set_parameters_callback(handle)</span> — unregister early.  <br /></td></tr>
+<tr class="memitem:a489da9a434646ce2d8acbf405cf3c549" id="r_a489da9a434646ce2d8acbf405cf3c549"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a489da9a434646ce2d8acbf405cf3c549">remove_pre_set_parameters_callback</a> (const node_interfaces::OnSetParametersCallbackHandle *<a class="el" href="rclcpp_2client_8hpp.html#a365ca31b9c3a53fc14c7aabb6968cada">handle</a>)</td></tr>
+<tr class="memdesc:a489da9a434646ce2d8acbf405cf3c549"><td class="mdescLeft">&#160;</td><td class="mdescRight">(Jazzy) <span class="tt">remove_pre_set_parameters_callback(handle)</span> — unregister early.  <br /></td></tr>
 <tr class="memitem:a741a738a6fbe53604e5c8eeaaebb0a8f" id="r_a741a738a6fbe53604e5c8eeaaebb0a8f"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a741a738a6fbe53604e5c8eeaaebb0a8f">rmw_implementation_identifier</a> () const</td></tr>
 <tr class="memitem:a51dfe4faad31f6924cab13d08a0e76a0" id="r_a51dfe4faad31f6924cab13d08a0e76a0"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51dfe4faad31f6924cab13d08a0e76a0">serialization_format</a> () const</td></tr>
 <tr class="memitem:a76d771d9e46931bf201db8cdc2e639bd" id="r_a76d771d9e46931bf201db8cdc2e639bd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76d771d9e46931bf201db8cdc2e639bd">set_error</a> (const char *what, int32_t code)</td></tr>
@@ -409,7 +421,7 @@ Friends</h2></td></tr>
 <p>Usage: </p><div class="fragment"><div class="line"><a class="code hl_class" href="classrclcpp_1_1Node.html">rclcpp::Node</a> node;</div>
 <div class="line"><a class="code hl_define" href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a>(<a class="code hl_function" href="#a528858ec0c7310ff22ed1b36be0cdb3b">rclcpp::Node::create</a>(node, <span class="stringliteral">&quot;my_node&quot;</span>));</div>
 <div class="ttc" id="aclassrclcpp_1_1Node_html"><div class="ttname"><a href="classrclcpp_1_1Node.html">rclcpp::Node</a></div><div class="ttdef"><b>Definition</b> node.hpp:991</div></div>
-<div class="ttc" id="aclassrclcpp_1_1Node_html_a528858ec0c7310ff22ed1b36be0cdb3b"><div class="ttname"><a href="#a528858ec0c7310ff22ed1b36be0cdb3b">rclcpp::Node::create</a></div><div class="ttdeci">static Result create(Node &amp;out, const char *name, const char *ns=nullptr)</div><div class="ttdef"><b>Definition</b> node.hpp:1953</div></div>
+<div class="ttc" id="aclassrclcpp_1_1Node_html_a528858ec0c7310ff22ed1b36be0cdb3b"><div class="ttname"><a href="#a528858ec0c7310ff22ed1b36be0cdb3b">rclcpp::Node::create</a></div><div class="ttdeci">static Result create(Node &amp;out, const char *name, const char *ns=nullptr)</div><div class="ttdef"><b>Definition</b> node.hpp:1986</div></div>
 <div class="ttc" id="aresult_8hpp_html_ab0dbb059478c65b3d336203d4a0af440"><div class="ttname"><a href="result_8hpp.html#ab0dbb059478c65b3d336203d4a0af440">RCLCPP_TRY</a></div><div class="ttdeci">#define RCLCPP_TRY(expr)</div><div class="ttdef"><b>Definition</b> result.hpp:263</div></div>
 </div><!-- fragment --><p>Three shapes collapsed here: the freestanding out-ref node, the hosted <span class="tt">shared_ptr</span> node that used to be a separate <span class="tt"><a class="el" href="classrclcpp_1_1Node.html">rclcpp::Node</a></span> in <span class="tt">nros.hpp</span>, and the derivable component base, so there is exactly one set of entities, one arena registration path and one parameter facade.</p>
 <p>THE CLASS IS DEFINED HERE, in <span class="tt"><a class="el" href="namespacerclcpp.html">rclcpp</a>::</span> — <span class="tt"><a class="el" href="namespacerclcpp.html">rclcpp</a>::</span> is the HOME, not an alias onto <span class="tt">nros::</span>, and this is the tenth and last type of the flip (<span class="tt">nros::Node</span> was an alias for a while). It was held back for two reasons, both now gone: two landed reviews were stacked on this header, and <span class="tt">scripts/api-parity.py</span> rooted our NATIVE C++ surface at <span class="tt">{"nros"}</span> alone, so a class defined here re-bucketed ~60 members to <span class="tt">theirs-only</span> with no ledger row. The tool was the thing that had to change and did: <span class="tt">OUR_CPP_ROOTS</span> now names both halves of the vocabulary we ship.</p>
@@ -460,6 +472,38 @@ Friends</h2></td></tr>
 </div><div class="memdoc">
 <p>Upstream's <span class="tt"><a class="el" href="#aeefbec124c2c0d72c04f83b59b8c14f9">rclcpp::Node::OnSetParametersCallbackHandle</a></span>, the spelling a node's member declares (<span class="tt"><a class="el" href="#aeefbec124c2c0d72c04f83b59b8c14f9">rclcpp::Node::OnSetParametersCallbackHandle</a>::
 <a class="el" href="#a6b86f6bbd391d9fdb876f544370a4656">SharedPtr</a> handle_;</span>). </p>
+
+</div>
+</div>
+<a id="aa1959f630489c846e58a73ccf7c97270" name="aa1959f630489c846e58a73ccf7c97270"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1959f630489c846e58a73ccf7c97270">&#9670;&#160;</a></span>PostSetParametersCallbackHandle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#aa1959f630489c846e58a73ccf7c97270">rclcpp::Node::PostSetParametersCallbackHandle</a> = node_interfaces::OnSetParametersCallbackHandle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Upstream's <span class="tt"><a class="el" href="#aa1959f630489c846e58a73ccf7c97270" title="Upstream&#39;s rclcpp::Node::PostSetParametersCallbackHandle.">rclcpp::Node::PostSetParametersCallbackHandle</a></span>. </p>
+
+</div>
+</div>
+<a id="a9f6c0b9cf8706a936ee23206b1433556" name="a9f6c0b9cf8706a936ee23206b1433556"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f6c0b9cf8706a936ee23206b1433556">&#9670;&#160;</a></span>PreSetParametersCallbackHandle</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a9f6c0b9cf8706a936ee23206b1433556">rclcpp::Node::PreSetParametersCallbackHandle</a> = node_interfaces::OnSetParametersCallbackHandle</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Upstream's <span class="tt"><a class="el" href="#a9f6c0b9cf8706a936ee23206b1433556" title="Upstream&#39;s rclcpp::Node::PreSetParametersCallbackHandle.">rclcpp::Node::PreSetParametersCallbackHandle</a></span>. </p>
 
 </div>
 </div>
@@ -775,6 +819,62 @@ template&lt;typename F&gt; </div>
 <p><span class="tt">rclcpp::Node::add_on_set_parameters_callback(callback)</span>.</p>
 <p>The hook runs on every write that reaches the store — a remote <span class="tt">ros2 param set</span>, a local <span class="tt"><a class="el" href="#aa23fdfcdb770c8d95ce61fb4ea302409">set_parameter</a></span>, another language's setter — and AFTER the store's own read-only / type / range rules, so it never sees a write those already refused. <span class="tt">false</span> from the callback REFUSES the write.</p>
 <p>Upstream returns an owning handle whose destruction unregisters; with no allocator there is nothing to own, so <span class="tt">out_handle</span> receives a token and unregistering is explicit. <span class="tt">Result::FULL</span> when every slot is taken — a refusal, never a silent eviction of somebody else's hook. </p>
+
+</div>
+</div>
+<a id="aae14433613a0ffc3721ad806f501937f" name="aae14433613a0ffc3721ad806f501937f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae14433613a0ffc3721ad806f501937f">&#9670;&#160;</a></span>add_post_set_parameters_callback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">node_interfaces::OnSetParametersCallbackHandle::SharedPtr rclcpp::Node::add_post_set_parameters_callback </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>(Jazzy) <span class="tt">add_post_set_parameters_callback(f)</span>: <span class="tt">f</span> sees the committed writes, after the store took them, as on-set's span (or a container); it returns nothing. </p>
+
+</div>
+</div>
+<a id="a6859dee8f32e71ecdaf3a18e4059837e" name="a6859dee8f32e71ecdaf3a18e4059837e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6859dee8f32e71ecdaf3a18e4059837e">&#9670;&#160;</a></span>add_pre_set_parameters_callback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename F&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">node_interfaces::OnSetParametersCallbackHandle::SharedPtr rclcpp::Node::add_pre_set_parameters_callback </td>
+          <td>(</td>
+          <td class="paramtype">F &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>(Jazzy) <span class="tt">add_pre_set_parameters_callback(f)</span>: <span class="tt">f</span> sees the proposed writes BEFORE any rule or on-set callback, as a <span class="tt">rclcpp::ParameterEditList&amp;</span> (or <span class="tt">auto&amp;</span>, or a ported <span class="tt">std::vector&lt;rclcpp::Parameter&gt;&amp;</span>), and may change, add or remove writes. The edited list is what is validated and applied, all or nothing; an empty one, or one past <span class="tt">NROS_CPP_PARAMS_PRESET_EXTRA</span> additions, refuses the set with a reason. Storage is reserved at registration; dispatch never allocates. Empty handle, and a log line, when no slot is free. </p>
 
 </div>
 </div>
@@ -5746,6 +5846,60 @@ template&lt;typename S&gt; </div>
 </div><div class="memdoc">
 
 <p><span class="tt">rclcpp::Node::remove_on_set_parameters_callback(handle)</span>. </p>
+
+</div>
+</div>
+<a id="a225b54d1f18f6d69685990d5f4d7260a" name="a225b54d1f18f6d69685990d5f4d7260a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a225b54d1f18f6d69685990d5f4d7260a">&#9670;&#160;</a></span>remove_post_set_parameters_callback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rclcpp::Node::remove_post_set_parameters_callback </td>
+          <td>(</td>
+          <td class="paramtype">const node_interfaces::OnSetParametersCallbackHandle *</td>          <td class="paramname"><span class="paramname"><em>handle</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>(Jazzy) <span class="tt">remove_post_set_parameters_callback(handle)</span> — unregister early. </p>
+
+</div>
+</div>
+<a id="a489da9a434646ce2d8acbf405cf3c549" name="a489da9a434646ce2d8acbf405cf3c549"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a489da9a434646ce2d8acbf405cf3c549">&#9670;&#160;</a></span>remove_pre_set_parameters_callback()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rclcpp::Node::remove_pre_set_parameters_callback </td>
+          <td>(</td>
+          <td class="paramtype">const node_interfaces::OnSetParametersCallbackHandle *</td>          <td class="paramname"><span class="paramname"><em>handle</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>(Jazzy) <span class="tt">remove_pre_set_parameters_callback(handle)</span> — unregister early. </p>
 
 </div>
 </div>
