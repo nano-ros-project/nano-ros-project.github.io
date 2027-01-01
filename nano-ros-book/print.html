@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-00a91f78.js";
+            window.path_to_searchindex_js = "searchindex-5d7f40fd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-a9a59051.js"></script>
@@ -22643,13 +22643,13 @@ top of a pinned upstream ref, generated from the pin the release builds:
 </thead>
 <tbody>
 <tr><td>Upstream base</td><td><code>1.10.1</code> (merge base <a href="https://github.com/eclipse-zenoh/zenoh-pico/commit/e1ab223a28aaebb5dec1e70d98eab152332f777a">e1ab223a28aa</a>)</td></tr>
-<tr><td>Commits on top</td><td>117</td></tr>
+<tr><td>Commits on top</td><td>118</td></tr>
 <tr><td>Upstream commits the pin lacks</td><td>0</td></tr>
-<tr><td>Files changed</td><td>136, +12620/−342</td></tr>
+<tr><td>Files changed</td><td>136, +12638/−346</td></tr>
 </tbody>
 </table>
 </div>
-<p><strong>Pinned commit:</strong> <code>b9bc09a1937f9be2a0f248a915d2ec4ea99a1571</code></p>
+<p><strong>Pinned commit:</strong> <code>de8c7490df5ef3ee83ba331aef56a3945424dc4d</code></p>
 <h3 id="commits-on-top-of-upstream"><a class="header" href="#commits-on-top-of-upstream">Commits on top of upstream</a></h3>
 <div class="table-wrapper">
 <table>
@@ -22774,12 +22774,13 @@ top of a pinned upstream ref, generated from the pin the release builds:
 <tr><td><a href="https://github.com/nano-ros-project/zenoh-pico/commit/d14bcd6a38dc6a508176ab3f409268f18a4901fa">d14bcd6a38</a></td><td>fix(session): a single-threaded reopen makes one bounded attempt per wake</td></tr>
 <tr><td><a href="https://github.com/nano-ros-project/zenoh-pico/commit/73a52bae1d08114f6b4bd023b42c9cd67f2e4c86">73a52bae1d</a></td><td>fix(session): an embedding states which reopen runs in the caller’s spin</td></tr>
 <tr><td><a href="https://github.com/nano-ros-project/zenoh-pico/commit/b9bc09a1937f9be2a0f248a915d2ec4ea99a1571">b9bc09a193</a></td><td>test: next_wake allows the rounding up its next assert already allows</td></tr>
+<tr><td><a href="https://github.com/nano-ros-project/zenoh-pico/commit/de8c7490df5ef3ee83ba331aef56a3945424dc4d">de8c7490df</a></td><td>feat: read the listen timeout outside the unstable API</td></tr>
 </tbody>
 </table>
 </div>
 <p>Reproduce:</p>
 <pre><code class="language-bash">base=1.10.1
-head=jerry73204:zenoh-pico:b9bc09a1937f9be2a0f248a915d2ec4ea99a1571
+head=nano-ros-project:zenoh-pico:de8c7490df5ef3ee83ba331aef56a3945424dc4d
 gh api "repos/eclipse-zenoh/zenoh-pico/compare/$base...$head" --jq '.ahead_by'
 </code></pre>
 <p><a href="#forks-nano-ros-carries">Back to the list of forks</a></p>
@@ -24439,7 +24440,7 @@ depends on, and <code>nros knob show &lt;knob&gt;</code> prints one entry.</p>
 <p>A knob has other spellings inside the build, such as an environment
 variable or a Kconfig symbol. Those carry the value between build
 layers. They are not places to set it, so this page does not list them.</p>
-<p>210 knobs in 31 groups.</p>
+<p>211 knobs in 31 groups.</p>
 <h2 id="action"><a class="header" href="#action"><code>action</code></a></h2>
 <p>Knobs for action servers and clients.</p>
 <div class="table-wrapper">
@@ -27562,6 +27563,7 @@ would be 4096 — 2 x 4096 x 16 = 131,072 bytes of stream buffer, twice the whol
 <tr><td><a href="#zenohlink_udp_multicast"><code>zenoh.link_udp_multicast</code></a></td><td>image</td><td><code>false</code></td><td>UDP multicast link</td></tr>
 <tr><td><a href="#zenohlink_udp_unicast"><code>zenoh.link_udp_unicast</code></a></td><td>image</td><td><code>false</code></td><td>UDP unicast link</td></tr>
 <tr><td><a href="#zenohlink_ws"><code>zenoh.link_ws</code></a></td><td>image</td><td><code>false</code></td><td>WebSocket link</td></tr>
+<tr><td><a href="#zenohlisten_timeout_ms"><code>zenoh.listen_timeout_ms</code></a></td><td>image</td><td>per platform</td><td>How long a session open keeps retrying a listen locator, in ms; 0 is one</td></tr>
 <tr><td><a href="#zenohmax_sessions"><code>zenoh.max_sessions</code></a></td><td>image</td><td>chosen by the build</td><td>(no description yet)</td></tr>
 <tr><td><a href="#zenohmax_tl_publishers"><code>zenoh.max_tl_publishers</code></a></td><td>image</td><td>chosen by the build</td><td>(no description yet)</td></tr>
 <tr><td><a href="#zenohmulti_thread"><code>zenoh.multi_thread</code></a></td><td>image</td><td><code>true</code></td><td>Zenoh-pico multithreading</td></tr>
@@ -27972,6 +27974,24 @@ Maps to Z_FEATURE_LINK_UDP_UNICAST.</p>
 </ul>
 <p>Enable WebSocket transport link.
 Maps to Z_FEATURE_LINK_WS.</p>
+<h3 id="zenohlisten_timeout_ms"><a class="header" href="#zenohlisten_timeout_ms"><code>zenoh.listen_timeout_ms</code></a></h3>
+<p>How long a session open keeps retrying a listen locator, in ms; 0 is one</p>
+<ul>
+<li><strong>Set it in:</strong> <code>system.toml</code>, <code>[image.&lt;id&gt;.knobs.zenoh] listen_timeout_ms</code></li>
+<li><strong>Or for a board:</strong> <code>nros-board.toml</code>, <code>[knobs] zenoh.listen_timeout_ms</code></li>
+<li><strong>Scope:</strong> image</li>
+<li><strong>Package:</strong> <code>nros_rmw_zenoh</code></li>
+<li><strong>Values:</strong> an integer of 0 or more</li>
+<li><strong>Default:</strong> set per platform and board; <code>nros knob list --platform &lt;p&gt;</code> shows the value one platform gets, and which rung set it</li>
+</ul>
+<p>How long a session open keeps retrying a listen locator, in ms; 0 is one
+attempt. It matters most for a point-to-point link (IVC, RPMsg). There the
+listening end accepts the peer’s handshake once per attempt and waits one
+accept timeout (1 s) for it, so this is how much later than the listener
+the peer may open. The connecting end waits its 10 s connect timeout for
+the reply, so the 10000 default lets either end come up first by about
+the same margin. Only a transport failure is retried; a locator that
+cannot work fails at once.</p>
 <h3 id="zenohmax_sessions"><a class="header" href="#zenohmax_sessions"><code>zenoh.max_sessions</code></a></h3>
 <p>(no description yet)</p>
 <ul>
@@ -34490,8 +34510,8 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><th>knob</th><th style="text-align: right">default</th><th>read by</th><th>cost</th></tr>
 </thead>
 <tbody>
-<tr><td><code>NROS_ACTION_INBOX_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:182</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::ACTION_INBOX</code>: slot bytes of each action-family inbox ring; the element is an <code>InboxStorage</code> struct (ring header + slots), so only the compiler knows the product</td></tr>
-<tr><td><code>NROS_ACTION_INBOX_DEPTH</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:188</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::ACTION_INBOX</code>: ring depth of each action-family inbox; same <code>InboxStorage</code> element</td></tr>
+<tr><td><code>NROS_ACTION_INBOX_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:183</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::ACTION_INBOX</code>: slot bytes of each action-family inbox ring; the element is an <code>InboxStorage</code> struct (ring header + slots), so only the compiler knows the product</td></tr>
+<tr><td><code>NROS_ACTION_INBOX_DEPTH</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:189</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::ACTION_INBOX</code>: ring depth of each action-family inbox; same <code>InboxStorage</code> element</td></tr>
 <tr><td><code>NROS_ARENA_EXHAUSTION_IS_FATAL</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:438</code></td><td><code>packages/core/nros-node</code></td><td><strong>not-a-size</strong>: a switch: on, an executor arena that cannot fit a registration halts through the platform’s fatal hook instead of returning BufferTooSmall; it changes no storage</td></tr>
 <tr><td><code>NROS_BOOT_REPORT</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:421</code></td><td><code>packages/core/nros-node</code></td><td><strong>pool</strong> <code>nros_node::boot_report::NROS_BOOT_REPORT</code>: a switch, not a count: on (the native_sim default, and wherever CONFIG_NROS_BOOT_REPORT=y) it links the one boot-record static, measured per image by <code>mem-report</code>; off, it links nothing</td></tr>
 <tr><td><code>NROS_CAPABILITY_PARAM_SERVICES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-params/build.rs:391</code></td><td><code>packages/core/nros-params</code></td><td><strong>executor</strong>: a switch: the bringup declares <code>param_services</code> (Zephyr Kconfig); like <code>NROS_PARAMS_STORE</code> it makes the executor’s storage carve the parameter store; whether the six services’ sets and request/reply pair are carved too is the <code>param-services</code> cargo feature</td></tr>
@@ -34513,7 +34533,7 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_EXECUTOR_BACKING_SECTION</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1050</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: placement only: the linker section the executor backing reservation goes in, which moves no byte</td></tr>
 <tr><td><code>NROS_EXECUTOR_EXTRA_SESSIONS</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:809</code></td><td><code>packages/core/nros-node</code></td><td><strong>executor</strong>: extra-session slots (a session plus its id, 696 B each on thumbv7em with zenoh) carved from the executor backing, at most one per node: backend_count - 1 from the sizing descriptor, else one per node</td></tr>
 <tr><td><code>NROS_EXECUTOR_MAX_CBS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/src/lib.rs:1963</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>executor</strong>: callback slots inside the executor</td></tr>
-<tr><td><code>NROS_EXECUTOR_MAX_NODES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:442</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>executor</strong>: node slots inside the executor; the zenoh backend also sizes its per-node liveliness cap from it</td></tr>
+<tr><td><code>NROS_EXECUTOR_MAX_NODES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:452</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>executor</strong>: node slots inside the executor; the zenoh backend also sizes its per-node liveliness cap from it</td></tr>
 <tr><td><code>NROS_EXECUTOR_MAX_SC</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/src/lib.rs:1974</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>executor</strong>: sched-context slots inside the executor</td></tr>
 <tr><td><code>NROS_EXECUTOR_MAX_SHUTDOWN_CBS</code></td><td style="text-align: right">2</td><td><code>packages/core/nros-node</code></td><td><strong>executor</strong>: shutdown-callback slots inside the executor</td></tr>
 <tr><td><code>NROS_EXECUTOR_MAX_VIOLATIONS</code></td><td style="text-align: right">8</td><td><code>packages/core/nros-node</code></td><td><strong>executor</strong>: violation-ring slots carved from the executor backing (24 B each on a 32-bit target); with the boot report it also sizes the <code>NROS_VIOLATION_RECORD</code> static (40 B + 28 B a slot), measured per image by <code>mem-report</code></td></tr>
@@ -34573,9 +34593,9 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_RUNTIME_MAX_CELL_ENTITIES</code></td><td style="text-align: right">8</td><td><code>packages/api/nros</code></td><td><strong>component</strong>: entity-registry slots per component cell</td></tr>
 <tr><td><code>NROS_RUNTIME_MAX_CLASS_INSTANCES</code></td><td style="text-align: right">computed — see <code>packages/api/nros/build.rs:130</code></td><td><code>packages/api/nros</code></td><td><strong>component</strong>: instances one component class’s macro-emitted store (<code>__NROS_COMPONENT_&lt;pkg&gt;_SLOT_STORE</code>) holds</td></tr>
 <tr><td><code>NROS_RUNTIME_MAX_COMPONENTS</code></td><td style="text-align: right">4</td><td><code>packages/api/nros</code></td><td><strong>component</strong>: component slots of the runtime’s type-erased pool</td></tr>
-<tr><td><code>NROS_SERVICE_INBOX_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:175</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::USER_SERVICE_INBOX</code>: slot bytes of each user-service inbox ring (<code>InboxStorage</code> element); its default is DERIVED from the declared request types, so no static figure exists either</td></tr>
-<tr><td><code>NROS_SERVICE_INBOX_DEPTH</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:181</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::USER_SERVICE_INBOX</code>: ring depth of each user-service inbox (<code>InboxStorage</code> element)</td></tr>
-<tr><td><code>NROS_SERVICE_TIMEOUT_MS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-platform-config/src/platform_config.rs:1517</code></td><td><code>packages/tooling/nros-platform-config</code></td><td><strong>not-a-size</strong>: milliseconds</td></tr>
+<tr><td><code>NROS_SERVICE_INBOX_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:176</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::USER_SERVICE_INBOX</code>: slot bytes of each user-service inbox ring (<code>InboxStorage</code> element); its default is DERIVED from the declared request types, so no static figure exists either</td></tr>
+<tr><td><code>NROS_SERVICE_INBOX_DEPTH</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:182</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::USER_SERVICE_INBOX</code>: ring depth of each user-service inbox (<code>InboxStorage</code> element)</td></tr>
+<tr><td><code>NROS_SERVICE_TIMEOUT_MS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-platform-config/src/platform_config.rs:1531</code></td><td><code>packages/tooling/nros-platform-config</code></td><td><strong>not-a-size</strong>: milliseconds</td></tr>
 <tr><td><code>NROS_SLOT_LARGE_COUNT</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:756</code></td><td><code>packages/core/nros-node</code></td><td>sizes <code>LARGE</code> — not priceable at defaults (knob <code>NROS_SLOT_LARGE_COUNT</code> has a computed default)</td></tr>
 <tr><td><code>NROS_SLOT_LARGE_SLOT_BYTES</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:753</code></td><td><code>packages/core/nros-node</code></td><td>sizes <code>LARGE</code> — not priceable at defaults (knob <code>NROS_SLOT_LARGE_COUNT</code> has a computed default)</td></tr>
 <tr><td><code>NROS_SLOT_SMALL_COUNT</code></td><td style="text-align: right">computed — see <code>packages/core/nros-node/build.rs:750</code></td><td><code>packages/core/nros-node</code></td><td>sizes <code>SMALL</code> — not priceable at defaults (knob <code>NROS_SLOT_SMALL_COUNT</code> has a computed default)</td></tr>
@@ -34604,8 +34624,8 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_XRCE_TRANSPORT_MTU</code></td><td style="text-align: right">4096</td><td><code>packages/rmw/xrce</code></td><td><strong>heap</strong>: Micro-XRCE-DDS-Client transport MTU (UDP/TCP): sizes the transport’s buffer inside its transport struct</td></tr>
 <tr><td><code>NROS_ZENOH_BATCH_MULTICAST_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>heap</strong>: the multicast twin of the unicast batch buffers — heap at session open, no symbol</td></tr>
 <tr><td><code>NROS_ZENOH_BATCH_UNICAST_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>heap</strong>: zenoh-pico allocates its unicast TX/RX batch buffers (<code>_z_wbuf_make</code>/<code>_z_zbuf_make</code>) when a session opens — heap bytes, no symbol</td></tr>
-<tr><td><code>NROS_ZENOH_CONNECT_FOREVER</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:277</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>not-a-size</strong>: a switch</td></tr>
-<tr><td><code>NROS_ZENOH_CONNECT_TIMEOUT_MS</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:280</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>not-a-size</strong>: milliseconds</td></tr>
+<tr><td><code>NROS_ZENOH_CONNECT_FOREVER</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:278</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>not-a-size</strong>: a switch</td></tr>
+<tr><td><code>NROS_ZENOH_CONNECT_TIMEOUT_MS</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:281</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>not-a-size</strong>: milliseconds</td></tr>
 <tr><td><code>NROS_ZENOH_FRAG_MAX_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>heap</strong>: zenoh-pico’s defragmentation buffer, <code>_z_wbuf_make(Z_FRAG_MAX_SIZE)</code> on first fragment — heap, no symbol</td></tr>
 <tr><td><code>NROS_ZENOH_GET_POLL_INTERVAL_MS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: milliseconds</td></tr>
 <tr><td><code>NROS_ZENOH_GET_REPLY_BUFFER_BYTES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>stack</strong>: the blocking <code>z_get</code> reply context is stack-allocated per call (<code>zpico.c</code>), so it costs stack in the caller, never static RAM</td></tr>
@@ -34613,6 +34633,7 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_ZENOH_GRAPH_DISCOVERY</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-zpico-build/src/runner.rs:1602</code></td><td><code>packages/rmw/zenoh/nros-zpico-build</code></td><td><strong>not-a-size</strong>: switches the graph cache on; its bytes are <code>ZPICO_GRAPH_CACHE_SIZE</code></td></tr>
 <tr><td><code>NROS_ZENOH_GRAPH_MAX_ENTITIES</code></td><td style="text-align: right">0</td><td><code>packages/rmw/zenoh/nros-zpico-build</code></td><td><strong>input</strong>: the entity count <code>ZPICO_GRAPH_CACHE_SIZE</code> is derived from; storage is that knob’s</td></tr>
 <tr><td><code>NROS_ZENOH_KEYEXPR_STRING_BYTES</code></td><td style="text-align: right">256</td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>element</strong>: the key-expression buffer inside each subscriber/service shim entry; lands in <code>SUBSCRIBER_BUFFERS</code>/<code>SERVICE_BUFFERS</code></td></tr>
+<tr><td><code>NROS_ZENOH_LISTEN_TIMEOUT_MS</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:289</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>not-a-size</strong>: milliseconds</td></tr>
 <tr><td><code>NROS_ZENOH_MAX_LARGE_SUBSCRIBERS</code></td><td style="text-align: right">2</td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td>prices <code>LARGE_PAYLOADS</code> (131,072 B at defaults)</td></tr>
 <tr><td><code>NROS_ZENOH_MAX_LIVELINESS</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-zpico-build/src/runner.rs:1396</code></td><td><code>packages/rmw/zenoh/nros-zpico-build</code></td><td><strong>pool</strong> <code>g_sessions</code>: liveliness-token entries inside each <code>struct zpico_session</code></td></tr>
 <tr><td><code>NROS_ZENOH_MAX_PENDING_GETS</code></td><td style="text-align: right">4</td><td><code>packages/rmw/zenoh/nros-zpico-build</code></td><td><strong>pool</strong> <code>g_sessions</code>: pending-get slots inside each <code>struct zpico_session</code></td></tr>
@@ -34620,16 +34641,16 @@ this column is blank, and nothing here is free unless it says so.</p>
 <tr><td><code>NROS_ZENOH_MAX_QUERYABLES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-zpico-build/src/runner.rs:1366</code></td><td><code>packages/rmw/zenoh/nros-zpico-build</code></td><td><strong>pool</strong> <code>g_sessions</code>, <code>nros_rmw_zenoh::shim::service::SERVICE_BUFFERS</code>, <code>nros_rmw_zenoh::shim::service::USER_SERVICE_INBOX</code>: queryable entries inside each <code>struct zpico_session</code> and the per-queryable shim pools; default derived per image (a service server, a TRANSIENT_LOCAL publisher and the builtin param/lifecycle services each take one)</td></tr>
 <tr><td><code>NROS_ZENOH_MAX_SESSIONS</code></td><td style="text-align: right">1</td><td><code>packages/rmw/zenoh/nros-zpico-build</code></td><td><strong>pool</strong> <code>g_sessions</code>, <code>nros_rmw_zenoh::shim::service::SERVICE_BUFFERS</code>, <code>nros_rmw_zenoh::shim::service::USER_SERVICE_INBOX</code>: session count: the outer dimension of the zpico session table and of every per-session shim pool; the session element is the <code>struct zpico_session</code> C struct</td></tr>
 <tr><td><code>NROS_ZENOH_MAX_SUBSCRIBERS</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-zpico-build/src/runner.rs:1386</code></td><td><code>packages/rmw/zenoh/nros-zpico-build</code></td><td>sizes <code>SMALL_PAYLOADS</code> — not priceable at defaults (knob <code>NROS_ZENOH_MAX_SUBSCRIBERS</code> has a computed default); <strong>pool</strong> <code>g_sessions</code>, <code>nros_rmw_zenoh::shim::subscriber::SUBSCRIBER_BUFFERS</code>: subscriber entries inside each <code>struct zpico_session</code> and the shim’s <code>SubscriberBuffer</code> table (also priced through <code>SMALL_PAYLOADS</code>); default derived per image</td></tr>
-<tr><td><code>NROS_ZENOH_MAX_TL_PUBLISHERS</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:1072</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::publisher::transient_local::TL_SLOTS</code>: retention slots for TRANSIENT_LOCAL publishers; the element is a <code>RetainSlot</code> struct and the count is derived per image</td></tr>
+<tr><td><code>NROS_ZENOH_MAX_TL_PUBLISHERS</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:1086</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::publisher::transient_local::TL_SLOTS</code>: retention slots for TRANSIENT_LOCAL publishers; the element is a <code>RetainSlot</code> struct and the count is derived per image</td></tr>
 <tr><td><code>NROS_ZENOH_PUBLISHER_TX_BUFFER_BYTES</code></td><td style="text-align: right">1024</td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>element</strong>: each publisher’s zero-copy lend arena (<code>ZENOH_TX_BUF</code>), inside the publisher entry wherever that is stored</td></tr>
 <tr><td><code>NROS_ZENOH_READ_PRIORITY</code></td><td style="text-align: right">16</td><td><code>packages/rmw/zenoh/nros-zpico-build</code></td><td><strong>not-a-size</strong>: a task priority</td></tr>
 <tr><td><code>NROS_ZENOH_RX_TASK_BUDGET_FRAMES</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: a frame COUNT the read task processes before it rests; sizes no storage</td></tr>
 <tr><td><code>NROS_ZENOH_RX_TASK_BUDGET_REST_US</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: microseconds</td></tr>
-<tr><td><code>NROS_ZENOH_SERVICE_BUFFER_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:150</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::SERVICE_BUFFERS</code>: payload bytes inside each <code>ServiceBuffer</code> struct; also the default for the two inbox slot sizes above</td></tr>
+<tr><td><code>NROS_ZENOH_SERVICE_BUFFER_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:151</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::service::SERVICE_BUFFERS</code>: payload bytes inside each <code>ServiceBuffer</code> struct; also the default for the two inbox slot sizes above</td></tr>
 <tr><td><code>NROS_ZENOH_SUBSCRIBER_LARGE_BYTES</code></td><td style="text-align: right">16384</td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td>prices <code>LARGE_PAYLOADS</code> (131,072 B at defaults)</td></tr>
-<tr><td><code>NROS_ZENOH_SUBSCRIBER_LARGE_THRESHOLD_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:117</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>not-a-size</strong>: the hint above which a subscription routes to the LARGE payload class — a routing threshold, not storage</td></tr>
+<tr><td><code>NROS_ZENOH_SUBSCRIBER_LARGE_THRESHOLD_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:118</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>not-a-size</strong>: the hint above which a subscription routes to the LARGE payload class — a routing threshold, not storage</td></tr>
 <tr><td><code>NROS_ZENOH_SUBSCRIBER_RING_DEPTH</code></td><td style="text-align: right">4</td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td>prices <code>LARGE_PAYLOADS</code> (131,072 B at defaults); sizes <code>SMALL_PAYLOADS</code> — not priceable at defaults (knob <code>NROS_ZENOH_MAX_SUBSCRIBERS</code> has a computed default); default DERIVED per image when it declares its entities</td></tr>
-<tr><td><code>NROS_ZENOH_TL_RETAIN_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:464</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::publisher::transient_local::TL_SLOTS</code>: bytes retained inside each <code>RetainSlot</code></td></tr>
+<tr><td><code>NROS_ZENOH_TL_RETAIN_BYTES</code></td><td style="text-align: right">computed — see <code>packages/rmw/zenoh/nros-rmw-zenoh/build.rs:474</code></td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::publisher::transient_local::TL_SLOTS</code>: bytes retained inside each <code>RetainSlot</code></td></tr>
 <tr><td><code>NROS_ZENOH_TL_RETAIN_DEPTH</code></td><td style="text-align: right">1</td><td><code>packages/rmw/zenoh/nros-rmw-zenoh</code></td><td><strong>pool</strong> <code>nros_rmw_zenoh::shim::publisher::transient_local::TL_SLOTS</code>: samples each <code>RetainSlot</code> retains: multiplies the slot’s retained bytes and attachment, derived per image from the deepest declared transient-local KEEP_LAST; default DERIVED per image when it declares its entities</td></tr>
 <tr><td><code>NROS_ZENOH_TX_BATCH</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: a switch: whether zenoh-pico batches outgoing messages</td></tr>
 <tr><td><code>NROS_ZENOH_TX_BATCH_FLUSH_MS</code></td><td style="text-align: right">computed — see <code>packages/tooling/nros-zephyr-build/knobs.toml:1</code></td><td><code>packages/tooling/nros-zephyr-build</code></td><td><strong>not-a-size</strong>: a time: the longest a batched message waits before it is flushed</td></tr>
