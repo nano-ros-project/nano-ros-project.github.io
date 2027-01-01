@@ -2242,7 +2242,7 @@
 <a href=#2242 id=2242 data-nosnippet>2242</a>    </span><span class="attr">#[cfg(feature = <span class="string">"param-services"</span>)]
 <a href=#2243 id=2243 data-nosnippet>2243</a>    </span><span class="kw">fn </span>apply_param_services(<span class="kw-2">&amp;mut </span><span class="self">self</span>) -&gt; <span class="prelude-ty">Result</span>&lt;(), <span class="kw-2">&amp;</span><span class="lifetime">'static </span>str&gt; {
 <a href=#2244 id=2244 data-nosnippet>2244</a>        <span class="self">self</span>.executor
-<a href=#2245 id=2245 data-nosnippet>2245</a>            .register_parameter_services()
+<a href=#2245 id=2245 data-nosnippet>2245</a>            .request_parameter_services()
 <a href=#2246 id=2246 data-nosnippet>2246</a>            .map_err(|e| capability_reason(<span class="kw-2">&amp;</span>e))
 <a href=#2247 id=2247 data-nosnippet>2247</a>    }
 <a href=#2248 id=2248 data-nosnippet>2248</a>
@@ -3064,7 +3064,7 @@
 <a href=#3064 id=3064 data-nosnippet>3064</a>                    </span><span class="kw">if </span>executor.params().is_none() {
 <a href=#3065 id=3065 data-nosnippet>3065</a>                        <span class="attr">#[cfg(feature = <span class="string">"param-services"</span>)]
 <a href=#3066 id=3066 data-nosnippet>3066</a>                        </span>executor
-<a href=#3067 id=3067 data-nosnippet>3067</a>                            .register_parameter_services()
+<a href=#3067 id=3067 data-nosnippet>3067</a>                            .request_parameter_services()
 <a href=#3068 id=3068 data-nosnippet>3068</a>                            .map_err(decl_err_from_node)<span class="question-mark">?</span>;
 <a href=#3069 id=3069 data-nosnippet>3069</a>                        <span class="attr">#[cfg(not(feature = <span class="string">"param-services"</span>))]
 <a href=#3070 id=3070 data-nosnippet>3070</a>                        </span>executor
