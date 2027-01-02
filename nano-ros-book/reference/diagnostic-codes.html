@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-f44aab3a.js";
+            window.path_to_searchindex_js = "../searchindex-efbc34cd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-5fef86f4.js"></script>
@@ -1592,6 +1592,10 @@ how it holds its lock across a pass tail, accept this lint for the image.</p>
 cores there are and what else runs on them. The analysis looks at each core
 alone, so the response times it reports for this image are estimates, not
 guarantees: another process on the same machine can delay any callback.</p>
+<p>The same note covers an image on a board whose kernel runs as a host
+process, such as FreeRTOS on POSIX, when the board states
+<code>[board.sched] shares_hardware = "host"</code>: the host machine decides what runs
+beside it.</p>
 <p>This is a warning, and no safety profile turns it into an error. A host build
 is not a real-time target, so it gets this one note rather than a stop on
 every build.</p>

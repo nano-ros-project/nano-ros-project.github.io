@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-f44aab3a.js";
+            window.path_to_searchindex_js = "../searchindex-efbc34cd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-5fef86f4.js"></script>
@@ -249,6 +249,18 @@ priorities = 32
 </code></pre>
 <p>On ThreadX it is <code>TX_MAX_PRIORITIES</code>. Without it, a priority past the count
 nano-ros’s own boards use builds with a warning.</p>
+<h2 id="say-whether-other-software-shares-the-core"><a class="header" href="#say-whether-other-software-shares-the-core">Say whether other software shares the core</a></h2>
+<p>When the image runs on one core of a chip with several, software on the other
+cores slows it down through the caches, buses and memory they share. Say
+whether that happens:</p>
+<pre><code class="language-toml">[board.sched]
+cores = 1
+shares_hardware = true
+</code></pre>
+<p>With <code>true</code>, the response-time analysis reports that delay as a gap until the
+board’s timing profile states its <code>core_sharing</code>. Write <code>false</code> when nothing
+else runs on the other cores, or the chip has none. Without the key, a safety
+image stops on the missing fact.</p>
 <h2 id="build-a-vendor-kernel-older-than-v11"><a class="header" href="#build-a-vendor-kernel-older-than-v11">Build a vendor kernel older than V11</a></h2>
 <p>On FreeRTOS, the board’s CMake module (<code>cmake/nano-ros-board-my-board.cmake</code>)
 usually builds the kernel with <code>nros_freertos_build_kernel(PORT &lt;port&gt;)</code>.
