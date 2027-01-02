@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-6e43cffd.js";
+            window.path_to_searchindex_js = "searchindex-f44aab3a.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-a9a59051.js"></script>
+        <script src="toc-5fef86f4.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -17867,6 +17867,8 @@ the callbacks that need their own thread to a sched task of their own.</li>
 for unbounded work.</li>
 <li><a href="#scheduling-wiring-matrix">Scheduling wiring matrix</a>: what each
 platform delivers.</li>
+<li><a href="#rtos-scheduler-comparison">RTOS scheduler comparison</a>: how
+the four RTOS schedulers differ, and where each puts the transport.</li>
 <li><a href="#the-execution-model">The execution model</a>: how executors,
 sched tasks, levels and dispatch fit together.</li>
 </ul>
@@ -35725,6 +35727,151 @@ land on each kernel</li>
 Matrix</a></li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="rtos-scheduler-comparison"><a class="header" href="#rtos-scheduler-comparison">RTOS scheduler comparison</a></h1>
+<div class="nros-level-badge" data-type="reference" data-level="3"><span class="nros-level-type">Reference</span> · <span class="nros-level-name">Level 3: Production and tuning</span></div>
+
+<p>This page compares the four RTOS schedulers nano-ros runs on, limited to the
+parts nano-ros uses. Read it before you write <code>[tasks.&lt;name&gt;.&lt;rtos&gt;]</code> values
+for a board: the same intent needs different numbers, and sometimes a
+different mechanism, on each kernel. Each row names the file its value comes
+from, so you can check it against your own kernel configuration. A board on
+real hardware can set these differently from the in-tree QEMU boards.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>FreeRTOS</th><th>Zephyr</th><th>NuttX</th><th>ThreadX</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Priority range</strong></td><td>0–7 (<code>configMAX_PRIORITIES</code> 8)</td><td>−16…−1 cooperative, 0–14 preemptive (<code>NUM_COOP_PRIORITIES</code> 16, <code>NUM_PREEMPT_PRIORITIES</code> 15)</td><td>1–255 (<code>SCHED_PRIORITY_MIN</code>…<code>MAX</code>), default 100</td><td>0–31 (<code>TX_MAX_PRIORITIES</code> 32)</td></tr>
+<tr><td><strong>More urgent is</strong></td><td>bigger</td><td>smaller</td><td>bigger</td><td>smaller</td></tr>
+<tr><td><strong>Preemption</strong></td><td>always (<code>configUSE_PREEMPTION</code> 1)</td><td>preemptive at ≥ 0; a negative priority is cooperative</td><td>always; sched tasks run <code>SCHED_FIFO</code></td><td>always; a <strong>preemption threshold</strong> narrows who may preempt</td></tr>
+<tr><td><strong>Time slicing of equal priorities</strong></td><td>on by default; off in a multi-task image</td><td>off for sched tasks (<code>TIMESLICE_SIZE</code> 0)</td><td>none (<code>SCHED_FIFO</code>, not <code>SCHED_RR</code>)</td><td>off (<code>TX_NO_TIME_SLICE</code>) unless <code>time_slice</code> is set</td></tr>
+<tr><td><strong>Mutex priority inheritance</strong></td><td>yes (FreeRTOS mutexes)</td><td>yes (<code>k_mutex</code>)</td><td>yes (<code>PTHREAD_PRIO_INHERIT</code> + <code>CONFIG_PRIORITY_INHERITANCE</code>)</td><td>yes (<code>TX_INHERIT</code>)</td></tr>
+<tr><td><strong>Tick</strong></td><td>1 ms (<code>configTICK_RATE_HZ</code> 1000)</td><td>1 ms (<code>SYS_CLOCK_TICKS_PER_SEC</code> 1000)</td><td>1 ms (<code>USEC_PER_TICK</code> 1000)</td><td>10 ms (<code>TX_TIMER_TICKS_PER_SECOND</code> 100)</td></tr>
+<tr><td><strong>Multicore</strong></td><td>one core per image in tree</td><td>SMP; pin with <code>k_thread_cpu_pin</code></td><td>SMP (<code>arm-smp</code>: 2 CPUs); pin with <code>pthread_setaffinity_np</code></td><td>SMP when built with <code>TX_THREAD_SMP</code>; pin by core exclusion</td></tr>
+<tr><td><strong>Kernel extras nano-ros uses</strong></td><td>—</td><td>EDF among equal priorities (<code>deadline</code>)</td><td>sporadic server (<code>budget</code>, <code>period</code>)</td><td><code>preempt_threshold</code>, <code>time_slice</code></td></tr>
+<tr><td><strong>Transport band</strong></td><td>4 (read task, network poll)</td><td>k_thread 4 (zenoh read task)</td><td>100 (inherited, not chosen)</td><td>14 (read, lease and flush)</td></tr>
+<tr><td><strong>Sched-task pool</strong></td><td>1–3 (app default 3)</td><td>5–14</td><td>1–99</td><td>15–30</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="where-the-values-come-from"><a class="header" href="#where-the-values-come-from">Where the values come from</a></h2>
+<ul>
+<li><strong>FreeRTOS.</strong> The kernel configuration is shared by every in-tree FreeRTOS
+board, including the S32Z270:
+<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-freertos/config/nros_freertos_family_config.h"><code>nros_freertos_family_config.h</code></a>.
+The priority plan is in
+<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/platform/nros-platform-freertos/nros-platform.toml"><code>nros-platform-freertos/nros-platform.toml</code></a>.
+No in-tree board sets <code>configNUMBER_OF_CORES</code>, so each image schedules one
+core; the S32Z270 runs on one Cortex-R52 of RTU0
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-s32z270-freertos/nros-board.toml"><code>nros-board.toml</code></a>).
+A <code>core</code> pin takes effect only when the kernel has <code>configUSE_CORE_AFFINITY</code>.
+Otherwise the build says so and drops it
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-freertos/c/freertos_run_sched_tasks.c"><code>freertos_run_sched_tasks.c</code></a>).</li>
+<li><strong>Zephyr.</strong> The band is not fixed. It depends on each image’s Kconfig, so
+the build works it out from the image’s <code>.config</code>. The numbers in the table
+are for the default 15 preemptive priorities
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/core/nros-orchestration-ir/src/priority_plan.rs"><code>priority_plan.rs</code></a>).
+The zenoh read task is a <code>SCHED_RR</code> pthread at
+<code>CONFIG_NROS_ZENOH_READ_PRIORITY</code>, which defaults to 200 out of 255
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/zephyr/Kconfig"><code>zephyr/Kconfig</code></a>).
+Without <code>CONFIG_POSIX_PRIORITY_SCHEDULING</code> and <code>CONFIG_PREEMPT_ENABLED</code>, the
+transport never gets that priority and takes its creator’s priority instead.
+A sched task’s priority goes to <code>k_thread_create</code> unchanged, so a negative
+value makes it cooperative. Pinning needs <code>CONFIG_SCHED_CPU_MASK</code>. EDF needs
+<code>CONFIG_SCHED_DEADLINE</code>, and Zephyr applies deadlines only among threads of
+equal static priority
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-zephyr/c/zephyr_run_sched_tasks.c"><code>zephyr_run_sched_tasks.c</code></a>).</li>
+<li><strong>NuttX.</strong> The range and default come from the kernel’s <code>sys/types.h</code>, as
+recorded in
+<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-nuttx-qemu/nros-board.toml"><code>nros-board-nuttx-qemu/nros-board.toml</code></a>.
+The zenoh threads inherit priority 100 from the boot task, so the band is
+where two defaults met rather than a decision. The kernel work queues sit at
+100 and at 192 or 224, and the build keeps sched tasks below all of them.
+Sched tasks run <code>SCHED_FIFO</code>, or <code>SCHED_SPORADIC</code> when the kernel has it
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-nuttx-qemu/c/nuttx_run_sched_tasks.c"><code>nuttx_run_sched_tasks.c</code></a>).
+Every platform mutex is created priority-inheriting
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/platform/nros-platform-posix/src/platform.c"><code>nros-platform-posix/src/platform.c</code></a>).
+The <code>arm-smp</code> and <code>riscv</code> configurations enable
+<code>CONFIG_PRIORITY_INHERITANCE</code>, and <code>arm</code> gets it from the upstream
+<code>qemu-armv7a:nsh</code> configuration it includes. That upstream configuration is
+also where the 1 ms tick comes from.</li>
+<li><strong>ThreadX.</strong> The range, band and pool are in
+<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-threadx-linux/nros-board.toml"><code>nros-board-threadx-linux/nros-board.toml</code></a>,
+and the tick is in each board’s <code>config/tx_user.h</code>. The kernel’s timer thread
+runs at 0, NetX Duo’s IP and BSD threads at 1 and 2, and the host-socket
+receive notifier on <code>threadx-linux</code> at 31. So the pool stops at 30.
+<code>preempt_threshold</code> and <code>time_slice</code> are applied through
+<code>tx_thread_preemption_change</code> and <code>tx_thread_time_slice_change</code>. A time slice
+is rounded up to whole 10 ms ticks
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-common/c/threadx_hooks.c"><code>threadx_hooks.c</code></a>).
+Every mutex is created with <code>TX_INHERIT</code>
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/platform/nros-platform-threadx/src/platform.c"><code>nros-platform-threadx/src/platform.c</code></a>).</li>
+</ul>
+<h2 id="why-the-transport-sits-above-the-sched-tasks"><a class="header" href="#why-the-transport-sits-above-the-sched-tasks">Why the transport sits above the sched tasks</a></h2>
+<p>The transport band holds the tasks that move bytes: the zenoh read task, which
+also runs the lease and keep-alive, the network poll task, and the TX flush
+task where one exists. Every sched task depends on them. On FreeRTOS they run
+at raw priority 4 and the application at 3. These are the same units that
+<code>[tasks.&lt;name&gt;.freertos] priority</code> is written in
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/tooling/nros-board-facts/src/freertos_config.rs"><code>freertos_config.rs</code></a>),
+so the two can be compared directly.</p>
+<p>With the ordering reversed, the read task starves under inbound load. Frames
+are dropped, every publisher waits on lwIP retransmission, and the whole image
+freezes for 1–3 s at a time. An evaluation image that ran its sched tasks
+above the band measured exactly that
+(<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-freertos/src/entry.rs"><code>entry.rs</code></a>).
+The ordering used instead has a cost: transport work can preempt a sched task.
+nano-ros bounds that cost instead of removing it.
+A board states a measured per-frame receive cost in <code>[board.rx]</code>: 940 µs per
+frame plus an 11 ms floor on the MPS2-AN385 QEMU board. The build then refuses
+a subscriber arrival rate the sched tasks’ slack cannot absorb.</p>
+<p>The build assigns sched-task priorities from the pool and refuses a priority
+inside the band. At boot, the FreeRTOS entry checks every sched task against
+the band it actually created, and a safety image refuses to boot if one meets
+it (<a href="https://github.com/nano-ros-project/nano-ros/blob/main/packages/boards/nros-board-freertos/src/entry.rs"><code>entry.rs</code></a>).
+A sched task that must outrank the transport says so with
+<code>above = "transport"</code>.</p>
+<p>Watch the direction on ThreadX and Zephyr. “Below the transport” means
+numerically smaller on FreeRTOS and NuttX (≤ 3, ≤ 99) but numerically larger
+on ThreadX and Zephyr (≥ 15, ≥ 5).</p>
+<h2 id="rtos-manuals"><a class="header" href="#rtos-manuals">RTOS manuals</a></h2>
+<ul>
+<li>FreeRTOS: <a href="https://www.freertos.org/Documentation">kernel documentation</a>,
+the <code>FreeRTOSConfig.h</code> customization and mutex pages.</li>
+<li>Zephyr: <a href="https://docs.zephyrproject.org/latest/kernel/services/scheduling/index.html">scheduling</a>,
+covering cooperative and preemptive threads, time slicing, deadline
+scheduling and CPU masks.</li>
+<li>NuttX: <a href="https://nuttx.apache.org/docs/latest/">documentation</a>, the
+scheduling and POSIX thread sections.</li>
+<li>ThreadX: <a href="https://github.com/eclipse-threadx/rtos-docs">Eclipse ThreadX documentation</a>,
+chapter 3 on preemption threshold and time slicing.</li>
+</ul>
+<h2 id="see-also-35"><a class="header" href="#see-also-35">See also</a></h2>
+<ul>
+<li><a href="#pick-a-scheduling-model">Pick a scheduling model</a>:
+the steps that write these values in <code>system.toml</code>.</li>
+<li><a href="#scheduling-wiring-matrix">Scheduling wiring matrix</a>: which
+capabilities each platform delivers, generated from the code.</li>
+<li><a href="#the-rtos-underneath">The execution model</a>:
+fixed-priority preemption, rate-monotonic assignment and EDF in general.</li>
+</ul>
+<h2 id="design-background-55"><a class="header" href="#design-background-55">Design background</a></h2>
+<ul>
+<li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0002-rt-execution-model.md">RFC-0002: RT execution model</a></li>
+<li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0016-rtos-scheduling-features.md">RFC-0016: RTOS scheduling features</a></li>
+<li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0053-threadx-multi-tier-execution.md">RFC-0053: ThreadX multi-tier execution</a></li>
+<li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0079-priority-is-allocated-not-authored.md">RFC-0079: priority is allocated, not authored</a></li>
+<li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0161-scheduling-capabilities.md">RFC-0161: scheduling capabilities</a></li>
+<li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/book-internals/src/platform/implementation-notes.md">Platform and RMW implementation notes</a></li>
+</ul>
+<style>
+.nros-level-badge { display: inline-block; margin: 0 0 1em; padding: 0.15em 0.7em;
+  border: 1px solid var(--table-border-color); border-radius: 999px;
+  background: var(--table-alternate-bg); color: var(--fg); font-size: 0.85em; }
+.nros-level-badge .nros-level-type { color: var(--links); font-weight: 600; }
+</style>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="platform-differences"><a class="header" href="#platform-differences">Platform Differences</a></h1>
 <div class="nros-level-badge" data-type="reference" data-level="3"><span class="nros-level-type">Reference</span> · <span class="nros-level-name">Level 3: Production and tuning</span></div>
 
@@ -36195,7 +36342,7 @@ data: 'Hello World: 3'
 <p>If you see all three of these — talker logging, ROS 2 echo
 output, and matching counter values — interop is verified
 end-to-end.</p>
-<h2 id="see-also-35"><a class="header" href="#see-also-35">See also</a></h2>
+<h2 id="see-also-36"><a class="header" href="#see-also-36">See also</a></h2>
 <ul>
 <li><a href="#install">Install + first build</a> — full setup walkthrough</li>
 <li><a href="#add-a-second-node">Add a second node</a> — the canonical Rust starter</li>
@@ -38103,7 +38250,7 @@ call, so move it above.</li>
 outside a nano-ros source tree without <code>--workspace</code>. Pass
 <code>--workspace "$(nros locate nano-ros)"</code>.</li>
 </ul>
-<h2 id="see-also-36"><a class="header" href="#see-also-36">See also</a></h2>
+<h2 id="see-also-37"><a class="header" href="#see-also-37">See also</a></h2>
 <ul>
 <li><a href="#add-a-platform">Add a platform</a>, for an RTOS nano-ros has no platform
 for.</li>
@@ -38117,7 +38264,7 @@ pages.</li>
 <a href="https://github.com/nano-ros-project/nano-ros/tree/main/packages/boards/nros-board-mps2-an385"><code>nros-board-mps2-an385</code></a>
 (bare metal).</li>
 </ul>
-<h2 id="design-background-55"><a class="header" href="#design-background-55">Design background</a></h2>
+<h2 id="design-background-56"><a class="header" href="#design-background-56">Design background</a></h2>
 <ul>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0064-board-support-organization.md">RFC-0064: board support organization</a>: board packages, family crates and why an unverified board stays out of tree</li>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0114-board-support-registry-primitives.md">RFC-0114: board support registry primitives</a>: the evidence a registry row records and the derived status word</li>
@@ -38433,7 +38580,7 @@ sleeps.</li>
 </ul>
 <p>Internals keeps the longer list of lessons from the in-tree ports:
 <a href="internals/platform/porting-pitfalls.html">Platform porting pitfalls</a>.</p>
-<h2 id="see-also-37"><a class="header" href="#see-also-37">See also</a></h2>
+<h2 id="see-also-38"><a class="header" href="#see-also-38">See also</a></h2>
 <ul>
 <li><a href="#platform-and-rmw-apis">Platform API and C ABI</a>: the headers, the
 capability groups and the ports to copy.</li>
@@ -38444,7 +38591,7 @@ of its own.</li>
 <li><a href="internals/platform/platform-api-design.html">Internals → Platform API design</a>:
 why the ABI is free symbols, and why threads and sockets stay per kernel.</li>
 </ul>
-<h2 id="design-background-56"><a class="header" href="#design-background-56">Design background</a></h2>
+<h2 id="design-background-57"><a class="header" href="#design-background-57">Design background</a></h2>
 <ul>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0034-platform-layer-split.md">RFC-0034: platform layer split</a>: the scalar and opaque-struct services</li>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0049-hierarchical-platform-board-config.md">RFC-0049: hierarchical platform and board config</a>: <code>nros-platform.toml</code> and its resolution ladder</li>
@@ -38665,14 +38812,14 @@ zenoh-pico reads in its own task while your application writes. A transport
 that holds one lock across a blocking <code>read</code> starves <code>write</code>. Keep the two
 directions independent, as a full-duplex UART or a TCP stream is.</li>
 </ul>
-<h2 id="see-also-38"><a class="header" href="#see-also-38">See also</a></h2>
+<h2 id="see-also-39"><a class="header" href="#see-also-39">See also</a></h2>
 <ul>
 <li><a href="api/rust/nros_rmw/index.html"><code>nros_rmw::custom_transport</code></a>, the
 callbacks’ contract, in the Rust API reference.</li>
 <li><a href="#add-a-board">Add a board</a>, when the link needs a board of its own.</li>
 <li><a href="#write-a-custom-rmw-backend">Write a custom RMW backend</a>, when the protocol itself is new.</li>
 </ul>
-<h2 id="design-background-57"><a class="header" href="#design-background-57">Design background</a></h2>
+<h2 id="design-background-58"><a class="header" href="#design-background-58">Design background</a></h2>
 <ul>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0006-portable-rmw-platform-interface.md">RFC-0006: portable RMW and platform interface</a>: the C ABI the transport hook is part of</li>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0109-network-config-layers.md">RFC-0109: network config layers</a>: the link as the locator’s scheme (D6)</li>
@@ -39114,7 +39261,7 @@ executor never reaches <code>drive_io</code>.</li>
 <li><strong><code>ros2 topic list</code> does not show your endpoints.</strong> The backend emits no
 discovery traffic; see “What ROS 2 tools expect”.</li>
 </ul>
-<h2 id="see-also-39"><a class="header" href="#see-also-39">See also</a></h2>
+<h2 id="see-also-40"><a class="header" href="#see-also-40">See also</a></h2>
 <ul>
 <li><a href="#the-rmw-api">RMW API</a>: the C table and the backends in the tree.</li>
 <li><a href="internals/rmw/rmw-vs-upstream.html">Internals → RMW API vs upstream</a>:
@@ -39122,7 +39269,7 @@ every difference from <code>rmw.h</code>, for a porter coming from a ROS 2 backe
 <li><a href="internals/rmw/zenoh-protocol.html">Internals → RMW Zenoh protocol</a>: the
 key expressions and attachments a zenoh-compatible backend must produce.</li>
 </ul>
-<h2 id="design-background-58"><a class="header" href="#design-background-58">Design background</a></h2>
+<h2 id="design-background-59"><a class="header" href="#design-background-59">Design background</a></h2>
 <ul>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0054-c-header-abi-ssot.md">RFC-0054: C headers as the ABI single source of truth</a>: why every backend is reached through the C table</li>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0071-rmw-backend-descriptor.md">RFC-0071: RMW backend descriptor</a>: <code>nros-rmw.toml</code>, and how the build finds and links a backend in your workspace</li>
@@ -39272,7 +39419,7 @@ nano-ros’s own, with the package and the root it was found in, and
 <p>A Zephyr application with no <code>system.toml</code> sees the package’s knobs only if
 the package is its own Zephyr module: <code>nros knob render --kconfig &lt;package&gt;</code>
 writes that module’s <code>Kconfig</code> from the file, and the package commits it.</p>
-<h2 id="design-background-59"><a class="header" href="#design-background-59">Design background</a></h2>
+<h2 id="design-background-60"><a class="header" href="#design-background-60">Design background</a></h2>
 <ul>
 <li>RFC-0140, the configuration registry: where every setting is declared, how
 the names are derived, and how a renamed setting is refused.</li>
@@ -39414,14 +39561,14 @@ runner’s <code>nros-runner.toml</code> does not list the verb (<code>run</code
 <li><strong>The runner fails on a missing artifact.</strong> The plan carries only what
 <code>needs</code> lists. Add the artifact (<code>elf</code>, <code>bin</code>, <code>hex</code>, …) to <code>needs</code>.</li>
 </ul>
-<h2 id="see-also-40"><a class="header" href="#see-also-40">See also</a></h2>
+<h2 id="see-also-41"><a class="header" href="#see-also-41">See also</a></h2>
 <ul>
 <li><a href="#nros-cli-reference">CLI reference</a>: every built-in verb, so you can pick a
 name that does not collide.</li>
 <li><a href="#add-a-board">Add a board</a>: <code>[board.run]</code> and <code>[board.flash]</code>, which
 name a runner for every image of a board.</li>
 </ul>
-<h2 id="design-background-60"><a class="header" href="#design-background-60">Design background</a></h2>
+<h2 id="design-background-61"><a class="header" href="#design-background-61">Design background</a></h2>
 <ul>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0119-cli-extension-packages.md">RFC-0119: CLI extension packages</a>: runner and command packages</li>
 <li><a href="https://github.com/nano-ros-project/nano-ros/blob/main/docs/design/0118-target-execution-model.md">RFC-0118: target execution model</a>: the plan a runner receives (D5)</li>
@@ -39569,7 +39716,7 @@ prints the <code>cmake -U …</code> line that drops it and the name to write in
 <li><strong><code>find_package(NanoRos)</code> fails.</strong> That package no longer exists. Follow
 <a href="#move-off-the-install-local-prefix">Move off the install-local prefix</a>.</li>
 </ul>
-<h2 id="see-also-41"><a class="header" href="#see-also-41">See also</a></h2>
+<h2 id="see-also-42"><a class="header" href="#see-also-42">See also</a></h2>
 <ul>
 <li><a href="#install-options-pinning-working-offline">Install options, pinning, working offline</a>:
 pinning a project to a release.</li>
