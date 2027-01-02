@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d05d6fd9.js";
+            window.path_to_searchindex_js = "searchindex-55be327b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-5fef86f4.js"></script>
@@ -36430,6 +36430,7 @@ changes its meaning, and a retired code names the one that replaced it.</p>
 <tr><td><a href="#NROS-0068">NROS-0068</a></td><td>a fault reaction’s hop is not bounded, so <code>within</code> is not shown</td></tr>
 <tr><td><a href="#NROS-0069">NROS-0069</a></td><td>a node’s callback groups span sched tasks, so its tasks run on one executor</td></tr>
 <tr><td><a href="#NROS-0071">NROS-0071</a></td><td>a publish from a thread outside the declared sched tasks is not analysed</td></tr>
+<tr><td><a href="#NROS-0074">NROS-0074</a></td><td>callbacks have no response-time bound: they hold an RMW lock across a socket write</td></tr>
 </tbody>
 </table>
 </div>
@@ -37973,6 +37974,40 @@ publish, declare it as a sched task, so its publishers get slots of their own.</
 <p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
 <blockquote>
 <p>publish from a callback of the publisher’s own sched task, or declare the publishing thread as a sched task</p>
+</blockquote>
+<p><a href="#diagnostic-codes">Back to the list of codes</a></p>
+<p><a id="NROS-0074"></a></p>
+<h2 id="nros-0074-callbacks-have-no-response-time-bound-they-hold-an-rmw-lock-across-a-socket-write"><a class="header" href="#nros-0074-callbacks-have-no-response-time-bound-they-hold-an-rmw-lock-across-a-socket-write">NROS-0074: callbacks have no response-time bound: they hold an RMW lock across a socket write</a></h2>
+<p>Some callbacks have no response-time bound, because each holds an RMW lock
+across a socket write.</p>
+<p>The RMW’s own description (<code>nros-rmw.toml</code>) marks some of its locks as held
+across network I/O (<code>io = true</code>). A callback that holds such a lock, or waits
+for one, spends a time under it that depends on the network: the socket write
+ends when the network lets it, and nothing in the image bounds that. So the
+response-time analysis refuses the callback’s bound, and the bound of every
+callback that can be blocked behind it.</p>
+<p>On the zenoh RMW today, a publish (and a reply, a declaration, a query) writes
+the socket while holding the session’s transmit lock, so no callback of a
+zenoh image has a response-time bound yet. This is the current state, not a
+design decision: a rule for what that section costs is still to be decided.</p>
+<p>This note reports the callbacks that state no deadline or miss requirement.
+A callback that states one gets the same gap as a premise of its requirement
+(<code>rt-premise</code>, NROS-0027), which a safety image denies; it is not reported
+twice.</p>
+<h3 id="what-to-do-23"><a class="header" href="#what-to-do-23">What to do</a></h3>
+<ul>
+<li>To get response-time bounds, build the image on an RMW whose locks are not
+held across network I/O.</li>
+<li>To have the gap checked, state a deadline on the callback in its contract;
+it is then reported as a premise of that requirement.</li>
+<li>To accept the note on an image that needs no bound:</li>
+</ul>
+<pre><code class="language-toml">[lints]
+rt-rmw-lock-io = "allow"
+</code></pre>
+<p>The refusal’s <code>help</code> line, unless the site gives a more specific one:</p>
+<blockquote>
+<p>no response-time bound exists for these callbacks on this RMW yet; an RMW whose locks are not held across network I/O can be bounded. State a deadline on a callback to have this checked as a premise of its requirement, or accept the note with <code>[lints] rt-rmw-lock-io = "allow"</code></p>
 </blockquote>
 <p><a href="#diagnostic-codes">Back to the list of codes</a></p>
 <style>
